@@ -1,0 +1,7 @@
+include README.md LICENSE NOTICE THIRD_PARTY.md CITATION.cff CITATION.bib CONTRIBUTING.md SECURITY.md CHANGELOG.md mkdocs.yml requirements-docs.txt requirements-release.txt RELEASE.md requirements-manual.txt
+recursive-include LICENSES *.txt
+recursive-include examples *.py
+recursive-include docs *.md *.svg *.css
+recursive-include tests *.py
+recursive-include tools *.py *.css
+global-exclude *.pyc *.pyo *.sqlite *.db .DS_Store

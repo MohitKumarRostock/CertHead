@@ -1,0 +1,15 @@
+CertHead
+Copyright 2026 Mohit Kumar
+
+Original software by Mohit Kumar. The scientific framework is described in
+Mohit Kumar and Somayeh Kargaran, Certified Private Task Adaptation for
+Trustworthy AI: A Model-Agnostic Framework, arXiv:2612.36569v1 (2026).
+
+The CertHead operations profile and the simulated industrial trial extend
+the scientific work. The two citations identify different contributions.
+The distributed wind evidence is derived from ENGIE La Haute Borne data
+made available through OpenOA. See THIRD_PARTY.md for scope and attribution.
+
+Original code is distributed under Apache-2.0. Original documentation is
+distributed under CC BY 4.0. The license texts accompany the distribution.
+These grants do not purport to relicense third-party material.

@@ -1,0 +1,54 @@
+name: Check source and distribution
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install .
+      - run: python -m unittest discover -s tests
+      - run: python examples/first_task.py
+      - run: python -m examples.finite_law && python -m examples.covertype
+      - run: python -m certhead verify
+
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements-release.txt -r requirements-docs.txt
+      - run: cffconvert --validate
+      - run: mkdocs build --strict
+      - run: python -m build
+      - run: python -m twine check --strict dist/*
+      - name: Check installed wheel away from the source
+        run: |
+          python -m venv "$RUNNER_TEMP/check"
+          source "$RUNNER_TEMP/check/bin/activate"
+          python -m pip install --no-index dist/*.whl
+          cd "$RUNNER_TEMP"
+          certhead --version
+          certhead verify
+          certhead export --out proof.json
+          certhead verify --file proof.json --id 3f91a281078ae67ec1ed8dbdd86ab96762f103fd59e68bf92f80bbf6d630eb29
+          certhead report --out wind.html

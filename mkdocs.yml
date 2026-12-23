@@ -1,0 +1,52 @@
+site_name: CertHead
+site_url: https://mohitkumarrostock.github.io/CertHead/
+repo_url: https://github.com/MohitKumarRostock/CertHead
+repo_name: MohitKumarRostock/CertHead
+edit_uri: ""
+site_author: Mohit Kumar
+site_description: Private prediction and verifiable risk certificates for fixed encoders
+copyright: "CertHead 2.1.0 · Documentation © 2026 Mohit Kumar · CC BY 4.0"
+use_directory_urls: false
+theme:
+  name: material
+  language: en
+  font: false
+  icon:
+    logo: material/shield-check-outline
+  palette:
+    primary: custom
+    accent: teal
+  features:
+    - navigation.sections
+    - navigation.footer
+    - content.code.copy
+    - search.highlight
+plugins:
+  - search
+extra_css:
+  - stylesheets/extra.css
+markdown_extensions:
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences
+nav:
+  - Introduction: index.md
+  - Get started:
+    - First task: quickstart.md
+    - Data and encoders: own-data.md
+  - Understand the guarantees:
+    - Scientific foundations: foundations.md
+    - Nine certificates: certificates.md
+    - Architecture: architecture.md
+    - Privacy and transport: privacy.md
+  - Integrate and operate:
+    - Python API: api.md
+    - Monitoring and recovery: operations.md
+  - Evaluate the evidence:
+    - Wind study: wind.md
+    - Independent verification: verification.md
+    - Limitations: limitations.md
+    - Citation and reuse: citation.md

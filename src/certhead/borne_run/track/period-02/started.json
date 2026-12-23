@@ -1,0 +1,14 @@
+{
+  "lock_id": "c844d50fb680ca54faac9345719a92596ff384a7425cadcc45f7151ddfff0656",
+  "period": {
+    "n": 50960,
+    "name": "P2",
+    "policy": {
+      "capacity": "9/20",
+      "false_alarm": "1",
+      "miss": "5",
+      "review": "1/10"
+    }
+  },
+  "previous": "d8dd405533ac521c70b88fb56cb56f342b489dd064e52a8e2a9200abe70a0468"
+}

@@ -1,0 +1,4 @@
+Markdown==3.11.4
+beautifulsoup4==4.15.0
+PyYAML==6.0.5
+weasyprint==70.0

@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "certhead"
+version = "2.1.0"
+description = "Private prediction and verifiable risk certificates for a fixed encoder"
+requires-python = ">=3.10"
+authors = [{name = "Mohit Kumar"}]
+license = "Apache-2.0"
+license-files = ["LICENSE", "LICENSES/*.txt", "NOTICE", "THIRD_PARTY.md"]
+dependencies = []
+readme = "README.md"
+keywords = ["differential privacy", "risk bounds", "fixed encoders", "model evaluation"]
+classifiers = [
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.urls]
+Homepage = "https://github.com/MohitKumarRostock/CertHead"
+Documentation = "https://mohitkumarrostock.github.io/CertHead/"
+Repository = "https://github.com/MohitKumarRostock/CertHead.git"
+Changelog = "https://github.com/MohitKumarRostock/CertHead/blob/main/CHANGELOG.md"
+Research = "https://arxiv.org/abs/2612.36569v1"
+
+[project.scripts]
+certhead = "certhead.__main__:main"
+certhead-monitor = "certhead.live20:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+packages = ["certhead"]
+include-package-data = false
+
+[tool.setuptools.package-data]
+certhead = ["ui/borne20.html", "borne_run/*.json", "borne_run/journal.txt", "borne_run/track/*.json", "borne_run/track/period-*/*.json"]

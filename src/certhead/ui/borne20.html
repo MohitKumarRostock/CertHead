@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>CertHead 2.0 · Wind farm simulation</title>
+<style>
+:root{--navy:#102f3a;--ink:#112f38;--bg:#eff3f2;--muted:#4b646b;--line:#d8e2e0;--blue:#235b88;--green:#006555;--pale:#e4f5ed;--sand:#fff0d5;--amber:#89400b}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--ink);margin:0;font:15px/1.5 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}main,header{max-width:1130px;padding:0 24px;margin:auto}
+header,.row,.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{padding-top:23px;padding-bottom:23px}.logo{font-weight:770;font-size:21px;letter-spacing:-1px}.pill,.badge{font-size:12px;padding:6px 10px;background:#dfebe8;color:var(--green);border-radius:7px;font-weight:650;letter-spacing:0}.badge{background:#d6edf9;color:#1c4f70}
+p{color:var(--muted);margin:8px 0 15px}h1,h2,h3{line-height:1.2;margin:8px 0}h1,h2{font-family:Georgia,serif;letter-spacing:-.8px}h1{font-size:clamp(29px,4.9vw,47px)}h2{font-size:clamp(24px,3.1vw,32px)}h3{font-size:17px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;font-weight:750;color:var(--green)}
+section,details{background:white;padding:28px;border:1px solid var(--line);border-radius:17px;margin:0 0 17px}
+.hero{background:var(--navy);color:white;border:0;position:relative;overflow:hidden}.hero .eyebrow{color:#87e3c0}.hero p{color:#d4e7e6;max-width:690px;font-size:16px}.hero h1,.hero p{position:relative;z-index:1}.hero .art{position:absolute;right:0;top:5px;width:30%;height:172px;opacity:.65}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:25px;padding-top:20px;border-top:1px solid #56717b;gap:15px}.stats b,.read b{display:block;font-size:clamp(22px,2.8vw,30px);line-height:1.25}.stats span{font-size:13px;color:#c3dfdf}
+button,select{font:inherit;font-size:14px;color:var(--ink);font-weight:650;background:white;border:1px solid #abbfbe;border-radius:9px;padding:9px 13px;cursor:pointer}button:hover,select:hover{border-color:var(--green);background:#f0f7f4}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #da8123;outline-offset:3px}button:disabled{opacity:.45;cursor:default}
+#periods{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:16px 0 18px}#periods button{text-align:left;padding:13px 14px}button span,button strong{display:block}button span{font-size:12.5px;font-weight:500}button strong{font-size:16px;margin:6px 0}#periods [aria-pressed="true"]{color:white;background:var(--green);border-color:var(--green)}
+small,.sub,footer{font-size:13px;color:var(--muted)}
+.track{display:flex;width:100%;height:19px;overflow:hidden;border-radius:5px;background:#eee;margin:14px 0 4px}.track span{height:100%;display:block}
+.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin:10px 0}.legend i{width:11px;height:11px;background:currentColor;border-radius:3px;display:inline-block;margin-right:5px}.h0{color:#376998}.h6{color:#087665}.gap{color:#d8902d}.wait{color:#9baeb2}
+.callout{background:var(--pale);color:#154c42;padding:16px;border-radius:11px;margin:16px 0 5px}.caution{background:var(--sand);color:#733906}.callout b{display:block;margin-bottom:3px}.callout span{font-size:14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}.grid section{min-width:0}
+.table{margin-top:12px}table{width:100%;border-collapse:collapse;font-size:14px;text-align:right}th,td{border-bottom:1px solid #dde6e5;padding:11px 9px}thead{background:#eff4f3;color:#405f65}th{font-size:12px}th:first-child,td:first-child{text-align:left;font-weight:650}td:last-child{font-weight:700}td.pass{color:var(--green)}td.fail{color:var(--amber)}.model{display:flex;align-items:center;gap:8px;flex-wrap:wrap}label{font-weight:650;font-size:13px}.nav{justify-content:flex-start;gap:7px;margin-bottom:11px}
+input[type=range]{width:100%;accent-color:var(--green);cursor:pointer;margin:12px 0 18px}.meter{padding:12px 16px 5px;background:#f1f5f5;border-radius:10px}.pair{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}.pair:last-child{border:none}.pair span{color:var(--muted)}.pair b{text-align:right}.read{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:18px 0}.read b{color:var(--green)}.read span{font-size:13px;color:var(--muted)}summary{font-size:16px;font-weight:700;cursor:pointer}details{padding:20px 25px}code{font-size:13px;overflow-wrap:anywhere}footer{padding:5px 0 27px}.twocol{max-width:74ch}
+@media(max-width:920px){.hero .art{display:none}#periods{gap:5px}#periods button{padding:11px 9px}.grid{grid-template-columns:1fr;gap:0}}
+@media(max-width:740px){main,header{padding-left:12px;padding-right:12px}section,details{padding:18px 15px}.stats{grid-template-columns:1fr 1fr}#periods{grid-template-columns:repeat(2,1fr)}#periods button:last-child{grid-column:span 2}.table th,.table td{padding:10px 4px;font-size:12px}.legend{gap:8px}.hero p{font-size:14px}}
+@media(max-width:560px){.table thead{display:none}.table tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px;border-bottom:1px solid var(--line);padding:9px 0}.table td{border:none;padding:0;font-size:13px;text-align:left}.table td:nth-child(2){grid-row:2;grid-column:1;font-size:12px;color:var(--muted)}.table td:nth-child(2):before{content:'Rule  '}.table td:nth-child(3){grid-row:2;grid-column:2;text-align:right}.table td:last-child{grid-row:1;grid-column:2;text-align:right}.table td:first-child{grid-column:1 / 2}.pair{font-size:13px}.pair b{text-align:left}.row h3{width:100%}}
+</style>
+</head>
+<body>
+<header><div class="logo">CertHead &nbsp;<span class="pill">2.0</span></div><span class="badge">Historical simulation · Shadow only</span></header>
+<main id="viewer">
+<section class="hero">
+<svg class="art" viewBox="0 0 300 180" fill="none" aria-hidden="true">
+<defs><g id="t"><path d="M-3 100L-1 3H1L3 100" fill="#73acaa"/><g id="b" fill="#b3e6d2"><path d="M0 0L4 -15L1 -70L-2 -14Z"/></g><use href="#b" transform="rotate(120)"/><use href="#b" transform="rotate(240)"/><circle r="4" fill="#fafdfa"/></g></defs>
+<path d="M0 164Q80 130 181 167T325 145 M0 174Q154 144 291 164" stroke="#508b8e" stroke-width="1.6"/>
+<use href="#t" transform="translate(60 115) scale(.39)"/><use href="#t" transform="translate(210 70) scale(.9)"/><use href="#t" transform="translate(116 102) scale(.54)"/>
+</svg>
+<div class="eyebrow">La Haute Borne · France &nbsp; / &nbsp; 2014–2015</div>
+<h1>Nine checks passed in all five periods.</h1>
+<p>Five delayed batches supported one model change. A nine-day gap in authorization blocked 36 requests while CertHead waited for labels.</p>
+<div class="stats"><div><b>258,392</b><span>Assessment readings</span></div><div><b>1,525</b><span>Predictions issued</span></div><div><b>48 hours</b><span>Delay to outcome</span></div><div><b>97.69%</b><span>Served after first approval</span></div></div>
+</section>
+<section>
+<div class="eyebrow">01 &nbsp; / &nbsp; Decision history</div>
+<h2>When could CertHead respond?</h2>
+<p>The strip follows 1,931 scheduled requests in order. Its width represents request counts. The five decisions below were made when the corresponding assessment labels arrived.</p>
+<div id="strip" class="track" aria-label="370 pending, 731 head 6, 36 expired, 794 head 0"></div>
+<div class="legend"><span><i class="wait"></i>Pending · 370</span><span><i class="h6"></i>Head 6 · 731</span><span><i class="gap"></i>Expired · 36</span><span><i class="h0"></i>Head 0 · 794</span></div>
+<div id="periods" aria-label="Choose assessment"></div>
+<div id="summary" aria-live="polite"></div>
+</section>
+<section>
+<div class="row"><div><div class="eyebrow">02 &nbsp; / &nbsp; Certificate details</div><h2 id="heading">Review the decision</h2></div><div class="model"><label for="model">Inspect</label><select id="model"><option value="-1">Selected head</option><option value="-2">Previous head</option></select></div></div>
+<div id="which" class="sub"></div>
+<div class="table"><table id="metrics"><thead><tr><th>Certificate</th><th>Requirement</th><th>Bound or interval</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+<p class="sub">The intervals cover the expected result of randomization on that fixed cohort, rounded outwards. Statistical coverage is at least 96% jointly over the release noise. Both privacy guarantees follow from the mechanisms.</p>
+</section>
+<div class="grid">
+<section>
+<div class="eyebrow">03 &nbsp; / &nbsp; Request inspector</div>
+<h2>Follow one prediction</h2>
+<p>Step through the actual simulated requests. Only the randomized symbol and its decoded output are visible here. Labels stay local.</p>
+<div class="nav"><button id="first">First served</button><button id="gap">Expiry</button><button id="back">Restore</button><button id="last">Last</button></div>
+<div class="meter"><div class="row"><label for="req" id="idx">Request</label><span class="pill" id="state"></span></div>
+<input aria-label="Request number" type="range" min="0" max="1930" id="req" value="0"></div>
+<div id="receipt" aria-live="polite"></div>
+</section>
+<section>
+<div class="eyebrow">04 &nbsp; / &nbsp; Service benchmark</div>
+<h2>How fast was the local API?</h2>
+<div class="read"><div><b>2.96 ms</b><span>Median response</span></div><div><b>4.19 ms</b><span>95th percentile</span></div><div><b>18.38 s</b><span>Replay wall time</span></div><div><b>11.63 s</b><span>Replay CPU time</span></div></div>
+<p>Times include the local HTTP round trip, the privacy reservation, randomization and decoding. Replay time excludes archive preparation, protocol design and final verification.</p>
+<div class="callout"><b>All 1,525 predictions linked to labels</b><span>Each issued message preceded its simulated meter label by 48 hours. Of the 1,931 scheduled requests, 78.97% were served. Excluding the initial wait, the rate was 1,525 of 1,561.</span></div>
+</section></div>
+<details><summary>Why change a model that still passed?</summary>
+<p>Head 6 remained eligible throughout. Head 0 also met all nine requirements and reduced expected cost relative to head 6 by at least 104.37 units in period 2 and 46.26 units in period 3 per 1,000 readings. The minimum required saving was greater than 1 unit in both periods. CertHead switched without retraining. No new local messages were required for candidate comparisons.</p>
+<p>The earlier selection also passed when evaluated on the next disjoint batch in all four comparisons. Early readings in a new batch can precede the prior decision because labels arrive late. This check provides retrospective evidence for the frozen model.</p></details>
+<details><summary>Data, assumptions and limits</summary>
+<p>OpenOA supplies ENGIE’s La Haute Borne wind farm data. The four turbines report at ten-minute intervals. The encoder uses wind direction and speed to estimate same-interval active power. The direction-only reference predicts 400 or 560 kW and never flags. Target clipping is 0–1,600 kW. The illustrative review threshold is 800 kW, with costs of 5 per miss, 1 per false alarm and 0.1 per review. These are study assumptions. Savings are in cost units.</p>
+<p>Training and assessment use disjoint turbine-time records. The inference stream uses separate times or turbines. Record privacy does not cover a complete turbine history. Replay verifies the recorded order and arithmetic. It cannot establish real plant delivery times, future accuracy, a bound on actual queue lengths or any authority to operate equipment. All dates use UTC.</p>
+<p>Evidence identifier</p><code id="pin"></code></details>
+<footer>CertHead 2.0 &nbsp; · &nbsp; Simulated operation &nbsp; · &nbsp; No live authorization</footer>
+</main>
+<script id="trial" type="application/json">__BORNE_JSON__</script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id),data=JSON.parse(el('trial').textContent),s=data.stats,req=data.requests,choices=el('model');
+const utc=t=>new Date(t*1000).toISOString().replace('T',' ').slice(0,16);
+const date=t=>new Date(t*1000).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+let ix=2;
+const notes=[
+ 'The first qualifying model was head 6. The service withheld 370 requests while waiting for initial approval.',
+ 'Head 0 also qualified. Its lower expected cost counted as the first of two required comparisons. Head 6 remained authorized.',
+ 'Head 6 expired on 6 June. The delayed batch arrived on 15 June, restoring service with head 0 after a second qualifying cost comparison. Both heads passed all nine checks.',
+ 'Head 0 qualified again. Head 6 remained eligible, with a higher expected cost.',
+ 'The last batch supported renewal of head 0. A further 116 shadow predictions were issued before the end of the replay.'
+];
+const names=['Normalized squared risk','Excess risk','Central privacy','Input privacy','Expected recall','False positive rate','Relative MSE reduction','Savings per 1,000','Reviews per 1,000'];
+const limits=['≤ 0.10','≤ 0.01','ε ≤ 1','ε ≤ 2','≥ 70%','≤ 20%','≥ 5%','> 0 units','≤ 450'];
+function part(parent,type,text,cls){
+ const a=document.createElement(type);a.textContent=text;if(cls)a.className=cls;parent.append(a);return a;
+}
+data.books.forEach((v,i)=>choices.add(new Option('Head '+i,String(i))));
+s.history.forEach((r,i)=>{
+ const b=part(el('periods'),'button','');part(b,'span',date(data.decisions[i].opened));part(b,'strong',['Certify','Renew','Replace','Renew','Renew'][i]);part(b,'span','Head '+r.head+' · '+r.passed+'/9');
+ b.onclick=()=>{ix=i;choices.value='-1';refresh()}
+});
+function refresh(){
+ Array.from(el('periods').children).forEach((e,i)=>e.setAttribute('aria-pressed',String(i===ix)));
+ const r=s.history[ix],v=data.periods[ix],sel=Number(choices.value);
+ choices.options[1].disabled=r.prior===null;
+ const m=sel===-1?r.head:sel===-2?r.prior:sel;
+ const box=el('summary');box.className='callout'+(ix===2?' caution':'');box.replaceChildren();
+ part(box,'b',date(v.start)+' – '+date(v.end-1)+'  ·  '+r.n.toLocaleString('en-US')+' readings  ·  '+(v.delay/86400)+' days to delivery');
+ part(box,'span',notes[ix]);
+ const arr=data.bands[ix][m],n=arr.filter(v=>v[1]==='CERTIFIED').length;
+ el('heading').textContent='Period '+(ix+1)+' · Head '+m+' · '+n+'/9';
+ el('which').textContent=(m===r.head?'Selected for this period':'Comparison only')+'  ·  Decoded levels of '+data.books[m].join(', ')+' kW  ·  '+r.eligible.length+' of 12 heads qualified';
+ const tab=el('metrics').tBodies[0];tab.replaceChildren();
+ arr.forEach((v,i)=>{const tr=tab.insertRow();[names[i],limits[i],v[0],v[1]==='CERTIFIED'?'Pass':v[1]==='REJECTED'?'Fail':'Open'].forEach((q,j)=>{const td=tr.insertCell();td.textContent=q;if(j===3)td.className=v[1]==='CERTIFIED'?'pass':'fail'})})
+}
+choices.onchange=refresh;
+let prev=null,col=null,cnt=0;
+req.forEach(r=>{let c=r[1]==='PENDING'?'wait':r[1]==='EXPIRED'?'gap':r[2]===6?'h6':'h0';if(prev!==c){col=part(el('strip'),'span','',c);col.style.background='currentColor';cnt=0;prev=c}col.style.flex=String(++cnt)});
+function inspect(i){
+ const [t,state,h,z,joined]=req[i];el('req').value=i;el('idx').textContent='Request '+(i+1)+' of 1,931';el('state').textContent=state;el('state').className='pill'+(state==='ACTIVE'?'':' caution');
+ const b=el('receipt');b.replaceChildren();
+ function pair(k,v){const p=part(b,'div','','pair');part(p,'span',k);part(p,'b',v)}
+ pair('Requested · UTC',utc(t));pair('Authorization',joined?'Head '+h:'Withheld');pair('Randomized symbol',joined?String(z):'None');
+ pair('Prediction',joined?data.books[h][z]+' kW'+(Number(data.books[h][z])>=800?' · Review':''):'Withheld');
+ pair('Joined · UTC',joined?utc(joined):'No prediction to join')
+}
+el('req').oninput=e=>inspect(+e.target.value);
+const gap=req.findIndex(q=>q[1]==='EXPIRED'),back=req.findIndex((q,i)=>i>gap&&q[1]==='ACTIVE');
+for(const [key,i] of [['first',req.findIndex(q=>q[1]==='ACTIVE')],['gap',gap],['back',back],['last',req.length-1]])el(key).onclick=()=>inspect(i);
+el('pin').textContent=data.evidence;refresh();inspect(back);
+</script>
+</body></html>

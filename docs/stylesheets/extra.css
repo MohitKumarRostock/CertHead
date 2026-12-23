@@ -1,0 +1,20 @@
+:root {
+  --md-primary-fg-color: #103340;
+  --md-primary-fg-color--light: #215665;
+  --md-primary-fg-color--dark: #0a2730;
+  --md-typeset-a-color: #00685e;
+  --md-default-fg-color: #183443;
+  --md-default-fg-color--light: #244457;
+  --md-code-bg-color: #edf4f4;
+  --md-text-font: system-ui, sans-serif;
+}
+.md-typeset {font-size: .81rem; line-height: 1.65}
+.md-typeset h1 {font-weight: 670; letter-spacing: -.035em; margin-bottom: .7em}
+.md-typeset h2 {font-weight: 590; letter-spacing: -.015em}
+.md-typeset table:not([class]) {font-size: .72rem; border-radius: .28rem}
+.md-typeset table:not([class]) th {background: #ddf1ed; color: #13484a}
+.md-typeset table:not([class]) tr:nth-child(even) {background: #f6f9f9}
+.md-typeset a {text-decoration: underline; text-underline-offset: .12em}
+.md-nav__link--active {font-weight: bold}
+.md-header {border-bottom: 3px solid #45b7ab}
+.md-typeset blockquote {border-inline-start: .14rem solid #128275; padding: .3em 1.25em; background: #edf7f4}

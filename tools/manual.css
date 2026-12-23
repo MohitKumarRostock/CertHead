@@ -1,0 +1,119 @@
+* {box-sizing: border-box}
+body {margin: 0; color: #193644; font: 17px/1.56 Lato, "Segoe UI", sans-serif; background: #f2f6f6}
+main {max-width: 65rem; margin: auto; background: white}
+a {color: #006960; text-underline-offset: .16em; overflow-wrap: anywhere}
+p {margin: 0 0 .78em}
+b, strong {font-weight: 700}
+h1, h2, h3 {line-height: 1.14; break-after: avoid; color: #113643}
+h1 {font-size: 2.2em; margin: .22em 0 .6em; letter-spacing: -.025em}
+h2 {font-size: 1.38em; margin: 1.25em 0 .54em; color: #07665f}
+h3 {font-size: 1.17em; margin: 1.2em 0 .36em}
+.kicker, .eyebrow {text-transform: uppercase; font-size: .78em; font-weight: 700; letter-spacing: .18em; color: #00756a}
+.kicker {break-after: avoid}
+header, section, #contents {padding: 4rem 7%; border-bottom: 1px solid #bbd2d1}
+header {color: #eaf7f7; background: #113643}
+.eyebrow {color: #9ae4d3}
+header h1 {font-size: clamp(2.9rem, 10vw, 5.1rem); color: white; margin: .92em 0 .22em; letter-spacing: -.045em}
+.tagline {font-size: 1.54em; line-height: 1.32}
+header svg {width: 100%; display: block; margin: 2.6rem auto}
+.byline {font-size: 1em; color: #b4d0d6}
+.byline b {font-size: 1.38em; color: white}
+.edition {border-top: 1px solid #53747d; padding-top: 1.1em; margin-top: 1.8em; color: #ffcf98; font-size: .88em}
+#contents h3 {color: #00756a}
+#contents > a {display: block; text-decoration: none; padding: .28em 0; color: #153744}
+#contents > a b, nav a b {display: inline-block; width: 2.8em; color: #598080; font-size: .86em}
+aside, blockquote {margin: 1.3em 0 .8em; padding: .88em 1.25em; background: #ecf6f4; border-left: 3px solid #178175; break-inside: avoid}
+blockquote p:last-child {margin: 0}
+ul, ol {padding-left: 1.45em; margin: .5em 0 .85em}
+li {margin-bottom: .38em}
+li::marker {color: #006960; font-weight: bold}
+.scroll {overflow: auto; margin: .8em 0 1.18em}
+table {border-collapse: collapse; table-layout: fixed; width: 100%; font-size: .9em; line-height: 1.37; min-width: 32rem}
+th, td {vertical-align: top; padding: .58em .66em; overflow-wrap: anywhere; text-align: left}
+th {background: #18515a; color: #fff}
+td {border-bottom: 1px solid #d9e7e8}
+tbody tr:nth-child(even) {background: #f1f6f6}
+.cols-2 th:first-child {width: 28%}
+.cols-3 th:first-child {width: 26%}
+.cols-3 th:nth-child(2) {width: 30%}
+.cols-4 th:first-child {width: 15%}
+.cols-5 th:nth-child(3) {width: 11%}
+.cols-5 th:nth-child(4) {width: 17%}
+.cols-5 th:nth-child(5) {width: 29%}
+#foundations .scroll:nth-of-type(3) th:first-child {width: 20%}
+#wind .cols-3 th:first-child {width: 42%}
+#wind .cols-3 th:nth-child(2) {width: 32%}
+#verification .cols-2 th:first-child {width: 55%}
+#certificates .cols-3 th:first-child {width: 31%}
+code {font: .86em/1.36 "DejaVu Sans Mono", monospace; color: #0a545f; background: #edf5f5; overflow-wrap: anywhere}
+pre {background: #eef4f5; padding: .9em 1em; line-height: 1.28; white-space: pre-wrap; overflow-wrap: anywhere; border-left: 2px solid #88b6b3; break-inside: avoid}
+pre code {color: #153744; background: transparent}
+nav {display: none}
+.back {display: block; margin-top: 2.1rem; font-size: .86rem}
+@media screen and (min-width: 1050px) {
+ body {display: grid; grid-template-columns: 17rem 1fr; width: min(100%, 79rem); margin: auto}
+ nav {display: block; position: sticky; top: 0; padding: 1.8rem 1.2rem; max-height: 100vh; overflow: auto; font-size: .91rem}
+ nav a {text-decoration: none; display: block; padding: .35em .48em; color: #193644}
+ nav a:hover, nav a:focus, #contents > a:hover {background: #daeeeb}
+ nav strong {display: block; font-size: .76rem; color: #077063; margin: 1.5em 0 .5em .5em; letter-spacing: .05em}
+ .brand {font-weight: 700; padding: 0; font-size: 1.75rem; letter-spacing: -.04em}
+ nav span {font-size: .69rem; letter-spacing: .13em}
+ main {width: 100%; min-width: 0}
+}
+@media screen and (max-width: 670px) {
+ header, section, #contents {padding: 2.5rem 1.3rem}
+ h1 {font-size: 1.85rem}
+ .tagline {font-size: 1.1rem}
+ pre {font-size: .91rem}
+}
+@page {
+ size: A4;
+ margin: 20mm 18mm 19mm;
+ @top-left {content: "CertHead"; color: #10504f; font: bold 10.5pt Lato, sans-serif}
+ @top-right {content: string(chapter); color: #486775; font: 9pt Lato, sans-serif}
+ @bottom-left {content: "USER AND VERIFICATION GUIDE     /     @VERSION@"; color: #547381; font: bold 7.7pt Lato, sans-serif; letter-spacing: .095em}
+ @bottom-right {content: counter(page); color: #0c655d; font: bold 10pt Lato, sans-serif}
+}
+@page cover {
+ margin: 0;
+ background: #113643;
+ @top-left {content: none}
+ @top-right {content: none}
+ @bottom-left {content: none}
+ @bottom-right {content: none}
+}
+@media print {
+ body {font-size: 10.65pt; line-height: 1.39; background: white}
+ main {margin: 0; max-width: none}
+ header, section, #contents {padding: 0; border: none; break-before: page}
+ header {page: cover; padding: 25mm 23mm 0; height: 295mm; break-before: auto}
+ header h1 {font-size: 63pt; margin: 25mm 0 5mm}
+ .eyebrow {font-size: 10.5pt}
+ .tagline {font-size: 22pt}
+ header svg {margin: 21mm 0 23mm}
+ .byline {font-size: 12pt}
+ .edition {font-size: 10.5pt; padding-top: 4.5mm; margin-top: 8mm}
+ #contents > a {font-size: 12.2pt; padding: .18em 0}
+ #contents > a::after {content: leader(" . ") target-counter(attr(href),page); color: #5d7c85; font-size: 10.5pt}
+ #contents h3 {margin-top: 1.2em; margin-bottom: .45em}
+ #contents aside {margin-top: 10mm}
+ section h1, #contents h1 {string-set: chapter content()}
+ h1 {font-size: 24pt}
+ h2 {font-size: 14.4pt; margin: .94em 0 .43em}
+ h3 {font-size: 12pt}
+ p, li {orphans: 2; widows: 2}
+ .scroll {overflow: visible; margin: .68em 0 1em}
+ table {min-width: 0; font-size: 9.52pt; line-height: 1.29}
+ td, th {padding: .48em .55em}
+ thead {display: table-header-group}
+ tr {break-inside: avoid}
+ pre {font-size: 9.6pt; line-height: 1.21; margin: .76em 0; padding: .72em .9em}
+ nav, .back {display: none}
+ a {text-decoration: none}
+}
+section img {display: block; width: 100%; max-width: 100%; margin: 1em 0}
+@media print {
+  #certificates-simultaneous-performance-bounds, #architecture-keep-the-evidence-reproducible,
+  #certificates-compare-the-right-quantities {break-before: page}
+  #wind .cols-3:last-child th:first-child {width: 34%}
+}

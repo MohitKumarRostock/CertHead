@@ -1,0 +1,71 @@
+name: Publish CertHead v2.1.0
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Type v2.1.0 to publish the tested main commit"
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: certhead-release-2-1-0
+  cancel-in-progress: false
+jobs:
+  prepare:
+    if: github.repository == 'MohitKumarRostock/CertHead' && github.ref == 'refs/heads/main' && inputs.version == 'v2.1.0'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install documentation and packaging tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-lato fonts-dejavu-core libpango-1.0-0 libpangoft2-1.0-0
+          python -m pip install -r requirements-release.txt -r requirements-docs.txt -r requirements-manual.txt
+      - name: Check citation, build and test the installed wheel
+        run: |
+          cffconvert --validate
+          mkdocs build --strict
+          python -m build
+          python -m twine check --strict dist/*
+          python -m pip install --no-index dist/certhead-2.1.0-py3-none-any.whl
+          test "$(certhead --version)" = "CertHead 2.1.0"
+          python -m unittest discover -s tests
+          certhead verify --id 3f91a281078ae67ec1ed8dbdd86ab96762f103fd59e68bf92f80bbf6d630eb29
+          certhead report --out dist/CertHead_2.1.0_Wind.html
+          python tools/manual.py --out dist
+          cd dist
+          sha256sum *.whl *.tar.gz *.pdf *.html > SHA256SUMS
+          cp ../.github/notes-2.1.0.md notes.md
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release-files
+          path: dist/
+          if-no-files-found: error
+          retention-days: 5
+  publish:
+    needs: prepare
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: release-files
+          path: release
+      - name: Publish the checked commit and its files
+        working-directory: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          sha256sum -c SHA256SUMS
+          test "$(gh api "repos/$GH_REPO/commits/main" --jq .sha)" = "$GITHUB_SHA"
+          test "$(gh api "repos/$GH_REPO/git/matching-refs/tags/v2.1.0" --jq '[.[] | select(.ref == "refs/tags/v2.1.0")] | length')" = 0
+          gh release create v2.1.0 --target "$GITHUB_SHA" --title "CertHead v2.1.0" \
+            --notes-file notes.md *.whl *.tar.gz *.pdf *.html SHA256SUMS

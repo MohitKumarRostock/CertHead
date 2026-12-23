@@ -1,0 +1,331 @@
+{
+  "contract": {
+    "Q": 16000,
+    "ambient": 2,
+    "calibration": {
+      "coverage": "24/25",
+      "family_size": 37611,
+      "max_coordinates": 94,
+      "max_periods": 5,
+      "radius": 2574336000000,
+      "screen_coordinates": 14,
+      "screen_sensitivity": 321792000000,
+      "test_coordinates": 16,
+      "test_sensitivity": 321792000000,
+      "train_coordinates": 12,
+      "train_sensitivity": 214528000000
+    },
+    "cuts": [
+      5.0,
+      7.7
+    ],
+    "dimension": 3,
+    "encoder_id": "borne-direction-speed-200e7ff37ecd28e551b75c15f6dcc54c005af8552a3d9418fd69ab51ee3c30da",
+    "format": "certhead-locked-family-1.9",
+    "gamma": "1/20",
+    "grid": 20,
+    "incumbent": {
+      "ticks": [
+        7,
+        5
+      ],
+      "tree": {
+        "dimension": 2,
+        "splits": [
+          [
+            1,
+            -0.7624989150234089
+          ]
+        ]
+      },
+      "width": 2
+    },
+    "leaves": 3,
+    "lower": "0",
+    "mechanism": "floor_laplace",
+    "n_reference": 69054,
+    "n_screen": 34994,
+    "n_test": 51754,
+    "n_train": 35712,
+    "name": "Turbine output",
+    "plan_id": "9d50de38a991e44910dbdf8b4af10bc7de08511fd58e3db521a9898094c8fbaf",
+    "policy": {
+      "capacity": "9/20",
+      "false_alarm": "1",
+      "miss": "5",
+      "review": "1/10"
+    },
+    "public": {
+      "C": null,
+      "I": null,
+      "n": 69054,
+      "pairs": [
+        [
+          2555833134304000,
+          119545553696000,
+          0,
+          0
+        ],
+        [
+          1757562057312000,
+          1667913782688000,
+          30390009664000,
+          931078336000
+        ],
+        [
+          7230170144000,
+          70858021856000,
+          618266116064000,
+          578478331936000
+        ]
+      ]
+    },
+    "ratio": "369/50",
+    "reference_id": "c518d9172b1466b8b75ae836f57d048d49c045f1733fd603ce7ae32744507d5b",
+    "reference_values_id": "471e4dc6b66d95ae3474a08cbb1f87b35ba40f49d83dc254cac75f9824dd5d42",
+    "requirements": {
+      "capacity": "9/20",
+      "central": "1",
+      "cost_saving": "0",
+      "excess": "1/100",
+      "false_alarm": "1/5",
+      "improvement": "1/20",
+      "local": "2",
+      "recall": "7/10",
+      "risk": "1/10"
+    },
+    "schedule_id": "65f98cebc17619d466ebee2a7b9c1975249dfc712028784397bf389cac88d630",
+    "scope": "fixed cohort",
+    "score_index": 2,
+    "task_kind": "regression",
+    "threshold": "800",
+    "unit": "kW",
+    "upper": "1600"
+  },
+  "gate": {
+    "action": "PROCEED",
+    "baseline": {
+      "lower": "388878150415673/7507192832000000",
+      "upper": "410411222857187/7507192832000000"
+    },
+    "family_size": 37611,
+    "gain": {
+      "lower": "72531222828657137/4401091797760000000",
+      "upper": "3566119007547837079/176043671910400000000"
+    },
+    "margin": {
+      "lower": "972846156074493489/70417468764160000000",
+      "upper": "6196171480690920973/352087343820800000000"
+    }
+  },
+  "lock": {
+    "contract_id": "c152d08d9f8209940938b4c290d13a490e7dcff7e2e045e72787a190589737d2",
+    "gate_id": "cbe972ec38db34f54bf317f9226def09f2e77e60d181bcea3fd61b679fa91742",
+    "lock_id": "c844d50fb680ca54faac9345719a92596ff384a7425cadcc45f7151ddfff0656",
+    "model_id": "8af49881f720da961e04cc2bed1ad7833f4f1659a81f49deb1dc2869c7fc5cd1",
+    "screen_id": "716fb1e4dea830e171d5f953e5b6bd3c8726ec97697204549c703deb3fc37bbd",
+    "training_id": "b93f66dd4ae306146a5a04510f7d56a4cfe1918d78e50c5e1aaa8c2709b04069"
+  },
+  "models": [
+    {
+      "assignment": [
+        0,
+        0,
+        1
+      ],
+      "k": 2,
+      "ticks": [
+        3,
+        10
+      ]
+    },
+    {
+      "assignment": [
+        0,
+        1,
+        0
+      ],
+      "k": 2,
+      "ticks": [
+        3,
+        10
+      ]
+    },
+    {
+      "assignment": [
+        0,
+        1,
+        1
+      ],
+      "k": 2,
+      "ticks": [
+        1,
+        10
+      ]
+    },
+    {
+      "assignment": [
+        1,
+        0,
+        0
+      ],
+      "k": 2,
+      "ticks": [
+        6,
+        10
+      ]
+    },
+    {
+      "assignment": [
+        1,
+        0,
+        1
+      ],
+      "k": 2,
+      "ticks": [
+        4,
+        10
+      ]
+    },
+    {
+      "assignment": [
+        1,
+        1,
+        0
+      ],
+      "k": 2,
+      "ticks": [
+        8,
+        10
+      ]
+    },
+    {
+      "assignment": [
+        0,
+        1,
+        2
+      ],
+      "k": 3,
+      "ticks": [
+        1,
+        4,
+        10
+      ]
+    },
+    {
+      "assignment": [
+        0,
+        2,
+        1
+      ],
+      "k": 3,
+      "ticks": [
+        1,
+        8,
+        10
+      ]
+    },
+    {
+      "assignment": [
+        1,
+        0,
+        2
+      ],
+      "k": 3,
+      "ticks": [
+        2,
+        3,
+        10
+      ]
+    },
+    {
+      "assignment": [
+        1,
+        2,
+        0
+      ],
+      "k": 3,
+      "ticks": [
+        3,
+        4,
+        10
+      ]
+    },
+    {
+      "assignment": [
+        2,
+        0,
+        1
+      ],
+      "k": 3,
+      "ticks": [
+        4,
+        8,
+        10
+      ]
+    },
+    {
+      "assignment": [
+        2,
+        1,
+        0
+      ],
+      "k": 3,
+      "ticks": [
+        5,
+        6,
+        10
+      ]
+    }
+  ],
+  "screen": {
+    "C": 510083955820743,
+    "I": -310261612502528,
+    "n": 34994,
+    "pairs": [
+      [
+        1254531029229333,
+        58026911514559,
+        -251436460909,
+        368010526518
+      ],
+      [
+        1112217102136664,
+        837548970235326,
+        9722898208305,
+        244891724263
+      ],
+      [
+        16533006729687,
+        61861617284056,
+        257811969600294,
+        143393426308455
+      ]
+    ]
+  },
+  "training": {
+    "C": null,
+    "I": null,
+    "n": 35712,
+    "pairs": [
+      [
+        1720898821820929,
+        65478471888308,
+        16252880868,
+        121993226333
+      ],
+      [
+        1087075177109074,
+        741533794351237,
+        1955342831053,
+        53019533740
+      ],
+      [
+        6069824407758,
+        45580780870571,
+        109366517682108,
+        52863043027851
+      ]
+    ]
+  }
+}

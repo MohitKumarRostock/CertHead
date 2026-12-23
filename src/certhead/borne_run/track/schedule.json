@@ -1,0 +1,168 @@
+{
+  "calibration": {
+    "coverage": "24/25",
+    "family_size": 37611,
+    "max_coordinates": 94,
+    "max_periods": 5,
+    "radius": 2574336000000,
+    "screen_coordinates": 14,
+    "screen_sensitivity": 321792000000,
+    "test_coordinates": 16,
+    "test_sensitivity": 321792000000,
+    "train_coordinates": 12,
+    "train_sensitivity": 214528000000
+  },
+  "deployment": false,
+  "design": {
+    "Q": 16000,
+    "ambient": 2,
+    "calibration": {
+      "coverage": "97/100",
+      "family_size": 37611,
+      "radius": 2252544000000,
+      "screen_coordinates": 14,
+      "screen_sensitivity": 321792000000,
+      "test_coordinates": 16,
+      "test_sensitivity": 321792000000,
+      "train_coordinates": 12,
+      "train_sensitivity": 214528000000
+    },
+    "cuts": [
+      5.0,
+      7.7
+    ],
+    "dimension": 3,
+    "encoder_id": "borne-direction-speed-200e7ff37ecd28e551b75c15f6dcc54c005af8552a3d9418fd69ab51ee3c30da",
+    "format": "certhead-operational-regression-1.8",
+    "gamma": "1/20",
+    "grid": 20,
+    "incumbent": {
+      "ticks": [
+        7,
+        5
+      ],
+      "tree": {
+        "dimension": 2,
+        "splits": [
+          [
+            1,
+            -0.7624989150234089
+          ]
+        ]
+      },
+      "width": 2
+    },
+    "leaves": 3,
+    "lower": "0",
+    "n_reference": 69054,
+    "n_screen": 34994,
+    "n_test": 51754,
+    "n_train": 35712,
+    "name": "Turbine output",
+    "policy": {
+      "capacity": "9/20",
+      "false_alarm": "1",
+      "miss": "5",
+      "review": "1/10"
+    },
+    "public": {
+      "C": null,
+      "I": null,
+      "n": 69054,
+      "pairs": [
+        [
+          2555833134304000,
+          119545553696000,
+          0,
+          0
+        ],
+        [
+          1757562057312000,
+          1667913782688000,
+          30390009664000,
+          931078336000
+        ],
+        [
+          7230170144000,
+          70858021856000,
+          618266116064000,
+          578478331936000
+        ]
+      ]
+    },
+    "ratio": "369/50",
+    "reference_id": "c518d9172b1466b8b75ae836f57d048d49c045f1733fd603ce7ae32744507d5b",
+    "reference_values_id": "471e4dc6b66d95ae3474a08cbb1f87b35ba40f49d83dc254cac75f9824dd5d42",
+    "requirements": {
+      "capacity": "9/20",
+      "central": "1",
+      "cost_saving": "0",
+      "excess": "1/100",
+      "false_alarm": "1/5",
+      "improvement": "1/20",
+      "local": "2",
+      "recall": "7/10",
+      "risk": "1/10"
+    },
+    "score_index": 2,
+    "task_kind": "regression",
+    "threshold": "800",
+    "unit": "kW",
+    "upper": "1600"
+  },
+  "format": "certhead-renewal-1.9",
+  "minimum_gain": "1/1000",
+  "periods": [
+    {
+      "n": 51754,
+      "name": "P1",
+      "policy": {
+        "capacity": "9/20",
+        "false_alarm": "1",
+        "miss": "5",
+        "review": "1/10"
+      }
+    },
+    {
+      "n": 50960,
+      "name": "P2",
+      "policy": {
+        "capacity": "9/20",
+        "false_alarm": "1",
+        "miss": "5",
+        "review": "1/10"
+      }
+    },
+    {
+      "n": 51865,
+      "name": "P3",
+      "policy": {
+        "capacity": "9/20",
+        "false_alarm": "1",
+        "miss": "5",
+        "review": "1/10"
+      }
+    },
+    {
+      "n": 51791,
+      "name": "P4",
+      "policy": {
+        "capacity": "9/20",
+        "false_alarm": "1",
+        "miss": "5",
+        "review": "1/10"
+      }
+    },
+    {
+      "n": 52022,
+      "name": "P5",
+      "policy": {
+        "capacity": "9/20",
+        "false_alarm": "1",
+        "miss": "5",
+        "review": "1/10"
+      }
+    }
+  ],
+  "ttl_seconds": 8208000
+}

@@ -1,0 +1,56 @@
+# Release checklist
+
+Use this checklist for each public release. Local validation, public source publication, website deployment, software archiving and package-index uploads are separate actions. Running the checks below publishes nothing.
+
+## 1. Confirm the scope
+
+- [ ] Identify the exact source revision, intended version, release owner and destination. Match the version in package metadata, the Python package, the changelog and the [software citation](CITATION.cff).
+- [ ] Check attribution for the software and the [research paper](docs/citation.md) separately. Cite the original scientific work and its reference implementation. Describe the operational extensions and evidence limits.
+- [ ] Confirm authority to publish the code, documentation and evidence under the stated terms. Review [NOTICE](NOTICE), both license texts and [third-party material](THIRD_PARTY.md). Resolve any uncertain ownership or permissions before including an asset.
+- [ ] Inspect tracked files, prior commits intended for publication, generated archives and documentation output. Exclude private records, ledgers, secrets, private service URLs, restricted model assets and build caches.
+
+## 2. Reproduce the checks
+
+Start with a fresh checkout and clean environments. Run the [contributor checks](CONTRIBUTING.md), including the strict documentation build and the printable guide. Compare the results with continuous integration for the exact revision when available. Investigate any skipped check or inconsistent result.
+
+Install the release tooling in a clean build environment and use an empty distribution directory.
+
+```sh
+python -m pip install -r requirements-release.txt
+cffconvert --validate
+python -m build
+python -m twine check --strict dist/*.whl dist/*.tar.gz
+```
+
+Inspect the wheel and source distribution file lists. Confirm the approved evidence and application templates are present, the declared licenses are included and the package has no undeclared runtime dependencies. Preserve the artifact checksums and the build log privately.
+
+## 3. Test the artifacts
+
+Install the wheel in a fresh virtual environment using its exact path. Repeat with the source distribution in a second environment. Run these checks from a new, empty directory outside the repository, with no source path overrides.
+
+```sh
+python -m pip check
+python -m certhead --version
+python -m certhead verify
+python -m certhead report --out wind.html
+python -m certhead export --out evidence.json
+python -m certhead verify --file evidence.json --id 3f91a281078ae67ec1ed8dbdd86ab96762f103fd59e68bf92f80bbf6d630eb29
+```
+
+The [frozen wind profile](docs/verification.md) should return 60 reports, five nine-pass decisions, 3,461 journal entries and zero replay privacy spend. This expected ID applies only to that evidence. Compare the exported evidence across installations. Open the explorer offline and inspect a withheld request and a later authorized one.
+
+Have a second reader follow the quickstart without the development workspace. Check the public-facing description of simulated timing, fixed cohorts, illustrative costs and record-level privacy. Keep any unresolved limitations in the release notes.
+
+## 4. Publish only after approval
+
+- [ ] Confirm the approved repository owner, visibility, version, rights and private reporting route. Verify that release credentials and workflow permissions are limited to their intended tasks.
+- [ ] Publish the reviewed revision and versioned release only at the approved destination. Record the exact commit and artifact checksums.
+- [ ] If website publication is authorized, verify that `main` points to the approved revision. Run the manual Pages workflow on `main` with its approval input selected. Check the workflow's actual commit, deployed navigation, installation instructions and citation links.
+- [ ] If software archiving or package publication is separately authorized, verify the destination and release identity first. Record a software DOI or package URL only after it resolves to the intended version. Keep the paper DOI separate.
+- [ ] Test a clean download and archive the release notes, checksums, validation results and known limitations. If any check fails, pause further distribution and follow [incident handling](SECURITY.md) where appropriate.
+
+## First release workflows
+
+The one-time **Publish CertHead v2.1.0** workflow accepts `v2.1.0` on the original repository's main branch. Run it after reviewing CI and the distribution contents. It checks the installed wheel, generates the guides, creates checksums and publishes the release at the tested commit. A changed main branch or existing tag stops publication. The job does not publish to a package index.
+
+For **Publish approved documentation**, select GitHub Actions as the Pages source, then run the workflow from the approved main revision. This builds the documentation and writes the verified wind explorer to `site/explorer.html`. Confirm that the release tag and the published site correspond to the same revision for the initial release.

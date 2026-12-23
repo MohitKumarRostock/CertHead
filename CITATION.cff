@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: >-
+  Please cite this version of CertHead when reporting software results.
+  Cite Kumar and Kargaran (2026) for the underlying scientific framework.
+type: software
+title: "CertHead: Private prediction and risk certificates for fixed encoders"
+authors:
+  - family-names: Kumar
+    given-names: Mohit
+version: "2.1.0"
+date-released: "2026-12-23"
+repository-code: "https://github.com/MohitKumarRostock/CertHead"
+url: "https://mohitkumarrostock.github.io/CertHead/"
+license: Apache-2.0
+keywords:
+  - risk certificates
+  - differential privacy
+  - trustworthy AI
+references:
+  - type: generic
+    notes: "arXiv preprint 2612.36569v1"
+    title: "Certified Private Task Adaptation for Trustworthy AI: A Model-Agnostic Framework"
+    authors:
+      - family-names: Kumar
+        given-names: Mohit
+      - family-names: Kargaran
+        given-names: Somayeh
+    year: 2026
+    url: "https://arxiv.org/abs/2612.36569v1"
+    doi: "10.48550/arXiv.2612.36569"
