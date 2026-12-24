@@ -10,25 +10,25 @@ CertHead fits a small task-specific model on the output of an existing encoder. 
 
 ## Start with the evidence
 
-**Package name.** The project called `certhead` on PyPI is unrelated. Use a fresh virtual environment for this framework and avoid installing both projects together. The Python import for this release is `certhead`.
+Install [**certhead-ai** on PyPI](https://pypi.org/project/certhead-ai/2.1.0/) in a fresh virtual environment. In Python, use `import certhead`. The PyPI project named `certhead` is unrelated and should be kept in a separate environment.
 
-Download the source code from the [v2.1.0 release](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.1.0) and extract it. Open a terminal in the directory containing `pyproject.toml`. On Windows PowerShell, replace the activation command with `.venv\Scripts\Activate.ps1`.
+On Windows PowerShell, replace the activation command with `.venv\Scripts\Activate.ps1`.
 
 ```sh
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install .
+python -m pip install certhead-ai==2.1.0
 python -m certhead verify
 python -m certhead report --out wind.html
 ```
 
-For an offline installation, download the wheel from the same release. In its directory, use `python -m pip install --no-index certhead-2.1.0-py3-none-any.whl` in place of the source installation command. The wheel includes the historical evidence. The tutorials below use files from the source tree.
+For offline installation, download the [PyPI wheel](https://pypi.org/project/certhead-ai/2.1.0/#files) in advance. In its directory, replace the installation command with `python -m pip install --no-index certhead_ai-2.1.0-py3-none-any.whl`. The wheel includes the historical evidence.
 
 Open `wind.html` locally. The verifier checks **60 model evaluations, five decisions and 3,461 journal entries** from a historical wind-farm simulation. It requires no downloads or new private measurements. The interactive report lets you inspect all 12 candidates and follow individual prediction requests from issue to delayed label. Choose a new filename for each export.
 
 ## Train on synthetic data
 
-From the source directory, run both examples in the activated environment.
+Download and extract the [v2.1.0 source archive](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.1.0) for the example scripts. Keep the PyPI environment active, open the directory containing `examples/` and run both examples.
 
 ```sh
 python examples/first_task.py

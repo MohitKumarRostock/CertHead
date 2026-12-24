@@ -2,22 +2,30 @@
 
 A new machine reading arrives before the meter reports its output. Can a small model flag the readings that deserve review? This example tests two answers on artificial data. The regression model estimates power. The binary model estimates whether the reading is high. Each model must satisfy all nine checks before it can issue a shadow prediction.
 
-## Install from the source directory
+## Install CertHead
 
-Use a fresh virtual environment. The Python import is `certhead`. The PyPI project named `certhead` is unrelated, so avoid installing it in this environment.
-
-Use Python 3.10 or newer. Download and extract the [v2.1.0 source archive](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.1.0). Open the folder containing `pyproject.toml` and `examples/`. The example needs no downloaded models, credentials or datasets.
+Use Python 3.10 or newer in a fresh virtual environment. Install [`certhead-ai`](https://pypi.org/project/certhead-ai/2.1.0/) and use `import certhead` in Python. The PyPI project named `certhead` is unrelated. On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1` in place of the `source` command.
 
 ```sh
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install .
+python -m pip install certhead-ai==2.1.0
+python -m certhead verify
+```
+
+The [historical verifier](verification.md) works with the wheel alone. For offline use, download the [PyPI wheel](https://pypi.org/project/certhead-ai/2.1.0/#files) in advance and replace the installation line with `python -m pip install --no-index certhead_ai-2.1.0-py3-none-any.whl` from its directory.
+
+## Run the example
+
+Download and extract the [v2.1.0 source archive](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.1.0) for the example scripts. With the environment still active, open the folder containing `examples/`. The example generates its own data and needs no downloaded models or credentials.
+
+```sh
 python examples/first_task.py
 ```
 
-On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1` in place of the `source` command. The example uses a temporary directory and removes it on exit. This is safe for the generated data. A real site needs a persistent ledger.
+If you prefer to install from the tagged source, run `python -m pip install .` in a separate fresh environment from the directory containing `pyproject.toml`. The GitHub release uses the original distribution name and provides the same Python package files.
 
-For offline use, download the wheel from the same release and place it in the source directory. Replace the installation line with `python -m pip install --no-index certhead-2.1.0-py3-none-any.whl`. The [historical verifier](verification.md) works with the wheel alone.
+The example uses a temporary directory and removes it on exit. This is safe for the generated data. A real site needs a persistent ledger.
 
 ## Read the output
 

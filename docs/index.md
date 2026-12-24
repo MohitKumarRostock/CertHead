@@ -8,6 +8,17 @@ CertHead helps answer those questions. It leaves the encoder fixed and trains a 
 
 [Source code](https://github.com/MohitKumarRostock/CertHead) · [Interactive wind study](https://mohitkumarrostock.github.io/CertHead/explorer.html) · [Download v2.1.0](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.1.0) · [Software DOI](https://doi.org/10.5281/zenodo.25585259) · [Citation and reuse](citation.md)
 
+## Install and verify
+
+Use Python 3.10 or newer in a fresh virtual environment. The [PyPI distribution](https://pypi.org/project/certhead-ai/2.1.0/) is `certhead-ai`. The Python import is `certhead`. The PyPI project named `certhead` is unrelated.
+
+```sh
+python -m pip install certhead-ai==2.1.0
+python -m certhead verify
+```
+
+The verifier replays the included wind study without downloading any measurements. A successful replay reports `verified: true` and `deployable: false`. The evidence covers historical cohorts and grants no authority to operate equipment.
+
 ## Start in one of three places
 
 | Your goal | First step | Result |

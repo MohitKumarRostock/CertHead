@@ -55,10 +55,15 @@ The one-time **Publish CertHead v2.1.0** workflow accepts `v2.1.0` on the origin
 
 For **Publish approved documentation**, select GitHub Actions as the Pages source, then run the workflow from the approved main revision. This builds the documentation and writes the verified wind explorer to `site/explorer.html`. Confirm that the release tag and the published site correspond to the same revision for the initial release.
 
-## Publishing the 2.1.0 distribution on PyPI
+## CertHead 2.1.0 on PyPI
 
 The distribution name is `certhead-ai`. Keep the Python import `certhead` in a fresh environment. The similarly named PyPI project `certhead` has a different owner and purpose.
 
 The [PyPI workflow](.github/workflows/publish-pypi.yml) checks the tagged source from commit `84dd7233e08665cf83180b860c857557f5608d69`. It adapts the distribution name and installation description in a temporary copy and compares all 109 installed package files against the source, including the historical evidence. The original GitHub release remains unchanged.
 
-Pushes to main that change the workflow or its build helper run checks only. A manual dispatch from main with **publish** selected can upload the two verified archives. Configure PyPI Trusted Publishing for owner `MohitKumarRostock`, repository `CertHead`, workflow `publish-pypi.yml` and environment `pypi`. Use the PyPI project page to confirm the release and compare its file hashes with the workflow output. Test the index installation in a fresh environment before announcing availability.
+The [publication run](https://github.com/MohitKumarRostock/CertHead/actions/runs/51484949634) uploaded [certhead-ai 2.1.0](https://pypi.org/project/certhead-ai/2.1.0/#files) through PyPI Trusted Publishing from `MohitKumarRostock/CertHead`, workflow `publish-pypi.yml`, environment `pypi`. Pushes that change the workflow or its build helper run checks only. This workflow targets the published version and should not be dispatched for a new release.
+
+| Published file | SHA-256 |
+|---|---|
+| `certhead_ai-2.1.0-py3-none-any.whl` | `f6603785354450a4e7bf313f1a5f2f3f836e662ce86c1ccfa8549db9f7b86d90` |
+| `certhead_ai-2.1.0.tar.gz` | `6f3c7fc519908d7645a5350a77d5adcec1f096da28666d4d7a16d9497ca432a3` |
