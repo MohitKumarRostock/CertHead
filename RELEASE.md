@@ -54,3 +54,11 @@ Have a second reader follow the quickstart without the development workspace. Ch
 The one-time **Publish CertHead v2.1.0** workflow accepts `v2.1.0` on the original repository's main branch. Run it after reviewing CI and the distribution contents. It checks the installed wheel, generates the guides, creates checksums and publishes the release at the tested commit. A changed main branch or existing tag stops publication. The job does not publish to a package index.
 
 For **Publish approved documentation**, select GitHub Actions as the Pages source, then run the workflow from the approved main revision. This builds the documentation and writes the verified wind explorer to `site/explorer.html`. Confirm that the release tag and the published site correspond to the same revision for the initial release.
+
+## Publishing the 2.1.0 distribution on PyPI
+
+The distribution name is `certhead-ai`. Keep the Python import `certhead` in a fresh environment. The similarly named PyPI project `certhead` has a different owner and purpose.
+
+The [PyPI workflow](.github/workflows/publish-pypi.yml) checks the tagged source from commit `84dd7233e08665cf83180b860c857557f5608d69`. It adapts the distribution name and installation description in a temporary copy and compares all 109 installed package files against the source, including the historical evidence. The original GitHub release remains unchanged.
+
+Pushes to main that change the workflow or its build helper run checks only. A manual dispatch from main with **publish** selected can upload the two verified archives. Configure PyPI Trusted Publishing for owner `MohitKumarRostock`, repository `CertHead`, workflow `publish-pypi.yml` and environment `pypi`. Use the PyPI project page to confirm the release and compare its file hashes with the workflow output. Test the index installation in a fresh environment before announcing availability.

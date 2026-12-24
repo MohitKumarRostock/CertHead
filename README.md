@@ -10,6 +10,8 @@ CertHead fits a small task-specific model on the output of an existing encoder. 
 
 ## Start with the evidence
 
+**Package name.** The project called `certhead` on PyPI is unrelated. Use a fresh virtual environment for this framework and avoid installing both projects together. The Python import for this release is `certhead`.
+
 Download the source code from the [v2.1.0 release](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.1.0) and extract it. Open a terminal in the directory containing `pyproject.toml`. On Windows PowerShell, replace the activation command with `.venv\Scripts\Activate.ps1`.
 
 ```sh
