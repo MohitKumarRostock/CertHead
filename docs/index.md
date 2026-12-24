@@ -27,6 +27,8 @@ CertHead trains a small prediction rule, called a *head*, for binary classificat
 
 **Model-agnostic** refers to the choice of encoder architecture. Fix the encoder and preprocessing independently of protected data. The nine-check workflow uses one preselected feature divided into two to four intervals. [Choose an encoder](own-data.md#choose-an-encoder) or [trace the method to the paper](foundations.md).
 
+**Independent evaluation** · [Reproduce five decisions and test a changed copy](reproduce.md). The kit works with a fresh PyPI download or a previously saved wheel.
+
 ## Install and verify
 
 Use Python 3.10 or newer in a fresh virtual environment. Install [`certhead-ai`](https://pypi.org/project/certhead-ai/2.1.0/) and use `import certhead`. The PyPI project named `certhead` is unrelated.

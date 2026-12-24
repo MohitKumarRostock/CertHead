@@ -5,7 +5,7 @@ hide: [toc]
 
 # Benchmark and validation dashboard
 
-**CertHead 2.1.0** · [Run a check](validation.md) · [Submit a public summary](https://github.com/MohitKumarRostock/CertHead/issues/new?template=validation.yml) · [Download the report template](https://raw.githubusercontent.com/MohitKumarRostock/CertHead/main/validation/REPORT_TEMPLATE.md)
+**CertHead 2.1.0** · [Reproduce five decisions](reproduce.md) · [Independent results](#phase-4-independent-reproduction) · [Run a check](validation.md) · [Submit a public summary](https://github.com/MohitKumarRostock/CertHead/issues/new?template=validation.yml) · [Download the report template](https://raw.githubusercontent.com/MohitKumarRostock/CertHead/main/validation/REPORT_TEMPLATE.md)
 
 ## Phase 3 outreach
 
@@ -28,6 +28,20 @@ This register includes only reports approved for public listing. The project tea
 </div>
 
 **No external reports are listed yet.** A first contribution can cover just one check, including an inconclusive or blocked attempt.
+
+### Phase 4 independent reproduction
+
+[Reproduce the wind study](reproduce.md) · [How reports are reviewed](#phase-2-counting-rules)
+
+Only verified independent reports appear here. Each row below counts reports, so repeating a run within one evaluation does not increase the count.
+
+| V1, V2 and V4 together | Reports | Interpretation |
+|---|---:|---|
+| All three checks passed | 0 | Successful reproductions |
+| Complete with a failure | 0 | All checks resolved, at least one failed |
+| Partial or unresolved | 0 | Missing, inconclusive or blocked checks |
+
+The first two rows contribute to the existing five-report target. The first row alone measures successful reproductions.
 
 ### Phase 2 progress
 
@@ -81,6 +95,12 @@ A V8 pass means the integration followed its registered plan, including any requ
 ## Project benchmarks
 
 These results come from the project team's checks on 24 December 2026. They are excluded from every community count. The test commands, reference data and notebooks are [available on GitHub](https://github.com/MohitKumarRostock/CertHead/tree/main/validation).
+
+### Reproduction kit rehearsal
+
+On 24 December 2026 the project tested the extracted kit on Linux with Python 3.12.16. A fresh PyPI download and a saved copy of the same pinned wheel gave matching results on V1, V2 and V4. The additional reader matched all 540 published certificate classifications and the simulated nine-day gap. Both runs used the same public evidence. Neither counts as an independent report.
+
+[Rehearsal records](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/rehearsal.json) · [Run the kit](reproduce.md)
 
 ### Historical wind replay
 

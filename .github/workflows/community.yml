@@ -45,3 +45,24 @@ jobs:
         run: python -I validation/benchmark.py
       - name: Run each notebook from a clean directory
         run: python -I validation/run_notebooks.py
+
+  reproduce:
+    name: "Project rehearsal / ${{ matrix.os }} / Python ${{ matrix.python }}"
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-latest, python: "3.10"}
+          - {os: windows-latest, python: "3.12"}
+          - {os: macos-latest, python: "3.13"}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Build and exercise the extracted kit against the pinned PyPI wheel
+        run: python -I validation/exercise_kit.py

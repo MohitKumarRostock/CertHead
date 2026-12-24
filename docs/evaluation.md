@@ -43,7 +43,7 @@ Find the nine-day gap in authorization. Inspect each candidate, then change staf
 
 Install the pinned wheel in a temporary environment. Compare the original wind record with a copy containing one altered count.
 
-[View the instructions](#run-the-kit)
+[Run the reproduction](reproduce.md)
 
 </div>
 <div markdown="1">
@@ -63,15 +63,17 @@ The wind measurements are historical. The clock, delays and costs were simulated
 
 ## Run the kit
 
+[Step-by-step instructions, offline installation and reporting](reproduce.md)
+
 1. Download the [evaluation ZIP](https://mohitkumarrostock.github.io/CertHead/downloads/CertHead-2.1.0-Evaluation-Kit.zip) and [SHA-256 checksum](https://mohitkumarrostock.github.io/CertHead/downloads/CertHead-2.1.0-Evaluation-Kit.zip.sha256). Compare the archive digest with the checksum before extraction. For example, on Linux use `sha256sum -c CertHead-2.1.0-Evaluation-Kit.zip.sha256` in the download directory.
 2. Open `START_HERE.md` and keep the kit ID. Before testing, record the environment, checks and planned attempts in `SHORT_REPORT.md`. Inspect the script and compare its wheel hash with the [release record](https://github.com/MohitKumarRostock/CertHead/blob/main/RELEASE.md).
 3. In the extracted folder, run the command below with Python 3.10 or newer, `venv` and access to PyPI. The script retrieves `certhead-ai==2.1.0`, verifies the wheel, runs the checks and removes the temporary environment. It sends no report.
 
 ```sh
-python -I benchmark.py --reproduce
+python -I reproduce.py
 ```
 
-Record V1 installation, V2 replay and V4 altered evidence separately in a single report. The [protocol](validation.md) lists exact criteria and manual steps. If blocked, describe the last step reached and what prevented completion. Include unexpected results.
+Keep `attempt-01.json` locally. It includes a separate cross-check of the published interval endpoints and journal. Record V1 installation, V2 replay and V4 altered evidence separately in a single report. The [protocol](validation.md) lists exact criteria and manual steps. If blocked, describe the last step reached and what prevented completion. Include unexpected results.
 
 For a new application, complete the private registration in `APPLICATION_PLAN.md` before opening protected records. For a real industrial shadow evaluation, use `SHADOW_TRIAL.md` as well. Keep trial predictions isolated from operator decisions.
 

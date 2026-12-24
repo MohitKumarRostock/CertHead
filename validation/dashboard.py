@@ -97,6 +97,32 @@ def phase_two(reviewed, independent):
     ]
 
 
+def reproduction_breakdown(independent):
+    checks = ("V1", "V2", "V4")
+    passed = failed = partial = 0
+    for row in independent:
+        values = [row["outcomes"].get(key) for key in checks]
+        if all(x == "Pass" for x in values):
+            passed += 1
+        elif all(x in ("Pass", "Fail") for x in values):
+            failed += 1
+        elif any(x is not None for x in values):
+            partial += 1
+    return [
+        "### Phase 4 independent reproduction", "",
+        "[Reproduce the wind study](reproduce.md) · [How reports are reviewed](#phase-2-counting-rules)", "",
+        "Only verified independent reports appear here. Each row below counts reports, "
+        "so repeating a run within one evaluation does not increase the count.", "",
+        "| V1, V2 and V4 together | Reports | Interpretation |",
+        "|---|---:|---|",
+        f"| All three checks passed | {passed} | Successful reproductions |",
+        f"| Complete with a failure | {failed} | All checks resolved, at least one failed |",
+        f"| Partial or unresolved | {partial} | Missing, inconclusive or blocked checks |",
+        "", "The first two rows contribute to the existing five-report target. "
+        "The first row alone measures successful reproductions.",
+    ]
+
+
 def render(rows):
     validate(rows)
     active = [r for r in rows if r["state"] != "Withdrawn"]
@@ -121,7 +147,7 @@ def render(rows):
                 review = f'[{review}]({link}#issuecomment-{r["review_comment"]})'
             outcomes = " · ".join(f"{k} {v}" for k, v in sorted(r["outcomes"].items()))
             lines.append(f'| {title} | {r["relationship"]} | {outcomes} | {review} |')
-    lines.extend(["", "### Phase 2 progress", "",
+    lines.extend(["", *reproduction_breakdown(independent), "", "### Phase 2 progress", "",
                   "| Contribution | Verified | Target | Evidence |",
                   "|---|---:|---:|---|"])
     for name, count, target, evidence in phase_two(reviewed, independent):

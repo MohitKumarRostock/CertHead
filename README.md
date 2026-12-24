@@ -18,7 +18,9 @@ Explore the nine checks and a simulated gap in authorization. Use the standalone
 
 ## Open call for independent evaluation
 
-Can you reproduce the five wind decisions, check the mathematics or test a new application? [Join Phase 2](https://mohitkumarrostock.github.io/CertHead/participate.html) with **CertHead 2.1.0**. The [standalone reproduction check](validation/benchmark.py) uses public evidence. For an independent calculation, [start with the problem statement](validation/INDEPENDENT_REVIEW.md) before reading reference results. Industrial teams can [plan a human-supervised shadow trial](validation/SHADOW_TRIAL.md). Keep private data on site.
+[Reproduce the five wind decisions](https://mohitkumarrostock.github.io/CertHead/reproduce.html) with **CertHead 2.1.0**. Download the kit, verify its checksum and run `python -I reproduce.py` in the extracted folder. One local record covers the clean install, historical replay and deliberately altered copy. A separate reader checks the released intervals and journal without importing CertHead. You can report a successful, failed or blocked attempt without a GitHub account.
+
+For an independent calculation, [start with the problem statement](validation/INDEPENDENT_REVIEW.md) before reading reference results. Industrial teams can [plan a human-supervised shadow trial](validation/SHADOW_TRIAL.md). Keep private data on site.
 
 ## Run a notebook or check a claim
 

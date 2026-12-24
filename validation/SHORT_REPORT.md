@@ -11,6 +11,8 @@ Keep this working copy locally. Complete one record per attempt. This check uses
 
 ## Observations
 
+Use the local JSON as a memory aid. Give your own account of what happened, including any disagreement with the automated result. Do not attach the JSON to a public report.
+
 Use **Pass** if all conditions hold, **Fail** for a contradiction, **Inconclusive** for insufficient evidence, **Blocked** for a missing prerequisite and **Not run** if skipped. A generic error does not establish rejection of modified evidence.
 
 | Check | Required observation | Outcome | What did you observe? |
@@ -19,8 +21,12 @@ Use **Pass** if all conditions hold, **Fail** for a contradiction, **Inconclusiv
 | V2 | The original export reproduces the published evidence ID and all [V2 results](https://mohitkumarrostock.github.io/CertHead/validation.html#v2-reproduce-the-wind-decisions), including all five decisions, zero replay privacy spend and no permission to deploy. | Not run | |
 | V4 | The original verifies. Incrementing one report count in a copy produces a nonzero exit specifically for an evidence mismatch. | Not run | |
 
-- Steps, script digest and deviations — [fill in]
+- Installation route (PyPI or saved wheel), script digest and deviations — [fill in]
 - V2 evidence ID, head sequence, decision sequence, counts and expiry behavior — [fill in]
+- V4 original and altered counts, exit status and reason for rejection — [fill in]
+- Additional reader result, expiry days, and any discrepancy with the CLI — [fill in separately]
+- Can you explain why the service withheld requests after the checks passed? — [fill in]
+- Last stage reached if the attempt stopped — [fill in]
 - Unexpected results, limits, effort and any assistance — [fill in]
 
 ## Optional submission

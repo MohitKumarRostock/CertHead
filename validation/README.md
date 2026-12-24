@@ -4,6 +4,19 @@
 
 This directory belongs to the community review of v2.1.0. The kit and [notebooks](../notebooks) postdate the frozen software release. Record both the kit commit and the tested artifact. This kit does not issue deployment permissions.
 
+## Phase 4 · Independent reproduction
+
+[Run the extracted kit](https://mohitkumarrostock.github.io/CertHead/reproduce.html). Its new command `python -I reproduce.py` works inside the extracted folder. To build and exercise that exact path outside a checkout, run `python -I validation/exercise_kit.py` from the repository root. The additional [reader](inspect_wind.py) inspects published endpoints, decisions and journal entries directly in the pinned PyPI wheel without importing CertHead. Both implementations are project tools.
+
+The [project rehearsal](rehearsal.json) pairs the PyPI and saved-wheel attempts with the same kit ID. Keep old records tied to their original revision when the kit changes. Never put evaluator JSON in this directory. Local records are editable and cannot authenticate an evaluator.
+
+### Review a reproduction
+
+1. Follow the consent and register procedures below. Check prior involvement, support and conflicts with the evaluator. A project run, a resubmission or a restatement of the reference answer contributes no new independent evidence.
+2. Check the kit ID or earlier script revision, distribution name, wheel hash, CLI version, environment and installation route. Review the original export observation, evidence ID, five heads, decisions, nine checks per selected head, counts, replay spend and absence of deployment authority.
+3. Confirm that the changed copy alone raised the report count by one and failed specifically for a content mismatch. Treat a generic command error as unresolved. Ask for a safe explanation of the gap between expiry and new evidence. Investigate any reader disagreement separately. Never request private logs.
+4. Record the evaluator’s three outcomes together. Document any assistance, repeated attempts and the scope of your review. Never assign a pass solely from the JSON or a check-in. Count complete independent reports toward the five-report goal and display successful reproductions separately. The original console-only procedure remains valid.
+
 ## Download and report without GitHub
 
 The [evaluation page](https://mohitkumarrostock.github.io/CertHead/evaluation.html) links the demonstration, ZIP and [report form](https://certhead-evaluation.coyswordfish5.chatgpt.site/). Rebuild the ZIP and checksum from this revision with `python -I validation/build_kit.py --out site/downloads`. A kit ID can change without a software release.

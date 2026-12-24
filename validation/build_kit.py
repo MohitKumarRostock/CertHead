@@ -42,6 +42,8 @@ def members():
             or not evidence or evidence[1].decode() not in release):
         raise ValueError("Check the release record, wheel pin and evidence identifier")
     files["benchmark.py"] = script
+    for name in ("reproduce.py", "inspect_wind.py"):
+        files[name] = (HERE / name).read_bytes()
     files["wheel.txt"] = (wheel + "\n").encode("ascii")
     files["EVIDENCE_ID.txt"] = evidence[1] + b"\n"
     # Keep the manifest independent of the archive name, timestamps and Git metadata.

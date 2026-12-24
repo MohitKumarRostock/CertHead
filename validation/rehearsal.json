@@ -1,0 +1,214 @@
+{
+  "scope": "Project rehearsals only. Excluded from external reports.",
+  "archive_sha256": "3191dc637171aeaf2b971ccbe6007fe0ffb38fe10349db2f8bf6f8ad9a613ec9",
+  "attempts": [
+    {
+      "format": "certhead-reproduction-1",
+      "release": "2.1.0",
+      "date_utc": "2026-12-24",
+      "python": "3.12.16",
+      "os": "Linux",
+      "source": "PyPI",
+      "outcomes": {
+        "V1": "Pass",
+        "V2": "Pass",
+        "V4": "Pass",
+        "cross_check": "Pass"
+      },
+      "observations": {
+        "V1": {
+          "cli": "CertHead 2.1.0"
+        },
+        "V2": {
+          "verified": true,
+          "deployable": false,
+          "replay_privacy_spend": 0,
+          "evidence_id": "3f91a281078ae67ec1ed8dbdd86ab96762f103fd59e68bf92f80bbf6d630eb29",
+          "assessed": 258392,
+          "reports": 60,
+          "journal_entries": 3461,
+          "passed": [
+            9,
+            9,
+            9,
+            9,
+            9
+          ],
+          "served": 1525,
+          "joined": 1525,
+          "expired": 36,
+          "models": 12,
+          "requests": 1931,
+          "heads": [
+            6,
+            6,
+            0,
+            0,
+            0
+          ],
+          "decisions": [
+            "CERTIFY",
+            "RENEW",
+            "REPLACE",
+            "RENEW",
+            "RENEW"
+          ]
+        },
+        "V4": {
+          "original_reports": 60,
+          "altered_reports": 61,
+          "exit_code": 1,
+          "reason": "Mismatch in evidence content"
+        },
+        "cross_check": {
+          "assessed": 258392,
+          "reports": 60,
+          "certificates_checked": 540,
+          "heads": [
+            6,
+            6,
+            0,
+            0,
+            0
+          ],
+          "decisions": [
+            "CERTIFY",
+            "RENEW",
+            "REPLACE",
+            "RENEW",
+            "RENEW"
+          ],
+          "passed": [
+            9,
+            9,
+            9,
+            9,
+            9
+          ],
+          "journal_entries": 3461,
+          "requests": 1931,
+          "pending": 370,
+          "served": 1525,
+          "joined": 1525,
+          "review_flags": 377,
+          "expired": 36,
+          "expired_days": 9
+        }
+      },
+      "stage": "complete",
+      "kit_id": "3075603d2084009a8b0bc8bee728a76cdc1b8104f4212014e0f1e1bd45ddcabd",
+      "inputs": {
+        "benchmark.py": "1aa4c0e84af585e025f39af03ed1a91d985722c1f4f2538f2ab0f8802ec27241",
+        "inspect_wind.py": "57db284a72d3aa939a8d2eaa85ddf566e3045fd69112c8c92102f0c5d9795a31",
+        "reproduce.py": "8cddf94e06beac18afbe44719b707701307eab1b20c25632e718e573fd68ea76",
+        "wheel.txt": "5b65f93f919481f7e5d6ba0ff4ff7debde80aa34e7c6755f1b1f5bd3e1fb5a5c",
+        "EVIDENCE_ID.txt": "4de24037e53bccb7cdbab55129d76487f63b00c1c820f0b35dd3e347adf5c967"
+      },
+      "wheel_sha256": "f6603785354450a4e7bf313f1a5f2f3f836e662ce86c1ccfa8549db9f7b86d90"
+    },
+    {
+      "format": "certhead-reproduction-1",
+      "release": "2.1.0",
+      "date_utc": "2026-12-24",
+      "python": "3.12.16",
+      "os": "Linux",
+      "source": "saved wheel",
+      "outcomes": {
+        "V1": "Pass",
+        "V2": "Pass",
+        "V4": "Pass",
+        "cross_check": "Pass"
+      },
+      "observations": {
+        "V1": {
+          "cli": "CertHead 2.1.0"
+        },
+        "V2": {
+          "verified": true,
+          "deployable": false,
+          "replay_privacy_spend": 0,
+          "evidence_id": "3f91a281078ae67ec1ed8dbdd86ab96762f103fd59e68bf92f80bbf6d630eb29",
+          "assessed": 258392,
+          "reports": 60,
+          "journal_entries": 3461,
+          "passed": [
+            9,
+            9,
+            9,
+            9,
+            9
+          ],
+          "served": 1525,
+          "joined": 1525,
+          "expired": 36,
+          "models": 12,
+          "requests": 1931,
+          "heads": [
+            6,
+            6,
+            0,
+            0,
+            0
+          ],
+          "decisions": [
+            "CERTIFY",
+            "RENEW",
+            "REPLACE",
+            "RENEW",
+            "RENEW"
+          ]
+        },
+        "V4": {
+          "original_reports": 60,
+          "altered_reports": 61,
+          "exit_code": 1,
+          "reason": "Mismatch in evidence content"
+        },
+        "cross_check": {
+          "assessed": 258392,
+          "reports": 60,
+          "certificates_checked": 540,
+          "heads": [
+            6,
+            6,
+            0,
+            0,
+            0
+          ],
+          "decisions": [
+            "CERTIFY",
+            "RENEW",
+            "REPLACE",
+            "RENEW",
+            "RENEW"
+          ],
+          "passed": [
+            9,
+            9,
+            9,
+            9,
+            9
+          ],
+          "journal_entries": 3461,
+          "requests": 1931,
+          "pending": 370,
+          "served": 1525,
+          "joined": 1525,
+          "review_flags": 377,
+          "expired": 36,
+          "expired_days": 9
+        }
+      },
+      "stage": "complete",
+      "kit_id": "3075603d2084009a8b0bc8bee728a76cdc1b8104f4212014e0f1e1bd45ddcabd",
+      "inputs": {
+        "benchmark.py": "1aa4c0e84af585e025f39af03ed1a91d985722c1f4f2538f2ab0f8802ec27241",
+        "inspect_wind.py": "57db284a72d3aa939a8d2eaa85ddf566e3045fd69112c8c92102f0c5d9795a31",
+        "reproduce.py": "8cddf94e06beac18afbe44719b707701307eab1b20c25632e718e573fd68ea76",
+        "wheel.txt": "5b65f93f919481f7e5d6ba0ff4ff7debde80aa34e7c6755f1b1f5bd3e1fb5a5c",
+        "EVIDENCE_ID.txt": "4de24037e53bccb7cdbab55129d76487f63b00c1c820f0b35dd3e347adf5c967"
+      },
+      "wheel_sha256": "f6603785354450a4e7bf313f1a5f2f3f836e662ce86c1ccfa8549db9f7b86d90"
+    }
+  ]
+}

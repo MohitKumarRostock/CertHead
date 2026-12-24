@@ -19,7 +19,7 @@ Why did a service withhold 36 predictions when its selected model had passed all
 
 Verify the release, reconstruct five decisions and see whether changing a single count invalidates the evidence. You need Python and the published example only.
 
-[Run the check](#reproduce-five-decisions)
+[Run the check](reproduce.md)
 
 </div>
 <div markdown="1">
@@ -58,6 +58,8 @@ Run a separate trial alongside real operations. Keep operators in control, with 
 </div>
 
 ## Reproduce five decisions
+
+**Recommended route** · [Use the evaluation kit](reproduce.md) for a local JSON record, a separate reader and the option to work offline. For a console-only check with a single script, use the following steps.
 
 1. Record your planned checks, expected results and repetitions in a local copy of the [report template](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/REPORT_TEMPLATE.md). Use [V1, V2 and V4](validation.md#v1-install-from-a-clean-environment) together. Record any prior involvement or help received.
 2. [Inspect the standalone script](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/benchmark.py) and save it as `benchmark.py` in an empty folder. Compare the wheel hash in the script with the [release record](https://github.com/MohitKumarRostock/CertHead/blob/main/RELEASE.md). Keep the script revision or its printed digest.

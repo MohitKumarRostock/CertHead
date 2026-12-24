@@ -88,3 +88,15 @@ class RegisterTests(unittest.TestCase):
                 render([report(1) | invalid])
         with self.assertRaises(ValueError):
             render([report(4), report(4)])
+
+    def test_phase_four_distinguishes_success_from_complete_evaluation(self):
+        passed = dict(V1="Pass", V2="Pass", V4="Pass")
+        rows = [report(1, outcomes=passed), report(2, outcomes=passed | {"V4": "Fail"}),
+                report(3, outcomes={"V1": "Blocked"}), report(4, outcomes={"V5": "Pass"}),
+                report(5, outcomes=passed, relationship="Collaborating"),
+                report(6, outcomes=passed, state="Submitted", review_comment=None)]
+        table = render(rows)
+        self.assertIn("All three checks passed | 1 |", table)
+        self.assertIn("Complete with a failure | 1 |", table)
+        self.assertIn("Partial or unresolved | 1 |", table)
+        self.assertIn("Independent reproduction reports | 2 | 5", table)

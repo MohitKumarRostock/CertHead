@@ -1,6 +1,6 @@
 # External validation protocol
 
-**CertHead 2.1.0** · [Join Phase 2](participate.md) · [Independent calculation and privacy worksheet](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/INDEPENDENT_REVIEW.md)
+**CertHead 2.1.0** · [Reproduce the release](reproduce.md) · [Other evaluations](participate.md) · [Independent calculation and privacy worksheet](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/INDEPENDENT_REVIEW.md)
 
 Can another team reproduce a decision, check its mathematics or apply the method in a different setting? Each question needs different evidence. Report any subset of the eight experiments using the [evaluation template](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/REPORT_TEMPLATE.md). A well-documented failure is valuable.
 

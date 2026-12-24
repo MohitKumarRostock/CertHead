@@ -29,6 +29,7 @@ class EvaluationKit(TestCase):
                     "START_HERE.md", "SHORT_REPORT.md", "INDEPENDENT_REVIEW.md",
                     "REPORT_TEMPLATE.md", "APPLICATION_PLAN.md", "SHADOW_TRIAL.md",
                     "LICENSE", "LICENSES/CC-BY-4.0.txt", "NOTICE", "THIRD_PARTY.md",
+                    "reproduce.py", "inspect_wind.py",
                     "wheel.txt", "benchmark.py", "EVIDENCE_ID.txt", "KIT_ID.txt", "SHA256SUMS",
                 })
                 contents = {s: z.read(prefix + s) for s in names}

@@ -24,23 +24,31 @@ DECISIONS = ["CERTIFY", "RENEW", "REPLACE", "RENEW", "RENEW"]
 HEADS = [6, 6, 0, 0, 0]
 
 
+class Contradiction(ValueError):
+    """A checked observation disagrees with the protocol."""
+
+
 def require_match(data):
     for key, expected in EXPECTED.items():
         if type(data[key]) is not type(expected) or data[key] != expected:
-            raise ValueError("Unexpected " + key)
+            raise Contradiction("Unexpected " + key)
     if (any(type(x) is not int for x in data["passed"])
             or any(type(e["head"]) is not int for e in data["history"])
             or [e["head"] for e in data["history"]] != HEADS
             or [e["decision"] for e in data["history"]] != DECISIONS):
-        raise ValueError("Unexpected wind decisions")
+        raise Contradiction("Unexpected wind decisions")
 
 
 def require_rejection(result):
-    if result.returncode <= 0 or "Mismatch in evidence content" not in result.stderr:
+    if result.returncode == 0:
+        raise Contradiction("The altered export was accepted")
+    reason = "Mismatch in evidence content"
+    if result.returncode < 0 or result.stderr.strip() not in (
+            reason, "Verification or export stopped. " + reason):
         raise ValueError("Expected a specific evidence mismatch")
 
 
-def benchmark(python=None, note=lambda _: None):
+def benchmark(python=None, note=lambda _: None, observed=lambda check, fields: None):
     if python is None:
         if version("certhead-ai") != "2.1.0":
             raise ValueError("Use a clean environment with certhead-ai==2.1.0")
@@ -52,7 +60,8 @@ def benchmark(python=None, note=lambda _: None):
                        capture_output=True, check=check, timeout=240)
 
         if command("--version").stdout.strip() != "CertHead 2.1.0":
-            raise ValueError("Mismatched command-line module")
+            raise Contradiction("Mismatched command-line module")
+        observed("V1", {"cli": "CertHead 2.1.0"})
         note("V1  CertHead 2.1.0 confirmed. Starting V2.")
         start = perf_counter()
         data = json.loads(command("verify", "--id", EVIDENCE).stdout)
@@ -63,7 +72,11 @@ def benchmark(python=None, note=lambda _: None):
         original_data = json.loads(original.stdout)
         require_match(original_data)
         if original_data != data:
-            raise ValueError("Original export did not verify")
+            raise Contradiction("Original export did not verify")
+        wind = {key: data[key] for key in EXPECTED}
+        heads = [entry["head"] for entry in data["history"]]
+        decisions = [entry["decision"] for entry in data["history"]]
+        observed("V2", dict(wind, heads=heads, decisions=decisions))
         note("V2  Original replay and export agree. Five decisions, 60 reports, "
              "3,461 entries, 36 expired requests. No deployment authority. Starting V4.")
         changed = json.loads((Path(work) / "clean.json").read_text(encoding="utf-8"))
@@ -71,10 +84,13 @@ def benchmark(python=None, note=lambda _: None):
         (Path(work) / "changed.json").write_text(json.dumps(changed), encoding="utf-8")
         rejected = command("verify", "--file", "changed.json", "--id", EVIDENCE, check=False)
         require_rejection(rejected)
+        observed("V4", dict(original_reports=data["reports"],
+                            altered_reports=changed["summary"]["reports"],
+                            exit_code=rejected.returncode, reason="Mismatch in evidence content"))
         note("V4  Raising one report count produced the expected evidence mismatch.")
         return dict(release="2.1.0", runtime=platform.python_version(), os=platform.system(),
-                    verify_seconds=seconds, wind={key: data[key] for key in EXPECTED},
-                    decisions=DECISIONS, heads=HEADS, changed_count_rejected=True)
+                    verify_seconds=seconds, wind=wind,
+                    decisions=decisions, heads=heads, changed_count_rejected=True)
 
 
 def reproduce():
