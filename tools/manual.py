@@ -32,7 +32,7 @@ def content(filename):
     """Scope headings to chapters so repeated section names remain navigable."""
     stem = Path(filename).stem
     raw = (ROOT / "docs" / filename).read_text(encoding="utf-8")
-    page = BeautifulSoup(markdown.markdown(raw, extensions=["tables", "fenced_code", "toc"]), "html.parser")
+    page = BeautifulSoup(markdown.markdown(raw, extensions=["meta", "md_in_html", "tables", "fenced_code", "toc"]), "html.parser")
     assert len(page.select("h1")) == 1, filename
     if stem == "index":
         page.h1.string = "What CertHead does"
@@ -92,12 +92,12 @@ def reader():
     doc = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>CertHead | User and verification guide</title>
 <meta name="author" content="{AUTHOR}"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="CertHead {VERSION} • Private prediction and risk certificates for fixed encoders">
+<meta name="description" content="CertHead {VERSION} • Risk and Privacy Certificates for Trustworthy AI">
 <style>{css}</style></head><body>
 <nav aria-label="Chapters"><a href="#cover" class="brand">CertHead</a><span>VERSION {VERSION}</span>
 {''.join(side)}</nav><main>
 <header id="cover"><div class="eyebrow">User and verification guide</div>
-<h1>CertHead</h1><div class="tagline">Private prediction and verifiable<br>risk certificates for fixed encoders</div>
+<h1>CertHead</h1><div class="tagline">Risk and Privacy Certificates<br>for Trustworthy AI</div>
 {motif()}
 <div class="byline"><b>{AUTHOR}</b><br>Software and documentation</div>
 <div class="edition">Version {VERSION} &nbsp; / &nbsp; Public release &nbsp; / &nbsp; 23 December 2026</div>

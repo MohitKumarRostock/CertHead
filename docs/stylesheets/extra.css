@@ -18,3 +18,87 @@
 .md-nav__link--active {font-weight: bold}
 .md-header {border-bottom: 3px solid #45b7ab}
 .md-typeset blockquote {border-inline-start: .14rem solid #128275; padding: .3em 1.25em; background: #edf7f4}
+
+/* The introduction pairs the installation path with one auditable decision. */
+.md-content:has(.ch-hero) {container-type: inline-size}
+.md-typeset .ch-hero {
+  padding: clamp(1rem, 4vw, 2.1rem);
+  border-radius: .72rem;
+  background: radial-gradient(ellipse at 105% 0%, #196459 0%, transparent 55%), #103340;
+  color: #edf9f7;
+}
+.ch-label {
+  color: #a0ebd8;
+  font-size: .64rem;
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.md-typeset .ch-hero h1 {
+  color: white;
+  font-size: clamp(1.47rem, 3.4vw, 2.27rem);
+  letter-spacing: -.038em;
+  line-height: 1.13;
+  margin: .62em 0 .5em;
+  max-width: 23ch;
+  text-wrap: balance;
+}
+.ch-name {color: #8fe3cd}
+.md-typeset .ch-hero > p {font-size: .9rem; line-height: 1.5; max-width: 54ch}
+.md-typeset .ch-links p {display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.3rem 0 0}
+.md-typeset .ch-links a {
+  background: #a3edda;
+  border: 1px solid #a3edda;
+  border-radius: .3rem;
+  padding: .55rem .85rem;
+  text-decoration: none;
+  font-size: .74rem;
+  font-weight: 650;
+  color: #0a3339;
+}
+.md-typeset .ch-links a + a {background: transparent; color: white; border-color: #95b9bb}
+.md-typeset .ch-links a:is(:focus-visible,:hover) {color: #103340; background: white; border-color: white}
+.md-typeset .ch-evidence details {
+  margin: .5rem 0;
+  padding: .1rem .85rem;
+  border: 1px solid #bbd3d4;
+  border-radius: .32rem;
+  font-size: .77rem;
+}
+.md-typeset .ch-evidence details[open] {border-color: #168371}
+.md-typeset .ch-evidence summary {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  list-style: none;
+  margin: -.1rem -.85rem;
+  padding: .78rem .85rem;
+  background: #f0f8f6;
+  border-radius: .32rem;
+  cursor: pointer;
+  font-size: .81rem;
+  font-weight: 650;
+  line-height: 1.38;
+}
+.ch-evidence summary::-webkit-details-marker {display: none}
+.md-typeset .ch-evidence summary::before {content: none}
+.md-typeset .ch-evidence summary::after {content: "+"; color: #06675f; font-size: 1.05rem; line-height: 1; background: none; mask: none; position: static; transform: none; width: auto; height: auto}
+.md-typeset .ch-evidence details[open] > summary::after {content: "−"; transform: none; rotate: none}
+.md-typeset .ch-evidence summary:is(:hover,:focus-visible) {background: #dff3ef}
+.ch-evidence summary span {font: .72rem monospace; color: #456671; white-space: nowrap}
+.ch-evidence summary b {font-size: .68rem; color: #006358; margin-left: auto; white-space: nowrap}
+.md-typeset .ch-evidence .md-typeset__scrollwrap {margin-top: .7rem}
+.md-typeset .ch-evidence .md-typeset__table {width: 100%}
+.md-typeset .ch-evidence table:not([class]) {display: table; width: 100%}
+@container (min-width: 42rem) {
+  .md-typeset .ch-hero {
+    background: url("../channel.svg") no-repeat 94% 48% / 30% auto,
+                radial-gradient(ellipse at 105% 0%, #196459 0%, transparent 55%), #103340;
+  }
+  .md-typeset .ch-hero h1, .md-typeset .ch-hero > p, .md-typeset .ch-links {max-width: 64%}
+}
+@media(max-width: 32rem) {
+  .ch-evidence summary span {display: none}
+  .md-typeset .ch-evidence summary {gap: .4rem; font-size: .73rem}
+  .md-typeset .ch-links a {width: 100%; text-align: center}
+}

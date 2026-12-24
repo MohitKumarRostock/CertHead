@@ -1,40 +1,98 @@
-# CertHead
+---
+title: Risk and Privacy Certificates for Trustworthy AI
+description: A model-agnostic framework for private task adaptation and verifiable prediction guarantees. Use a fixed encoder to protect training records and new inputs.
+hide: [toc]
+---
 
-**Private prediction and verifiable risk certificates for fixed encoders**
+<div class="ch-hero" markdown="1">
 
-You have an encoder, a labeled sample and a proposed change to a prediction task. Should you use more protected records to fit a model? If you fit one, does it meet your requirements? Can someone else check the decision without the original records?
+<div class="ch-label">Python 3.10+ &nbsp; / &nbsp; Version 2.1.0</div>
 
-CertHead helps answer those questions. It leaves the encoder fixed and trains a small prediction rule called a *head*. A local device sends one randomized symbol for an authorized input. The receiver converts that symbol into a score and a review decision. A separate assessment determines which claims the evidence supports.
+# <span class="ch-name">CertHead —</span> Risk and Privacy Certificates for Trustworthy AI
 
-[Source code](https://github.com/MohitKumarRostock/CertHead) · [Interactive wind study](https://mohitkumarrostock.github.io/CertHead/explorer.html) · [Download v2.1.0](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.1.0) · [Software DOI](https://doi.org/10.5281/zenodo.25585259) · [Citation and reuse](citation.md)
+A model-agnostic framework for private task adaptation and verifiable prediction guarantees.
+
+<div class="ch-links" markdown="1">
+
+[Try the five-minute tutorial](tutorial.md) [Explore the wind study](https://mohitkumarrostock.github.io/CertHead/explorer.html)
+
+</div>
+</div>
+
+## Keep your encoder. Adapt privately. Verify the guarantees.
+
+CertHead trains a small prediction rule, called a *head*, for binary classification or bounded regression. It bounds the head’s prediction risk, protects training and assessment records with differential privacy and protects each new input with local differential privacy by sending one randomized symbol per authorized request. A reviewer can verify the decision without the original records.
+
+**Model-agnostic** refers to the choice of encoder architecture. Fix the encoder and preprocessing independently of protected data. The nine-check workflow uses one preselected feature divided into two to four intervals. [Choose an encoder](own-data.md#choose-an-encoder) or [trace the method to the paper](foundations.md).
 
 ## Install and verify
 
-Use Python 3.10 or newer in a fresh virtual environment. The [PyPI distribution](https://pypi.org/project/certhead-ai/2.1.0/) is `certhead-ai`. The Python import is `certhead`. The PyPI project named `certhead` is unrelated.
+Use Python 3.10 or newer in a fresh virtual environment. Install [`certhead-ai`](https://pypi.org/project/certhead-ai/2.1.0/) and use `import certhead`. The PyPI project named `certhead` is unrelated.
 
 ```sh
 python -m pip install certhead-ai==2.1.0
 python -m certhead verify
 ```
 
-The verifier replays the included wind study without downloading any measurements. A successful replay reports `verified: true` and `deployable: false`. The evidence covers historical cohorts and grants no authority to operate equipment.
+Look for `"verified": true` and `"deployable": false`. The verifier reconstructs five historical decisions without new privacy expenditure. Live authorization is a separate check.
 
-## Start in one of three places
+## Why did a passing model stop predicting?
 
-| Your goal | First step | Result |
+In the [La Haute Borne wind study](wind.md), labels arrived after the current authorization expired. The service withheld 36 requests in nine days. When the next cohort became available, a different head qualified. The study used historical ENGIE measurements and simulated timing and costs.
+
+![The five wind study decisions. Head 6 was certified and renewed. After the delay, head 0 replaced it and was renewed twice. Each passed all nine checks.](decisions.svg)
+
+## Inspect one decision
+
+In the third assessment, **head 0 passed all nine checks on the same 51,865 records**. Compare the evidence in each group with its requirements.
+
+<div class="ch-evidence" markdown="1">
+<details open markdown="1">
+<summary><span>01–02</span> Prediction risk <b>2 of 2 passed</b></summary>
+
+| Check | Evidence for head 0 | Required |
 |---|---|---|
-| Check a real study without private data | [Verify the wind pilot](verification.md) | Reconstruct 60 candidate reports, five decisions and the request history |
-| Build a first model | [Run the quickstart](quickstart.md) | Fit synthetic regression and binary tasks, inspect the nine checks and export evidence |
-| Understand the mathematics | [Trace the research](foundations.md) | Distinguish independent population assessment from fixed-cohort selection |
+| Normalized squared risk | 0.048616–0.051105 | ≤ 0.10 |
+| Excess risk | 0.001870–0.002417 | ≤ 0.01 |
 
-## A first decision
+The first interval bounds expected squared error on this cohort. The second bounds the gap to the best rule in the registered comparison family.
 
-In the [wind simulation](wind.md), the current head passed its assessment. The next labels arrived late. Its authorization expired, and the service withheld 36 requests over nine days. When evidence became available, a different head qualified after two consecutive cost comparisons.
+</details>
+<details markdown="1">
+<summary><span>03–04</span> Data and input privacy <b>2 of 2 passed</b></summary>
 
-That sequence illustrates the central distinction in CertHead. **A certificate describes evidence for a defined set of observations. Authorization controls what the system may do now.**
+| Check | Protected unit | Privacy bound |
+|---|---|---|
+| Central differential privacy | One record in disjoint roles | ε ≤ 1, δ = 0 |
+| Local differential privacy | One message for a fresh input | ε ≤ 2, δ = 0 |
 
-## What this guide covers
+These bounds follow from the mechanisms under the [privacy assumptions](privacy.md). Protecting a single record does not establish privacy for the full history of a turbine or person.
 
-The supported industrial workflow uses up to five disjoint labeled cohorts. Its privacy units, statistical confidence, costs and intervals are defined in [the nine certificates](certificates.md). The [architecture](architecture.md) identifies the trusted components. The [operating guide](operations.md) explains what to do when something changes.
+</details>
+<details markdown="1">
+<summary><span>05–09</span> Operational performance <b>5 of 5 passed</b></summary>
 
-[CertHead 2.1.0](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.1.0) supports research and human-supervised shadow evaluation. The examples run locally. The software grants no authority over industrial equipment.
+| Check | Evidence for head 0 | Required |
+|---|---|---|
+| Recall | 82.17–83.73% | ≥ 70% |
+| False positive rate | 12.92–13.10% | ≤ 20% |
+| Risk reduction | 28.88–33.18% | ≥ 5% by paired margin |
+| Expected savings per 1,000 | 433.95–445.81 cost units | > 0 |
+| Expected reviews per 1,000 | 225.60–228.43 | ≤ 450 |
+
+The public benchmark supplies the comparison for risk reduction and savings. The simulated costs illustrate an operating policy. Actual queues can exceed expected workload.
+
+</details>
+</div>
+
+The [seven performance bounds](certificates.md) hold jointly with at least 96% coverage over private release noise on the scheduled cohorts. This coverage applies to the fixed cohorts. Future accuracy remains unknown. The two privacy guarantees have separate assumptions. CertHead supports human-supervised shadow evaluation. [Read the limits](limitations.md) before planning a pilot.
+
+## Where to go next
+
+| I want to… | Start here |
+|---|---|
+| Build a task-specific model | [Five-minute tutorial](tutorial.md) · [Regression and classification](quickstart.md) · [Python API](api.md) |
+| Understand the guarantees | [Scientific foundations](foundations.md) · [Nine certificates](certificates.md) · [The original paper](https://arxiv.org/abs/2612.36569v1) |
+| Evaluate an industrial workflow | [Monitoring and recovery](operations.md) · [Verification](verification.md) · [Architecture](architecture.md) |
+
+[Source code](https://github.com/MohitKumarRostock/CertHead) · [Download v2.1.0](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.1.0) · [Software DOI](https://doi.org/10.5281/zenodo.25585259) · [Citation and reuse](citation.md)

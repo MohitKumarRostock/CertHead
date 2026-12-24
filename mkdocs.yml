@@ -4,7 +4,7 @@ repo_url: https://github.com/MohitKumarRostock/CertHead
 repo_name: MohitKumarRostock/CertHead
 edit_uri: ""
 site_author: Mohit Kumar
-site_description: Private prediction and verifiable risk certificates for fixed encoders
+site_description: CertHead — Risk and Privacy Certificates for Trustworthy AI. Adapt a fixed encoder privately and verify the evidence for prediction risk, training data privacy and input privacy.
 copyright: "CertHead 2.1.0 · Documentation © 2026 Mohit Kumar · CC BY 4.0"
 use_directory_urls: false
 theme:
@@ -26,6 +26,7 @@ plugins:
 extra_css:
   - stylesheets/extra.css
 markdown_extensions:
+  - md_in_html
   - tables
   - toc:
       permalink: true
@@ -35,7 +36,8 @@ markdown_extensions:
 nav:
   - Introduction: index.md
   - Get started:
-    - First task: quickstart.md
+    - Five-minute tutorial: tutorial.md
+    - Regression and classification: quickstart.md
     - Data and encoders: own-data.md
   - Understand the guarantees:
     - Scientific foundations: foundations.md

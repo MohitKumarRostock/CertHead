@@ -117,3 +117,11 @@ section img {display: block; width: 100%; max-width: 100%; margin: 1em 0}
   #certificates-compare-the-right-quantities {break-before: page}
   #wind .cols-3:last-child th:first-child {width: 34%}
 }
+
+.ch-links a + a {margin-inline-start: 1em}
+.ch-evidence summary {font-weight: 700; color: #17565a}
+.ch-evidence summary b {margin-inline-start: .75em; font-size: .9em}
+@media print {
+  #index-where-to-go-next {break-before: page}
+  #index .scroll, #tutorial .scroll {break-inside: avoid}
+}

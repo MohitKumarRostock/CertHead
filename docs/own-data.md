@@ -2,6 +2,31 @@
 
 Suppose an operator has two features per item and later receives a meter reading. This recipe adapts the regression example to labeled CSV batches. It uses the public reference first. A separate approval step precedes access to protected data.
 
+## Choose an encoder
+
+**Model-agnostic** means that the head can work with features from different encoder architectures. Each call must operate on one record and return a fixed number of finite values in a stable order. Fix the representation, weights, preprocessing, feature selection and cutpoints independently of the protected records.
+
+| Starting point | Adapter | What to supply |
+|---|---|---|
+| Numeric features | `IdentityEncoder` | An ordered vector, as in the CSV recipe below |
+| Local feature function | `CallableEncoder` | A fixed function, as in the [bearing tutorial](tutorial.md) |
+| Prefit scikit-learn estimator | `SklearnEncoder` | A fitted transformer or classifier with `transform` or `predict_proba` |
+| Local ONNX model | `ONNXEncoder` | A self-contained graph, its SHA-256 digest and preprocessing for one record |
+| PyTorch or a text or vision transformer | `TorchEncoder` or `TransformerEncoder` | A dedicated local model and its preprocessing. These experimental adapters freeze the supplied model in place. |
+
+External models require their respective libraries and locally available weights. The [adapter source](https://github.com/MohitKumarRostock/CertHead/blob/v2.1.0/src/certhead/adapters.py) gives the exact interfaces. For instance, a prefit classifier that lists the event class second can supply two probabilities.
+
+```python
+from certhead import SklearnEncoder
+
+# fitted_classifier and sample are supplied by the local application.
+encoder = SklearnEncoder(fitted_classifier, method="predict_proba",
+                         encoder_id="inspection-probabilities-v1")
+probabilities = encoder(sample)
+```
+
+Check the class order on public examples. In this illustration `score_index=1` selects the second probability. The scheduled nine-check profile splits one chosen score into two to four intervals. A change to the encoder or class ordering requires a new design. A certificate for the adapted head gives no assurance about how the encoder itself was trained.
+
 ## Define the task before collecting private results
 
 Choose a stable privacy unit, a target and a review decision. For the example below the unit is one item, the target is output clipped to 0–1,000 kW and predictions of at least 500 kW request review. The current profile uses the midpoint of the declared range. Establish that the event, the clipping rule and the comparison method make sense at your site.

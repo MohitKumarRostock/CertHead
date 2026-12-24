@@ -1,16 +1,22 @@
-# CertHead
+# CertHead — Risk and Privacy Certificates for Trustworthy AI
 
-**Private prediction and verifiable risk certificates for fixed encoders**
+*A model-agnostic framework for private task adaptation and verifiable prediction guarantees.*
 
-CertHead fits a small task-specific model on the output of an existing encoder. It helps you decide whether to train, whether a candidate meets a set of requirements and when to withhold predictions. A separate verifier can reconstruct the decisions from released evidence without seeing the input records.
+**Keep your encoder. Adapt privately. Verify the guarantees.**
 
-**Version 2.1.0** · Python 3.10+ · No required runtime dependencies · Human-supervised shadow evaluation
+CertHead fits a small prediction rule, called a *head*, for binary classification or bounded regression. It bounds prediction risk, protects training and assessment records with differential privacy, and protects each fresh input with local differential privacy. An independent reviewer can replay the decision from released evidence without seeing the original records.
 
-[Documentation](https://mohitkumarrostock.github.io/CertHead/) · [Interactive wind study](https://mohitkumarrostock.github.io/CertHead/explorer.html) · [Download v2.1.0](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.1.0) · [Scientific paper](https://arxiv.org/abs/2612.36569v1)
+**Model-agnostic** refers to the encoder architecture. You choose the encoder and fix its weights and preprocessing independently of protected records. The certificates cover the adapted head and its specified protocol. The nine-check workflow uses one preselected feature split into two to four intervals.
 
-## Start with the evidence
+[Five-minute tutorial](https://mohitkumarrostock.github.io/CertHead/tutorial.html) · [Documentation](https://mohitkumarrostock.github.io/CertHead/) · [PyPI](https://pypi.org/project/certhead-ai/2.1.0/) · [Software DOI](https://doi.org/10.5281/zenodo.25585259) · [Research paper](https://arxiv.org/abs/2612.36569v1)
 
-Install [**certhead-ai** on PyPI](https://pypi.org/project/certhead-ai/2.1.0/) in a fresh virtual environment. In Python, use `import certhead`. The PyPI project named `certhead` is unrelated and should be kept in a separate environment.
+## Try it on a real dataset
+
+Why would a model pass all nine checks and still withhold a prediction? In a simulation using historical ENGIE wind measurements, authorization expired while the service waited for labels. The sender withheld **36 requests over nine days**. The next assessment qualified a different head.
+
+[![Five wind cohorts. Head 6 was certified and renewed, then replaced by head 0, which was renewed twice. All five decisions passed nine checks.](docs/decisions.svg)](https://mohitkumarrostock.github.io/CertHead/explorer.html)
+
+[Explore the interactive study](https://mohitkumarrostock.github.io/CertHead/explorer.html) or reproduce it locally with Python 3.10 or newer. The package has no required runtime dependencies. Use a fresh environment. **Install `certhead-ai` and import `certhead`**. The project named `certhead` on PyPI is unrelated.
 
 On Windows PowerShell, replace the activation command with `.venv\Scripts\Activate.ps1`.
 
@@ -26,7 +32,9 @@ For offline installation, download the [PyPI wheel](https://pypi.org/project/cer
 
 Open `wind.html` locally. The verifier checks **60 model evaluations, five decisions and 3,461 journal entries** from a historical wind-farm simulation. It requires no downloads or new private measurements. The interactive report lets you inspect all 12 candidates and follow individual prediction requests from issue to delayed label. Choose a new filename for each export.
 
-## Train on synthetic data
+## Fit your own head
+
+The [five-minute tutorial](docs/tutorial.md) uses the published package and a synthetic bearing sensor. Change the review capacity to see how the same task can lead to a different decision. For a prefit model, [choose a fixed encoder](docs/own-data.md#choose-an-encoder) and register its feature order before training.
 
 Download and extract the [v2.1.0 source archive](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.1.0) for the example scripts. Keep the PyPI environment active, open the directory containing `examples/` and run both examples.
 
@@ -48,9 +56,17 @@ The first example runs regression and binary prediction. The second demonstrates
 
 ## What a pass means
 
-The scheduled workflow checks normalized squared risk, excess risk, central and local privacy, recall, false positive rate, relative risk improvement, expected savings and review capacity. The seven performance checks apply jointly to fixed assessment records, with at least 96% coverage over release noise. The privacy bounds hold under the declared mechanisms and trust assumptions. The default industrial profile limits central epsilon to 1 per disjoint record and local epsilon to 2 per fresh authorized input, both with delta zero.
+All nine checks must pass for **one head on one cohort**. The [industrial profile](docs/certificates.md) groups them as follows.
 
-A historical pass supplies evidence about completed cohorts. Live permission can expire. The recorded trial used genuine wind measurements and simulated timing and costs. It established no future accuracy, real financial savings or safety approval for equipment control.
+| Question | Certificates |
+|---|---|
+| How much error does the head incur? | 1. Prediction risk · 2. Excess risk within the comparison family |
+| Whose data are protected? | 3. Central privacy for disjoint records (ε ≤ 1) · 4. Local privacy for one message per fresh input (ε ≤ 2). Both use δ = 0. |
+| Can the review team use the result? | 5. Recall · 6. False positive rate · 7. Risk reduction vs. benchmark · 8. Expected savings · 9. Review capacity |
+
+The seven performance bounds have at least 96% simultaneous coverage over private release noise on the scheduled fixed cohorts. The two privacy bounds follow from the mechanisms and their [assumptions](docs/privacy.md). A pass describes the assessed records. A separate live check determines whether a new prediction is authorized.
+
+The wind study simulated the timing and costs. Its results establish neither future accuracy nor realized savings. CertHead 2.1.0 supports research and human-supervised shadow evaluation. Equipment control is outside its scope.
 
 ## Cite the software and the research separately
 
