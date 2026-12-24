@@ -1,8 +1,10 @@
 # CertHead — Risk and Privacy Certificates for Trustworthy AI
 
-**Can you bound prediction error while protecting both the records used to fit a model and the next input it receives?**
+**Develop task-specific AI models with mathematically certified prediction risk, privacy-preserving training and inference, and continuous operational monitoring.**
 
-CertHead supports privacy-preserving task adaptation for binary classification and bounded regression. It fits a small prediction rule, called a *head*, on a fixed encoder. It uses differential privacy for training and assessment records. At inference, the device keeps the new input local and releases one randomized symbol. The receiver decodes that symbol into a score and a review flag.
+CertHead **v2.1.0** fits a small prediction rule, called a *head*, on a fixed encoder for binary classification or bounded regression. The device keeps a new input and its features local. It sends a single randomized symbol from which the receiver derives both a score and a review flag.
+
+The scheduled workflow bounds average risk on assessed cohorts. The service checks authorization on each request and reassesses performance when scheduled labels arrive. A passing result cannot guarantee the next prediction.
 
 [Try the interactive demo](https://mohitkumarrostock.github.io/CertHead/demo/) · [Build a classifier](docs/tutorial.md) · [Documentation](https://mohitkumarrostock.github.io/CertHead/) · [PyPI v2.1.0](https://pypi.org/project/certhead-ai/2.1.0/) · [Scientific paper](https://arxiv.org/abs/2612.36569v1)
 
@@ -19,6 +21,20 @@ A model can have low average error and still refer more cases than a team can re
 The seven performance bounds have at least **96% simultaneous coverage** over the noise added for differential privacy for the scheduled fixed cohorts. The two privacy guarantees follow from the mechanisms under their [assumptions](docs/privacy.md). An inconclusive check blocks qualification. [See all thresholds](docs/certificates.md) and [interpret the limits](docs/limitations.md).
 
 The [research by Mohit Kumar and Somayeh Kargaran](https://arxiv.org/abs/2612.36569v1) establishes the framework for privacy-preserving task adaptation. The [paper-to-code map](docs/foundations.md) explains the sampling assumptions and how CertHead extends the research with operational checks, monitoring and recertification.
+
+## When can nine passes still leave a question open?
+
+Consider a synthetic inspection task. The qualified head had **84.44% expected recall overall** and **11.93% in the low-signal interval**. In a separate 100-input illustration, a mean of 27.16 reviews still left a **33.17% chance of exceeding 28 slots**. A team needs to know which groups and which review windows matter before assessing a model.
+
+| Where to start | What you can check |
+|---|---|
+| [Scientific foundations](docs/foundations.md) | How randomized prediction connects privacy with squared loss |
+| [The nine certificates](docs/certificates.md) | Which bounds a head must meet together |
+| [Trustworthy AI assurance](docs/assurance.md) | Why a subgroup or a busy shift may need additional evidence |
+| [Validation and reproducibility](docs/evidence.md) | Which results the public release can reproduce and where the evidence ends |
+| [Independent evaluation](docs/participate.md) | How to check one claim, record an inconclusive result or plan a new application |
+
+**Experimental work.** A separate Phase 6.2 prototype examined group performance, overload probability, encoder identity, persistent suspension and reuse of identities across roles. The project’s AI-assisted tests carry no independent validation credit. The released package retains its nine certificates and privacy budgets.
 
 ## How a fixed encoder fits into the system
 

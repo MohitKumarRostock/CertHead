@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Explore nine checks for a task-specific prediction rule on a fixed encoder. Examine risk, privacy and review capacity, then inspect an industrial replay.">
+<meta name="description" content="Explore nine CertHead v2.1.0 certificates, test a synthetic review queue and inspect an industrial replay. The experimental illustration grants no authority.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>CertHead — Risk and Privacy Certificates for Trustworthy AI</title>
 <style>
@@ -49,7 +49,7 @@ nav{scroll-margin-top:12px}
 }
 @media(max-width:740px){
  .header-links{gap:13px;font-size:13px}
- nav button:first-child{grid-column:span 2}
+ nav button{min-width:0}
 }
 @media(max-width:530px){
  #topics button{display:block;font-size:13px;padding:8px 10px}
@@ -97,6 +97,25 @@ td{padding:0;border:0;text-align:left}td:nth-child(2){grid-column:1;grid-row:2;c
 @media(min-width:741px){#periods .short{display:none}}
 @media(max-width:410px){#periods b{font-size:11px}#periods span{font-size:9px}.flow{grid-template-columns:1fr}.flow strong{float:right}
 td:nth-child(3){grid-column:1;grid-row:2;text-align:left}td:nth-child(2){grid-row:3}td:last-child{grid-column:2;grid-row:1}.hero{padding:18px}nav button{font-size:13px}}
+
+#assure{display:grid;gap:16px}
+#assure .grid{grid-template-columns:minmax(0,.95fr) minmax(0,1.25fr);align-items:stretch}
+#assure .pair{margin-top:17px}
+#assure .pair output{font-weight:bold;font-size:17px;color:var(--teal)}
+#assure .stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:17px 0}
+#assure .stat div{display:flex;flex-direction:column;justify-content:space-between;background:var(--fog);padding:11px;border-radius:9px;color:#3d5861;font-size:13px}
+#assure .stat strong{font-size:clamp(21px,2.4vw,29px);letter-spacing:-.04em;color:var(--ink)}
+#assure .stat .warn strong{color:var(--gold)}
+#assure .links{margin-top:12px}
+#chart{display:flex;gap:2px;height:106px;align-items:end;border-bottom:1px solid #91aea7;margin-top:12px}
+#chart span{flex:1;display:block;background:var(--sea);border-radius:2px 2px 0 0}
+#chart span.excess{background:#bc6326}
+.axis{display:flex;justify-content:space-between;font-size:12px;color:#48646c;padding-top:4px}
+#assure .legend{display:flex;flex-wrap:wrap;gap:4px 19px;color:#405b64;font-size:13px}
+.legend span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--sea);margin-right:6px}
+.legend span:last-child:before{background:#bc6326}
+@media(max-width:930px){#assure .grid{grid-template-columns:100%}}
+@media(max-width:520px){#assure .stat{grid-template-columns:100%;gap:5px}#assure .stat div{flex-direction:row;align-items:center;padding:6px 10px}#chart{gap:1px}}
 </style>
 </head>
 <body>
@@ -134,13 +153,14 @@ td:nth-child(3){grid-column:1;grid-row:2;text-align:left}td:nth-child(2){grid-ro
 </svg>
 <div><div class="label">Binary classification &nbsp; / &nbsp; Bounded regression</div>
 <h1>CertHead — Risk and Privacy Certificates for <em>Trustworthy AI</em></h1>
-<p>Explore privacy-preserving prediction with a fixed encoder. See how a task-specific rule, called a head, can bound average loss while protecting training records and each new input.</p></div>
+<p>Develop task-specific AI models with mathematically certified prediction risk, privacy-preserving training and inference, and continuous operational monitoring. The encoder stays fixed. Each request needs current permission. Performance is reassessed when scheduled labels arrive.</p></div>
 </div>
 <noscript><p>This interactive display needs JavaScript. Read the <a href="https://mohitkumarrostock.github.io/CertHead/certificates.html">nine certificates</a> and <a href="https://mohitkumarrostock.github.io/CertHead/wind.html">wind case study</a> as text.</p></noscript>
 <nav aria-label="Explore CertHead">
 <button aria-controls="framework" aria-pressed="true">Framework</button>
 <button aria-controls="privacy" aria-pressed="false">Privacy &amp; risk</button>
 <button aria-controls="policy" aria-pressed="false">Review capacity</button>
+<button aria-controls="assure" aria-pressed="false">Assurance</button>
 <button aria-controls="real" aria-pressed="false">Wind study</button>
 <button aria-controls="gap" aria-pressed="false">Expiry replay</button>
 </nav>
@@ -169,6 +189,44 @@ td:nth-child(3){grid-column:1;grid-row:2;text-align:left}td:nth-child(2){grid-ro
 <p>Seven performance checks have at least 96% simultaneous coverage over the noise added for differential privacy on the fixed cohorts. The two privacy guarantees follow from their mechanisms and assumptions. The checks cannot establish fairness, general security or regulatory compliance. Live use requires a separate, current authorization under human supervision.</p>
 <a target="_blank" rel="noopener" href="https://mohitkumarrostock.github.io/CertHead/limitations.html">Read the limitations</a></details>
 </article>
+<section id="assure" hidden aria-label="Experimental assurance example">
+<div class="grid">
+<article>
+<div class="label">Experimental illustration &nbsp; / &nbsp; 100 inputs</div>
+<h2>Will the review team run out of slots?</h2>
+<p>A two-symbol model flags an input with probability 369/419 on the high route and 50/419 on the low route. Use a hypothetical mix. Keep operational counts private.</p>
+<label for="hCount" class="pair">High-route inputs <output id="hVal" for="hCount">20</output></label>
+<input id="hCount" type="range" min="0" max="100" step="1" value="20">
+<label for="sCount" class="pair">Available review slots <output id="sVal" for="sCount">28</output></label>
+<input id="sCount" type="range" min="0" max="100" step="1" value="28">
+<div class="links"><button id="minimum">Use minimum for 5%</button><button id="worst">Worst mix</button><button id="resetMix">Reset</button></div>
+<p class="sub">Each input is distinct. The model makes one independent draw per input. All inputs taking the high route gives the largest overflow probability.</p>
+</article>
+<article>
+<div class="label">Chance of exceeding capacity</div>
+<div class="stat" aria-live="polite">
+<div>Mean reviews<strong id="avg"></strong></div>
+<div id="tailCell">Overflow chance<strong id="tail"></strong></div>
+<div>Slots for ≤5%<strong id="need"></strong></div>
+</div>
+<div class="legend"><span>Within capacity</span><span>More reviews than slots</span></div>
+<div id="chart" role="img" aria-label="Probability distribution of reviews"></div>
+<div class="axis" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+<p class="sub">Each bar represents one possible review count. Taller bars are more likely.</p>
+<div id="goal" class="box" aria-live="polite"></div>
+<p class="sub">The 5% goal is illustrative. Certificate 9 bounds expected workload. This separate calculation covers one fixed window and omits service time and backlog.</p>
+</article>
+</div>
+<article>
+<div class="label">What the average hides</div>
+<h2>Which positives might go unnoticed?</h2>
+<p>In a separate synthetic inspection case, 4,000 positives took the high route and 200 took the low route. Overall expected recall was <strong>84.44%</strong>. Among low-route positives it was <strong>11.93%</strong>. A missing defect label cannot be recovered from the route.</p>
+<details><summary>What did the experimental study test?</summary>
+<p>The project studied group performance, overflow probability, encoder identity, durable suspension and reuse of identities across roles. This internal, AI-assisted prototype is separate from the nine certificates in v2.1.0. No readiness decision is issued here.</p>
+</details>
+<div class="links"><a href="https://mohitkumarrostock.github.io/CertHead/assurance.html" target="_blank" rel="noopener">Check the arithmetic</a><a href="https://mohitkumarrostock.github.io/CertHead/evidence.html" target="_blank" rel="noopener">Review the results</a><button data-show="policy">Compare certificate 9</button></div>
+</article>
+</section>
 <section id="real" hidden>
 <div class="row"><h2>Inspect five wind decisions</h2><small>La Haute Borne, France &nbsp; · &nbsp; Decision dates in UTC</small></div>
 <p>This frozen extract of the published study shows how the service estimated current power from wind speed and direction. The clock, label delays and costs are simulated. Select an assessment and a head to inspect the nine results.</p>
@@ -218,7 +276,7 @@ td:nth-child(3){grid-column:1;grid-row:2;text-align:left}td:nth-child(2){grid-ro
 </article></section>
 <section id="policy" class="grid equal" hidden>
 <article><div class="label">Synthetic trial &nbsp; / &nbsp; One head</div>
-<h2>Can staff handle the reviews?</h2>
+<h2>Does the expected workload qualify?</h2>
 <p>Suppose one model is active and eight checks still pass. On the next cohort, its expected review volume lies between 240 and 280 per 1,000 requests. Adjust the staffing limit to see how the ninth check affects renewal.</p>
 <label class="pair" for="cap">Capacity per 1,000 <b id="limit"></b></label>
 <input id="cap" type="range" min="100" max="450" step="10" value="200">
@@ -248,7 +306,7 @@ td:nth-child(3){grid-column:1;grid-row:2;text-align:left}td:nth-child(2){grid-ro
 <article class="sheet">
 <div class="label">Independent evaluation</div>
 <h2>Which claim would you like to test?</h2>
-<p>For an independent calculation, start with the worksheet and save your solution before opening Privacy &amp; risk or the reference results. You can also review the privacy accounting or reproduce the wind study. The kit checks the original export and a deliberately changed copy. Failures and obstacles are useful findings.</p>
+<p>For an independent calculation, start with the worksheet and save your solution before opening Privacy &amp; risk, Assurance or the reference results. You can also review the privacy accounting or reproduce the wind study. The kit checks the original export and a deliberately changed copy. Failures and obstacles are useful findings.</p>
 <div class="links">
 <a class="cta" href="https://mohitkumarrostock.github.io/CertHead/evaluation.html" target="_blank" rel="noopener">Evaluation kit</a>
 <a href="https://mohitkumarrostock.github.io/CertHead/participate.html" target="_blank" rel="noopener">Choose a study</a>
@@ -403,5 +461,45 @@ function channel(){
 }
 el('target').oninput=channel;el('symbol').onchange=channel;channel();
 el('digest').textContent=d.id;
+
+// Public two-symbol illustration. The saved replay never reads these controls.
+function overload(){
+ const h=Number(el('hCount').value), slots=Number(el('sCount').value);
+ el('hVal').value=String(h);el('sVal').value=String(slots);
+ const w=Array(101).fill(0n), den=419n**100n;
+ w[0]=1n;
+ for(let i=0;i<100;i++){
+  const p=i<h?369n:50n;
+  for(let j=i+1;j>=0;j--)w[j]=(419n-p)*w[j]+(j?p*w[j-1]:0n);
+ }
+ let rest=den,need=-1,tail=0n;
+ for(let j=0;j<=100;j++){
+  rest-=w[j];
+  if(j===slots)tail=rest;
+  if(need===-1&&20n*rest<=den)need=j;
+ }
+ const meets=20n*tail<=den, pct=Number((tail*10000n+den/2n)/den)/100;
+ const text=tail===0n?'0%':pct===0?'<0.01%':pct===100?'>99.99%':pct.toFixed(2)+'%';
+ el('avg').textContent=((h*369+(100-h)*50)/419).toFixed(2);
+ el('tail').textContent=text;
+ el('need').textContent=String(need);
+ el('tailCell').classList.toggle('warn',!meets);
+ el('goal').classList.toggle('warn',!meets);
+ const extra=need-slots;
+ el('goal').textContent=meets?'This mix meets the 5% target. The smallest sufficient capacity is '+need+' slots.':'This mix exceeds the 5% target. Add '+extra+(extra===1?' slot':' slots')+' to meet it.';
+ const c=el('chart');c.replaceChildren();
+ c.setAttribute('aria-label','Distribution over 0 to 100 reviews. The chance of more than '+slots+' reviews is '+text+'.');
+ const peak=w.reduce((a,b)=>a>b?a:b);
+ w.forEach((v,j)=>{
+  const bar=add(c,'span','',j>slots?'excess':'');
+  bar.style.height=Number(v*10000n/peak)/100+'%';
+  bar.title=j+' reviews · '+(Number(v)/Number(den)*100).toFixed(3)+'%';
+ });
+ el('minimum').onclick=()=>{el('sCount').value=String(need);overload()};
+}
+el('hCount').oninput=el('sCount').oninput=overload;
+el('worst').onclick=()=>{el('hCount').value='100';overload()};
+el('resetMix').onclick=()=>{el('hCount').value='20';el('sCount').value='28';overload()};
+overload();
 </script>
 </body></html>

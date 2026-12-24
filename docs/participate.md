@@ -59,6 +59,12 @@ Run a separate trial alongside real operations. Keep operators in control, with 
 </div>
 </div>
 
+## Define success before you start
+
+For reproduction, record the version, evidence identifier, environment and every planned attempt. For a privacy review, identify the protected unit, the released output and any repeated use across roles. For a new application, specify the critical groups, available review slots, time window and fallback before opening records. A shadow trial keeps ordinary decisions with the human team.
+
+The [results guide](evidence.md) identifies which checks can be reproduced from the release. The additional assurance study is internal. A review of that study should identify the particular calculation or assumption tested. Reading the example or rerunning a published calculation alone cannot count as an independent derivation.
+
 ## Reproduce five decisions
 
 The [wind case study](wind.md) illustrates a distinction between a qualifying model and an authorized request. To test it, [use the evaluation kit](reproduce.md) for a local JSON record, a separate reader and the option to work offline. For a console-only check with a single script, use the following steps.

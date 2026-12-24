@@ -96,6 +96,10 @@ A V8 pass means the integration followed its registered plan, including any requ
 
 These results come from the project team's checks on 24 December 2026. They are excluded from every community count. The test commands, reference data and notebooks are [available on GitHub](https://github.com/MohitKumarRostock/CertHead/tree/main/validation).
 
+### Internal assurance study
+
+The [validation summary](evidence.md) separates the released replay from an AI-assisted prototype evaluation. The prototype passed 50 additional tests and identified conditions that would have held all five historical cohorts under a later policy. These checks contribute **zero** independent reports. [Reproduce the synthetic calculations](assurance.md#reproduce-the-illustration-with-python).
+
 ### Reproduction kit rehearsal
 
 On 24 December 2026 the project tested the extracted kit on Linux with Python 3.12.16. A fresh PyPI download and a saved copy of the same pinned wheel gave matching results on V1, V2 and V4. The additional reader matched all 540 published certificate classifications and the simulated nine-day gap. Both runs used the same public evidence. Neither counts as an independent report.

@@ -30,9 +30,9 @@ Check a risk bound, trace the privacy of one input or see when a model must stop
 
 ### Explore the nine checks
 
-Trace a prediction from the fixed encoder to a single message. Change a synthetic review limit, then compare a historical qualification decision with the permission to serve. No data upload is needed.
+Trace a prediction from the fixed encoder to a single message. Change a synthetic review limit, then compare a historical qualification decision with the permission to serve. Open **Assurance** to test the chance of exceeding a review limit using a hypothetical 100-input window. No data upload is needed.
 
-[Explore the five demo views](https://mohitkumarrostock.github.io/CertHead/demo/)
+[Explore the six demo views](https://mohitkumarrostock.github.io/CertHead/demo/)
 
 </div>
 <div markdown="1">
@@ -60,6 +60,10 @@ Work out a minimum risk or review privacy accounting. For the calculation, recor
 </div>
 
 The [historical wind study](wind.md) supplies the replay example. The service clock, delays and costs were simulated. The browser displays published results and separate teaching examples. A formal reproduction requires installation, replay and evidence integrity checks.
+
+## Which results does this kit cover?
+
+The public kit checks the original v2.1.0 evidence. The [assurance study](assurance.md) includes a separate Python illustration of recall and overload. The experimental controls are outside the kit. [Compare the sources of evidence](evidence.md).
 
 ## Run the kit
 

@@ -156,3 +156,46 @@
   display: inline-block;
   padding-block: .2rem;
 }
+
+/* Distinguish the released checks from the assurance study. */
+.md-typeset .ch-paths p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .32rem .9rem;
+  font-size: .73rem;
+  font-weight: 620;
+  padding-block: .55rem;
+  border-block: 1px solid #d2e5e2;
+}
+.md-typeset .ch-compare {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,12rem),1fr));
+  gap: .65rem;
+  margin-block: 1rem;
+}
+.md-typeset .ch-compare > div {
+  border-top: .2rem solid #167965;
+  background: #ecf8f4;
+  padding: .85rem;
+  border-radius: .35rem;
+  color: #164c44;
+}
+.md-typeset .ch-compare > div + div, .md-typeset .ch-scope {
+  background: #fff5e5;
+  color: #704010;
+  border-color: #b2671a;
+}
+.md-typeset .ch-compare p, .md-typeset .ch-scope p { margin: 0; }
+.md-typeset .ch-compare strong {
+  display: block;
+  font-size: 1.58rem;
+  line-height: 1.2;
+  margin-bottom: .3rem;
+  font-variant-numeric: tabular-nums;
+}
+.md-typeset .ch-scope {
+  padding: .8rem 1rem;
+  border-inline-start: .2rem solid #aa5b0a;
+  border-radius: .18rem;
+}
+.md-typeset .ch-scope p:first-child { margin-bottom: .3rem; }

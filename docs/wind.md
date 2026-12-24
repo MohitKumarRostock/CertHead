@@ -56,6 +56,10 @@ In the third assessment, heads 0, 6 and 8 qualified. The table shows the results
 
 The savings interval here compares head 0 with the **public benchmark**. The lower bound of 46.26 above compares the same head with the **incumbent**. Only the second comparison contributes to the two-period switching rule.
 
+## Would a stricter operating policy have changed the decision?
+
+An [internal retrospective study](evidence.md#five-completed-industrial-cohorts) tested each score interval and a separate 100-input review window. All five periods would have stayed on hold under those added conditions. The screen used previously released statistics and left every original decision intact. The low-route test was deliberately demanding. No site staffing outcome was measured.
+
 ## Reproduce the evidence
 
 Open the [interactive wind study](https://mohitkumarrostock.github.io/CertHead/explorer.html) or run `python -m certhead verify`, then `python -m certhead report --out wind.html`. The [verification guide](verification.md) explains the original experiment, identifiers and offline checks. CertHead 2.1.0 reuses the recorded numerical evidence from version 2.0 without repeating the privacy-preserving releases.

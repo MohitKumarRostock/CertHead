@@ -67,6 +67,10 @@ In the [wind study](wind.md), the third assessment of head 0 gave an upper bound
 
 The upper workload bound in that assessment was 228.43 expected reviews per 1,000 requests against a ceiling of 450. This passes the stated requirement. An operator who needs an absolute staff limit per hour would need a separate admission rule and analysis.
 
+## What the averages can hide
+
+The recall check pools true events across the cohort. It cannot establish the same recall in every score interval. The workload check bounds the expected fraction of flags. It cannot tell a supervisor how often the queue will exceed a particular size. The [assurance example](assurance.md) shows how to calculate both differences without accessing protected records.
+
 ## What a pass permits
 
 At first selection, eligible heads are ranked by upper expected cost, then upper risk and index. The selected head must pass again for renewal. Replacing it requires a qualifying challenger with a paired cost advantage strictly above the configured minimum in two successive periods under the same cost weights. This second comparison is against the current head. Certificate 8 always uses the public benchmark.

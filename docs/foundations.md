@@ -6,6 +6,14 @@ The encoder stays fixed. A small head chooses how to compress its features into 
 
 CertHead v2.1.0 implements parts of that theory and adds a scheduled workflow for [nine checks](certificates.md), monitoring and recertification. The distinction matters when interpreting an experiment. A theorem about independent samples and a check on a completed cohort answer different questions.
 
+## From a theorem to a service decision
+
+| Layer | What to examine | Where the claim ends |
+|---|---|---|
+| Scientific framework | Private selection, randomized decoding and risk assessment under the stated sampling design | Each theorem depends on its hypotheses. |
+| CertHead v2.1.0 | The same fixed head must meet [nine requirements](certificates.md) on the assessed cohort. | A later request still needs current authorization. |
+| [Experimental assurance](assurance.md) | Group support, review bursts, encoder consistency, suspension and identity linkage | The project tested these controls separately. They add no theorem or certificate to the released package. |
+
 ## Choose the claim first
 
 | Question | Entry point | Evidence needed |

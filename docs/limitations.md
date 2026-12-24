@@ -6,6 +6,10 @@ The guarantees apply to the specified task adaptation and inference protocol. Th
 
 A site pilot starts with a decision that a person can review. Define the action to take when evidence is missing before requesting any predictions. The software can withhold a symbol, but it cannot arrange a human handoff, verify a replacement measurement or operate equipment.
 
+## What does an unresolved result mean?
+
+A requirement may be unresolved because there are too few positives, an interval crosses a threshold or the released table lacks the requested group. Withhold the affected decision and document the reason. A missing group cannot be recovered by relabeling a score interval. See the [experimental safeguards](assurance.md) and the [retrospective results](evidence.md#five-completed-industrial-cohorts).
+
 ## Questions to settle before a pilot
 
 | Question | Consequence |

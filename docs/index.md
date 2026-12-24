@@ -10,13 +10,25 @@ hide: [toc]
 
 # <span class="ch-name">CertHead —</span> Risk and Privacy Certificates for Trustworthy AI
 
-Use a fixed encoder for privacy-preserving prediction. Bound average loss, protect training records and keep each new input on the device.
+Develop task-specific AI models with mathematically certified prediction risk, privacy-preserving training and inference, and continuous operational monitoring.
 
 <div class="ch-links" markdown="1">
 
 [Explore the framework](https://mohitkumarrostock.github.io/CertHead/demo/) [Build a classifier](tutorial.md)
 
 </div>
+</div>
+
+CertHead fits a task-specific prediction rule on a fixed encoder. Monitoring checks permission on each request. The performance bounds cover completed cohorts and update only when scheduled labels arrive.
+
+<div class="ch-paths" markdown="1">
+
+[Scientific foundations](foundations.md)
+[Nine certificates](certificates.md)
+[Trustworthy AI assurance](assurance.md)
+[Validation and reproducibility](evidence.md)
+[Independent evaluation](participate.md)
+
 </div>
 
 ## What makes a prediction eligible for use?
@@ -61,6 +73,31 @@ Capacity limits the average fraction of cases flagged for review. A particular q
 The seven performance bounds have **at least 96% simultaneous coverage** over the release noise for the scheduled fixed cohorts. The two privacy guarantees follow from separate mechanism assumptions. Future accuracy, subgroup fairness and autonomous safety remain outside these claims.
 
 [Read the nine requirements](certificates.md) · [Check the privacy assumptions](privacy.md) · [Understand the limits](limitations.md)
+
+## Would 28 review slots be enough?
+
+<div class="ch-compare" markdown="1">
+<div markdown="1">
+
+**27.16**
+
+Expected reviews per 100 inputs
+
+</div>
+<div markdown="1">
+
+**33.17%**
+
+Chance of exceeding 28 slots
+
+</div>
+</div>
+
+Both numbers describe the same synthetic window with 20 high-route inputs, 80 low-route inputs and independent randomized outputs. Certificate 9 bounds the expected workload. A team that must staff a shift needs a separate calculation for the chance of overflow.
+
+**Experimental assurance.** The Phase 6.2 study examined five additional safeguards outside v2.1.0. Its retrospective screen would have withheld all five historical cohorts, even though each selected head met the original nine requirements. Those recorded decisions stand.
+
+[Work through the example](assurance.md) · [Inspect passes, failures and unresolved results](evidence.md)
 
 ## From research to software
 

@@ -23,6 +23,12 @@ For example, an approval at 00:00 UTC on 3 March 2015 with a 95-day lifetime exp
 
 A missed delivery alone does not revoke an unexpired grant. If site policy requires a stop at the delivery deadline, the application must also close its own request path at that time. All requests still need the guarded API.
 
+## Can an operator require an earlier stop?
+
+Yes. Treat the monitor’s delivery result, the live grant and any site hold as three separate decisions. A completed delivery schedule can coexist with an expired grant. A monitor failure before assessment starts can leave the earlier grant active. Check the current authorization and permit a request only if the local operating policy also allows it.
+
+In a [separate prototype](evidence.md#two-synthetic-tasks), a monitoring exception stopped the next request even though the original grant was still active. The local hold survived reopening the store. CertHead v2.1.0 does not install this extra control. An operator must verify the stop across every worker and keep human review available.
+
 ## Register delivery windows
 
 ```text
