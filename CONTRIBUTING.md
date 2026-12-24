@@ -2,6 +2,13 @@
 
 CertHead supports human-supervised pilots. A useful contribution makes a decision easier to reproduce, a guarantee easier to check, or a failure easier to handle safely. Submit changes to the [CertHead repository](https://github.com/MohitKumarRostock/CertHead) through a pull request. Follow the [private reporting procedure](SECURITY.md) for security or privacy concerns.
 
+## Contribute without changing code
+
+- Use [Discussions](https://github.com/MohitKumarRostock/CertHead/discussions) for questions, proposed uses and public examples.
+- Use the [issue chooser](https://github.com/MohitKumarRostock/CertHead/issues/new/choose) for a setup problem, feature request or an approved evaluation summary. Public issues are visible to everyone.
+- Follow the [external validation protocol](docs/validation.md) and the [register procedure](validation/README.md) for reproducibility work. Include all planned attempts. A valid refusal can support a successful test.
+- For notebook contributions, use synthetic or public data, pin the distribution version, clear cell outputs and test from a clean kernel. Never submit private diagnostics, ledgers or raw records.
+
 ## Start from a clean checkout
 
 From the repository root, use Python 3.10 or later. The examples generate synthetic data and the historical verifier uses packaged evidence.

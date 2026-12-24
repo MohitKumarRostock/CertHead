@@ -4,7 +4,7 @@ Use a private reporting route for suspected disclosure, incorrect certification,
 
 ## Report privately
 
-Use the established private channel for the maintainer or the organization operating your pilot. If no route has been agreed, ask the project owner for a private channel before sending details. Keep sensitive information out of public issues, discussions, pull requests and build logs.
+For suspected software vulnerabilities, use [Report a vulnerability](https://github.com/MohitKumarRostock/CertHead/security/advisories/new) under the repository’s Security tab. For a site incident, contact the organization operating your pilot through its established private channel. If the GitHub option is unavailable, arrange a private route with the project owner before sending details. Keep sensitive information out of public issues, discussions, pull requests and build logs.
 
 Include the following when safe.
 

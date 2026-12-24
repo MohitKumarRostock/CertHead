@@ -1,0 +1,70 @@
+{
+  "release": "2.1.0",
+  "runtime": "3.12.16",
+  "os": "Linux",
+  "verify_seconds": 2.624,
+  "wind": {
+    "verified": true,
+    "deployable": false,
+    "replay_privacy_spend": 0,
+    "evidence_id": "3f91a281078ae67ec1ed8dbdd86ab96762f103fd59e68bf92f80bbf6d630eb29",
+    "assessed": 258392,
+    "reports": 60,
+    "journal_entries": 3461,
+    "passed": [
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "served": 1525,
+    "joined": 1525,
+    "expired": 36,
+    "models": 12,
+    "requests": 1931
+  },
+  "decisions": [
+    "CERTIFY",
+    "RENEW",
+    "REPLACE",
+    "RENEW",
+    "RENEW"
+  ],
+  "heads": [
+    6,
+    6,
+    0,
+    0,
+    0
+  ],
+  "changed_count_rejected": true,
+  "calculation": {
+    "risk_by_cap": [
+      "1/4",
+      "1/4",
+      "57/250",
+      "4/25"
+    ],
+    "channels": [
+      {
+        "outputs": 2,
+        "row_sums": [
+          "1",
+          "1"
+        ],
+        "max_likelihood_ratio": "369/50"
+      },
+      {
+        "outputs": 3,
+        "row_sums": [
+          "1",
+          "1",
+          "1"
+        ],
+        "max_likelihood_ratio": "369/50"
+      }
+    ]
+  },
+  "observed_on": "2026-12-24"
+}

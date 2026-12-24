@@ -3,6 +3,7 @@ import argparse
 from base64 import b64encode
 from html import escape
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from bs4 import BeautifulSoup
 import markdown
@@ -40,6 +41,8 @@ def content(filename):
         element["id"] = stem + "-" + element["id"]
     for link in page.select("a[href]"):
         name, _, anchor = link["href"].partition("#")
+        if urlsplit(name).scheme or name.startswith("//"):
+            continue
         if name.endswith(".md") or not name:
             target = Path(name).stem if name else stem
             link["href"] = "#" + target + ("-" + anchor if anchor else "")

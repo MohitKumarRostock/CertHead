@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security, privacy or certification concern privately
+    url: https://github.com/MohitKumarRostock/CertHead/security/policy
+    about: Use the private reporting policy for suspected incorrect certification, disclosure or unauthorized inference.
+  - name: Ask the community
+    url: https://github.com/MohitKumarRostock/CertHead/discussions
+    about: Discuss the mathematics, ask a usage question or share a public example.
+  - name: Choose a validation experiment
+    url: https://mohitkumarrostock.github.io/CertHead/validation.html
+    about: Review the eight checks, acceptance criteria and reporting instructions before starting.

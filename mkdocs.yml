@@ -47,6 +47,10 @@ nav:
   - Integrate and operate:
     - Python API: api.md
     - Monitoring and recovery: operations.md
+  - Community and validation:
+    - Notebooks and applications: community.md
+    - External validation protocol: validation.md
+    - Benchmark dashboard: dashboard.md
   - Evaluate the evidence:
     - Wind study: wind.md
     - Independent verification: verification.md

@@ -1,0 +1,87 @@
+---
+title: Benchmark and external validation
+hide: [toc]
+---
+
+# Benchmark and validation dashboard
+
+**CertHead 2.1.0** · [Run a check](validation.md) · [Submit a public summary](https://github.com/MohitKumarRostock/CertHead/issues/new?template=validation.yml) · [Download the report template](https://raw.githubusercontent.com/MohitKumarRostock/CertHead/main/validation/REPORT_TEMPLATE.md)
+
+## Community reports
+
+This register includes only reports approved for public listing. The project team reviews each submission before updating the register. It does not automatically import issues.
+
+<!-- begin community report register -->
+
+<div class="ch-metrics">
+<div><strong>0</strong><span>Active reports</span></div>
+<div><strong>0</strong><span>Verified reports</span></div>
+<div><strong>0</strong><span>Verified independent reports</span></div>
+</div>
+
+**No external reports are listed yet.** A first contribution can cover just one check, including an inconclusive or blocked attempt.
+
+### Coverage by experiment
+
+| Experiment | Verified independent | Pass | Fail | Inconclusive | Blocked |
+|---|---:|---:|---:|---:|---:|
+| V1 · Installation | 0 | 0 | 0 | 0 | 0 |
+| V2 · Wind replay | 0 | 0 | 0 | 0 | 0 |
+| V3 · Independent calculation | 0 | 0 | 0 | 0 | 0 |
+| V4 · Evidence integrity | 0 | 0 | 0 | 0 | 0 |
+| V5 · Privacy accounting | 0 | 0 | 0 | 0 | 0 |
+| V6 · Insufficient evidence | 0 | 0 | 0 | 0 | 0 |
+| V7 · Lifecycle | 0 | 0 | 0 | 0 | 0 |
+| V8 · New application | 0 | 0 | 0 | 0 | 0 |
+
+<!-- end community report register -->
+
+One issue counts as one report. A report can cover several experiments, so the rows need not sum to the headline count. Each row counts one outcome per verified independent report for that experiment. Unattempted checks are excluded. **Verified** describes review of the evidence. A verified failure still counts as a failure.
+
+<details markdown="1">
+<summary>How independence and review are assessed</summary>
+
+- **Submitted** reports await review. **Disputed** reports have unresolved discrepancies. Neither contributes to verified totals. **Withdrawn** reports are excluded from active totals.
+- **Verified** requires a second person to check the scope, relationship, steps and evidence, then record a public review decision. The independent subset excludes collaborators, project contributors and undetermined relationships.
+- A successful reproduction using CertHead and a separate implementation answer different questions. V3 requires independently derived calculations. V8 evaluates a registered application, even if the model withheld every prediction.
+
+[Public register](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/reports.json) · [Review procedure](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/README.md)
+
+</details>
+
+## Project benchmarks
+
+These results come from the project team's checks on 24 December 2026. They are excluded from every community count. The test commands, reference data and notebooks are [available on GitHub](https://github.com/MohitKumarRostock/CertHead/tree/main/validation).
+
+### Historical wind replay
+
+Can another person reconstruct the decisions without the original measurements? The verifier checked 60 candidate reports across five fixed cohorts. The service withheld 36 requests when permission expired. All counts below come from the same [recorded wind simulation](wind.md).
+
+![Five wind assessments. Head 6 qualified twice and head 0 qualified three times. There was a nine-day authorization gap.](decisions.svg)
+
+| Measurement | Recorded result |
+|---|---|
+| Labeled assessment records | 258,392 across five cohorts |
+| Checks on each selected head | 9 of 9 in every cohort |
+| Service outcomes | 1,525 issued and joined to labels, 370 pending and 36 withheld at expiry |
+| Audit trail | 3,461 journal entries |
+| Negative control | An altered report count was rejected for an evidence mismatch |
+| Replay privacy expenditure | 0 |
+| Deployment authority from replay | None |
+
+[Inspect the wind study](https://mohitkumarrostock.github.io/CertHead/explorer.html) · [Machine-readable reference results](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/reference.json)
+
+### Arithmetic and synthetic checks
+
+| Question | Project observation | Reproduce |
+|---|---|---|
+| How does the leaf limit affect minimum risk? | With caps 1, 2, 3 and 4, the exact risks were 1/4, 1/4, 57/250 and 4/25. | [Standalone calculation](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/check_math.py) |
+| Can a private input reach another output? | Both the two- and three-symbol mechanisms had normalized rows and maximum likelihood ratio 369/50. | [Channel assumptions](certificates.md) |
+| What if review capacity is too small? | In one synthetic bearing trial the head qualified at 45% capacity. The 10% run suspended prediction. A separate run with 50 units per role stopped before training. | [Notebook 02](https://github.com/MohitKumarRostock/CertHead/blob/main/notebooks/02-private-head.ipynb) |
+| Can the service resume after suspension? | Four synthetic power cohorts of 9,000 records each yielded certification, renewal, suspension and recertification. Old clients were denied. | [Notebook 03](https://github.com/MohitKumarRostock/CertHead/blob/main/notebooks/03-monitor-renew.ipynb) |
+
+These are individual synthetic trials. The randomized examples can produce different outcomes. The wind replay uses real historical measurements with simulated timing and costs. None of these checks establishes future performance, realized savings, device integrity or safety approval. [Scope and limitations](limitations.md)
+
+## Extend the benchmark
+
+Use [V8 in the protocol](validation.md#v8-register-a-new-application) to evaluate a new application. Register the frozen encoder, benchmark, thresholds, privacy unit, label timing and human fallback before inspecting protected results. Report all attempted cohorts, including inconclusive cases. Keep site data and sensitive diagnostics private.

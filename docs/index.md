@@ -19,6 +19,8 @@ A model-agnostic framework for private task adaptation and verifiable prediction
 </div>
 </div>
 
+[Three executable notebooks](community.md) · [Benchmark dashboard](dashboard.md) · [External validation protocol](validation.md) · [GitHub Discussions](https://github.com/MohitKumarRostock/CertHead/discussions)
+
 ## Keep your encoder. Adapt privately. Verify the guarantees.
 
 CertHead trains a small prediction rule, called a *head*, for binary classification or bounded regression. It bounds the head’s prediction risk, protects training and assessment records with differential privacy and protects each new input with local differential privacy by sending one randomized symbol per authorized request. A reviewer can verify the decision without the original records.

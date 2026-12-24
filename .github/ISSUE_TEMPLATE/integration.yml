@@ -1,0 +1,50 @@
+name: Installation, integration or documentation problem
+description: Identify a reproducible obstacle in the package, a notebook, an encoder adapter or a guide.
+title: "[Help] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This is a public issue.** Use the [private reporting policy](https://github.com/MohitKumarRostock/CertHead/security/policy) for suspected incorrect certification, security, privacy or authorization failures. For open questions, visit [Discussions](https://github.com/MohitKumarRostock/CertHead/discussions).
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where did you get stuck?
+      options:
+        - Installation or package import
+        - Notebook or tutorial
+        - Fixed encoder or data adapter
+        - Command line or Python API
+        - Documentation, accessibility or broken link
+        - Other integration problem
+    validations:
+      required: true
+  - type: input
+    id: context
+    attributes:
+      label: Version and context
+      description: For code, give the CertHead and Python versions, installation method and platform. For a documentation issue, give the public page and section.
+      placeholder: "certhead-ai 2.1.0 from PyPI, Python 3.12, Windows"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Smallest reproducible example
+      description: List the public tutorial steps or a minimal example with invented data. Avoid machine paths, private links, screenshots and logs.
+    validations:
+      required: true
+  - type: textarea
+    id: difference
+    attributes:
+      label: Expected and observed behavior
+      description: Describe the difference in your own words. Mention a workaround or proposed correction if you found one.
+    validations:
+      required: true
+  - type: checkboxes
+    id: disclosure
+    attributes:
+      label: Public disclosure check
+      options:
+        - label: This example contains only public or fabricated information and no sensitive incident details.
+          required: true

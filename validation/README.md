@@ -1,0 +1,43 @@
+# CertHead 2.1.0 validation kit
+
+[Protocol](https://mohitkumarrostock.github.io/CertHead/validation.html) · [Report template](REPORT_TEMPLATE.md) · [Dashboard](https://mohitkumarrostock.github.io/CertHead/dashboard.html) · [Submit an authorized public summary](https://github.com/MohitKumarRostock/CertHead/issues/new?template=validation.yml)
+
+This directory belongs to the community review of v2.1.0. The kit and [notebooks](../notebooks) postdate the frozen software release. Record both the kit commit and the tested artifact. This kit does not issue deployment permissions.
+
+## Reproduce the project checks
+
+Run these commands from the root of a checkout of the community materials using Python 3.10+. On Windows PowerShell use `.venv\Scripts\Activate.ps1` in place of the activation command.
+
+```sh
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install --only-binary=:all: --require-hashes -r validation/wheel.txt
+python -m pip check
+python -I validation/benchmark.py
+python -I validation/check_math.py
+```
+
+The benchmark checks the installed CLI, pinned evidence ID, five decisions, 60 reports, 3,461 journal entries and refusal of a changed copy. It uses a temporary directory. Compare the results with [reference.json](reference.json). OS, Python and elapsed time can vary. The timing is a single local wall-clock measurement of the verify subprocess including startup. It is not an inference latency measurement. The mathematical script checks a finite law and two channel sizes using rational arithmetic and the Python standard library. Running these project scripts alone cannot establish independent derivation.
+
+To execute all three notebooks from fresh Jupyter kernels use Python 3.12 with the same wheel and the following tools. Execution creates no committed outputs. The install cells require PyPI access in a fresh environment.
+
+```sh
+python -m pip install nbclient==0.11.0 nbformat==5.11.1 ipykernel==7.4.0
+python -I validation/run_notebooks.py
+```
+
+## Maintain the public register
+
+1. Review each [validation issue](https://github.com/MohitKumarRostock/CertHead/issues/new?template=validation.yml) for safe content and explicit listing consent. Never copy private details or raw output. Use the [private reporting policy](../SECURITY.md) for sensitive findings. An issue without consent stays off the register.
+2. The register is for non-maintainer reports. Classify the relationship as `Independent`, `Collaborating` or `Undetermined` after reviewing involvement and assistance. The link to the public issue carries attribution. Keep author results separate. A multi-check issue counts once. Consolidate corrections in the original entry.
+3. Add a row to [reports.json](reports.json) only after screening. Use a positive GitHub issue number, an ISO date, the relationship, `consent` set to true, `state` set to `Submitted`, `review_comment` set to null, and `outcomes` mapping attempted experiment IDs to results. Record Pass, Fail, Inconclusive or Blocked. Omit unattempted checks. Use separate issues for different trials when outcomes cannot be combined without losing meaning.
+4. A reviewer other than the evaluator checks steps, registered criteria, provenance, scope, evidence and outcome. Record a non-sensitive determination in a public issue comment. For Verified, Disputed or Withdrawn status, set `review_comment` to its numeric comment ID. A verified failure is retained as a failure. Only reviewed, independent results count toward per-experiment totals. If consent is withdrawn remove the row and regenerate the page. Git history and the public issue remain public.
+5. Run the commands below. Review the changes and submit the register and dashboard together for maintainer review. Publish the approved documentation from main with the existing manual Pages workflow. No issue body is published automatically.
+
+```sh
+python validation/dashboard.py
+python validation/dashboard.py --check
+python -m unittest discover -s validation -p "test_*.py"
+```
+
+The Python tests contain synthetic in-memory examples for the register. The dashboard reads no submissions at runtime. Record source evidence and approval for any change to the dated project benchmarks separately.

@@ -1,0 +1,36 @@
+name: Feature or example request
+description: Propose an improvement to a workflow, encoder adapter, example or guide.
+title: "[Request] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This request is public.** Use a hypothetical example. Keep private data and diagnostics out of this form. Report suspected incorrect certification, security, privacy or authorization failures through the [private reporting policy](https://github.com/MohitKumarRostock/CertHead/security/policy).
+
+        If you want to explore ideas with others first, start a [discussion](https://github.com/MohitKumarRostock/CertHead/discussions).
+  - type: textarea
+    id: need
+    attributes:
+      label: What would you like to do?
+      description: Describe the user, intended decision and limitation of the current workflow.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change and success criterion
+      description: Explain the smallest useful change and how a reviewer could test it on public or synthetic data. For a guide, name the task a reader should be able to complete.
+    validations:
+      required: true
+  - type: textarea
+    id: assumptions
+    attributes:
+      label: Assumptions and alternatives
+      description: Optional. Note any effects on encoder assumptions, privacy budgets, evidence replay or refusal behavior. Describe alternatives you considered.
+  - type: checkboxes
+    id: disclosure
+    attributes:
+      label: Public disclosure check
+      options:
+        - label: This request contains only public or fabricated information and no sensitive incident details.
+          required: true

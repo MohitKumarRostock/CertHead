@@ -10,6 +10,20 @@ CertHead fits a small prediction rule, called a *head*, for binary classificatio
 
 [Five-minute tutorial](https://mohitkumarrostock.github.io/CertHead/tutorial.html) · [Documentation](https://mohitkumarrostock.github.io/CertHead/) · [PyPI](https://pypi.org/project/certhead-ai/2.1.0/) · [Software DOI](https://doi.org/10.5281/zenodo.25585259) · [Research paper](https://arxiv.org/abs/2612.36569v1)
 
+## Run a notebook or check a claim
+
+| Start with | Run in Colab | What to look for |
+|---|---|---|
+| [Wind evidence](notebooks/01-verify-wind.ipynb) | [Open 01](https://colab.research.google.com/github/MohitKumarRostock/CertHead/blob/main/notebooks/01-verify-wind.ipynb) | Reproduce five decisions and reject a changed copy |
+| [Binary classification](notebooks/02-private-head.ipynb) | [Open 02](https://colab.research.google.com/github/MohitKumarRostock/CertHead/blob/main/notebooks/02-private-head.ipynb) | Change review capacity and test a stopped screen |
+| [Bounded regression](notebooks/03-monitor-renew.ipynb) | [Open 03](https://colab.research.google.com/github/MohitKumarRostock/CertHead/blob/main/notebooks/03-monitor-renew.ipynb) | Follow renewal, suspension and recertification |
+
+Use a fresh kernel with the supplied public or synthetic data. Keep private records out of hosted notebooks and public issues.
+
+**Evaluate CertHead 2.1.0.** Pick one [validation experiment](https://mohitkumarrostock.github.io/CertHead/validation.html), record the result in the [report template](validation/REPORT_TEMPLATE.md) and [share an approved summary](https://github.com/MohitKumarRostock/CertHead/issues/new?template=validation.yml). The [dashboard](https://mohitkumarrostock.github.io/CertHead/dashboard.html) separates project benchmarks from external reports. Unexpected outcomes and blockers are welcome.
+
+[Community guide](https://mohitkumarrostock.github.io/CertHead/community.html) · [Discussions](https://github.com/MohitKumarRostock/CertHead/discussions) · [Private reporting](SECURITY.md)
+
 ## Try it on a real dataset
 
 Why would a model pass all nine checks and still withhold a prediction? In a simulation using historical ENGIE wind measurements, authorization expired while the service waited for labels. The sender withheld **36 requests over nine days**. The next assessment qualified a different head.

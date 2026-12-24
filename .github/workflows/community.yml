@@ -1,0 +1,39 @@
+name: Check community materials
+on:
+  push:
+    branches: [main]
+    paths:
+      - "notebooks/**"
+      - "validation/**"
+      - "docs/dashboard.md"
+      - ".github/workflows/community.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - name: Check reference arithmetic and report register
+        run: |
+          python -I validation/check_math.py
+          python -I validation/dashboard.py --check
+          python -m unittest discover -s validation -p 'test_*.py'
+      - name: Install the public wheel and notebook tools
+        run: |
+          python -m pip install --only-binary=:all: --require-hashes -r validation/wheel.txt
+          python -m pip install nbclient==0.11.0 nbformat==5.11.1 ipykernel==7.4.0
+          python -m pip check
+      - name: Reproduce public decisions and reject a changed copy
+        run: python -I validation/benchmark.py
+      - name: Run each notebook from a clean directory
+        run: python -I validation/run_notebooks.py

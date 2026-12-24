@@ -125,3 +125,9 @@ section img {display: block; width: 100%; max-width: 100%; margin: 1em 0}
   #index-where-to-go-next {break-before: page}
   #index .scroll, #tutorial .scroll {break-inside: avoid}
 }
+.ch-lessons > div, .ch-metrics {break-inside: avoid}
+.ch-metrics {margin-bottom: .8em}
+.ch-metrics strong {margin-right: .55em; color: #07665f}
+#dashboard .cols-6 {font-size: .8em}
+#dashboard .cols-6 th:first-child {width: 26%}
+#dashboard .cols-6 th:nth-child(2) {width: 21%}

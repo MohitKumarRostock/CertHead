@@ -1,0 +1,108 @@
+"""Build the reviewed summary from public inputs, without network access."""
+import argparse
+import datetime as dt
+import json
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+PAGE = HERE.parent / "docs" / "dashboard.md"
+REPO = "https://github.com/MohitKumarRostock/CertHead"
+OPEN = "<!-- begin community report register -->"
+CLOSE = "<!-- end community report register -->"
+TESTS = dict(V1="Installation", V2="Wind replay", V3="Independent calculation",
+             V4="Evidence integrity", V5="Privacy accounting", V6="Insufficient evidence",
+             V7="Lifecycle", V8="New application")
+STATES = ("Submitted", "Verified", "Disputed", "Withdrawn")
+OUTCOMES = ("Pass", "Fail", "Inconclusive", "Blocked", "Not run")
+
+
+def positive(value):
+    return type(value) is int and value > 0
+
+
+def validate(rows):
+    """Reject duplicate issues and accept only bounded public metadata."""
+    if not isinstance(rows, list):
+        raise ValueError("Register must be an array")
+    seen = set()
+    for row in rows:
+        if set(row) != {"issue", "date", "relationship", "state", "review_comment",
+                        "consent", "outcomes"}:
+            raise ValueError("Unexpected keys. Keep identifying details off the register.")
+        if not positive(row["issue"]) or row["issue"] in seen:
+            raise ValueError("One positive integer per issue")
+        seen.add(row["issue"])
+        if row["consent"] is not True:
+            raise ValueError("Listing requires explicit consent")
+        if dt.date.fromisoformat(row["date"]).isoformat() != row["date"]:
+            raise ValueError("Expected ISO date")
+        if row["relationship"] not in ("Independent", "Collaborating", "Undetermined"):
+            raise ValueError("Project results belong in the separate reference section")
+        if row["state"] not in STATES:
+            raise ValueError("Unknown review state")
+        if row["state"] == "Submitted":
+            if row["review_comment"] is not None:
+                raise ValueError("Pending reviews have no decision link")
+        elif not positive(row["review_comment"]):
+            raise ValueError("A public review decision requires a comment number")
+        checks = row["outcomes"]
+        if (not isinstance(checks, dict) or not checks or set(checks) - TESTS.keys()
+                or any(x not in OUTCOMES for x in checks.values())
+                or all(x == "Not run" for x in checks.values())):
+            raise ValueError("Each report needs a scoped result for V1–V8")
+
+
+def render(rows):
+    validate(rows)
+    active = [r for r in rows if r["state"] != "Withdrawn"]
+    reviewed = [r for r in active if r["state"] == "Verified"]
+    independent = [r for r in reviewed if r["relationship"] == "Independent"]
+    metrics = [(len(active), "Active reports"), (len(reviewed), "Verified reports"),
+               (len(independent), "Verified independent reports")]
+    lines = ['<div class="ch-metrics">']
+    for count, name in metrics:
+        lines.append(f'<div><strong>{count}</strong><span>{name}</span></div>')
+    lines.extend(['</div>', ''])
+    if not rows:
+        lines.append("**No external reports are listed yet.** A first contribution can cover "
+                     "just one check, including an inconclusive or blocked attempt.")
+    else:
+        lines.extend(["| Report | Relationship | Outcomes | Review |", "|---|---|---|---|"])
+        for r in sorted(rows, key=lambda x: (x["date"], x["issue"]), reverse=True):
+            link = f'{REPO}/issues/{r["issue"]}'
+            title = f'[#{r["issue"]}]({link}) · {r["date"]}'
+            review = r["state"]
+            if r["review_comment"]:
+                review = f'[{review}]({link}#issuecomment-{r["review_comment"]})'
+            outcomes = " · ".join(f"{k} {v}" for k, v in sorted(r["outcomes"].items()))
+            lines.append(f'| {title} | {r["relationship"]} | {outcomes} | {review} |')
+    lines.extend(["", "### Coverage by experiment", "",
+                  "| Experiment | Verified independent | Pass | Fail | Inconclusive | Blocked |",
+                  "|---|---:|---:|---:|---:|---:|"])
+    for test, name in TESTS.items():
+        results = [r["outcomes"].get(test) for r in independent]
+        counts = [results.count(x) for x in OUTCOMES[:-1]]
+        cols = " | ".join(map(str, [sum(counts), *counts]))
+        lines.append(f"| {test} · {name} | {cols} |")
+    return "\n".join(lines)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    page = PAGE.read_text(encoding="utf-8")
+    if page.count(OPEN) != 1 or page.count(CLOSE) != 1 or page.index(OPEN) >= page.index(CLOSE):
+        raise SystemExit("Expected a single register section")
+    data = json.loads((HERE / "reports.json").read_text(encoding="utf-8"))
+    updated = page.split(OPEN)[0] + OPEN + "\n\n" + render(data) + "\n\n" + CLOSE + page.split(CLOSE)[1]
+    if args.check:
+        if page != updated:
+            raise SystemExit("Stale dashboard. Run python validation/dashboard.py")
+        print("Dashboard matches the reviewed public register.")
+    else:
+        PAGE.write_text(updated, encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()

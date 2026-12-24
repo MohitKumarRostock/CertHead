@@ -1,0 +1,103 @@
+name: Validation report
+description: Report an independent check, reproduction attempt or blocked experiment.
+title: "[Validation] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue and your GitHub username will be public.** For suspected incorrect certification, security, privacy or authorization failures, stop here and use the [private reporting policy](https://github.com/MohitKumarRostock/CertHead/security/policy).
+
+        Select a check from the [validation protocol](https://mohitkumarrostock.github.io/CertHead/validation.html). Keep your [full evaluation report](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/REPORT_TEMPLATE.md) locally. Include only information you have permission to publish.
+  - type: dropdown
+    id: relationship
+    attributes:
+      label: Relationship to CertHead
+      description: Choose the closest description. No personal or employer details are needed.
+      options:
+        - Independent evaluator without project involvement
+        - External evaluator with project collaboration or support
+        - Author, maintainer or contributor to the work being checked
+        - Independence undetermined
+    validations:
+      required: true
+  - type: dropdown
+    id: check
+    attributes:
+      label: Primary experiment
+      options:
+        - V1 · Installation
+        - V2 · Wind study replay
+        - V3 · Independent calculation
+        - V4 · Evidence integrity
+        - V5 · Privacy accounting
+        - V6 · Insufficient evidence
+        - V7 · Lifecycle
+        - V8 · New application
+    validations:
+      required: true
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: Experiment outcome
+      description: A correct refusal can pass the experiment. The model decision and the review status are separate.
+      options:
+        - Pass
+        - Fail
+        - Inconclusive
+        - Not run
+        - Blocked
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Release and environment
+      description: Give the version, installation route, Python version, platform and protocol or notebook revision. For a blocked attempt, list what you intended to use.
+      placeholder: "certhead-ai 2.1.0 from PyPI, Python 3.12, Linux"
+    validations:
+      required: true
+  - type: textarea
+    id: method
+    attributes:
+      label: Method and expected result
+      description: State the acceptance criterion and steps someone else could repeat. Identify any assistance or deviations. For a new application, describe the frozen encoder and design at a public, non-sensitive level.
+      placeholder: "V2. I used the published evidence identifier and checked the number of historical decisions and whether replay granted permission to serve."
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Observations and limitations
+      description: Summarize the outcome, blocker or reason for uncertainty in your own words. Give a separate ID and outcome for each additional experiment. Include only approved public references. Omit logs, screenshots and raw outputs.
+      placeholder: "V2 · Pass. I reproduced five historical decisions. The verifier reported no live deployment authority. I did not assess future performance."
+    validations:
+      required: true
+  - type: input
+    id: elapsed
+    attributes:
+      label: Approximate elapsed time
+      description: Optional. Note the point you reached and whether you needed help.
+      placeholder: "12 minutes through the first verification, without assistance"
+  - type: input
+    id: credit
+    attributes:
+      label: Optional public credit
+      description: Supply an approved alias or team credit for the dashboard, or leave blank for no separate attribution. Never include contact details.
+  - type: dropdown
+    id: listing
+    attributes:
+      label: Dashboard consent
+      description: |
+        The [dashboard](https://mohitkumarrostock.github.io/CertHead/dashboard.html) is curated separately. Permission covers the approved credit, scope, outcome and issue link. Either choice leaves this issue public. Submissions require review before they can be marked Verified.
+      options:
+        - "Yes, I consent to a public dashboard summary and issue link."
+        - "No, keep this issue off the dashboard."
+    validations:
+      required: true
+  - type: checkboxes
+    id: disclosure
+    attributes:
+      label: Public disclosure check
+      options:
+        - label: I have permission to share this summary. I excluded protected records, private identifiers, credentials, ledgers, logs and suspected security or certification incidents.
+          required: true
