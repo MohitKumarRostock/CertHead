@@ -14,10 +14,10 @@ body:
       label: Relationship to CertHead
       description: Choose the closest description. No personal or employer details are needed.
       options:
+        - Independence undetermined
         - Independent evaluator without project involvement
         - External evaluator with project collaboration or support
         - Author, maintainer or contributor to the work being checked
-        - Independence undetermined
     validations:
       required: true
   - type: dropdown
@@ -41,10 +41,10 @@ body:
       label: Experiment outcome
       description: A correct refusal can pass the experiment. The model decision and the review status are separate.
       options:
+        - Not run
         - Pass
         - Fail
         - Inconclusive
-        - Not run
         - Blocked
     validations:
       required: true
@@ -83,17 +83,15 @@ body:
     attributes:
       label: Optional public credit
       description: You may credit a team or use an alias in this public issue. The dashboard links here for attribution. Leave blank if you prefer. Omit contact details.
-  - type: dropdown
+  - type: checkboxes
     id: listing
     attributes:
       label: Dashboard consent
       description: |
         The [dashboard](https://mohitkumarrostock.github.io/CertHead/dashboard.html) is curated separately. Permission covers the report date, project relationship, scope, outcome, review status and links to this issue and its review. Either choice leaves this issue public. Submissions require review before they can be marked Verified.
       options:
-        - "Yes, I consent to a public dashboard summary and issue link."
-        - "No, keep this issue off the dashboard."
-    validations:
-      required: true
+        - label: I consent to a public dashboard summary and links to this issue and its review. Leave unchecked to keep this report off the dashboard.
+          required: false
   - type: checkboxes
     id: disclosure
     attributes:
