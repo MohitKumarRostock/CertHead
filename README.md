@@ -12,7 +12,7 @@ CertHead fits a small prediction rule, called a *head*, for binary classificatio
 
 ## Try CertHead without a GitHub account
 
-[Interactive wind demo](https://mohitkumarrostock.github.io/CertHead/demo/) · [Evaluation kit and instructions](https://mohitkumarrostock.github.io/CertHead/evaluation.html) · [Report a result](https://certhead-evaluation.coyswordfish5.chatgpt.site/) · [Participation and evidence](https://mohitkumarrostock.github.io/CertHead/dashboard.html#phase-3-outreach)
+[Hugging Face Space](https://huggingface.co/spaces/MohitKumarRostock/CertHead) · [Wind demo](https://mohitkumarrostock.github.io/CertHead/demo/) · [Evaluation kit and instructions](https://mohitkumarrostock.github.io/CertHead/evaluation.html) · [Report a result](https://certhead-evaluation.coyswordfish5.chatgpt.site/) · [Participation and evidence](https://mohitkumarrostock.github.io/CertHead/dashboard.html#phase-3-outreach)
 
 Explore the nine checks and a simulated gap in authorization. Use the standalone kit to reproduce the release locally. The form accepts a short summary for maintainer review, with separate consent for public listing.
 

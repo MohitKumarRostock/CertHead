@@ -1,6 +1,6 @@
 # CertHead 2.1.0 public demonstration
 
-The [browser demo](https://mohitkumarrostock.github.io/CertHead/demo/) uses the same static page as the [two-file Space bundle](https://mohitkumarrostock.github.io/CertHead/downloads/CertHead-2.1.0-Space.zip). Both use a frozen extract of the published evidence. No uploads or analytics scripts run on this page.
+The [live Hugging Face Space](https://huggingface.co/spaces/MohitKumarRostock/CertHead) and the [browser demo](https://mohitkumarrostock.github.io/CertHead/demo/) use the same static page as the [two-file Space bundle](https://mohitkumarrostock.github.io/CertHead/downloads/CertHead-2.1.0-Space.zip). Both use a frozen extract of the published evidence. No uploads or analytics scripts run on this page.
 
 To check the extract, install the pinned public wheel from `validation/wheel.txt` in an isolated environment. Run `python -I outreach/space/check.py` from the repository root. Use `python -I outreach/assemble.py --out site` after the documentation build to create the ZIPs and the hosted demo.
 

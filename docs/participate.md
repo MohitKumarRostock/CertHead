@@ -6,7 +6,7 @@ hide: [toc]
 
 # Join the external evaluation
 
-**Open call · CertHead 2.1.0** · [Demo and evaluation kit](evaluation.md) · [Report without GitHub](https://certhead-evaluation.coyswordfish5.chatgpt.site/)
+**Open call · CertHead 2.1.0** · [Demo on Hugging Face](https://huggingface.co/spaces/MohitKumarRostock/CertHead) · [Evaluation kit](evaluation.md) · [Report without GitHub](https://certhead-evaluation.coyswordfish5.chatgpt.site/)
 
 Why did a service withhold 36 predictions when its selected model had passed all nine checks? Help us test whether another team can reconstruct the answer. Or choose a question about the mathematics, privacy or a new application. Anyone can start the public checks without contacting the project.
 

@@ -32,7 +32,7 @@ Explore nine checks on a wind study. Reproduce five decisions or investigate a c
 
 Find the nine-day gap in authorization. Inspect each candidate, then change staffing capacity in a separate synthetic trial. No installation or data uploads.
 
-[Open the interactive demo](https://mohitkumarrostock.github.io/CertHead/demo/)
+[Open on Hugging Face](https://huggingface.co/spaces/MohitKumarRostock/CertHead)
 
 </div>
 <div markdown="1">
