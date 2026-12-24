@@ -9,12 +9,12 @@ The [OpenOA example](https://openoa.readthedocs.io/en/latest/examples/01_utils_e
 | Role | Period | Records |
 |---|---|---:|
 | Public reference | January–April 2014 | 69,054 |
-| Private screen | May–June 2014 | 34,994 |
-| Private fit | July–August 2014 | 35,712 |
-| Five private assessments | September 2014–November 2015 | 258,392 |
+| Privacy-preserving screening | May–June 2014 | 34,994 |
+| Privacy-preserving training | July–August 2014 | 35,712 |
+| Five privacy-preserving assessments | September 2014–November 2015 | 258,392 |
 | Separate service requests | September 2014–December 2015 | 1,931 |
 
-The encoder outputs sine and cosine of wind direction and the observed speed. The comparator uses direction and outputs 400 or 560 kW. The 12 candidates use speed intervals separated at 5 and 7.7 m/s. The difference between methods includes a change of inputs. It cannot isolate the benefit of private training alone.
+The encoder outputs sine and cosine of wind direction and the observed speed. The comparator uses direction and outputs 400 or 560 kW. The 12 candidates use speed intervals separated at 5 and 7.7 m/s. The difference between methods includes a change of inputs. It cannot isolate the benefit of privacy-preserving training alone.
 
 ## What changed the decision?
 
@@ -58,4 +58,4 @@ The savings interval here compares head 0 with the **public benchmark**. The low
 
 ## Reproduce the evidence
 
-Open the [interactive wind study](https://mohitkumarrostock.github.io/CertHead/explorer.html) or run `python -m certhead verify`, then `python -m certhead report --out wind.html`. The [verification guide](verification.md) explains the original experiment, identifiers and offline checks. CertHead 2.1.0 reuses the recorded numerical evidence from version 2.0 without a second private run.
+Open the [interactive wind study](https://mohitkumarrostock.github.io/CertHead/explorer.html) or run `python -m certhead verify`, then `python -m certhead report --out wind.html`. The [verification guide](verification.md) explains the original experiment, identifiers and offline checks. CertHead 2.1.0 reuses the recorded numerical evidence from version 2.0 without repeating the privacy-preserving releases.

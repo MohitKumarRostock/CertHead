@@ -4,7 +4,7 @@ repo_url: https://github.com/MohitKumarRostock/CertHead
 repo_name: MohitKumarRostock/CertHead
 edit_uri: ""
 site_author: Mohit Kumar
-site_description: CertHead — Risk and Privacy Certificates for Trustworthy AI. Adapt a fixed encoder privately and verify the evidence for prediction risk, training data privacy and input privacy.
+site_description: CertHead — Risk and Privacy Certificates for Trustworthy AI. Adapt a fixed encoder for privacy-preserving classification or regression. Check prediction risk, record privacy and input privacy.
 copyright: "CertHead 2.1.0 · Documentation © 2026 Mohit Kumar · CC BY 4.0"
 use_directory_urls: false
 theme:
@@ -34,28 +34,27 @@ markdown_extensions:
       anchor_linenums: true
   - pymdownx.superfences
 nav:
-  - Introduction: index.md
-  - Get started:
-    - Five-minute tutorial: tutorial.md
-    - Regression and classification: quickstart.md
-    - Data and encoders: own-data.md
+  - Trustworthy AI: index.md
   - Understand the guarantees:
     - Scientific foundations: foundations.md
-    - Nine certificates: certificates.md
+    - The nine certificates: certificates.md
     - Architecture: architecture.md
     - Privacy and transport: privacy.md
-  - Integrate and operate:
+    - Scope and limitations: limitations.md
+  - Build a task-specific model:
+    - Five-minute tutorial: tutorial.md
+    - Classification and regression: quickstart.md
+    - Pretrained encoders and data: own-data.md
     - Python API: api.md
-    - Monitoring and recovery: operations.md
-  - Community and validation:
-    - Reproduce the wind study: reproduce.md
-    - Try CertHead and report: evaluation.md
-    - Choose an evaluation: participate.md
-    - Notebooks and applications: community.md
-    - External validation protocol: validation.md
-    - Benchmark dashboard: dashboard.md
-  - Evaluate the evidence:
-    - Wind study: wind.md
-    - Independent verification: verification.md
-    - Limitations: limitations.md
+    - Monitoring and recertification: operations.md
+  - Applications and evidence:
+    - Examples and notebooks: community.md
+    - Historical wind study: wind.md
+    - Verify the evidence: verification.md
+  - Independent evaluation:
+    - Choose a claim: participate.md
+    - Demo and evaluation kit: evaluation.md
+    - Reproduce a decision: reproduce.md
+    - Validation protocol: validation.md
+    - Results and benchmarks: dashboard.md
     - Citation and reuse: citation.md

@@ -2,6 +2,8 @@
 
 **CertHead 2.1.0** · [Reproduce the release](reproduce.md) · [Other evaluations](participate.md) · [Independent calculation and privacy worksheet](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/INDEPENDENT_REVIEW.md)
 
+**Before an independent calculation** open the [V3 worksheet](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/INDEPENDENT_REVIEW.md) and record your solution before reading further. This page includes the reference results.
+
 Can another team reproduce a decision, check its mathematics or apply the method in a different setting? Each question needs different evidence. Report any subset of the eight experiments using the [evaluation template](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/REPORT_TEMPLATE.md). A well-documented failure is valuable.
 
 | Choose a track | Experiments | What the result can establish |
@@ -54,7 +56,7 @@ Pass if verification succeeds with that identifier and **all** of these results 
 | Selected heads | 6, 6, 0, 0, 0 with nine passes each |
 | Served, joined, withheld due to expiry | 1,525 · 1,525 · 36 |
 
-This checks the [historical simulation](wind.md). It uses published evidence. The original private fit, sensor provenance and future performance remain outside scope.
+This checks the [historical simulation](wind.md). It uses published evidence. The original privacy-preserving training procedure, sensor provenance and future performance remain outside scope.
 
 ## V3 · Check the mathematics independently
 
@@ -98,7 +100,7 @@ Pass requires both a reasoned accounting check and successful synthetic ledger t
 
 ## V6 · Withhold when evidence is insufficient
 
-Use the [bearing tutorial](tutorial.md) or [private head notebook](https://github.com/MohitKumarRostock/CertHead/blob/main/notebooks/02-private-head.ipynb) with synthetic units only. Predeclare a small run with `N = 50`. Inspect the screen and count calls to the training reader. A stopped screen must leave training unopened and issue no prediction. Separately, try the 10% review cap with the original sample size. Check that a head failing capacity cannot qualify.
+Use the [bearing tutorial](tutorial.md) or [privacy-preserving classification notebook](https://github.com/MohitKumarRostock/CertHead/blob/main/notebooks/02-private-head.ipynb) with synthetic units only. Predeclare a small run with `N = 50`. Inspect the screen and count calls to the training reader. A stopped screen must leave training unopened and issue no prediction. Separately, try the 10% review cap with the original sample size. Check that a head failing capacity cannot qualify.
 
 Pass for each tested refusal requires observing its trigger and the corresponding block. If randomness leaves a trigger unobserved, mark that part Inconclusive. Record the actual outcome and all attempted runs.
 
@@ -119,7 +121,7 @@ Use the [application plan](https://github.com/MohitKumarRostock/CertHead/blob/ma
 
 - A new binary or bounded regression task, fixed encoder identity and preprocessing, target range, score feature, cutpoints, benchmark, comparison family and all nine requirements.
 - Privacy units, stable disjoint rosters, a persistent trusted ledger, unchanged V5 budgets, cohort sizes, one to five assessment periods, label windows and expiry conditions.
-- Primary comparison, decision rule, cost assumptions, staffing limit, treatment of missing labels and stopping rule. Use a non-private comparator only if its origin, execution and release are permitted under the plan.
+- Primary comparison, decision rule, cost assumptions, staffing limit, treatment of missing labels and stopping rule. Use a comparator without privacy guarantees only if its origin, execution and release are permitted under the plan.
 - Whether timing and outcomes are historical, simulated or prospective. Name a human fallback for every refusal. Keep predictions in shadow mode, isolated from equipment control.
 
 Retain plan and event identifiers independently. Reconstruct the decisions with [the renewal verifier](verification.md). Report every eligible cohort, candidate count, nine check statuses, denominators, expected cost and workload, refusals, compute time and deviations as permitted.

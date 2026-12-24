@@ -1,14 +1,20 @@
 # System architecture
 
-The application owns the encoder, the data and the release policy. CertHead supplies the training, assessment, private messaging and verification logic. Separate the decisions that require access to raw records from those that can be reconstructed from released evidence.
+The application owns the encoder, the data and the release policy. CertHead supplies the training, assessment, privacy-preserving inference and verification logic. Separate the decisions that require access to raw records from those that can be reconstructed from released evidence.
+
+## Follow one prediction
+
+The application chooses a [fixed encoder](own-data.md#choose-an-encoder) and a public design. It fits the prediction head using statistics released with differential privacy, then evaluates the locked candidates on a separate labeled cohort. At inference, the sender encodes one new input locally. The receiver can turn the released symbol into both a prediction and a review flag without asking for a second draw.
+
+The [privacy argument](privacy.md) covers the specified releases. The [nine requirements](certificates.md) determine whether a head qualifies. A separate [live authority](operations.md) checks whether a request is still permitted.
 
 ## Inside the trusted environment
 
 | Stage | Reads | Produces | What can stop the run |
 |---|---|---|---|
 | Design | Public records, fixed encoder, range, costs and review capacity | Plan, comparator and expected identifier | Incompatible dimensions, invalid ranges or missing public event classes |
-| Screen | One protected cohort | A private table and a decision about fitting | Insufficient evidence of an opportunity |
-| Fit | Another protected cohort, after the screen | Locked candidate list derived from private statistics and the public reference | Reused identities or an incomplete release |
+| Screen | One protected cohort | A table released with differential privacy and a decision about fitting | Insufficient evidence of an opportunity |
+| Fit | Another protected cohort, after the screen | Locked candidate list derived from privacy-preserving summary statistics and the public reference | Reused identities or an incomplete release |
 | Assess | The next declared labeled cohort | Simultaneous intervals and a decision for each head | Missing support, failed requirement, uncertainty or process interruption |
 | Serve | An authorized new input and the live ledger | A randomized symbol | Repeated identity, obsolete authorization, expiry or unavailable authority |
 

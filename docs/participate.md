@@ -1,23 +1,25 @@
 ---
-title: Join the external evaluation
-description: Help test CertHead 2.1.0. Reproduce five wind study decisions, check the mathematics, review privacy accounting or run a shadow evaluation.
+title: Evaluate a trustworthy AI claim
+description: Test a CertHead v2.1.0 claim about risk, privacy or model qualification. Choose a method review, release reproduction or registered application.
 hide: [toc]
 ---
 
-# Join the external evaluation
+# Which CertHead claim would you test?
 
 **Open call · CertHead 2.1.0** · [Demo on Hugging Face](https://huggingface.co/spaces/MohitKumarRostock/CertHead) · [Evaluation kit](evaluation.md) · [Report without GitHub](https://certhead-evaluation.coyswordfish5.chatgpt.site/)
 
-Why did a service withhold 36 predictions when its selected model had passed all nine checks? Help us test whether another team can reconstruct the answer. Or choose a question about the mathematics, privacy or a new application. Anyone can start the public checks without contacting the project.
+Can a task-specific model meet a risk limit while protecting the records used to fit it and each new input? An independent calculation, a review of the privacy mechanism and a replay of published evidence test different parts of that question. Choose the part you can evaluate. Document failures and uncertainties as well as passes.
+
+For an independent calculation, read only the [V3 worksheet](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/INDEPENDENT_REVIEW.md) until you have saved your solution. The protocol and dashboard contain comparison results.
 
 <div class="ch-lessons ch-tracks" markdown="1">
 <div markdown="1">
 
 **01 &nbsp; / &nbsp; Python users**
 
-### Reproduce the wind study
+### Reproduce a model decision
 
-Verify the release, reconstruct five decisions and see whether changing a single count invalidates the evidence. You need Python and the published example only.
+Install the pinned software, replay five qualification decisions and test whether a changed copy fails for the right reason. The example uses historical wind measurements and simulated timing.
 
 [Run the check](reproduce.md)
 
@@ -59,7 +61,7 @@ Run a separate trial alongside real operations. Keep operators in control, with 
 
 ## Reproduce five decisions
 
-**Recommended route** · [Use the evaluation kit](reproduce.md) for a local JSON record, a separate reader and the option to work offline. For a console-only check with a single script, use the following steps.
+The [wind case study](wind.md) illustrates a distinction between a qualifying model and an authorized request. To test it, [use the evaluation kit](reproduce.md) for a local JSON record, a separate reader and the option to work offline. For a console-only check with a single script, use the following steps.
 
 1. Record your planned checks, expected results and repetitions in a local copy of the [report template](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/REPORT_TEMPLATE.md). Use [V1, V2 and V4](validation.md#v1-install-from-a-clean-environment) together. Record any prior involvement or help received.
 2. [Inspect the standalone script](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/benchmark.py) and save it as `benchmark.py` in an empty folder. Compare the wheel hash in the script with the [release record](https://github.com/MohitKumarRostock/CertHead/blob/main/RELEASE.md). Keep the script revision or its printed digest.

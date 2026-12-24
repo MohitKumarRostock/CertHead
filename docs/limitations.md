@@ -1,12 +1,16 @@
 # Scope and limitations
 
+**Trustworthy AI has a specific scope here.** CertHead provides evidence about a particular prediction head, privacy mechanism and decision policy. The certificates do not establish fairness across groups, robustness to distribution shift, the safety of an autonomous system or compliance with a regulatory regime. Each needs its own evidence.
+
+The guarantees apply to the specified task adaptation and inference protocol. They do not certify how a pretrained encoder was originally trained. A privacy review must identify the protected record, the released information and the trusted environment.
+
 A site pilot starts with a decision that a person can review. Define the action to take when evidence is missing before requesting any predictions. The software can withhold a symbol, but it cannot arrange a human handoff, verify a replacement measurement or operate equipment.
 
 ## Questions to settle before a pilot
 
 | Question | Consequence |
 |---|---|
-| What counts as a private unit? | Protecting a single item or timestamp does not protect all items belonging to a person or every reading of a machine. Repeated or linked identities require new accounting. |
+| What is the unit of privacy? | Protecting a single item or timestamp does not protect all items belonging to a person or every reading of a machine. Repeated or linked identities require new accounting. |
 | Is the encoder genuinely fixed? | Training a representation on the protected cohort or tuning its cutpoints after inspection can invalidate the stated analysis. Bind preprocessing and weights to a controlled identity. |
 | Can the site justify the benchmark? | A gain over a weaker comparator may reflect its available inputs. Evaluate against the actual incumbent and document the differences. |
 | Are labels available for every planned record? | Missingness can change the target population and the privacy assumptions. Reject incomplete batches under this profile and preserve the ledger. |

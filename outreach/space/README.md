@@ -1,12 +1,12 @@
 ---
-title: CertHead • Risk and privacy certificates
-emoji: 🌬️
+title: CertHead — Risk and Privacy Certificates for Trustworthy AI
+emoji: 🛡️
 colorFrom: green
 colorTo: blue
 sdk: static
 app_file: index.html
 pinned: false
-short_description: Inspect five wind decisions and test a synthetic policy.
+short_description: Explore privacy-preserving prediction with a fixed encoder.
 tags:
   - arxiv:2612.36569
   - trustworthy-ai
@@ -15,11 +15,23 @@ tags:
   - model-evaluation
 ---
 
-# CertHead — Explore Trustworthy AI with Verifiable Risk and Privacy Certificates
+# CertHead — Risk and Privacy Certificates for Trustworthy AI
 
-The **2.1.0** demo shows how a fixed encoder and a small task-specific prediction rule can support a review decision. Explore all 60 historical candidate reports, trace 36 requests withheld after expiry, or adjust a synthetic review limit. Open `index.html` locally or serve it as a static page. The demo requires no accounts, uploads or external scripts. It cannot accept site records or issue authorization.
+Can a task-specific model meet a prediction-risk requirement while protecting its training records and a new input at inference? CertHead **v2.1.0** supports privacy-preserving classification and bounded regression. It fits a prediction rule, called a *head*, on a fixed encoder.
 
-[Reproduce the evidence](https://mohitkumarrostock.github.io/CertHead/evaluation.html) · [Join the independent evaluation](https://mohitkumarrostock.github.io/CertHead/participate.html) · [Progress](https://mohitkumarrostock.github.io/CertHead/dashboard.html)
+Start with **Framework** to choose a claim and inspect its limits. In this workflow, a single head must pass all nine checks on the same assessment cohort. Fix the encoder and preprocessing independently of protected records. The design uses one preselected feature divided into two to four intervals.
+
+| Interactive view | Question |
+|---|---|
+| Framework | What do the two risk, two privacy and five operational checks establish? |
+| Privacy & risk | How does a single randomized symbol change expected squared loss? |
+| Review capacity | When does uncertain evidence block renewal in a synthetic example? |
+| Wind study | Which heads qualified in five assessments of historical turbine data? |
+| Expiry replay | Why were 36 simulated requests withheld despite a prior pass? |
+
+Open `index.html` locally or serve it as a static page. The demo uses no external scripts or uploads. It cannot accept site records or issue authorization. The seven performance bounds cover fixed cohorts with at least 96% simultaneous coverage over release noise. The two privacy claims depend on the mechanisms and their assumptions. These checks do not certify future accuracy, fairness or regulatory compliance.
+
+[Scientific foundations](https://mohitkumarrostock.github.io/CertHead/foundations.html) · [Nine certificates](https://mohitkumarrostock.github.io/CertHead/certificates.html) · [Reproduce the evidence](https://mohitkumarrostock.github.io/CertHead/evaluation.html) · [Join the independent evaluation](https://mohitkumarrostock.github.io/CertHead/participate.html) · [Progress](https://mohitkumarrostock.github.io/CertHead/dashboard.html)
 
 ## Evidence and scope
 

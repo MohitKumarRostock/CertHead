@@ -1,6 +1,6 @@
 ---
-title: Reproduce the five wind decisions
-description: Independently test CertHead 2.1.0 with a clean installation, a historical wind replay and a deliberately altered export. No GitHub account required.
+title: Reproduce a CertHead decision
+description: Test whether released evidence supports a model decision and whether a changed export is rejected. Use the pinned CertHead v2.1.0 evaluation kit.
 hide: [toc]
 ---
 
@@ -8,9 +8,9 @@ hide: [toc]
 
 <div class="ch-label">CertHead 2.1.0 &nbsp; / &nbsp; Independent reproduction</div>
 
-# Can you reproduce five decisions?
+# Can you verify a model decision?
 
-A wind power model passed nine checks. Its service still withheld 36 requests. Check the evidence behind both findings using a clean installation and a copy you deliberately change.
+Check that the released evidence leads to the recorded decisions. Then change one count in a copy. Can you tell whether the verifier detects that specific change?
 
 <div class="ch-links" markdown="1">
 
@@ -18,6 +18,8 @@ A wind power model passed nine checks. Its service still withheld 36 requests. C
 
 </div>
 </div>
+
+**The test case.** A historical wind simulation recorded five decisions and 36 requests withheld after permission expired. Reconstruct how a head could pass nine checks and still be unable to serve. The timing and costs were simulated. This checks the release and its evidence. The [independent worksheet](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/INDEPENDENT_REVIEW.md) addresses the mathematics and privacy accounting separately.
 
 **You need** Python 3.10 or newer with `venv` and `ensurepip`, and access to PyPI or a [saved wheel](#use-a-saved-wheel). The public evidence is included in the wheel. No GitHub account, training records, sensor files or API keys are needed.
 

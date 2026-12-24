@@ -2,6 +2,12 @@
 
 **A qualifying decision requires all nine checks on the same head and the same assessment cohort.** The two privacy claims follow from the mechanisms and their assumptions. The seven performance claims share a statistical coverage guarantee. A historical pass alone cannot authorize a new request.
 
+## Which guarantees are being combined?
+
+The scheduled workflow asks three questions. Checks **1–2** bound average loss and the risk gap to the best rule in a fixed family. Checks **3–4** specify what an observer can learn when a protected record changes or a new input is substituted. Checks **5–9** assess detection, benchmark improvement, costs and review workload.
+
+A review team can accept a risk bound and still lack capacity for the expected number of flags. For example, suppose every other requirement passes and the workload interval is 12–15%. A limit of 20% passes, 10% fails and 14% leaves the check inconclusive. Only the first policy would permit qualification. These are illustrative values. In an evaluation, register the policy before protected access.
+
 ## Read the decision
 
 The SDK returns exact rational endpoints in each report. Use the recorded status when an endpoint rounds to the threshold. The following rules apply to the scheduled `Task` workflow.
@@ -22,7 +28,7 @@ For an inclusive cap, an interval entirely above it is `REJECTED`. An interval c
 
 ## Compare the right quantities
 
-**Scale and events.** The study clips each target to its registered range and rescales it to [0, 1]. A true event begins at the physical midpoint, before numerical rounding. A decoded score of at least 0.5 triggers review. Multiply a normalized squared error by the squared range width to recover squared physical units for the clipped target. No bound on error beyond the clipping limits follows.
+**Scale and events.** The bounded regression workflow clips each target to its registered range and rescales it to [0, 1]. A true event begins at the physical midpoint, before numerical rounding. A decoded score of at least 0.5 triggers review. Multiply a normalized squared error by the squared range width to recover squared physical units for the clipped target. No bound on error beyond the clipping limits follows.
 
 **Excess risk.** For *L* intervals, the family includes one, two or three distinct levels on a grid of 21 scores. All assignments to the intervals are allowed. The number of descriptions is
 
@@ -53,7 +59,7 @@ For a channel with *k* symbols, the assigned symbol has probability 369/(319 + 5
 3. Adding the failure probabilities gives joint coverage of at least **1 − 118 × exp(−8) > 96%**. The same region covers the comparisons for every locked candidate. The fitting table needs no accuracy event because the procedure assesses the candidates actually produced.
 4. The arithmetic accounts for target rounding. If *d* = 1/32,000, the correction is *d*(2 − *d*) for a single squared risk and 2*d* for a difference of risks. Event membership is established before rounding.
 
-The 96% figure concerns randomness in the private releases for these fixed cohorts. It does not describe future accuracy, the probability that an observed pass is correct, or the realized errors of individual service messages. A longer schedule requires a new joint calculation. See [Scientific foundations](foundations.md) for the separate assumptions needed for population inference.
+The 96% figure concerns the noise added for differential privacy for these fixed cohorts. It does not describe future accuracy, the probability that an observed pass is correct, or the realized errors of individual service messages. A longer schedule requires a new joint calculation. See [Scientific foundations](foundations.md) for the separate assumptions needed for population inference.
 
 ### Read a bound in operational units
 

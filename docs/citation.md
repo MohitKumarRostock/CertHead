@@ -20,7 +20,7 @@ When reporting your own study, give the software version, decision rule, encoder
 
 For example, a description of the included demonstration could read as follows.
 
-> We used CertHead 2.1.0 to verify the recorded v2.0 wind study. The selected head met the nine registered requirements in each of five fixed cohorts. The study used ENGIE turbine measurements distributed by OpenOA and simulated delayed labels. Its statistical coverage concerns the private release noise on the observed cohorts.
+> We used CertHead 2.1.0 to verify the recorded v2.0 wind study. The selected head met the nine registered requirements in each of five fixed cohorts. The study used ENGIE turbine measurements distributed by OpenOA and simulated delayed labels. Its statistical coverage concerns the noise added for differential privacy on the observed cohorts.
 
 ## Licensing
 

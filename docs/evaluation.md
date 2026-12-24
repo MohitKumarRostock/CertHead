@@ -1,6 +1,6 @@
 ---
 title: Try CertHead and report a result
-description: Explore the wind study, download the independent evaluation kit and submit results without a GitHub account.
+description: Explore the nine certificates, review prediction risk or privacy, and reproduce the evidence using CertHead v2.1.0.
 hide: [toc]
 ---
 
@@ -8,9 +8,9 @@ hide: [toc]
 
 <div class="ch-label">CertHead 2.1.0 &nbsp; / &nbsp; External evaluation</div>
 
-# Can you verify the decision?
+# How would you test a trustworthy AI claim?
 
-Explore nine checks on a wind study. Reproduce five decisions or investigate a claim independently. No GitHub account required.
+Check a risk bound, trace the privacy of one input or see when a model must stop predicting. Choose a claim and the evidence it needs. No GitHub account required.
 
 <div class="ch-links" markdown="1">
 
@@ -28,11 +28,11 @@ Explore nine checks on a wind study. Reproduce five decisions or investigate a c
 
 **Browser**
 
-### Explore the study
+### Explore the nine checks
 
-Find the nine-day gap in authorization. Inspect each candidate, then change staffing capacity in a separate synthetic trial. No installation or data uploads.
+Trace a prediction from the fixed encoder to a single message. Change a synthetic review limit, then compare a historical qualification decision with the permission to serve. No data upload is needed.
 
-[Open on Hugging Face](https://huggingface.co/spaces/MohitKumarRostock/CertHead)
+[Explore the five demo views](https://mohitkumarrostock.github.io/CertHead/demo/)
 
 </div>
 <div markdown="1">
@@ -54,12 +54,12 @@ Install the pinned wheel in a temporary environment. Compare the original wind r
 
 Work out a minimum risk or review privacy accounting. For the calculation, record your answer before consulting the reference or dashboard.
 
-[Read the worksheet](https://mohitkumarrostock.github.io/CertHead/downloads/INDEPENDENT_REVIEW.md)
+[Read the worksheet](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/INDEPENDENT_REVIEW.md)
 
 </div>
 </div>
 
-The wind measurements are historical. The clock, delays and costs were simulated. The browser displays published results. A formal reproduction requires separate checks of installation, replay and evidence integrity.
+The [historical wind study](wind.md) supplies the replay example. The service clock, delays and costs were simulated. The browser displays published results and separate teaching examples. A formal reproduction requires installation, replay and evidence integrity checks.
 
 ## Run the kit
 

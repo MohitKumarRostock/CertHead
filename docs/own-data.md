@@ -1,6 +1,8 @@
 # Use your own data and frozen encoder
 
-Suppose an operator has two features per item and later receives a meter reading. This recipe adapts the regression example to labeled CSV batches. It uses the public reference first. A separate approval step precedes access to protected data.
+Start with a prediction task, a fixed local encoder and one score. For example, a frozen image classifier might give a defect probability for inspection. A fitted tabular model might give a score for a bounded measurement. Both need a predefined target, a public comparison rule and disjoint records for fitting and assessment.
+
+The worked CSV recipe below uses two features per item and a delayed meter reading. The image example illustrates an adapter choice and has no evaluation result here.
 
 ## Choose an encoder
 
@@ -27,7 +29,9 @@ probabilities = encoder(sample)
 
 Check the class order on public examples. In this illustration `score_index=1` selects the second probability. The scheduled nine-check profile splits one chosen score into two to four intervals. A change to the encoder or class ordering requires a new design. A certificate for the adapted head gives no assurance about how the encoder itself was trained.
 
-## Define the task before collecting private results
+<a id="define-the-task-before-collecting-private-results"></a>
+
+## Define the task before accessing protected records
 
 Choose a stable privacy unit, a target and a review decision. For the example below the unit is one item, the target is output clipped to 0–1,000 kW and predictions of at least 500 kW request review. The current profile uses the midpoint of the declared range. Establish that the event, the clipping rule and the comparison method make sense at your site.
 

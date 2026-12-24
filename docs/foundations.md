@@ -1,6 +1,10 @@
 # Scientific foundations
 
-**What can a private head learn from an existing encoder?** CertHead fixes the encoder and adapts the rule that turns its features into a prediction. A certificate records what the data support for that rule, its comparison family and the specified privacy mechanism. The choice of evaluation protocol determines which records the conclusion covers.
+[**Certified Private Task Adaptation for Trustworthy AI: A Model-Agnostic Framework**](https://arxiv.org/abs/2612.36569v1) by Mohit Kumar and Somayeh Kargaran asks how well a task-specific rule can predict from a fixed representation when the release must protect its input.
+
+The encoder stays fixed. A small head chooses how to compress its features into an index, randomize that index and decode the result. Randomization protects the input and changes the prediction risk. Central differential privacy separately protects the records used to select and assess the rule.
+
+CertHead v2.1.0 implements parts of that theory and adds a scheduled workflow for [nine checks](certificates.md), monitoring and recertification. The distinction matters when interpreting an experiment. A theorem about independent samples and a check on a completed cohort answer different questions.
 
 ## Choose the claim first
 
@@ -8,7 +12,7 @@
 |---|---|---|
 | How well does the fitted predictor perform under a common sampling law? | `fit_and_certify` | Independent training and assessment samples, each drawn independently and identically from that law. The head is fixed before assessment. |
 | Could further training improve a predictor enough on a fixed binary pool? | `fit_pool` | A public predictor, a predefined gain and a uniform assessment subset sampled without replacement. Access to the reserve depends on the decision. |
-| Does one head meet all nine requirements on a labeled batch? | `Task` and `Renewal` | A fixed public design, disjoint rosters and one private assessment release per scheduled cohort. Evidence covers those cohorts. |
+| Does one head meet all nine requirements on a labeled batch? | `Task` and `Renewal` | A fixed public design, disjoint rosters and one assessment release with differential privacy per scheduled cohort. Evidence covers those cohorts. |
 
 A chronological split can separate identities without establishing independent sampling or a common distribution. Use the third interpretation for the delayed-label wind trial. Its evidence cannot establish accuracy for the next month.
 

@@ -18,7 +18,7 @@ python -m pip install certhead-ai==2.1.0
 
 Save the following block as `bearing.py`. The fixed encoder returns room temperature and bearing temperature rise. The public benchmark sees only the first feature. The head splits the second at 12 °C. Every fifth artificial unit is a fault by construction, so this comparison illustrates the value of an informative feature.
 
-The design sets the maximum expected review fraction to 9/20 (45%). Each of the three private roles has 12,000 distinct synthetic units. The temporary ledger is appropriate only for this demonstration.
+The design sets the maximum expected review fraction to 9/20 (45%). Screening, training and assessment each use 12,000 distinct synthetic units. The temporary ledger is appropriate only for this demonstration.
 
 ```python
 from fractions import Fraction

@@ -2,6 +2,12 @@
 
 **The live authority decides whether a shadow prediction can be issued.** A successful assessment describes a completed cohort. A later expiry, suspension or interrupted review can block service while that historical result still shows nine passes.
 
+## What recertification checks
+
+Each planned assessment uses a new, disjoint labeled cohort and the locked candidate list. The current head needs fresh evidence for all nine requirements. CertHead can renew it, select a qualifying replacement under the switching rule, or withhold authorization. A renewal does not retrain the encoder. The scheduled workflow supports up to five assessments.
+
+The sender checks authorization at request time, including between assessment dates. When labels are delayed, the previous evidence remains available for audit even if permission to send has ended.
+
 ## Before the first request
 
 1. Verify the frozen task, encoder and disjoint rosters. Keep the [privacy ledger](privacy.md) and identity registry on trusted local storage.

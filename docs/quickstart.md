@@ -41,7 +41,7 @@ The script lists each certificate, checks the live authority and times one local
 
 | Output | Interpretation | What to do |
 |---|---|---|
-| `PROCEED` | The private screen allowed fitting. | Wait for the separate assessment. |
+| `PROCEED` | The privacy-preserving screening step allowed fitting. | Wait for the separate assessment. |
 | `STOPPED` | The screen withheld permission to fit. | Read the screen result. Do not open training data for this run. |
 | `CERTIFY` | A head passed every check on the labeled batch. | Check its current authorization before requesting a prediction. |
 | `INCONCLUSIVE` | The evidence did not settle a requirement. | Withhold new predictions and follow the registered plan. |

@@ -5,7 +5,7 @@ hide: [toc]
 
 # Benchmark and validation dashboard
 
-**CertHead 2.1.0** · [Reproduce five decisions](reproduce.md) · [Independent results](#phase-4-independent-reproduction) · [Run a check](validation.md) · [Submit a public summary](https://github.com/MohitKumarRostock/CertHead/issues/new?template=validation.yml) · [Download the report template](https://raw.githubusercontent.com/MohitKumarRostock/CertHead/main/validation/REPORT_TEMPLATE.md)
+**CertHead 2.1.0** · [Choose an evaluation](participate.md) · [Reproduce the release](reproduce.md) · [Independent results](#phase-4-independent-reproduction) · [Run a check](validation.md) · [Submit a public summary](https://github.com/MohitKumarRostock/CertHead/issues/new?template=validation.yml) · [Download the report template](https://raw.githubusercontent.com/MohitKumarRostock/CertHead/main/validation/REPORT_TEMPLATE.md)
 
 ## Phase 3 outreach
 
@@ -125,7 +125,7 @@ Can another person reconstruct the decisions without the original measurements? 
 | Question | Project observation | Reproduce |
 |---|---|---|
 | How does the leaf limit affect minimum risk? | With caps 1, 2, 3 and 4, the exact risks were 1/4, 1/4, 57/250 and 4/25. | [Standalone calculation](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/check_math.py) |
-| Can a private input reach another output? | Both the two- and three-symbol mechanisms had normalized rows and maximum likelihood ratio 369/50. | [Channel assumptions](certificates.md) |
+| Can each input produce every output symbol? | Both the two- and three-symbol mechanisms had normalized rows and maximum likelihood ratio 369/50. | [Channel assumptions](certificates.md) |
 | What if review capacity is too small? | In one synthetic bearing trial the head qualified at 45% capacity. The 10% run suspended prediction. A separate run with 50 units per role stopped before training. | [Notebook 02](https://github.com/MohitKumarRostock/CertHead/blob/main/notebooks/02-private-head.ipynb) |
 | Can the service resume after suspension? | Four synthetic power cohorts of 9,000 records each yielded certification, renewal, suspension and recertification. Old clients were denied. | [Notebook 03](https://github.com/MohitKumarRostock/CertHead/blob/main/notebooks/03-monitor-renew.ipynb) |
 

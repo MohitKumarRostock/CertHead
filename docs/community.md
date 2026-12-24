@@ -6,7 +6,7 @@ hide: [toc]
 
 # Community and notebooks
 
-**Can you reproduce a decision, explain a refusal or test a new application?** Start with one notebook. Each runs on a CPU without a repository checkout. The first cell installs [certhead-ai 2.1.0](https://pypi.org/project/certhead-ai/2.1.0/) in the current Python environment.
+**Which evidence would you like to inspect?** Fit a binary head, monitor bounded regression or verify historical evidence. Start with one notebook. Each runs on a CPU without a repository checkout. The first cell installs [certhead-ai 2.1.0](https://pypi.org/project/certhead-ai/2.1.0/) in the current Python environment.
 
 [Try the demo or get the evaluation kit](evaluation.md) to reproduce the release, review the mathematics or test an application.
 
@@ -17,20 +17,9 @@ Use a fresh Python 3.10+ kernel. In Colab, read the code and select **Runtime �
 <div class="ch-lessons" markdown="1">
 <div markdown="1">
 
-**01 &nbsp; / &nbsp; Historical verification**
-
-### Replay the wind study
-
-Reconstruct five decisions, inspect a risk bound in kW and check whether changing one reported count invalidates a copy of the evidence.
-
-[Open in Colab](https://colab.research.google.com/github/MohitKumarRostock/CertHead/blob/main/notebooks/01-verify-wind.ipynb) · [View on GitHub](https://github.com/MohitKumarRostock/CertHead/blob/main/notebooks/01-verify-wind.ipynb)
-
-</div>
-<div markdown="1">
-
 **02 &nbsp; / &nbsp; Binary classification**
 
-### Fit a private head
+### Fit a privacy-preserving classifier
 
 Use synthetic bearing temperatures. Compare a 45% review limit with a 10% limit and see what happens when a screen has only 50 records.
 
@@ -46,6 +35,17 @@ Use synthetic bearing temperatures. Compare a 45% review limit with a 10% limit 
 Follow a synthetic power estimator through four assessment periods. Inspect a change in staffing capacity and test whether an old client can still send a message.
 
 [Open in Colab](https://colab.research.google.com/github/MohitKumarRostock/CertHead/blob/main/notebooks/03-monitor-renew.ipynb) · [View on GitHub](https://github.com/MohitKumarRostock/CertHead/blob/main/notebooks/03-monitor-renew.ipynb)
+
+</div>
+<div markdown="1">
+
+**01 &nbsp; / &nbsp; Historical verification**
+
+### Audit a decision
+
+Replay the historical wind study, inspect a risk bound in kW and check whether changing one reported count invalidates a copy of the evidence.
+
+[Open in Colab](https://colab.research.google.com/github/MohitKumarRostock/CertHead/blob/main/notebooks/01-verify-wind.ipynb) · [View on GitHub](https://github.com/MohitKumarRostock/CertHead/blob/main/notebooks/01-verify-wind.ipynb)
 
 </div>
 </div>

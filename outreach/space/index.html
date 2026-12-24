@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Inspect five historical decisions, trace withheld predictions and test a synthetic review limit. CertHead 2.1.0 uses a fixed encoder for private task adaptation.">
+<meta name="description" content="Explore nine checks for a task-specific prediction rule on a fixed encoder. Examine risk, privacy and review capacity, then inspect an industrial replay.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>CertHead — Explore Trustworthy AI with Verifiable Risk and Privacy Certificates</title>
+<title>CertHead — Risk and Privacy Certificates for Trustworthy AI</title>
 <style>
 :root{--ink:#103340;--teal:#086555;--sea:#157a69;--soft:#e4f6ef;--muted:#48646c;--line:#d2e1df;--fog:#f2f7f6;--mint:#9bead4;--gold:#8c4b0e;--sand:#fff2d9}
 *{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--fog);font:15px/1.52 system-ui,sans-serif;font-variant-numeric:tabular-nums}
 header,main,footer{margin:auto;width:min(1120px,94%)}header,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
 header{padding:18px 2px}header strong{font-size:22px;letter-spacing:-1px}header span{font-size:13px;color:var(--teal);font-weight:700;margin-left:9px}
 h1,h2,h3{margin:.4em 0;line-height:1.15;letter-spacing:-.035em;text-wrap:balance}
-h1{font-size:clamp(30px,4vw,48px);font-weight:720}h1 em{font-style:normal;color:var(--mint)}
+h1{font-size:clamp(29px,3.4vw,42px);font-weight:720}h1 em{font-style:normal;color:var(--mint)}
 h2{font-size:clamp(23px,3vw,28px)}h3{font-size:19px}p{color:var(--muted);margin:8px 0 14px}p:last-child{margin-bottom:0}
 a{color:var(--teal);font-weight:650;text-underline-offset:3px}a:hover{color:#113956}
 button,select,.cta{cursor:pointer;font:600 14px/1.35 system-ui,sans-serif;color:var(--ink);border:1px solid #a3beba;border-radius:8px;background:white;padding:10px 14px}
@@ -20,7 +20,45 @@ button:hover,select:hover{border-color:var(--teal);background:#edf8f4}
 .cta{background:var(--ink);color:white;text-decoration:none;border-color:var(--ink);display:inline-block}.cta:hover{background:var(--teal);color:white}
 :focus-visible{outline:3px solid #dc7a1e;outline-offset:3px}
 .hero{position:relative;overflow:hidden;background:var(--ink);border-radius:18px;padding:clamp(22px,3.4vw,42px);color:white}
-.hero>div{position:relative;max-width:66%}.hero p{color:#dceeea;max-width:58ch}.hero svg{position:absolute;bottom:0;right:0;width:43%}
+.hero>div{position:relative;max-width:61%}.hero p{color:#dceeea;max-width:63ch}
+.hero svg{position:absolute;top:50%;transform:translateY(-50%);right:2.7%;width:36%}
+.hero{padding-block:clamp(22px,3vw,34px);background:radial-gradient(ellipse at 86% 85%,#165952 0%,transparent 49%),var(--ink)}
+.header-links{display:flex;align-items:center;gap:22px;font-size:14px}
+#framework{display:grid;grid-template-columns:minmax(235px,1fr) minmax(0,1.5fr);gap:clamp(16px,4vw,44px)}
+#topics{display:grid;gap:7px}
+#topics button{display:flex;align-items:center;gap:10px;text-align:left;padding:12px 14px;border-color:var(--line);font-size:15px}
+#topics button span{min-width:3.5em;font-size:12px;letter-spacing:.025em;color:var(--teal)}
+#topics button::after{content:"›";margin-left:auto;font-size:19px;line-height:1}
+#topics button[aria-pressed=true]{background:var(--teal);border-color:var(--teal)}
+#topics button[aria-pressed=true] span{color:#befff0}
+#claim{display:flex;flex-direction:column;align-items:start;align-self:stretch}
+#claim h2{font-size:clamp(22px,2.5vw,26px);margin:.4em 0 .15em}
+#claim .box{margin:3px 0 16px;width:100%}
+#claim .links{margin:auto 0 0;gap:10px 22px}
+#claim .links button{background:var(--ink);color:white;border-color:var(--ink)}
+#claim .links button:hover{background:var(--teal)}
+#framework p{margin:7px 0 13px}
+#framework h2:first-child{margin-top:0}
+#framework details{border-top:1px solid var(--line);margin:0;padding-top:14px;grid-column:1/-1}
+#framework details summary{font-size:14px}
+nav{scroll-margin-top:12px}
+@media(max-width:870px){
+ #framework{grid-template-columns:1fr}
+ #topics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #topics button{font-size:14px}
+}
+@media(max-width:740px){
+ .header-links{gap:13px;font-size:13px}
+ nav button:first-child{grid-column:span 2}
+}
+@media(max-width:530px){
+ #topics button{display:block;font-size:13px;padding:8px 10px}
+ #topics button span{display:block;font-size:11px}
+ #topics button::after{content:none}
+ .header-links{gap:10px}
+ header .cta{font-size:12px}
+}
+@media(max-width:365px){header span{margin-left:5px}.header-links{gap:8px}header .header-links .cta{padding:8px;font-size:12px}}
 .label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:750;color:var(--teal)}.hero .label{color:var(--mint)}
 nav{display:flex;gap:8px;margin:19px 0;flex-wrap:wrap}nav button{flex:1;padding:13px 6px;white-space:nowrap}
 button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
@@ -48,7 +86,7 @@ code{font-size:13px;overflow-wrap:anywhere}
 .strip .live{background:#278877}.strip button[aria-pressed=true]{background:var(--ink);box-shadow:0 0 0 2px white,0 0 0 4px var(--ink)}
 .links{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:12px 0}.links a{font-size:14px}
 footer{padding:5px 0 28px}.sheet{margin:16px 0}footer p{margin:5px 0}
-@media(max-width:1000px){.grid{grid-template-columns:100%}#periods button{padding:10px}.hero>div{max-width:72%} .hero svg{width:35%}}
+@media(max-width:1000px){.grid{grid-template-columns:100%}#periods button{padding:10px}.hero>div{max-width:61%} .hero svg{width:36%;right:1%}}
 @media(max-width:740px){.hero>div{max-width:100%}.hero svg{display:none}nav{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0}header .cta{padding:9px;font-size:13px}
 #periods{grid-template-columns:repeat(5,1fr);gap:4px}#periods button{text-align:center;padding:8px 0}#periods span{font-size:10px}#periods b{font-size:12px}#periods small{font-size:10px}
 #periods span.year{display:none}#periods .short{display:block}.flow strong{font-size:12px}.flow>div{padding:7px}
@@ -62,39 +100,78 @@ td:nth-child(3){grid-column:1;grid-row:2;text-align:left}td:nth-child(2){grid-ro
 </style>
 </head>
 <body>
-<header><div><strong>CertHead</strong><span>v2.1.0</span></div><a class="cta" target="_blank" rel="noopener" href="https://mohitkumarrostock.github.io/CertHead/evaluation.html">Run a check</a></header>
+<header><div><strong>CertHead</strong><span>v2.1.0</span></div><div class="header-links">
+<a href="https://arxiv.org/abs/2612.36569v1" target="_blank" rel="noopener">Paper</a>
+<a class="cta" target="_blank" rel="noopener" href="https://mohitkumarrostock.github.io/CertHead/evaluation.html">Run a check</a></div></header>
 <main>
 <div class="hero">
-<svg viewBox="0 0 460 310" aria-hidden="true">
-<defs>
-<radialGradient id="glow"><stop stop-color="#95e9ce" stop-opacity=".32"/><stop offset="1" stop-color="#95e9ce" stop-opacity="0"/></radialGradient>
-<linearGradient id="hill"><stop stop-color="#103340"/><stop offset="1" stop-color="#255960"/></linearGradient>
-<g id="blade"><path d="M0 0L-5 -23Q-4 -39 2 -89L4 -24Z" fill="#c3f4e7"/></g>
-<g id="mill"><path d="M-5 141L-1 0H1L5 141" fill="#92caba"/><use href="#blade"/><use href="#blade" transform="rotate(120)"/><use href="#blade" transform="rotate(240)"/><circle r="5.5" fill="#ffda9a"/></g>
-</defs>
-<circle cx="300" cy="146" r="164" fill="url(#glow)"/>
-<g fill="none" stroke="#79b8ae" stroke-opacity=".34"><circle cx="297" cy="129" r="105"/><circle cx="297" cy="129" r="119" stroke-dasharray="2 8"/><path d="M38 196Q124 103 231 177T490 159M29 209Q124 115 224 187T490 171"/></g>
-<path d="M0 304Q203 191 460 226V310H0" fill="url(#hill)"/>
-<use href="#mill" transform="translate(408 166) scale(.49)"/>
-<use href="#mill" transform="translate(162 171) scale(.72)"/>
-<path d="M45 298Q309 202 460 262V310H45" fill="url(#hill)"/>
-<use href="#mill" transform="translate(297 129)"/>
-<path d="M0 310Q230 282 460 235V310" fill="url(#hill)"/>
-<path d="M37 310Q293 245 482 287" stroke="#9bead4" stroke-width="2" fill="none"/>
+<svg viewBox="0 0 420 216" role="img" aria-labelledby="diagram-title">
+<title id="diagram-title">For an authorized input, the device sends one randomized symbol. The decoder uses it for both the score and review flag.</title>
+<g fill="none" stroke="#83d4bc" stroke-width="1.5">
+  <rect x="16" y="33" width="114" height="120" rx="15" fill="#103340"/>
+  <rect x="289" y="33" width="114" height="120" rx="15" fill="#103340"/>
+  <path d="M43 62L74 93L43 124M43 93H103M74 62L103 93L74 124M43 62H74M43 124H74" opacity=".6"/>
+  <path d="M43 93H103M130 93H179M239 93H284M277 86l7 7-7 7" stroke="#9bead4" stroke-width="3"/>
+  <circle cx="209" cy="93" r="30" fill="#13463e"/>
+  <circle cx="209" cy="93" r="42" stroke-dasharray="2 6"/>
+  <path d="M312 93H330Q338 93 338 85V70Q338 62 346 62H356M330 93Q338 93 338 101V116Q338 124 346 124H356"/>
+  <path d="M364 71V61M372 71V53M380 71V57M363 123L369 129L382 115" stroke="#9bead4" stroke-width="4" stroke-linecap="round"/>
+</g>
+<g fill="#75bcac">
+  <circle cx="43" cy="62" r="5"/><circle cx="43" cy="124" r="5"/>
+  <circle cx="74" cy="62" r="5"/><circle cx="74" cy="124" r="5"/>
+</g>
+<g fill="#baf9e5">
+  <circle cx="43" cy="93" r="6"/><circle cx="74" cy="93" r="6"/><circle cx="103" cy="93" r="6"/>
+  <circle cx="312" cy="93" r="6"/>
+</g>
+<path d="M209 79L223 93L209 107L195 93Z" fill="#ffce83"/>
+<g text-anchor="middle" font-size="14" font-weight="600" fill="#d8f7ef">
+  <text x="73" y="180">Local encoder</text>
+  <text x="209" y="180" fill="#ffda9a">One symbol</text>
+  <text x="346" y="180">Score and flag</text>
+</g>
 </svg>
-<div><div class="label">Trustworthy AI &nbsp; / &nbsp; Historical simulation</div>
-<h1>Nine checks passed.<br><em>Why withhold 36 predictions?</em></h1>
-<p>A wind farm simulation used a fixed encoder to estimate power from wind speed and direction. Explore the risk and privacy certificates, then see when permission to predict expired.</p></div>
+<div><div class="label">Binary classification &nbsp; / &nbsp; Bounded regression</div>
+<h1>CertHead — Risk and Privacy Certificates for <em>Trustworthy AI</em></h1>
+<p>Explore privacy-preserving prediction with a fixed encoder. See how a task-specific rule, called a head, can bound average loss while protecting training records and each new input.</p></div>
 </div>
-<noscript><p>This interactive display needs JavaScript. Read the <a href="https://mohitkumarrostock.github.io/CertHead/wind.html">wind case study</a> for a text alternative.</p></noscript>
+<noscript><p>This interactive display needs JavaScript. Read the <a href="https://mohitkumarrostock.github.io/CertHead/certificates.html">nine certificates</a> and <a href="https://mohitkumarrostock.github.io/CertHead/wind.html">wind case study</a> as text.</p></noscript>
 <nav aria-label="Explore CertHead">
-<button aria-controls="real" aria-pressed="true">Five decisions</button>
-<button aria-controls="gap" aria-pressed="false">36 withheld</button>
-<button aria-controls="policy" aria-pressed="false">Synthetic trial</button>
+<button aria-controls="framework" aria-pressed="true">Framework</button>
 <button aria-controls="privacy" aria-pressed="false">Privacy &amp; risk</button>
+<button aria-controls="policy" aria-pressed="false">Review capacity</button>
+<button aria-controls="real" aria-pressed="false">Wind study</button>
+<button aria-controls="gap" aria-pressed="false">Expiry replay</button>
 </nav>
-<section id="real">
-<div class="row"><h2>Choose a decision</h2><small>La Haute Borne, France &nbsp; · &nbsp; Decision dates in UTC</small></div>
+<article id="framework" aria-label="The nine certificates">
+<div>
+<h2>What can a certificate tell you?</h2>
+<p>Choose a claim. To qualify, one head must pass all nine checks on the same assessment cohort.</p>
+<div id="topics" role="group" aria-label="Certificate groups">
+<button aria-controls="claim" aria-pressed="true"><span>01–02</span>Prediction risk</button>
+<button aria-controls="claim" aria-pressed="false"><span>03</span>Record privacy</button>
+<button aria-controls="claim" aria-pressed="false"><span>04</span>Input privacy</button>
+<button aria-controls="claim" aria-pressed="false"><span>05–09</span>Operating limits</button>
+</div>
+</div>
+<div id="claim">
+<div aria-live="polite" aria-atomic="true">
+<div class="label" id="category"></div>
+<h2 id="question"></h2>
+<p id="statement"></p>
+<div class="box"><strong>Scope of the claim</strong><span id="scope"></span></div>
+</div>
+<div class="links"><button id="next"></button><a target="_blank" rel="noopener" id="more"></a></div>
+</div>
+<details><summary>What must be fixed in advance?</summary>
+<p>The encoder can use different model architectures. Its weights and preprocessing must be independent of the protected records. Before access, specify the task, public benchmark, budget, review costs and schedule. This workflow uses one preselected feature divided into two to four intervals and at most five assessment periods.</p>
+<p>Seven performance checks have at least 96% simultaneous coverage over the noise added for differential privacy on the fixed cohorts. The two privacy guarantees follow from their mechanisms and assumptions. The checks cannot establish fairness, general security or regulatory compliance. Live use requires a separate, current authorization under human supervision.</p>
+<a target="_blank" rel="noopener" href="https://mohitkumarrostock.github.io/CertHead/limitations.html">Read the limitations</a></details>
+</article>
+<section id="real" hidden>
+<div class="row"><h2>Inspect five wind decisions</h2><small>La Haute Borne, France &nbsp; · &nbsp; Decision dates in UTC</small></div>
+<p>This frozen extract of the published study shows how the service estimated current power from wind speed and direction. The clock, label delays and costs are simulated. Select an assessment and a head to inspect the nine results.</p>
 <div id="periods" role="group" aria-label="Recorded decisions"></div>
 <div class="grid">
 <article>
@@ -104,7 +181,7 @@ td:nth-child(3){grid-column:1;grid-row:2;text-align:left}td:nth-child(2){grid-ro
 <div id="facts"></div>
 <div class="box warn"><strong>Why the nine-day gap?</strong>Authorization ran out before the next labels arrived. The service withheld four requests per day from 6 to 14 June 2015.</div>
 <button data-show="gap">Inspect the gap</button>
-<details><summary>What was measured?</summary><p>Four ENGIE turbines supplied historical measurements via OpenOA. The target was same-interval active power, clipped to 0–1,600 kW. Wind speed defined three intervals. A direction-only benchmark used different inputs, so the comparison cannot isolate the effect of private training. Timing, label delays and costs are simulated.</p></details>
+<details><summary>What was measured?</summary><p>Four ENGIE turbines supplied historical measurements via OpenOA. The target was same-interval active power, clipped to 0–1,600 kW. Wind speed defined three intervals. A direction-only benchmark used different inputs, so the comparison cannot isolate the effect of privacy-preserving training. Timing, label delays and costs are simulated.</p></details>
 </article>
 <article>
 <div class="row"><div><div class="label">Certificate report</div><h2 id="verdict" aria-live="polite"></h2></div>
@@ -122,7 +199,7 @@ td:nth-child(3){grid-column:1;grid-row:2;text-align:left}td:nth-child(2){grid-ro
 </section>
 <section id="gap" class="grid equal" hidden>
 <article>
-<div class="label">Historical simulation &nbsp; / &nbsp; June 2015</div>
+<div class="label">Wind simulation &nbsp; / &nbsp; June 2015</div>
 <h2>When did predictions stop?</h2>
 <p>A 95-day grant expired on 6 June. The next assessment arrived on 15 June, after a simulated 14-day label delay. The previous head still passed on that cohort, but the expired grant could no longer cover requests.</p>
 <div class="box warn"><strong>36 requests withheld</strong>Each mark is one request. The two outside marks show the last response before expiry and the first after a fresh decision.</div>
@@ -166,19 +243,20 @@ td:nth-child(3){grid-column:1;grid-row:2;text-align:left}td:nth-child(2){grid-ro
 <input id="target" type="range" min="0" max="100" value="80">
 <div id="losses" aria-live="polite"></div>
 <p>The loss of the average score leaves out the channel variance. CertHead includes it when computing expected risk over a cohort.</p>
-<div class="box"><strong>Training and assessment</strong>Central privacy protects a single record replacement at a fixed position with ε ≤ 1 and δ = 0 under disjoint roles and fixed, independent preprocessing. This does not protect an entire turbine history.</div>
+<div class="box"><strong>Training and assessment</strong>Central privacy protects a single record replacement at a fixed position with ε ≤ 1 and δ = 0 under disjoint roles and fixed, independent preprocessing. Linked records from one person or machine need separate accounting.</div>
 </article></section>
 <article class="sheet">
 <div class="label">Independent evaluation</div>
-<h2>Can you reproduce the decisions?</h2>
-<p>This display uses a frozen extract of the public evidence. Verify the release separately and test whether changing one count causes rejection. Your findings can include failures and obstacles.</p>
+<h2>Which claim would you like to test?</h2>
+<p>For an independent calculation, start with the worksheet and save your solution before opening Privacy &amp; risk or the reference results. You can also review the privacy accounting or reproduce the wind study. The kit checks the original export and a deliberately changed copy. Failures and obstacles are useful findings.</p>
 <div class="links">
 <a class="cta" href="https://mohitkumarrostock.github.io/CertHead/evaluation.html" target="_blank" rel="noopener">Evaluation kit</a>
 <a href="https://mohitkumarrostock.github.io/CertHead/participate.html" target="_blank" rel="noopener">Choose a study</a>
+<a href="https://github.com/MohitKumarRostock/CertHead/blob/main/validation/INDEPENDENT_REVIEW.md" target="_blank" rel="noopener">Independent review worksheet</a>
 <a href="https://mohitkumarrostock.github.io/CertHead/explorer.html" target="_blank" rel="noopener">Full wind record</a>
 <a href="https://mohitkumarrostock.github.io/CertHead/dashboard.html" target="_blank" rel="noopener">Validation dashboard</a>
 </div>
-<details><summary>Published evidence identifier</summary><code id="digest"></code></details>
+<details><summary>Wind evidence identifier</summary><code id="digest"></code></details>
 </article>
 <p class="sub">Tried this demo? <a target="_blank" rel="noopener noreferrer" href="https://certhead-evaluation.coyswordfish5.chatgpt.site/reach">Check in voluntarily or see participation totals</a>. A visit is separate from an evaluation.</p>
 </main>
@@ -212,6 +290,47 @@ function show(id,focus){
 }
 views.forEach(b=>b.onclick=()=>show(b.getAttribute('aria-controls')));
 document.querySelectorAll('[data-show]').forEach(b=>b.onclick=()=>show(b.dataset.show,true));
+const claims=[
+ {
+  category:'Checks 1–2 / Prediction risk',
+  question:'How large could the average error be?',
+  statement:'CertHead bounds expected squared error on a target scaled to [0, 1]. The upper bound must be at most 0.10. The upper bound on excess risk relative to the best rule in the registered family must be at most 0.01.',
+  scope:'These bounds describe averages over the assessed cohort and the randomization in each prediction. An individual prediction can have a larger error. Future accuracy remains unknown.',
+  next:'Explore randomized loss', view:'privacy', page:'certificates', link:'Read the nine rules'
+ },
+ {
+  category:'Check 3 / Central differential privacy',
+  question:'What if one training record changes?',
+  statement:'CertHead adds noise to aggregate statistics. Replacing one record at a fixed position carries a central privacy bound of ε ≤ 1 with δ = 0 when the screening, training and assessment groups are disjoint.',
+  scope:'Each protected record may contribute to only one central release. A person or machine represented by multiple records needs a separate privacy analysis.',
+  next:'Compare input privacy', view:'privacy', page:'privacy', link:'Review privacy assumptions'
+ },
+ {
+  category:'Check 4 / Local differential privacy',
+  question:'What leaves the device at inference?',
+  statement:'The device sends one randomized symbol for an authorized fresh input. Both the score and the review flag come from that symbol. The local privacy bound is ε ≤ 2 with δ = 0.',
+  scope:'The encoder output and route stay local. Reusing the received symbol is different from drawing again. A second draw would require new privacy accounting.',
+  next:'Inspect the two symbols', view:'privacy', page:'architecture', link:'See the architecture'
+ },
+ {
+  category:'Checks 5–9 / Operational performance',
+  question:'Would the head meet the operating requirements?',
+  statement:'Recall must reach 70% and the false positive rate must stay at or below 20%. Compared with the public benchmark, the head must reduce risk by at least 5% in a paired comparison and lower expected cost. Expected workload must stay within the review limit.',
+  scope:'The evidence must support all five conditions. An uncertain result blocks qualification. Even a passing expected workload can leave a busy queue on a particular day.',
+  next:'Adjust review capacity', view:'policy', page:'operations', link:'Review monitoring and renewal'
+ }
+];
+const topics=Array.from(el('topics').querySelectorAll('button'));
+function claim(i){
+ const item=claims[i];
+ topics.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));
+ for(const key of ['category','question','statement','scope','next'])el(key).textContent=item[key];
+ el('next').onclick=()=>show(item.view,true);
+ el('more').href='https://mohitkumarrostock.github.io/CertHead/'+item.page+'.html';
+ el('more').textContent=item.link;
+}
+topics.forEach((b,i)=>b.onclick=()=>claim(i));
+claim(0);
 const notes=[
  'Head 6 was the only qualifying prediction rule. Before that initial decision, 370 requests had to wait.',
  'Head 0 qualified and showed a cost advantage for the first time. Switching required two successive comparisons, so head 6 stayed in use.',

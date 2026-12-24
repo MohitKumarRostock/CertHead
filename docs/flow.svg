@@ -22,7 +22,7 @@
       </g>
       <text x="119" y="119">Fixed encoder</text><text x="361" y="116" fill="white">Check grant</text><text x="361" y="139" fill="white">Randomize once</text>
       <text x="702" y="119">Score and flag</text>
-      <text x="119" y="291">Disjoint roster</text><text x="361" y="288" fill="white">Private release</text><text x="361" y="311" fill="white">Nine checks</text>
+      <text x="119" y="291">Disjoint roster</text><text x="361" y="288" fill="white">Noisy statistics</text><text x="361" y="311" fill="white">Nine checks</text>
       <text x="702" y="288">Check retained ID</text><text x="702" y="311">Replay decision</text>
     </g>
     <g font-weight="bold" text-anchor="middle" font-size="16" fill="#08675f">
