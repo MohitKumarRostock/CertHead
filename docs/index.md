@@ -19,7 +19,7 @@ A model-agnostic framework for private task adaptation and verifiable prediction
 </div>
 </div>
 
-[Join the external evaluation](participate.md) · [Three executable notebooks](community.md) · [Benchmark dashboard](dashboard.md) · [External validation protocol](validation.md) · [GitHub Discussions](https://github.com/MohitKumarRostock/CertHead/discussions)
+[Try the demo and download the evaluation kit](evaluation.md) · [Three executable notebooks](community.md) · [Benchmark dashboard](dashboard.md) · [External validation protocol](validation.md) · [GitHub Discussions](https://github.com/MohitKumarRostock/CertHead/discussions)
 
 ## Keep your encoder. Adapt privately. Verify the guarantees.
 

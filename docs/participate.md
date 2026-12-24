@@ -6,7 +6,7 @@ hide: [toc]
 
 # Join the external evaluation
 
-**Open call · CertHead 2.1.0 · Phase 2**
+**Open call · CertHead 2.1.0** · [Demo and evaluation kit](evaluation.md) · [Report without GitHub](https://certhead-evaluation.coyswordfish5.chatgpt.site/)
 
 Why did a service withhold 36 predictions when its selected model had passed all nine checks? Help us test whether another team can reconstruct the answer. Or choose a question about the mathematics, privacy or a new application. Anyone can start the public checks without contacting the project.
 
@@ -79,7 +79,7 @@ For a guided walkthrough, try the [wind notebook](community.md). The historical 
 
 ## Share what happened
 
-**Keep a full report locally.** A public summary is optional. If approved for sharing, [open a validation report](https://github.com/MohitKumarRostock/CertHead/issues/new?template=validation.yml). For a reproduction, select V2 as primary and include a separate outcome for V1, V2 and V4 in the same issue. Describe your steps and observations in your own words. Include failed, blocked and inconclusive attempts. For a new application, separate correct operation from whether any head qualified.
+**Keep a full report locally.** You can [send a summary without GitHub](https://certhead-evaluation.coyswordfish5.chatgpt.site/). The maintainer receives your report and publication requires separate consent. A public summary is optional. If approved for sharing, [open a validation report](https://github.com/MohitKumarRostock/CertHead/issues/new?template=validation.yml). For a reproduction, select V2 as primary and include a separate outcome for V1, V2 and V4 in the same issue. Describe your steps and observations in your own words. Include failed, blocked and inconclusive attempts. For a new application, separate correct operation from whether any head qualified.
 
 **The issue and your GitHub username are public.** Opt in separately to the dashboard. An additional choice covers the two register numbers and site status for a new application. Never share records, identifiers, logs, ledgers or confidential designs. Use [private reporting](https://github.com/MohitKumarRostock/CertHead/security/policy) for suspected privacy, certification or authorization faults.
 

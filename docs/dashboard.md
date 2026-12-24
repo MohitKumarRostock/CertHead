@@ -7,9 +7,17 @@ hide: [toc]
 
 **CertHead 2.1.0** · [Run a check](validation.md) · [Submit a public summary](https://github.com/MohitKumarRostock/CertHead/issues/new?template=validation.yml) · [Download the report template](https://raw.githubusercontent.com/MohitKumarRostock/CertHead/main/validation/REPORT_TEMPLATE.md)
 
+## Phase 3 outreach
+
+[Explore the demo](https://mohitkumarrostock.github.io/CertHead/demo/) · [Download the kit](evaluation.md) · [Report without GitHub](https://certhead-evaluation.coyswordfish5.chatgpt.site/)
+
+The 90-day window runs from 24 December 2026 through 23 March 2027 UTC. [View voluntary demo check-ins toward 500](https://certhead-evaluation.coyswordfish5.chatgpt.site/reach). The counter stores daily totals only. A local browser flag discourages repeats. Participation is optional, so this measure cannot establish the number of unique visitors.
+
+A visit, a download or a private submission contributes no independent evidence by itself. The four evaluation targets below continue unchanged.
+
 ## Community reports
 
-This register includes only reports approved for public listing. The project team reviews each submission before updating the register. It does not automatically import issues.
+This register includes only reports approved for public listing. The project team reviews each submission before updating the register. A maintainer can post an approved, redacted summary on behalf of a contributor without a GitHub account. There is no automatic import from either route.
 
 <!-- begin community report register -->
 

@@ -8,7 +8,7 @@ hide: [toc]
 
 **Can you reproduce a decision, explain a refusal or test a new application?** Start with one notebook. Each runs on a CPU without a repository checkout. The first cell installs [certhead-ai 2.1.0](https://pypi.org/project/certhead-ai/2.1.0/) in the current Python environment.
 
-[Join the Phase 2 external evaluation](participate.md) to reproduce the release, review the mathematics or test an application.
+[Try the demo or get the evaluation kit](evaluation.md) to reproduce the release, review the mathematics or test an application.
 
 ## Choose a notebook
 
@@ -56,7 +56,7 @@ For a formal evaluation, start with [V1 in the validation protocol](validation.m
 
 1. Choose a claim in the [eight-check protocol](validation.md). Record the expected result and method before running it. For an independent calculation, work from the problem statement before opening the reference solution.
 2. Save the [report template](https://raw.githubusercontent.com/MohitKumarRostock/CertHead/main/validation/REPORT_TEMPLATE.md) locally. Record unexpected outcomes and blockers. A correct refusal is a valid test result.
-3. Submit an [approved public summary](https://github.com/MohitKumarRostock/CertHead/issues/new?template=validation.yml) if it is safe to share. The issue is public. Opting in to the [dashboard](dashboard.md) is a separate choice.
+3. [Send a report without GitHub](https://certhead-evaluation.coyswordfish5.chatgpt.site/) or submit an [approved public summary](https://github.com/MohitKumarRostock/CertHead/issues/new?template=validation.yml) if it is safe to share. The issue is public. Opting in to the [dashboard](dashboard.md) is a separate choice.
 
 **Suspected privacy leaks, faulty certificates or unauthorized predictions** belong in the [private reporting process](https://github.com/MohitKumarRostock/CertHead/security/policy). Never post raw records, identifiers, ledgers, credentials or private logs.
 

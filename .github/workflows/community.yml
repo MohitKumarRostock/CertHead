@@ -6,6 +6,8 @@ on:
       - "notebooks/**"
       - "validation/**"
       - "docs/dashboard.md"
+      - "outreach/**"
+      - "docs/evaluation.md"
       - ".github/workflows/community.yml"
   workflow_dispatch:
 
@@ -35,6 +37,10 @@ jobs:
           python -m pip install --only-binary=:all: --require-hashes -r validation/wheel.txt
           python -m pip install nbclient==0.11.0 nbformat==5.11.1 ipykernel==7.4.0
           python -m pip check
+      - name: Verify the interactive display and build the evaluation downloads
+        run: |
+          python -I outreach/space/check.py
+          python -I outreach/assemble.py --out "$RUNNER_TEMP/phase3"
       - name: Reproduce public decisions and reject a changed copy
         run: python -I validation/benchmark.py
       - name: Run each notebook from a clean directory

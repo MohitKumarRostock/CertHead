@@ -61,6 +61,8 @@ Copy one row per cohort. Use the [published check names](https://mohitkumarrosto
 
 ## Sharing and review
 
+The [report form](https://certhead-evaluation.coyswordfish5.chatgpt.site/) works without GitHub. Keep the full worksheet locally. The form asks permission for maintainer review first, then offers separate choices for public listing and V8 details. Use one submission route only.
+
 - [ ] I have reviewed this summary for sensitive data and have permission to publish the included material.
 - [ ] I consent to the date, project relationship, scope, outcome, review status and public issue and review links appearing on the [validation dashboard](https://mohitkumarrostock.github.io/CertHead/dashboard.html). The issue provides attribution.
 - [ ] For V8 only, if I opted into the dashboard, I also consent to publishing two register numbers for the application and encoder and a flag for real industrial shadow evaluation. The reviewer assigns the numbers independently of any site identifiers.

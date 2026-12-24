@@ -4,6 +4,16 @@
 
 This directory belongs to the community review of v2.1.0. The kit and [notebooks](../notebooks) postdate the frozen software release. Record both the kit commit and the tested artifact. This kit does not issue deployment permissions.
 
+## Download and report without GitHub
+
+The [evaluation page](https://mohitkumarrostock.github.io/CertHead/evaluation.html) links the demonstration, ZIP and [report form](https://certhead-evaluation.coyswordfish5.chatgpt.site/). Rebuild the ZIP and checksum from this revision with `python -I validation/build_kit.py --out site/downloads`. A kit ID can change without a software release.
+
+### Maintainer procedure for external reports
+
+1. Review new rows of the private evaluation inbox through the site owner account. Treat every entry as unverified. Never export the inbox, receipts or private text to the repository. Keep entries without public consent out of the register. Check for duplicates across both submission routes.
+2. With explicit public consent, screen the evidence and prepare a minimal redacted summary. If cleared, open a public validation issue on behalf of the evaluator. Identify the submission route and use the evaluator’s relationship, not the posting account. Keep provenance and date. Exclude personal details and the receipt. Omit trial metadata without both permissions. If consent or redaction is uncertain, keep the entry private.
+3. Follow the register procedure below. The person who evaluated the software and the person who reviews the evidence must be different. A declaration alone cannot establish independence. Leave unclear relationships undetermined. Do not infer an external reproduction from a check-in or internal test.
+
 ## Take part in Phase 2
 
 [Choose an evaluation](https://mohitkumarrostock.github.io/CertHead/participate.html). For independent work open the [method worksheet](INDEPENDENT_REVIEW.md) first. For V8 use the [application plan](APPLICATION_PLAN.md) and [shadow procedure](SHADOW_TRIAL.md).
