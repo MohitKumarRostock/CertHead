@@ -82,13 +82,13 @@ body:
     id: credit
     attributes:
       label: Optional public credit
-      description: Supply an approved alias or team credit for the dashboard, or leave blank for no separate attribution. Never include contact details.
+      description: You may credit a team or use an alias in this public issue. The dashboard links here for attribution. Leave blank if you prefer. Omit contact details.
   - type: dropdown
     id: listing
     attributes:
       label: Dashboard consent
       description: |
-        The [dashboard](https://mohitkumarrostock.github.io/CertHead/dashboard.html) is curated separately. Permission covers the approved credit, scope, outcome and issue link. Either choice leaves this issue public. Submissions require review before they can be marked Verified.
+        The [dashboard](https://mohitkumarrostock.github.io/CertHead/dashboard.html) is curated separately. Permission covers the report date, project relationship, scope, outcome, review status and links to this issue and its review. Either choice leaves this issue public. Submissions require review before they can be marked Verified.
       options:
         - "Yes, I consent to a public dashboard summary and issue link."
         - "No, keep this issue off the dashboard."

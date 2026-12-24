@@ -60,7 +60,7 @@ Copy one row per cohort. Use the [published check names](https://mohitkumarrosto
 ## Sharing and review
 
 - [ ] I have reviewed this summary for sensitive data and have permission to publish the included material.
-- [ ] I consent to the approved credit, scope, outcome and public report link appearing on the [validation dashboard](https://mohitkumarrostock.github.io/CertHead/dashboard.html).
+- [ ] I consent to the date, project relationship, scope, outcome, review status and public issue and review links appearing on the [validation dashboard](https://mohitkumarrostock.github.io/CertHead/dashboard.html). The issue provides attribution.
 
 If the first box is unchecked, keep the report private. A [GitHub issue](https://github.com/MohitKumarRostock/CertHead/issues/new?template=validation.yml) is public even if dashboard consent is withheld. Dashboard consent is separate from public posting.
 
