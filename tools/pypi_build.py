@@ -78,6 +78,11 @@ one distribution per environment.
 
 """
     text = text[:start] + intro + text[stop:]
+    text = text.replace("version 2.1.0. [CITATION.cff]",
+                        "version 2.1.0. Zenodo. [DOI 10.5281/zenodo.25585259]"
+                        "(https://doi.org/10.5281/zenodo.25585259) · [CITATION.cff]")
+    if text.count("https://doi.org/10.5281/zenodo.25585259") != 1:
+        raise ValueError("Missing or duplicate version DOI")
     text = text.replace("## Train on synthetic data", "## Train on synthetic data\n\n"
                         f"Download the [source examples]({TAG}/examples) and run these commands from the extracted source root.")
     text = re.sub(r"\]\(docs/([a-z-]+)\.md\)", rf"]({DOCS}\1.html)", text)

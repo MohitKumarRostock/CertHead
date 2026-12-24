@@ -6,7 +6,7 @@ You have an encoder, a labeled sample and a proposed change to a prediction task
 
 CertHead helps answer those questions. It leaves the encoder fixed and trains a small prediction rule called a *head*. A local device sends one randomized symbol for an authorized input. The receiver converts that symbol into a score and a review decision. A separate assessment determines which claims the evidence supports.
 
-[Source code](https://github.com/MohitKumarRostock/CertHead) · [Interactive wind study](https://mohitkumarrostock.github.io/CertHead/explorer.html) · [Download v2.1.0](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.1.0) · [Citation and reuse](citation.md)
+[Source code](https://github.com/MohitKumarRostock/CertHead) · [Interactive wind study](https://mohitkumarrostock.github.io/CertHead/explorer.html) · [Download v2.1.0](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.1.0) · [Software DOI](https://doi.org/10.5281/zenodo.25585259) · [Citation and reuse](citation.md)
 
 ## Start in one of three places
 

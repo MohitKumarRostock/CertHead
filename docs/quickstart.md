@@ -4,6 +4,8 @@ A new machine reading arrives before the meter reports its output. Can a small m
 
 ## Install from the source directory
 
+Use a fresh virtual environment. The Python import is `certhead`. The PyPI project named `certhead` is unrelated, so avoid installing it in this environment.
+
 Use Python 3.10 or newer. Download and extract the [v2.1.0 source archive](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.1.0). Open the folder containing `pyproject.toml` and `examples/`. The example needs no downloaded models, credentials or datasets.
 
 ```sh

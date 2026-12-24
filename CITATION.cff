@@ -8,6 +8,7 @@ authors:
   - family-names: Kumar
     given-names: Mohit
 version: "2.1.0"
+doi: "10.5281/zenodo.25585259"
 date-released: "2026-12-23"
 repository-code: "https://github.com/MohitKumarRostock/CertHead"
 url: "https://mohitkumarrostock.github.io/CertHead/"

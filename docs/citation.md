@@ -2,9 +2,11 @@
 
 ## Credit the software
 
-**Mohit Kumar (2026).** *CertHead: Private prediction and risk certificates for fixed encoders*. [Version 2.1.0](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.1.0), 23 December 2026.
+**Mohit Kumar (2026).** *CertHead: Private prediction and risk certificates for fixed encoders* (Version 2.1.0) [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.25585259](https://doi.org/10.5281/zenodo.25585259).
 
-Cite the exact software version for implementation choices, lifecycle behavior and the wind demonstration. The [versioned source](https://github.com/MohitKumarRostock/CertHead/tree/v2.1.0) contains [machine-readable citation metadata](https://github.com/MohitKumarRostock/CertHead/blob/v2.1.0/CITATION.cff) and [two BibTeX entries](https://github.com/MohitKumarRostock/CertHead/blob/v2.1.0/CITATION.bib). Use the versioned release URL to identify the software. The DOI below identifies the paper.
+Use the version DOI above for results obtained with [CertHead 2.1.0](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.1.0). The [Zenodo archive](https://zenodo.org/records/25585259) preserves the source and evidence from the 23 December 2026 release. The [all-versions DOI](https://doi.org/10.5281/zenodo.25585258) points to the latest archived version and is suitable for referring to the project as a whole.
+
+The repository provides [machine-readable citation metadata](https://github.com/MohitKumarRostock/CertHead/blob/main/CITATION.cff) and [BibTeX entries for the software and paper](https://github.com/MohitKumarRostock/CertHead/blob/main/CITATION.bib). The original release files predate the software DOI.
 
 ## Credit the scientific work
 
