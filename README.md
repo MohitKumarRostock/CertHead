@@ -10,6 +10,10 @@ CertHead fits a small prediction rule, called a *head*, for binary classificatio
 
 [Five-minute tutorial](https://mohitkumarrostock.github.io/CertHead/tutorial.html) · [Documentation](https://mohitkumarrostock.github.io/CertHead/) · [PyPI](https://pypi.org/project/certhead-ai/2.1.0/) · [Software DOI](https://doi.org/10.5281/zenodo.25585259) · [Research paper](https://arxiv.org/abs/2612.36569v1)
 
+## Open call for independent evaluation
+
+Can you reproduce the five wind decisions, check the mathematics or test a new application? [Join Phase 2](https://mohitkumarrostock.github.io/CertHead/participate.html) with **CertHead 2.1.0**. The [standalone reproduction check](validation/benchmark.py) uses public evidence. For an independent calculation, [start with the problem statement](validation/INDEPENDENT_REVIEW.md) before reading reference results. Industrial teams can [plan a human-supervised shadow trial](validation/SHADOW_TRIAL.md). Keep private data on site.
+
 ## Run a notebook or check a claim
 
 | Start with | Run in Colab | What to look for |

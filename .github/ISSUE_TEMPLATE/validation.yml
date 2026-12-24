@@ -7,7 +7,7 @@ body:
       value: |
         **This issue and your GitHub username will be public.** For suspected incorrect certification, security, privacy or authorization failures, stop here and use the [private reporting policy](https://github.com/MohitKumarRostock/CertHead/security/policy).
 
-        Select a check from the [validation protocol](https://mohitkumarrostock.github.io/CertHead/validation.html). Keep your [full evaluation report](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/REPORT_TEMPLATE.md) locally. Include only information you have permission to publish.
+        For the Phase 2 reproduction, use V2 as primary and include V1 and V4 outcomes below. For another track, select your main check from the [validation protocol](https://mohitkumarrostock.github.io/CertHead/validation.html). Keep your [full evaluation report](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/REPORT_TEMPLATE.md) locally. Include only information you have permission to publish.
   - type: dropdown
     id: relationship
     attributes:
@@ -91,6 +91,8 @@ body:
         The [dashboard](https://mohitkumarrostock.github.io/CertHead/dashboard.html) is curated separately. Permission covers the report date, project relationship, scope, outcome, review status and links to this issue and its review. Either choice leaves this issue public. Submissions require review before they can be marked Verified.
       options:
         - label: I consent to a public dashboard summary and links to this issue and its review. Leave unchecked to keep this report off the dashboard.
+          required: false
+        - label: For V8 only, if I also opted into the dashboard, I consent to public register numbers for the application and encoder, and a flag indicating whether a real industrial shadow trial occurred. Omit these details otherwise.
           required: false
   - type: checkboxes
     id: disclosure

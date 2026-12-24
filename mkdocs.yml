@@ -48,6 +48,7 @@ nav:
     - Python API: api.md
     - Monitoring and recovery: operations.md
   - Community and validation:
+    - Join the evaluation: participate.md
     - Notebooks and applications: community.md
     - External validation protocol: validation.md
     - Benchmark dashboard: dashboard.md

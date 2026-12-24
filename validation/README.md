@@ -4,6 +4,12 @@
 
 This directory belongs to the community review of v2.1.0. The kit and [notebooks](../notebooks) postdate the frozen software release. Record both the kit commit and the tested artifact. This kit does not issue deployment permissions.
 
+## Take part in Phase 2
+
+[Choose an evaluation](https://mohitkumarrostock.github.io/CertHead/participate.html). For independent work open the [method worksheet](INDEPENDENT_REVIEW.md) first. For V8 use the [application plan](APPLICATION_PLAN.md) and [shadow procedure](SHADOW_TRIAL.md).
+
+For V1, V2 and V4, compare the wheel digest in [benchmark.py](benchmark.py) with the [release record](../RELEASE.md). In an empty folder containing a copy of that script, run `python -I benchmark.py --reproduce` with Python 3.10+ and venv support. This installs the pinned wheel from PyPI into a temporary environment, checks it and the evidence, then removes the environment. No reports are sent. Record the script revision, platform, assistance and separate outcomes using the [report template](REPORT_TEMPLATE.md).
+
 ## Reproduce the project checks
 
 Run these commands from the root of a checkout of the community materials using Python 3.10+. On Windows PowerShell use `.venv\Scripts\Activate.ps1` in place of the activation command.
@@ -41,3 +47,17 @@ python -m unittest discover -s validation -p "test_*.py"
 ```
 
 The Python tests contain synthetic in-memory examples for the register. The dashboard reads no submissions at runtime. Record source evidence and approval for any change to the dated project benchmarks separately.
+
+## Review Phase 2 evidence
+
+Use the [counting rules](https://mohitkumarrostock.github.io/CertHead/dashboard.html#phase-2-counting-rules) for the [four targets](https://mohitkumarrostock.github.io/CertHead/participate.html). A verified report can contribute to several targets. Consolidate duplicate reports of one evaluation. Count V3 only when the evaluator derived the result independently. V5 requires a reasoned review as well as ledger checks.
+
+For a verified V8 **integration pass** from an independent or collaborating evaluator, check the dated registration, distinct application and frozen encoder, evidence replay and authorization history. With specific consent for the additional public metadata, include all three fields below in the report row. Otherwise omit all three. Remove these fields if the review no longer qualifies.
+
+| Field | Reviewer action |
+|---|---|
+| `application_id` | Assign the next positive register number for a new application. Reuse it across repeat runs and encoder changes for that application. |
+| `encoder_id` | Assign a separate positive register number for each distinct fixed encoder. Reuse it across applications. Changes to cutpoints or file names alone do not establish a new encoder. |
+| `site_shadow` | Set to `true` only for a documented shadow evaluation alongside actual industrial operations with human control. Set to `false` for historical or simulated trials. |
+
+These numbers are local to the public register. Never copy or derive them from site codes, device identifiers, hashes or private records. Check existing assignments before adding a row. If distinctness or site participation cannot be established safely, leave the metadata out. Existing reports without these fields remain valid and count toward the applicable experiment totals.

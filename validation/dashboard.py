@@ -14,6 +14,8 @@ TESTS = dict(V1="Installation", V2="Wind replay", V3="Independent calculation",
              V7="Lifecycle", V8="New application")
 STATES = ("Submitted", "Verified", "Disputed", "Withdrawn")
 OUTCOMES = ("Pass", "Fail", "Inconclusive", "Blocked", "Not run")
+FIELDS = {"issue", "date", "relationship", "state", "review_comment", "consent", "outcomes"}
+V8_FIELDS = {"application_id", "encoder_id", "site_shadow"}
 
 
 def positive(value):
@@ -26,8 +28,7 @@ def validate(rows):
         raise ValueError("Register must be an array")
     seen = set()
     for row in rows:
-        if set(row) != {"issue", "date", "relationship", "state", "review_comment",
-                        "consent", "outcomes"}:
+        if not isinstance(row, dict) or set(row) not in (FIELDS, FIELDS | V8_FIELDS):
             raise ValueError("Unexpected keys. Keep identifying details off the register.")
         if not positive(row["issue"]) or row["issue"] in seen:
             raise ValueError("One positive integer per issue")
@@ -50,6 +51,50 @@ def validate(rows):
                 or any(x not in OUTCOMES for x in checks.values())
                 or all(x == "Not run" for x in checks.values())):
             raise ValueError("Each report needs a scoped result for V1–V8")
+        if "application_id" in row:
+            if (row["state"] != "Verified" or row["relationship"] == "Undetermined"
+                    or checks.get("V8") != "Pass"):
+                raise ValueError("Application metadata requires a verified external V8 pass")
+            if (not positive(row["application_id"]) or not positive(row["encoder_id"])
+                    or type(row["site_shadow"]) is not bool):
+                raise ValueError("Use two positive register numbers and a shadow flag")
+
+
+def distinct_applications(trials):
+    """Maximum number of applications that can each use a different fixed encoder."""
+    encoders = {}
+    for trial in trials:
+        encoders.setdefault(trial["application_id"], set()).add(trial["encoder_id"])
+    assigned = {}
+
+    def match(application, seen):
+        for encoder in encoders[application]:
+            if encoder in seen:
+                continue
+            seen.add(encoder)
+            # Try moving an existing assignment before giving up this encoder.
+            if encoder not in assigned or match(assigned[encoder], seen):
+                assigned[encoder] = application
+                return True
+        return False
+
+    return sum(match(application, set()) for application in encoders)
+
+
+def phase_two(reviewed, independent):
+    def complete(row, test):
+        return row["outcomes"].get(test) in ("Pass", "Fail")
+
+    reproductions = sum(all(complete(r, t) for t in ("V1", "V2", "V4")) for r in independent)
+    reviews = sum(any(complete(r, t) for t in ("V3", "V5")) for r in independent)
+    trials = [r for r in reviewed if "application_id" in r]
+    shadow = {r["application_id"] for r in trials if r["site_shadow"]}
+    return [
+        ("Independent reproduction reports", reproductions, 5, "V1, V2 and V4"),
+        ("Independent method reviews", reviews, 2, "V3 or V5"),
+        ("External applications", distinct_applications(trials), 2, "V8 with distinct fixed encoders"),
+        ("Industrial shadow evaluations", len(shadow), 1, "V8 at a site during operation"),
+    ]
 
 
 def render(rows):
@@ -76,7 +121,13 @@ def render(rows):
                 review = f'[{review}]({link}#issuecomment-{r["review_comment"]})'
             outcomes = " · ".join(f"{k} {v}" for k, v in sorted(r["outcomes"].items()))
             lines.append(f'| {title} | {r["relationship"]} | {outcomes} | {review} |')
-    lines.extend(["", "### Coverage by experiment", "",
+    lines.extend(["", "### Phase 2 progress", "",
+                  "| Contribution | Verified | Target | Evidence |",
+                  "|---|---:|---:|---|"])
+    for name, count, target, evidence in phase_two(reviewed, independent):
+        lines.append(f"| {name} | {count} | {target} | {evidence} |")
+    lines.extend(["", "[Join Phase 2](participate.md) · [How the totals work](#phase-2-counting-rules)",
+                  "", "### Coverage by experiment", "",
                   "| Experiment | Verified independent | Pass | Fail | Inconclusive | Blocked |",
                   "|---|---:|---:|---:|---:|---:|"])
     for test, name in TESTS.items():

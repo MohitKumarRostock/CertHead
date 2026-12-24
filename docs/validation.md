@@ -1,6 +1,6 @@
 # External validation protocol
 
-**CertHead 2.1.0 · Phase 1**
+**CertHead 2.1.0** · [Join Phase 2](participate.md) · [Independent calculation and privacy worksheet](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/INDEPENDENT_REVIEW.md)
 
 Can another team reproduce a decision, check its mathematics or apply the method in a different setting? Each question needs different evidence. Report any subset of the eight experiments using the [evaluation template](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/REPORT_TEMPLATE.md). A well-documented failure is valuable.
 
@@ -115,7 +115,7 @@ Check the [authorization rules](operations.md) at expiry, after suspension and o
 
 ## V8 · Register a new application
 
-Before access to protected records, retain a dated plan with the evaluator and site owner. Use the [integration guide](own-data.md) and record the following.
+Use the [application plan](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/APPLICATION_PLAN.md) and, for prospective site work, the [shadow trial guide](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/SHADOW_TRIAL.md). Before access to protected records, retain a dated plan with the evaluator and site owner. Use the [integration guide](own-data.md) and record the following.
 
 - A new binary or bounded regression task, fixed encoder identity and preprocessing, target range, score feature, cutpoints, benchmark, comparison family and all nine requirements.
 - Privacy units, stable disjoint rosters, a persistent trusted ledger, unchanged V5 budgets, cohort sizes, one to five assessment periods, label windows and expiry conditions.

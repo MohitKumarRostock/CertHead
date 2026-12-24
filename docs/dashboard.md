@@ -21,6 +21,17 @@ This register includes only reports approved for public listing. The project tea
 
 **No external reports are listed yet.** A first contribution can cover just one check, including an inconclusive or blocked attempt.
 
+### Phase 2 progress
+
+| Contribution | Verified | Target | Evidence |
+|---|---:|---:|---|
+| Independent reproduction reports | 0 | 5 | V1, V2 and V4 |
+| Independent method reviews | 0 | 2 | V3 or V5 |
+| External applications | 0 | 2 | V8 with distinct fixed encoders |
+| Industrial shadow evaluations | 0 | 1 | V8 at a site during operation |
+
+[Join Phase 2](participate.md) · [How the totals work](#phase-2-counting-rules)
+
 ### Coverage by experiment
 
 | Experiment | Verified independent | Pass | Fail | Inconclusive | Blocked |
@@ -36,7 +47,17 @@ This register includes only reports approved for public listing. The project tea
 
 <!-- end community report register -->
 
-One issue counts as one report. A report can cover several experiments, so the rows need not sum to the headline count. Each row counts one outcome per verified independent report for that experiment. Unattempted checks are excluded. **Verified** describes review of the evidence. A verified failure still counts as a failure.
+One issue counts as one report. Each experiment row counts one outcome per verified independent report for that experiment. Unattempted checks are excluded. **Verified** describes review of the evidence. A verified failure still counts as a failure.
+
+### Phase 2 counting rules
+
+The targets measure completed evaluations. One report can contribute to several targets, so the four totals can overlap.
+
+- An **independent reproduction** covers V1, V2 and V4 in one report. An **independent method review** covers V3, V5 or both and counts once. Each required result must be Pass or Fail. Inconclusive and blocked attempts remain visible in the experiment table.
+- **External applications** can come from independent or collaborating teams. A reviewer must verify that the registered V8 integration passed. We count the largest set of trials in which each application and each fixed encoder appear just once.
+- **Industrial shadow evaluations** count distinct applications observed alongside real operations with human control. A historical replay or simulated service does not qualify. A shadow evaluation can also count toward the external application target.
+
+A V8 pass means the integration followed its registered plan, including any required refusals. Check each report for model qualification. Only reports with approved application metadata contribute to the V8 targets.
 
 <details markdown="1">
 <summary>How independence and review are assessed</summary>

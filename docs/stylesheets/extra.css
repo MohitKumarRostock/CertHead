@@ -144,3 +144,15 @@
   outline: .15rem solid #de8436;
   outline-offset: .14rem;
 }
+
+.md-typeset .ch-tracks {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+}
+.md-typeset .ch-tracks > div:nth-child(even) {
+  border-top-color: #1e5164;
+  background: #f4f9fb;
+}
+.md-typeset .ch-tracks p:last-child a {
+  display: inline-block;
+  padding-block: .2rem;
+}

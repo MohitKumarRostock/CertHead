@@ -8,6 +8,8 @@ hide: [toc]
 
 **Can you reproduce a decision, explain a refusal or test a new application?** Start with one notebook. Each runs on a CPU without a repository checkout. The first cell installs [certhead-ai 2.1.0](https://pypi.org/project/certhead-ai/2.1.0/) in the current Python environment.
 
+[Join the Phase 2 external evaluation](participate.md) to reproduce the release, review the mathematics or test an application.
+
 ## Choose a notebook
 
 Use a fresh Python 3.10+ kernel. In Colab, read the code and select **Runtime → Run all**. For local Jupyter, download the notebook from GitHub and run the cells in order. The examples need no API keys, access to cloud drives or uploaded data. Use only the supplied public or synthetic inputs on hosted services.

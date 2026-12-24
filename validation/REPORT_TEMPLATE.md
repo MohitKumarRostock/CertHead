@@ -4,6 +4,8 @@ Copy this file locally. Follow the [protocol](https://mohitkumarrostock.github.i
 
 **Public submissions are visible to everyone.** Share only approved summaries and synthetic or already public examples. Exclude raw inputs, labels, identifying details, rosters, private digests, ledger files, live URLs, logs, tokens and credentials. Use [private reporting](https://github.com/MohitKumarRostock/CertHead/security/policy) for suspected breaches, incorrect certificates or unauthorized inference.
 
+For the [Phase 2 call](https://mohitkumarrostock.github.io/CertHead/participate.html), keep V1, V2 and V4 in the same reproduction report. For V3 or V5, start with the [independent worksheet](INDEPENDENT_REVIEW.md) before viewing reference results. For V8, retain the [application plan](APPLICATION_PLAN.md) and any [site evaluation record](SHADOW_TRIAL.md) privately.
+
 ## Scope and provenance
 
 | Field | Response |
@@ -61,6 +63,7 @@ Copy one row per cohort. Use the [published check names](https://mohitkumarrosto
 
 - [ ] I have reviewed this summary for sensitive data and have permission to publish the included material.
 - [ ] I consent to the date, project relationship, scope, outcome, review status and public issue and review links appearing on the [validation dashboard](https://mohitkumarrostock.github.io/CertHead/dashboard.html). The issue provides attribution.
+- [ ] For V8 only, if I opted into the dashboard, I also consent to publishing two register numbers for the application and encoder and a flag for real industrial shadow evaluation. The reviewer assigns the numbers independently of any site identifiers.
 
 If the first box is unchecked, keep the report private. A [GitHub issue](https://github.com/MohitKumarRostock/CertHead/issues/new?template=validation.yml) is public even if dashboard consent is withheld. Dashboard consent is separate from public posting.
 
