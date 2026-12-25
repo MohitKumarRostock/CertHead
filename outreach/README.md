@@ -1,15 +1,38 @@
-# CertHead 2.1.0 demonstration of trustworthy AI
+# CertHead — Risk and Privacy Certificates for Trustworthy AI
 
-The demonstration explains the nine CertHead requirements for prediction error, differential privacy, detection rates, cost and review workload. A simulation using historical wind turbine data shows why the service withheld predictions for nine days while waiting for the next evaluation.
+The [GitHub Pages demonstration](https://mohitkumarrostock.github.io/CertHead/demo/) and the [Hugging Face Space](https://huggingface.co/spaces/MohitKumarRostock/CertHead) present the same three experiments and nine certificates for CertHead v2.1.0. Each experiment asks a question and shows the calculation after the reader selects an answer.
 
-The [browser demonstration](https://mohitkumarrostock.github.io/CertHead/demo/) and the [two files for Hugging Face Spaces](https://mohitkumarrostock.github.io/CertHead/downloads/CertHead-2.1.0-Space.zip) use the same HTML page. It contains selected results from the wind simulation. The page requires no uploads and runs no analytics scripts. The [Hugging Face Space](https://huggingface.co/spaces/MohitKumarRostock/CertHead) has its own publication process. Check the evidence identifier on each site against the output of `python -I -m certhead verify`.
+## Three interactive experiments
 
-The **Review demand** view uses a synthetic batch of 100 inputs. Each input receives an independent randomized response. In the initial example, 20 inputs fall in the upper feature interval and 80 in the lower interval. The probability of a review is 369/419 in the upper interval and 50/419 in the lower interval.
+1. **Prediction error.** A randomized message determines the prediction score. For one input with a known label, the experiment compares the expected squared error with the squared error of the mean score.
+2. **Human review capacity.** A team reviews cases from a batch of 100 inputs. The experiment calculates how many review slots the team needs to keep the probability of excess demand at or below 5%.
+3. **Delayed labels.** A simulation uses historical wind turbine measurements. The experiment shows how many predictions the service must withhold if authorization expires before the evaluation labels arrive.
 
-The probability of receiving more requests than the team can review is 33.17% with 28 slots and 2.86% with 33 slots. If all 100 inputs fall in the upper interval, 93 slots are required to reduce this probability to at most 5%. The controls calculate these probabilities locally. They do not read files or issue predictions.
+The first two experiments use synthetic data. The wind study simulated a 14-day delay in receiving the measured power values. Other delay settings are hypothetical. All calculations run in the browser. The demonstration accepts no uploads, sends no answers to a server and cannot authorize predictions.
 
-To verify the results embedded in the demonstration, install the Python distribution specified in `validation/wheel.txt` in a separate virtual environment. From the repository root, run `python -I outreach/space/check.py`. After building the documentation, run `python -I outreach/assemble.py --out site` to assemble the downloadable archives and the demonstration page.
+## How does the composition of a batch affect review demand?
 
-For Hugging Face, use a Static HTML Space. Place only `README.md` and `index.html` from the Space archive in its root directory. Keep the paper citation and software attribution in the Space description. Test all six views. Check whether Hugging Face lists the Space on the paper’s page. A citation alone does not establish that association.
+The model divides the range of one feature into two intervals. The probability of review is 369/419 for an input in the upper interval and 50/419 for an input in the lower interval. The device randomizes each message independently.
 
-The optional check-in page records daily participation totals. Viewing the demonstration does not register a visit. The public register includes only reports whose authors consented to listing under the [published procedure](../validation/README.md).
+The **Human review capacity** experiment and the **Review demand** view start with 22 inputs in the upper interval and 78 in the lower interval. The team expects 28.68 requests. Increasing capacity from 33 to 34 slots reduces the probability of excess demand from 7.12% to 3.96%.
+
+The **20 upper inputs and 28 slots** option in **Review demand** reproduces the [worked example](../docs/assurance.md#how-often-will-review-demand-exceed-capacity). With 20 inputs in the upper interval and 80 in the lower interval, the team expects 27.16 requests. The probability of excess demand is 33.17% with 28 slots and 2.86% with 33 slots.
+
+## How can a reader verify the results?
+
+The **Wind study** view shows the nine certificate results for each of 12 models in five evaluation periods. The [reproduction guide](../docs/reproduce.md) explains how to reconstruct the five selection decisions and test whether the verifier detects a change to a copy of the evidence.
+
+The verification procedure requires Python 3.10 or later. The commands below assume that the current directory is the repository root and that a separate virtual environment is active.
+
+```sh
+python -m pip install --only-binary=:all: --require-hashes -r validation/wheel.txt
+python -I outreach/space/check.py
+```
+
+The check compares the displayed results with the evidence in the published package. It uses no additional privacy budget.
+
+## Demonstration files
+
+The [Space archive](https://mohitkumarrostock.github.io/CertHead/downloads/CertHead-2.1.0-Space.zip) contains `index.html` and `README.md` for a static HTML Space. After the documentation build, `python -I outreach/assemble.py --out site` creates the archive and copies the same HTML file to `site/demo/index.html`.
+
+A voluntary check-in records participation in the demonstration. The [validation dashboard](../docs/dashboard.md) counts evaluation reports separately. A report appears in the public register only with its author’s consent.

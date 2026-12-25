@@ -121,6 +121,8 @@ Chance of exceeding 28 slots
 
 Certificate 9 bounds the expected fraction of cases flagged for review. In this example, the mean number of reviews is below 28. Even so, a team with 28 slots would receive at least 29 requests in about one out of three batches with this mix of parts. With 33 slots, the probability of exceeding capacity falls to 2.86%. Estimating waiting times also requires information about when requests arrive and how long each review takes.
 
+In the [interactive demo](https://mohitkumarrostock.github.io/CertHead/demo/), the **20 upper inputs and 28 slots** option under **Review demand** reproduces this example.
+
 ## From research to software
 
 Mohit Kumar and Somayeh Kargaran developed the mathematical framework in [*Certified Private Task Adaptation for Trustworthy AI: A Model-Agnostic Framework*](https://arxiv.org/abs/2612.36569v1). The [scientific foundations](foundations.md) explain when a bound on prediction risk extends from an evaluation sample to a population.

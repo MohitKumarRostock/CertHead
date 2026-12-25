@@ -28,13 +28,15 @@ An evaluator can derive a risk bound independently, examine the information that
 
 **Browser**
 
-### Explore the nine checks
+<a id="explore-the-nine-checks"></a>
 
-The demo shows how a fixed encoder extracts features and how the device sends one randomized message. In a synthetic task, you can vary the maximum expected fraction of cases flagged for review. The demo also shows when the service may issue predictions after a model qualifies.
+### Three interactive experiments
 
-The **Review demand** view calculates the probability that a batch of 100 inputs will generate more review requests than the available slots. The demo requires no data uploads.
+How does the expected squared error differ from the squared error of the mean score? How many review slots keep the probability of excess demand at or below 5%? How many predictions must the service withhold when labels arrive after authorization expires?
 
-[Explore the six demo views](https://mohitkumarrostock.github.io/CertHead/demo/)
+Each experiment shows the calculation after you choose an answer. The **Nine certificates** view explains what each result establishes and which assumptions it requires.
+
+[Try the three experiments](https://mohitkumarrostock.github.io/CertHead/demo/)
 
 </div>
 <div markdown="1">

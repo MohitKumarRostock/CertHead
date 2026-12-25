@@ -72,6 +72,8 @@ For this mix of parts, 33 is the smallest number of slots that keeps the probabi
 
 Moving a part from the lower interval to the upper interval increases its probability of review. For a fixed number of slots, the probability of excess demand is therefore greatest when all 100 parts fall in the upper interval. With 93 slots, this probability stays below 5% for every mix of 100 parts. To estimate waiting times, a team also needs the arrival times, service times and number of unfinished reviews from earlier batches.
 
+In the [interactive demo](https://mohitkumarrostock.github.io/CertHead/demo/), **Review demand** starts with 22 inputs in the upper interval and 33 review slots. The **20 upper inputs and 28 slots** option reproduces the first row of the table. The sliders let you vary the number of inputs in the upper interval and the number of available slots.
+
 ### Reproduce the illustration with Python
 
 The function `window(high, slots)` returns the probability that demand exceeds `slots` when `high` of the 100 parts fall in the upper interval. After processing *n* parts, the probability of exactly *j* reviews is `weights[j]` divided by 419<sup>*n*</sup>. The script uses only the Python standard library. It calculates probabilities for this example without issuing a certificate.
