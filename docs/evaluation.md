@@ -1,6 +1,6 @@
 ---
-title: Try CertHead and report a result
-description: Explore the nine certificates, review prediction risk or privacy, and reproduce the evidence using CertHead v2.1.0.
+title: Evaluate CertHead and report a result
+description: Examine prediction risk and differential privacy, reproduce model selection decisions, or test whether CertHead v2.1.0 detects a change in the published results.
 hide: [toc]
 ---
 
@@ -10,7 +10,7 @@ hide: [toc]
 
 # How would you test a trustworthy AI claim?
 
-Check a risk bound, trace the privacy of one input or see when a model must stop predicting. Choose a claim and the evidence it needs. No GitHub account required.
+An evaluator can derive a risk bound independently, examine the information that leaves the device or verify when the service must withhold a prediction. Each test can be completed without a GitHub account.
 
 <div class="ch-links" markdown="1">
 
@@ -30,7 +30,9 @@ Check a risk bound, trace the privacy of one input or see when a model must stop
 
 ### Explore the nine checks
 
-Trace a prediction from the fixed encoder to a single message. Change a synthetic review limit, then compare a historical qualification decision with the permission to serve. Open **Assurance** to test the chance of exceeding a review limit using a hypothetical 100-input window. No data upload is needed.
+The demo shows how a fixed encoder extracts features and how the device sends one randomized message. In a synthetic task, you can vary the maximum expected fraction of cases flagged for review. The demo also shows when the service may issue predictions after a model qualifies.
+
+The **Review demand** view calculates the probability that a batch of 100 inputs will generate more review requests than the available slots. The demo requires no data uploads.
 
 [Explore the six demo views](https://mohitkumarrostock.github.io/CertHead/demo/)
 
@@ -41,7 +43,7 @@ Trace a prediction from the fixed encoder to a single message. Change a syntheti
 
 ### Reproduce the result
 
-Install the pinned wheel in a temporary environment. Compare the original wind record with a copy containing one altered count.
+The evaluation kit installs the specified version of the Python package in a temporary environment. It verifies the published results from the wind study and tests whether the verifier detects a change in the number of candidate reports from 60 to 61.
 
 [Run the reproduction](reproduce.md)
 
@@ -52,41 +54,47 @@ Install the pinned wheel in a temporary environment. Compare the original wind r
 
 ### Test the method
 
-Work out a minimum risk or review privacy accounting. For the calculation, record your answer before consulting the reference or dashboard.
+You can derive the minimum expected squared error for a small decision tree or examine how the software accounts for privacy loss. For the mathematical exercise, save your solution before consulting the reference results or the dashboard.
 
 [Read the worksheet](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/INDEPENDENT_REVIEW.md)
 
 </div>
 </div>
 
-The [historical wind study](wind.md) supplies the replay example. The service clock, delays and costs were simulated. The browser displays published results and separate teaching examples. A formal reproduction requires installation, replay and evidence integrity checks.
+The [historical wind study](wind.md) combined turbine measurements with simulated request times, delays in receiving measured power values and costs. The demo displays the published results. Reproducing those results requires an independent installation, reconstruction of the five decisions and a test of the verifier on an altered copy of the evidence.
 
 ## Which results does this kit cover?
 
-The public kit checks the original v2.1.0 evidence. The [assurance study](assurance.md) includes a separate Python illustration of recall and overload. The experimental controls are outside the kit. [Compare the sources of evidence](evidence.md).
+The kit checks the wind study evidence distributed with v2.1.0. The [synthetic examples](assurance.md) provide a separate Python calculation of overall recall, subgroup recall and the probability of exceeding review capacity. The kit does not test the experimental safeguards described in the [summary of the internal evaluation](evidence.md).
 
 ## Run the kit
 
 [Step-by-step instructions, offline installation and reporting](reproduce.md)
 
-1. Download the [evaluation ZIP](https://mohitkumarrostock.github.io/CertHead/downloads/CertHead-2.1.0-Evaluation-Kit.zip) and [SHA-256 checksum](https://mohitkumarrostock.github.io/CertHead/downloads/CertHead-2.1.0-Evaluation-Kit.zip.sha256). Compare the archive digest with the checksum before extraction. For example, on Linux use `sha256sum -c CertHead-2.1.0-Evaluation-Kit.zip.sha256` in the download directory.
-2. Open `START_HERE.md` and keep the kit ID. Before testing, record the environment, checks and planned attempts in `SHORT_REPORT.md`. Inspect the script and compare its wheel hash with the [release record](https://github.com/MohitKumarRostock/CertHead/blob/main/RELEASE.md).
-3. In the extracted folder, run the command below with Python 3.10 or newer, `venv` and access to PyPI. The script retrieves `certhead-ai==2.1.0`, verifies the wheel, runs the checks and removes the temporary environment. It sends no report.
+1. Download the [evaluation ZIP](https://mohitkumarrostock.github.io/CertHead/downloads/CertHead-2.1.0-Evaluation-Kit.zip) and its [SHA-256 checksum](https://mohitkumarrostock.github.io/CertHead/downloads/CertHead-2.1.0-Evaluation-Kit.zip.sha256). Verify the checksum before extracting the archive. On Linux, run `sha256sum -c CertHead-2.1.0-Evaluation-Kit.zip.sha256` in the download directory.
+2. Read `START_HERE.md` and save the kit identifier. Record the operating system, Python version, checks and planned attempts in `SHORT_REPORT.md`. Inspect the script and compare its expected hash for the Python package file (the wheel) with the [release record](https://github.com/MohitKumarRostock/CertHead/blob/main/RELEASE.md).
+3. Run the following command in the extracted folder. It requires Python 3.10 or later, `venv`, `ensurepip` and access to PyPI. The script downloads `certhead-ai==2.1.0`, verifies the wheel, runs the tests and removes the temporary environment. It submits no report.
 
 ```sh
 python -I reproduce.py
 ```
 
-Keep `attempt-01.json` locally. It includes a separate cross-check of the published interval endpoints and journal. Record V1 installation, V2 replay and V4 altered evidence separately in a single report. The [protocol](validation.md) lists exact criteria and manual steps. If blocked, describe the last step reached and what prevented completion. Include unexpected results.
+Keep `attempt-01.json` on your computer. The file includes the result of a separate calculation that uses the published interval endpoints and event log. Record the outcomes of three tests in one report.
 
-For a new application, complete the private registration in `APPLICATION_PLAN.md` before opening protected records. For a real industrial shadow evaluation, use `SHADOW_TRIAL.md` as well. Keep trial predictions isolated from operator decisions.
+- **V1** checks the package installation.
+- **V2** reconstructs the five model selection decisions.
+- **V4** tests whether the verifier detects the altered report count.
+
+The [protocol](validation.md) defines the pass criteria and gives a manual procedure. Include unexpected results. If an obstacle prevents completion, describe the obstacle and record the last step reached.
+
+For a trial on another task, complete `APPLICATION_PLAN.md` privately before accessing protected records. For an industrial trial, also complete `SHADOW_TRIAL.md`. During a *shadow evaluation*, the model runs alongside normal operations. Its predictions cannot influence operators’ decisions or equipment.
 
 ## Report a finding
 
-The [report form](https://certhead-evaluation.coyswordfish5.chatgpt.site/) accepts short summaries for all eight experiments. A maintainer receives the submission. Save your receipt and full report locally. A separate opt-in allows a redacted public summary and review on GitHub and the [dashboard](dashboard.md). Trial metadata needs its own consent. Without public consent, the summary stays out of public counts.
+The [report form](https://certhead-evaluation.coyswordfish5.chatgpt.site/) accepts summaries for all eight experiments. A maintainer receives each submission. Keep the receipt and full report locally. Publication of a redacted summary on GitHub and the [dashboard](dashboard.md) requires separate consent. Publishing the trial registration details requires additional consent. The public counts exclude summaries without permission for publication.
 
-The [GitHub alternative](https://github.com/MohitKumarRostock/CertHead/issues/new?template=validation.yml) publishes your issue and username immediately. Submit through one route only. Neither route automatically verifies a report.
+The [GitHub alternative](https://github.com/MohitKumarRostock/CertHead/issues/new?template=validation.yml) publishes your issue and username immediately. Choose one submission route. Both require a review before the result can count as verified.
 
-Keep records, identifiers, logs and credentials out of both forms. For suspected disclosure, incorrect certification or unauthorized predictions, use [private reporting](https://github.com/MohitKumarRostock/CertHead/security/policy).
+Exclude individual records, sensitive identifiers, logs and credentials from both forms. If you suspect a data disclosure, an incorrect certificate or an unauthorized prediction, use [private reporting](https://github.com/MohitKumarRostock/CertHead/security/policy).
 
 [View the participation goals](dashboard.md#phase-3-outreach) · [Cite the paper and software](citation.md)

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 296 236" role="img" aria-labelledby="heading explanation">
-  <title id="heading">A fixed three-leaf rule with randomized response</title>
-  <desc id="explanation">A rule assigns one of three indices. Each row of circles shows the probabilities for the three possible output symbols. The matching symbol has weight 369 and the other two have weight 50 each.</desc>
+  <title id="heading">Randomized response for a decision tree with three leaves</title>
+  <desc id="explanation">Each leaf has an assigned index. Each row represents a leaf, and each column represents one of three possible messages. The large circle marks the assigned index, sent with probability 369/469. Each small circle marks an alternative, sent with probability 50/469.</desc>
   <g fill="none" stroke="#75bcba" stroke-width="1.8">
     <path d="M10 100 C46 100 40 40 84 40 H122 M10 100 C35 100 28 157 57 157 M57 157 C85 157 77 118 103 118 H122 M57 157 C85 157 77 196 103 196 H122"/>
     <path d="M122 40H287 M122 118H287 M122 196H287" stroke-dasharray="3 6" opacity=".8"/>

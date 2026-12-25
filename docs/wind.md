@@ -1,65 +1,79 @@
-# Industrial case study
+<a id="industrial-case-study"></a>
 
-**Can an operator estimate current power when a turbine meter reading is delayed?** The La Haute Borne study uses wind speed and direction to estimate active power in the same ten-minute interval. The service clock and label delays are simulated. It does not forecast wind or control a turbine.
+# Estimating wind turbine power when meter readings are delayed
+
+When a meter reading is delayed, an operator may need an estimate of the turbine’s current power output. The La Haute Borne study estimated active power using wind measurements from the same ten-minute interval. The turbine measurements were historical. The study simulated when requests arrived and when measured power values became available. The predictions had no effect on turbine control.
 
 ## How the records were used
 
-The [OpenOA example](https://openoa.readthedocs.io/en/latest/examples/01_utils_examples.html) supplies historical records from four ENGIE turbines in France. CertHead converted timestamps to UTC and defined a record by its turbine and timestamp. Of 420,480 source readings, 96 ambiguous duplicates and 2,569 readings with missing inputs were excluded. A further 17,732 observations were outside the assigned roles.
+The [OpenOA example](https://openoa.readthedocs.io/en/latest/examples/01_utils_examples.html) provides data from four ENGIE turbines in France. The study identified each record by the turbine and its timestamp in Coordinated Universal Time (UTC). Of 420,480 source readings, 96 had ambiguous duplicate identifiers and 2,569 had missing inputs. The study excluded these readings and 17,732 others that fell outside the sampling plan.
 
-| Role | Period | Records |
+| Use of the records | Period | Records |
 |---|---|---:|
-| Public reference | January–April 2014 | 69,054 |
-| Privacy-preserving screening | May–June 2014 | 34,994 |
-| Privacy-preserving training | July–August 2014 | 35,712 |
-| Five privacy-preserving assessments | September 2014–November 2015 | 258,392 |
-| Separate service requests | September 2014–December 2015 | 1,931 |
+| Fit the public reference model | January–April 2014 | 69,054 |
+| Screen for potential improvement | May–June 2014 | 34,994 |
+| Train the candidate models | July–August 2014 | 35,712 |
+| Evaluate the candidates in five periods | September 2014–November 2015 | 258,392 |
+| Simulate requests for predictions | September 2014–December 2015 | 1,931 |
 
-The encoder outputs sine and cosine of wind direction and the observed speed. The comparator uses direction and outputs 400 or 560 kW. The 12 candidates use speed intervals separated at 5 and 7.7 m/s. The difference between methods includes a change of inputs. It cannot isolate the benefit of privacy-preserving training alone.
+The fixed encoder represents wind direction by its sine and cosine. Its third feature is wind speed. The public reference model uses direction alone and predicts either 400 or 560 kW. The 12 task-specific candidate models, called prediction heads, use wind speed alone. Thresholds at 5 and 7.7 m/s divide wind speed into three intervals.
+
+Screening, training and evaluation use disjoint sets of records and differentially private summary statistics. The reference model and the candidates use different features. A comparison of their prediction errors therefore cannot isolate the effect of privacy-preserving training.
 
 ## What changed the decision?
 
-| Assessment | Labeled rows | Head | Result | Reduction in expected squared error |
+In each period, the selected model met all nine requirements. The final column gives bounds on the percentage reduction in expected squared error relative to the public reference model. CertHead evaluated both models on the same records in each period.
+
+| Evaluation period | Labeled records | Selected head | Decision | Reduction in expected squared error |
 |---|---:|---:|---|---:|
-| Sep–Nov 2014 | 51,754 | 6 | Certify | 40.30–46.32% |
-| Dec 2014–Feb 2015 | 50,960 | 6 | Renew | 28.57–31.57% |
-| Mar–May 2015 | 51,865 | 0 | Replace | 28.88–33.18% |
-| Jun–Aug 2015 | 51,791 | 0 | Renew | 28.51–33.53% |
-| Sep–Nov 2015 | 52,022 | 0 | Renew | 32.61–36.20% |
+| Sep–Nov 2014 | 51,754 | 6 | Authorize head 6 | 40.30–46.32% |
+| Dec 2014–Feb 2015 | 50,960 | 6 | Renew authorization | 28.57–31.57% |
+| Mar–May 2015 | 51,865 | 0 | Replace head 6 with head 0 | 28.88–33.18% |
+| Jun–Aug 2015 | 51,791 | 0 | Renew authorization | 28.51–33.53% |
+| Sep–Nov 2015 | 52,022 | 0 | Renew authorization | 32.61–36.20% |
 
-The selected head passed all nine checks in each period. Head 6 also qualified on every later cohort. Head 0 saved at least 104.37 and 46.26 additional expected cost units per 1,000 records relative to head 6 in periods 2 and 3. Both exceeded the switching threshold of 1. The service changed heads without retraining.
+Head 6 continued to qualify in every period. The service switched to head 0 because it satisfied the cost criterion for replacing an eligible model. The lower bound on expected savings had to exceed 1 cost unit per 1,000 records in two consecutive periods. Relative to head 6, the lower bounds for head 0 were 104.37 units per 1,000 records in period 2 and 46.26 in period 3. The service selected head 0 without retraining either model.
 
-**Why this cost comparison matters.** The study clips power to 0–1,600 kW. The illustrative review threshold is 800 kW, so the comparator never requests review. A miss costs 5 units, a false alarm costs 1 and each review costs 0.1. These values reflect a scenario. No site supplied those costs or confirmed actual savings.
+**Cost assumptions.** The study clipped measured power to the range from 0 to 1,600 kW. A measured value of at least 800 kW defined a positive case. A predicted value of at least 800 kW triggered review. Both possible outputs of the reference model were below that threshold.
+
+The study assigned 5 cost units to a missed positive case, 1 unit to a false alarm and 0.1 units to each review. The cost comparisons use these assumptions. The study measured no financial savings at the site.
 
 ## What happened during the delay?
 
-The service sampled one rotating turbine at four fixed UTC times per day when available. These identities were excluded from central assessment. Before certification, 370 requests were withheld. A 95-day authorization expired on 6 June 2015. The third batch arrived on 15 June after a planned 14-day delay, leaving 36 further requests unanswered.
+The simulation scheduled one request at 00:10, 06:10, 12:10 and 18:10 UTC each day. It rotated among the four turbines and used a request only when the designated turbine had data. These records were excluded from the evaluation sets.
 
-The replay issued 1,525 messages, or 97.69% of the 1,561 requests after initial approval and 78.97% overall. Each symbol was recorded before its outcome arrived 48 simulated hours later. There were 377 review flags. Matching all outcomes establishes ordering. It does not measure the accuracy of the individual service predictions.
+The service withheld predictions for 370 requests before initial authorization. The authorization issued on 3 March 2015 lasted 95 days and expired on 6 June. The labels for the third evaluation arrived on 15 June after a simulated 14-day delay. The service withheld 36 predictions during the nine days between expiry and the next decision.
 
-The head selected in each of the first four periods also passed all nine checks on the immediately following cohort. Some early readings in each batch predate the previous authorization. There is no subsequent full cohort for the final 116 service requests. Read [the limits](limitations.md) before using these figures.
+The service issued **1,525 predictions for 1,931 requests (78.97%)**. Among the 1,561 requests after initial authorization, the same 1,525 predictions represent 97.69%. The service flagged 377 cases for review.
+
+Each request that received a prediction had a separate delay of 48 simulated hours before its measured power value became available. The event log pairs each randomized message with this measurement and records their order. Checking the timing of these events gives no estimate of prediction accuracy.
+
+The model selected in each of the first four periods also met all nine requirements on the following evaluation set. Some measurements in those sets occurred before the model received authorization. No complete evaluation set followed the last 116 requests. These [limitations](limitations.md) restrict the conclusions that can be drawn about performance after authorization.
 
 ## Inspect the replacement decision
 
-In the third assessment, heads 0, 6 and 8 qualified. The table shows the results for head 0 on those 51,865 records. The display rounds each interval outwards. The software compares exact endpoints.
+Heads 0, 6 and 8 met all nine requirements in the third evaluation. The table reports the results for head 0 on 51,865 records. Calculation of prediction risk uses squared error after scaling power to the interval [0, 1]. Excess risk compares the model with the best rule in the specified family.
+
+The displayed intervals round lower bounds down and upper bounds up. CertHead uses exact values for decisions.
 
 | Certificate | Head 0 in March–May 2015 | Requirement |
 |---|---|---|
-| Prediction risk | 0.048616–0.051105 | At most 0.10 |
-| Excess risk | 0.001870–0.002417 | At most 0.01 |
-| Central privacy | ε ≤ 1, δ = 0 | ε at most 1 |
-| Input privacy | ε ≤ 2, δ = 0 | ε at most 2 |
-| Recall | 82.17–83.73% | At least 70% |
-| False positive rate | 12.92–13.10% | At most 20% |
-| Risk reduction | 28.88–33.18% | At least 5% by paired margin |
-| Expected savings per 1,000 | 433.95–445.81 units | Strictly positive |
-| Expected reviews per 1,000 | 225.60–228.43 | At most 450 |
+| Prediction risk | 0.048616–0.051105 | Upper bound ≤ 0.10 |
+| Excess risk | 0.001870–0.002417 | Upper bound ≤ 0.01 |
+| Central differential privacy | ε ≤ 1, δ = 0 | Protect one record replaced at a fixed position with ε ≤ 1 and δ = 0 |
+| Local differential privacy | ε ≤ 2, δ = 0 | Protect one input for one authorized message with ε ≤ 2 and δ = 0 |
+| Recall | 82.17–83.73% | Lower bound ≥ 70% |
+| False positive rate | 12.92–13.10% | Upper bound ≤ 20% |
+| Reduction in prediction risk | 28.88–33.18% | At least 5% in a paired comparison with the public reference model |
+| Expected savings per 1,000 records | 433.95–445.81 units | Lower bound > 0 |
+| Expected reviews per 1,000 records | 225.60–228.43 | Upper bound ≤ 450 |
 
-The savings interval here compares head 0 with the **public benchmark**. The lower bound of 46.26 above compares the same head with the **incumbent**. Only the second comparison contributes to the two-period switching rule.
+The savings interval in the table compares head 0 with the **public reference model**. The lower bound of 46.26 units per 1,000 records compares head 0 with **head 6, the model in use**. The replacement decision uses the latter comparison.
 
 ## Would a stricter operating policy have changed the decision?
 
-An [internal retrospective study](evidence.md#five-completed-industrial-cohorts) tested each score interval and a separate 100-input review window. All five periods would have stayed on hold under those added conditions. The screen used previously released statistics and left every original decision intact. The low-route test was deliberately demanding. No site staffing outcome was measured.
+An [internal retrospective analysis](evidence.md#five-completed-industrial-cohorts) applied additional requirements to each wind speed interval. It also asked whether the probability of more than 45 review requests could be bounded by 5% for every possible mix of 100 inputs. Under these criteria, the service would have withheld predictions in all five periods. The analysis used the released statistics. The study collected no data on staffing or actual queues.
 
 ## Reproduce the evidence
 
-Open the [interactive wind study](https://mohitkumarrostock.github.io/CertHead/explorer.html) or run `python -m certhead verify`, then `python -m certhead report --out wind.html`. The [verification guide](verification.md) explains the original experiment, identifiers and offline checks. CertHead 2.1.0 reuses the recorded numerical evidence from version 2.0 without repeating the privacy-preserving releases.
+The [interactive wind study](https://mohitkumarrostock.github.io/CertHead/explorer.html) displays the recorded results. For a local copy, run `python -m certhead verify` followed by `python -m certhead report --out wind.html`. The [verification guide](verification.md) explains how to check the evidence identifier and reproduce the decisions offline. CertHead v2.1.0 verifies the results recorded in the v2.0 study without releasing further statistics from protected data.

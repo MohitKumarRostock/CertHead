@@ -1,55 +1,63 @@
 # Evaluate CertHead 2.1.0
 
-These instructions refer to the extracted [evaluation ZIP](https://mohitkumarrostock.github.io/CertHead/downloads/CertHead-2.1.0-Evaluation-Kit.zip).
+These instructions apply to the [evaluation ZIP](https://mohitkumarrostock.github.io/CertHead/downloads/CertHead-2.1.0-Evaluation-Kit.zip). Compare the ZIP file’s SHA-256 checksum with the value on the [evaluation page](https://mohitkumarrostock.github.io/CertHead/evaluation.html) before extracting the archive. If the checksums differ, stop.
 
-Choose one check. All the worksheets are plain text. Keep originals and use separate local copies for your notes. No account is needed to run the checks.
+Choose an evaluation from the table. The worksheets are plain text. Save a separate local copy of each worksheet you complete. The checks require no account.
 
-| Goal | Start here |
+| Evaluation | Procedure |
 |---|---|
-| Derive a risk minimum from first principles (V3) | Open [INDEPENDENT_REVIEW.md](INDEPENDENT_REVIEW.md) first. Save your own result before consulting the protocol, source or dashboard. |
-| Check privacy accounting (V5) | Use the second part of [INDEPENDENT_REVIEW.md](INDEPENDENT_REVIEW.md) with the tagged source. |
-| Reproduce the public wind simulation (V1, V2, V4) | Follow the steps below and record all three outcomes in [SHORT_REPORT.md](SHORT_REPORT.md). |
-| Check operational controls (V6, V7) | Follow the [validation protocol](https://mohitkumarrostock.github.io/CertHead/validation.html) and use [REPORT_TEMPLATE.md](REPORT_TEMPLATE.md). |
-| Evaluate a new application or observe a site (V8) | Complete [APPLICATION_PLAN.md](APPLICATION_PLAN.md) before access to protected records. Use [SHADOW_TRIAL.md](SHADOW_TRIAL.md) for a prospective site trial. Keep operators in control. |
+| V3 · Derive the minimum prediction risk independently | Open [INDEPENDENT_REVIEW.md](INDEPENDENT_REVIEW.md) first. Save your calculation before consulting the protocol, source code or dashboard. |
+| V5 · Check privacy accounting | Use the second part of [INDEPENDENT_REVIEW.md](INDEPENDENT_REVIEW.md) with the source code tagged v2.1.0. |
+| V1, V2 and V4 · Reproduce the wind study decisions | Follow the steps below. Record the installation, verification and altered evidence test outcomes in [SHORT_REPORT.md](SHORT_REPORT.md). |
+| V6 and V7 · Check when the service must withhold predictions | Follow the [validation protocol](https://mohitkumarrostock.github.io/CertHead/validation.html) and use [REPORT_TEMPLATE.md](REPORT_TEMPLATE.md). |
+| V8 · Evaluate an application | Complete [APPLICATION_PLAN.md](APPLICATION_PLAN.md) before accessing protected records. For a prospective site trial, also use [SHADOW_TRIAL.md](SHADOW_TRIAL.md). Operators must retain control. |
 
 ## Reproduce the wind study
 
-1. Save a separate local copy of [SHORT_REPORT.md](SHORT_REPORT.md). Record the kit ID, environment, planned attempts and relationship to the project before starting. Keep every attempt, including failures.
-2. Inspect [reproduce.py](reproduce.py), [benchmark.py](benchmark.py) and [inspect_wind.py](inspect_wind.py). Compare [wheel.txt](wheel.txt) and `EVIDENCE_ID.txt` with the [release record](https://github.com/MohitKumarRostock/CertHead/blob/main/RELEASE.md). Stop if they differ.
-3. In this extracted folder use Python 3.10 or newer with `venv` and `ensurepip`. In Windows PowerShell you can replace `python` with `py -3`.
+The wind study used historical turbine measurements. The study simulated request times, delays in receiving measured power values and costs. The evaluation kit checks whether the software can reconstruct the five recorded decisions and detect a deliberate change to a copy of the evidence.
+
+1. Save a local copy of [SHORT_REPORT.md](SHORT_REPORT.md). Before testing, record the kit identifier, operating system, Python version, planned attempts and relationship to the project. Keep a record of every attempt, including failures.
+2. Inspect [reproduce.py](reproduce.py), [benchmark.py](benchmark.py) and [inspect_wind.py](inspect_wind.py). Compare the Python package hash in [wheel.txt](wheel.txt) and the evidence identifier in `EVIDENCE_ID.txt` with the [release record](https://github.com/MohitKumarRostock/CertHead/blob/main/RELEASE.md). Stop if either value differs.
+3. From the extracted folder, run the command below using Python 3.10 or later with `venv` and `ensurepip`. In Windows PowerShell, you can replace `python` with `py -3`. For a computer without internet access, follow the offline procedure below instead.
 
 ```sh
 python -I reproduce.py
 ```
 
-The runner checks the kit ID, three scripts and two pins against the manifest. It downloads the exact PyPI wheel, checks its SHA-256, installs it in a temporary environment and runs V1, V2 and V4. A second reader checks the published wind record without importing CertHead. It starts from the released intervals and simulated timestamps. It cannot establish the correctness of the interval derivations, the privacy proofs or the original sensor data.
+The script checks the kit identifier and compares five files with the list of checksums in `SHA256SUMS`. These files are the three Python programs, `wheel.txt` and `EVIDENCE_ID.txt`. The script downloads the specified Python package file, called a *wheel*, from PyPI. It verifies the SHA-256 checksum, installs the package in a temporary environment and runs V1, V2 and V4.
 
-The runner saves `attempt-01.json` locally. It sends no report and removes the temporary environment. Use `--out attempt-02.json` for a second planned attempt. The JSON contains tool and artifact identifiers, date, OS family, Python version, method, public observations and outcomes. It confers no independent status or permission to deploy. The simulation used historical wind measurements and simulated timing and costs.
+A separate program reads the wind study evidence without importing CertHead. It uses the published interval endpoints and simulated timestamps to check the decisions. It cannot verify the derivation of the intervals, the privacy proofs or the origin of the turbine measurements.
+
+The script saves `attempt-01.json` on your computer, removes the temporary environment and sends no report. Use `--out attempt-02.json` for a second planned attempt. The JSON file records identifiers for the scripts and package, the date, operating system family, Python version, method, observations and outcomes. A local record cannot establish evaluator independence or authorize deployment.
 
 ### Offline option
 
-This archive omits the wheel and raw measurements. On a connected computer use the following command in the extracted folder. Transfer the saved wheel and checked ZIP to the test machine.
+The archive excludes the wheel and raw turbine measurements. On a computer with internet access, run the following command in the extracted folder.
 
 ```sh
 python -m pip download --only-binary=:all: --no-deps --require-hashes -r wheel.txt
 ```
 
-Place the file beside the extracted scripts and supply it explicitly. The installation uses the same pinned hash and no package index.
+Transfer the wheel and verified ZIP file to the test computer. Extract the ZIP file and place the wheel beside the scripts. The following command checks the same package hash and installs directly from the saved wheel without contacting a package index.
 
 ```sh
 python -I reproduce.py --wheel certhead_ai-2.1.0-py3-none-any.whl
 ```
 
-To run only the additional reader, use `python -I inspect_wind.py certhead_ai-2.1.0-py3-none-any.whl`. That exercise alone does not cover V1, V2 or V4. The earlier console-only command `python -I benchmark.py --reproduce` remains available.
+To run only the separate Python program, use `python -I inspect_wind.py certhead_ai-2.1.0-py3-none-any.whl`. This command alone cannot establish a Pass for V1, V2 or V4. For a console-only test of those three experiments with access to PyPI, run `python -I benchmark.py --reproduce`.
 
 ### If a check stops
 
-Read the stage in the local record. An unavailable prerequisite can block V1. Recheck the ZIP, wheel, Python environment and network as appropriate. An unexpected error during replay or a nonspecific refusal leaves a result inconclusive. A contradiction can fail a check even when earlier checks passed. The extra reader has its own outcome. Report any disagreement separately. If the record could not be created, document the failure manually. Use the [manual procedure](https://mohitkumarrostock.github.io/CertHead/validation.html#v1-install-from-a-clean-environment) to investigate.
+Find the last step recorded in the local JSON file. If the script could not create the file, document the failure manually. Check the archive, wheel, Python environment and network access as appropriate. Use the [manual procedure](https://mohitkumarrostock.github.io/CertHead/validation.html#v1-install-from-a-clean-environment) to investigate.
 
-## Record the revision and share a result
+A missing prerequisite can block V1. A verification error unrelated to the evidence or a refusal without a specific reason leaves the corresponding result inconclusive. A result that contradicts a requirement can fail a test even if the preceding tests passed. Report the separate Python program’s outcome and any discrepancies with the verifier.
 
-The `KIT_ID.txt` is the SHA-256 digest of `SHA256SUMS`, which lists every payload file. The separate ZIP checksum covers the entire archive. Compare it with the checksum on the [evaluation page](https://mohitkumarrostock.github.io/CertHead/evaluation.html) before use. The kit can change while the [software release](https://doi.org/10.5281/zenodo.25585259) remains fixed.
+<a id="record-the-revision-and-share-a-result"></a>
 
-Use the [evaluation page](https://mohitkumarrostock.github.io/CertHead/evaluation.html) for reporting options. Share only an authorized, non-sensitive summary. Keep logs, credentials, identifiers, ledgers and private data out of submissions. [Report suspected privacy, authorization or certification faults privately](https://github.com/MohitKumarRostock/CertHead/security/policy).
+## Identify the kit and share a result
 
-Software by Mohit Kumar. [Scientific work by Mohit Kumar and Somayeh Kargaran](https://arxiv.org/abs/2612.36569v1). The extracted folder includes `NOTICE`, `THIRD_PARTY.md`, the code license in `LICENSE` and the documentation license in `LICENSES/CC-BY-4.0.txt`. This kit adapts the evaluation guides for standalone use.
+The file `KIT_ID.txt` contains the SHA-256 digest of `SHA256SUMS`, which lists the files supplied for evaluation. The ZIP checksum covers the complete archive. Record the kit identifier separately from the [software release](https://doi.org/10.5281/zenodo.25585259) because different kits can test the same software version.
+
+Use the [evaluation page](https://mohitkumarrostock.github.io/CertHead/evaluation.html) for reporting options. Share only an authorized, non-sensitive summary. Exclude logs, credentials, sensitive identifiers, privacy ledgers and private data from submissions. [Report suspected privacy, authorization or certification faults privately](https://github.com/MohitKumarRostock/CertHead/security/policy).
+
+Mohit Kumar developed the software. [Mohit Kumar and Somayeh Kargaran developed the mathematical framework](https://arxiv.org/abs/2612.36569v1). The extracted folder includes `NOTICE`, `THIRD_PARTY.md`, the code license in `LICENSE` and the documentation license in `LICENSES/CC-BY-4.0.txt`.

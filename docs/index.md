@@ -1,6 +1,6 @@
 ---
 title: Risk and Privacy Certificates for Trustworthy AI
-description: Fit a task-specific head on a fixed encoder. Check prediction risk, training and assessment privacy, inference privacy and operational limits using CertHead v2.1.0.
+description: CertHead v2.1.0 provides risk bounds and differential privacy guarantees for binary classification and bounded regression with a fixed encoder.
 hide: [toc]
 ---
 
@@ -14,67 +14,93 @@ Develop task-specific AI models with mathematically certified prediction risk, p
 
 <div class="ch-links" markdown="1">
 
-[Explore the framework](https://mohitkumarrostock.github.io/CertHead/demo/) [Build a classifier](tutorial.md)
+[Try the interactive demo](https://mohitkumarrostock.github.io/CertHead/demo/) [Build a classifier](tutorial.md)
 
 </div>
 </div>
 
-CertHead fits a task-specific prediction rule on a fixed encoder. Monitoring checks permission on each request. The performance bounds cover completed cohorts and update only when scheduled labels arrive.
+CertHead is a framework for developing task-specific AI models with a fixed encoder. It supports binary classification and bounded regression. CertHead bounds the prediction risk of each model on a labeled evaluation set. It uses central differential privacy to protect individual records during model development and evaluation. It uses local differential privacy to protect the input when the model makes a prediction.
 
 <div class="ch-paths" markdown="1">
 
 [Scientific foundations](foundations.md)
 [Nine certificates](certificates.md)
-[Trustworthy AI assurance](assurance.md)
+[Subgroups and review capacity](assurance.md)
 [Validation and reproducibility](evidence.md)
 [Independent evaluation](participate.md)
 
 </div>
 
-## What makes a prediction eligible for use?
+<a id="what-makes-a-prediction-eligible-for-use"></a>
 
-A model can predict accurately and still overwhelm a review team. A model that met its requirements yesterday may have lost permission to predict today. CertHead separates the evidence behind a model from the authority to use it.
+<a id="how-does-certhead-adapt-a-model-to-a-new-task"></a>
 
-CertHead fits a small prediction rule, called a *head*, for binary classification or bounded regression. In the scheduled workflow, a single head must satisfy all nine requirements on the same labeled cohort. A rejected or inconclusive check blocks qualification.
+## How does CertHead train a task-specific model?
+
+An **encoder** converts an input into numerical features. For example, a pretrained vision model can extract features from an image of a manufactured part. A **prediction head** uses these features to predict a target, such as whether the part has a defect. CertHead trains the prediction head while keeping the encoder fixed.
+
+In binary classification, the target is one of two classes, such as defective or nondefective. In bounded regression, the target is a numerical value within a specified range, such as power between 0 and 1,600 kW.
+
+For scheduled evaluations in CertHead v2.1.0, each prediction head uses one feature. The evaluation plan divides the range of that feature into two to four intervals. The encoder, preprocessing steps, feature and interval boundaries must be chosen independently of the protected records.
+
+Before training, CertHead uses a screening dataset to assess whether a model could achieve the required reduction in prediction risk relative to a reference model. If screening allows training, CertHead adds noise to summary statistics from the training set and uses those statistics to fit candidate prediction heads. Each candidate remains fixed throughout evaluation on separate labeled datasets.
+
+At inference, the input and its features remain on the device. The prediction head assigns a numerical index to each feature interval. The device finds the interval containing the observed feature value. It then uses **randomized response** to send either the assigned index or an alternative. The recipient converts the transmitted index into a prediction score. That score determines whether the case is flagged for review.
+
+![The device checks authorization before sending a randomized message. A reviewer can reproduce the evaluation separately.](flow.svg)
+
+[Using a pretrained encoder](own-data.md#choose-an-encoder) · [System architecture](architecture.md) · [Monitoring and recertification](operations.md)
+
+## What do the nine certificates establish?
+
+A certificate states a mathematical guarantee and the assumptions under which it holds. Seven certificates bound model performance. Two specify the differential privacy guarantees. One prediction head must meet all nine requirements. CertHead evaluates all seven performance measures on the same labeled records.
 
 <div class="ch-evidence" markdown="1">
 <details open markdown="1">
-<summary><span>01–02</span> Prediction risk <b>2 checks</b></summary>
+<summary><span>01–02</span> Prediction error <b>2 checks</b></summary>
 
-**1. Prediction risk** bounds the expected squared error on a normalized target. **2. Excess risk** bounds the gap to the best rule in the specified comparison family. Both account for randomization at prediction time.
+**1. Prediction risk.** The same input can yield different predictions because the device randomizes the message. For each record, CertHead averages the squared prediction error over the possible messages, weighted by their probabilities. Prediction risk is the mean of these expected errors across the evaluation set. Its upper bound must be at most 0.10.
 
-The scheduled workflow requires upper bounds of 0.10 and 0.01 respectively. These are bounds on average loss over the assessed records. An individual prediction can still be wrong.
+Binary targets take the values 0 and 1. For regression, CertHead clips the target to the specified range and rescales it to [0, 1] before computing the squared error.
 
-</details>
-<details markdown="1">
-<summary><span>03–04</span> Training and inference privacy <b>2 guarantees</b></summary>
-
-**3. Central differential privacy** protects one fixed-position replacement in disjoint screening, training or assessment rosters (ε ≤ 1, δ = 0). **4. Local differential privacy** protects a fresh input through a single authorized randomized symbol (ε ≤ 2, δ = 0).
-
-The device keeps the input and its features local. The receiver computes both the score and the flag from that same symbol. Repeated records or additional draws require separate accounting.
+**2. Excess risk** measures how much the candidate’s risk exceeds the lowest risk achievable by a predefined family of prediction rules on the same evaluation set. The upper bound on this difference must be at most 0.01. The family includes every permitted assignment of output indices to the specified feature intervals.
 
 </details>
 <details markdown="1">
-<summary><span>05–09</span> Operational performance <b>5 checks</b></summary>
+<summary><span>03–04</span> Differential privacy <b>2 guarantees</b></summary>
 
-| Check | Requirement |
-|---|---|
-| 5. Recall | At least 70% |
-| 6. False positive rate | At most 20% |
-| 7. Risk reduction | At least 5% by paired comparison with the public benchmark |
-| 8. Expected savings | Strictly positive against that benchmark |
-| 9. Expected review workload | At most the registered capacity |
+Both mechanisms provide pure differential privacy (δ = 0). The privacy budget ε limits how much a change in one protected record or input can affect the distribution of the output. For any set of possible outputs, the probability of that set can increase by a factor of at most exp(ε).
 
-Capacity limits the average fraction of cases flagged for review. A particular queue can be larger.
+**3. Central differential privacy** protects individual records used for screening, training and evaluation. The guarantee applies when one record at a fixed position is replaced (ε ≤ 1). Each record can contribute to only one of these releases.
+
+**4. Local differential privacy** protects the input at inference. The guarantee applies to one authorized randomized message under a fixed model (ε ≤ 2). Reusing a record or sending further randomized messages requires a separate calculation of privacy loss.
+
+</details>
+<details markdown="1">
+<summary><span>05–09</span> Detection, cost and review workload <b>5 checks</b></summary>
+
+A normalized score of at least 0.5 triggers review. In binary classification, the class label determines whether a case is positive. For the calculation of recall and the false positive rate in regression, a case is positive if its target is at or above the midpoint of the specified range.
+
+| Certificate | Quantity | Requirement |
+|---|---|---|
+| 5. Recall | Expected fraction of positive cases flagged | Lower bound ≥ 70% |
+| 6. False positive rate | Expected fraction of negative cases flagged | Upper bound ≤ 20% |
+| 7. Relative risk reduction | Reduction in prediction risk relative to a public reference model with positive risk | At least 5%, with both models evaluated on the same records using a paired comparison |
+| 8. Expected cost savings | Expected cost of the reference model minus that of the candidate | Lower bound > 0 |
+| 9. Expected review workload | Expected fraction of all cases flagged for review | Upper bound at or below the limit in the evaluation plan |
 
 </details>
 </div>
 
-The seven performance bounds have **at least 96% simultaneous coverage** over the release noise for the scheduled fixed cohorts. The two privacy guarantees follow from separate mechanism assumptions. Future accuracy, subgroup fairness and autonomous safety remain outside these claims.
+For the fixed evaluation datasets, **all seven performance bounds hold simultaneously with probability at least 96%**. This probability refers to the noise added to the statistics for differential privacy. It describes how often the bounds cover the performance measures if the noise is drawn repeatedly with the records held fixed.
 
-[Read the nine requirements](certificates.md) · [Check the privacy assumptions](privacy.md) · [Understand the limits](limitations.md)
+A model cannot qualify if it fails any requirement or if the evidence leaves any requirement unresolved. Even when all nine requirements hold, the evaluation does not establish accuracy on future inputs, fairness across subgroups or the safety of autonomous decisions.
+
+[The nine requirements](certificates.md) · [Privacy assumptions](privacy.md) · [Scope and limitations](limitations.md)
 
 ## Would 28 review slots be enough?
+
+Suppose a team can inspect 28 parts in a batch of 100. In a synthetic example, 20 parts fall in the upper feature interval and 80 in the lower interval. The model flags each part independently. The probability of review is 369/419 (88.07%) for a part in the upper interval and 50/419 (11.93%) for a part in the lower interval.
 
 <div class="ch-compare" markdown="1">
 <div markdown="1">
@@ -93,21 +119,15 @@ Chance of exceeding 28 slots
 </div>
 </div>
 
-Both numbers describe the same synthetic window with 20 high-route inputs, 80 low-route inputs and independent randomized outputs. Certificate 9 bounds the expected workload. A team that must staff a shift needs a separate calculation for the chance of overflow.
-
-**Experimental assurance.** The Phase 6.2 study examined five additional safeguards outside v2.1.0. Its retrospective screen would have withheld all five historical cohorts, even though each selected head met the original nine requirements. Those recorded decisions stand.
-
-[Work through the example](assurance.md) · [Inspect passes, failures and unresolved results](evidence.md)
+Certificate 9 bounds the expected fraction of cases flagged for review. In this example, the mean number of reviews is below 28. Even so, a team with 28 slots would receive at least 29 requests in about one out of three batches with this mix of parts. With 33 slots, the probability of exceeding capacity falls to 2.86%. Estimating waiting times also requires information about when requests arrive and how long each review takes.
 
 ## From research to software
 
-Mohit Kumar and Somayeh Kargaran developed the mathematical framework in [*Certified Private Task Adaptation for Trustworthy AI: A Model-Agnostic Framework*](https://arxiv.org/abs/2612.36569v1). The [paper-to-code map](foundations.md) explains how risk and privacy are assessed under different sampling designs. CertHead adds fixed-cohort operational checks, time-limited authorization and reassessment.
+Mohit Kumar and Somayeh Kargaran developed the mathematical framework in [*Certified Private Task Adaptation for Trustworthy AI: A Model-Agnostic Framework*](https://arxiv.org/abs/2612.36569v1). The [scientific foundations](foundations.md) explain when a bound on prediction risk extends from an evaluation sample to a population.
 
-**Model-agnostic** describes the choice of encoder architecture. Fix its weights, preprocessing and selected score independently of protected records. The scheduled workflow divides that score into two to four intervals and supports up to five planned assessments.
+Mohit Kumar developed CertHead. Version 2.1.0 supports up to five scheduled evaluations, including the first. The application starts each evaluation when all labels for that batch are available within its scheduled time window. The results determine whether CertHead can authorize a model, renew its authorization or select a replacement.
 
-![The sender checks the current grant and releases one symbol. The verifier separately reviews the assessment evidence and recorded decision.](flow.svg)
-
-[Choose a pretrained encoder](own-data.md#choose-an-encoder) · [Understand the architecture](architecture.md) · [Monitor and recertify](operations.md)
+The service checks authorization before every prediction. If authorization expires, the service withholds predictions until a model is authorized again. During a **shadow evaluation**, operators compare the predictions with observed outcomes while continuing to make decisions through the existing process.
 
 ## Try a task
 
@@ -118,7 +138,7 @@ Mohit Kumar and Somayeh Kargaran developed the mathematical framework in [*Certi
 
 ### When should a case go to review?
 
-Train a privacy-preserving classifier on synthetic bearing temperatures. Reduce the available review capacity and see how the decision changes.
+A classifier uses synthetic temperature readings to flag bearings for inspection. The tutorial shows how the limit on expected reviews affects whether the model qualifies.
 
 [Run the five-minute tutorial](tutorial.md)
 
@@ -127,16 +147,18 @@ Train a privacy-preserving classifier on synthetic bearing temperatures. Reduce 
 
 **Bounded regression**
 
-### When should a model be renewed?
+<a id="when-should-a-model-be-renewed"></a>
 
-Estimate a bounded quantity and follow the model through successive assessments. Inspect what happens when approval expires.
+### How is a power prediction evaluated?
+
+A regression model estimates power in kilowatts. The example shows how CertHead evaluates the model on one batch of synthetic observations with known power values.
 
 [Start with a synthetic task](quickstart.md) · [Open the notebooks](community.md)
 
 </div>
 </div>
 
-Use Python 3.10 or newer in a fresh virtual environment. Install [certhead-ai](https://pypi.org/project/certhead-ai/2.1.0/) and import `certhead`. The package called `certhead` on PyPI is unrelated.
+Use a separate virtual environment with Python 3.10 or later. Install [certhead-ai](https://pypi.org/project/certhead-ai/2.1.0/) and import `certhead`. The PyPI distribution named `certhead` is unrelated.
 
 ```sh
 python -m pip install certhead-ai==2.1.0
@@ -145,8 +167,12 @@ python -m certhead verify
 
 ## What can another team verify?
 
-The verification command replays five decisions in the [historical wind study](wind.md). It should return `"verified": true` and `"deployable": false`. In the simulation, authorization expired before new labels arrived. The service withheld 36 requests during that gap. Replaying the evidence spends no additional privacy budget and grants no permission to serve.
+The command `python -m certhead verify` reconstructs five decisions from a [simulation using historical wind turbine data](wind.md). In each period, the selected model met all nine requirements. During a nine-day interval between the expiry of one authorization and the next decision, the service withheld 36 predictions.
 
-[Reproduce the release](reproduce.md) · [Explore the case study](https://mohitkumarrostock.github.io/CertHead/explorer.html) · [Check the method independently](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/INDEPENDENT_REVIEW.md) · [Plan a new application](participate.md)
+The output `"verified": true` confirms that the recorded decisions can be reproduced. The value `"deployable": false` indicates that the report cannot authorize predictions. Verification uses the statistics included in the package and consumes no additional privacy budget.
+
+A [separate retrospective analysis](assurance.md) examined five additional safeguards. One safeguard required a probability of at most 5% that demand would exceed 45 reviews in a batch of 100 inputs. This limit had to hold for every possible mix of inputs. In all five periods, the [available evidence](evidence.md) was insufficient to establish that the model met this requirement. The analysis estimated review demand from recorded statistics. It did not measure queue lengths.
+
+[Reproduce the five decisions](reproduce.md) · [Explore the case study](https://mohitkumarrostock.github.io/CertHead/explorer.html) · [Check the method independently](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/INDEPENDENT_REVIEW.md) · [Plan an application](participate.md)
 
 [Evaluation kit](evaluation.md) · [Reported results](dashboard.md) · [Python API](api.md) · [Hugging Face](https://huggingface.co/spaces/MohitKumarRostock/CertHead) · [Source code](https://github.com/MohitKumarRostock/CertHead) · [Software DOI](https://doi.org/10.5281/zenodo.25585259) · [Cite CertHead](citation.md)

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 355" role="img" aria-labelledby="flowTitle">
-  <title id="flowTitle">Live messages and independent verification use separate paths</title>
+  <title id="flowTitle">How CertHead makes a prediction and verifies an evaluation</title>
   <rect x="1" y="1" width="838" height="353" rx="15" fill="#f2f7f7" stroke="#c3d8d7"/>
   <g font-family="Lato, sans-serif" fill="#173844">
     <g font-weight="bold" font-size="15" letter-spacing="1.3" fill="#087069">
@@ -17,18 +17,18 @@
     <path fill="#137d74" d="M250 97l12 7-12 7Z M575 97l12 7-12 7Z M250 269l12 7-12 7Z M575 269l12 7-12 7Z M355 171l7-12 7 12Z"/>
     <g font-size="18" text-anchor="middle">
       <g font-weight="bold" font-size="20">
-        <text x="119" y="87">New input</text><text x="361" y="87" fill="white">Live sender</text><text x="702" y="87">Decoder</text>
-        <text x="119" y="259">Labeled batch</text><text x="361" y="259" fill="white">Assessment</text><text x="702" y="259">Verifier</text>
+        <text x="119" y="87">Input data</text><text x="361" y="87" fill="white">Local inference</text><text x="702" y="87">Decoder</text>
+        <text x="119" y="259">Evaluation set</text><text x="361" y="259" fill="white">Evaluation</text><text x="702" y="259">Verifier</text>
       </g>
-      <text x="119" y="119">Fixed encoder</text><text x="361" y="116" fill="white">Check grant</text><text x="361" y="139" fill="white">Randomize once</text>
+      <text x="119" y="119">Fixed encoder</text><text x="361" y="116" font-size="16" fill="white">Check authorization</text><text x="361" y="139" fill="white">Randomize once</text>
       <text x="702" y="119">Score and flag</text>
-      <text x="119" y="291">Disjoint roster</text><text x="361" y="288" fill="white">Noisy statistics</text><text x="361" y="311" fill="white">Nine checks</text>
-      <text x="702" y="288">Check retained ID</text><text x="702" y="311">Replay decision</text>
+      <text x="119" y="291">Labeled records</text><text x="361" y="288" fill="white">Noisy statistics</text><text x="361" y="311" fill="white">Nine checks</text>
+      <text x="702" y="288">Check report ID</text><text x="702" y="311">Verify decision</text>
     </g>
     <g font-weight="bold" text-anchor="middle" font-size="16" fill="#08675f">
-      <rect x="467" y="68" width="106" height="27" fill="#f2f7f7"/><text x="520" y="88">One symbol</text>
-      <rect x="467" y="238" width="106" height="27" fill="#f2f7f7"/><text x="520" y="258">Evidence</text>
-      <text x="273" y="196">Grant via ledger</text>
+      <rect x="467" y="68" width="106" height="27" fill="#f2f7f7"/><text x="520" y="88">One message</text>
+      <rect x="467" y="238" width="106" height="27" fill="#f2f7f7"/><text x="520" y="258">Report</text>
+      <text x="273" y="196">Authorization</text>
     </g>
   </g>
 </svg>

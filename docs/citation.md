@@ -1,29 +1,38 @@
 # Citation and reuse
 
+The software citation identifies the implementation used to obtain a result. The research citation credits the mathematical framework. Studies that rely on both the software and the theory should cite both sources.
+
 ## Credit the software
 
 **Mohit Kumar (2026).** *CertHead: Private prediction and risk certificates for fixed encoders* (Version 2.1.0) [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.25585259](https://doi.org/10.5281/zenodo.25585259).
 
-Use the version DOI above for results obtained with [CertHead 2.1.0](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.1.0). The [Zenodo archive](https://zenodo.org/records/25585259) preserves the source and evidence from the 23 December 2026 release. The [all-versions DOI](https://doi.org/10.5281/zenodo.25585258) points to the latest archived version and is suitable for referring to the project as a whole.
+The digital object identifier (DOI) above identifies [CertHead 2.1.0](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.1.0). Cite this DOI for results obtained with version 2.1.0. The [Zenodo archive](https://zenodo.org/records/25585259) preserves the code and the evidence released on 23 December 2026.
 
-The repository provides [machine-readable citation metadata](https://github.com/MohitKumarRostock/CertHead/blob/main/CITATION.cff) and [BibTeX entries for the software and paper](https://github.com/MohitKumarRostock/CertHead/blob/main/CITATION.bib). The original release files predate the software DOI.
+The [all-versions DOI](https://doi.org/10.5281/zenodo.25585258) points to the latest archived version. It is suitable for citing the project as a whole.
+
+The repository provides [machine-readable citation metadata](https://github.com/MohitKumarRostock/CertHead/blob/main/CITATION.cff) and [BibTeX entries for the software and paper](https://github.com/MohitKumarRostock/CertHead/blob/main/CITATION.bib).
 
 ## Credit the scientific work
 
 **Mohit Kumar and Somayeh Kargaran (2026).** [*Certified Private Task Adaptation for Trustworthy AI: A Model-Agnostic Framework*](https://arxiv.org/abs/2612.36569v1). arXiv:2612.36569v1. [Preprint DOI](https://doi.org/10.48550/arXiv.2612.36569).
 
-The [scientific repository](https://github.com/MohitKumarRostock/certified-private-task-adaptation/tree/fe20e938ebb77215d01a4341c9e207f865d810cc) records the experiments referenced in the paper. The [scientific map](foundations.md) distinguishes the paper's results from specialized implementations and later extensions.
+The [research repository](https://github.com/MohitKumarRostock/certified-private-task-adaptation/tree/fe20e938ebb77215d01a4341c9e207f865d810cc) records the experiments reported in the paper. The [scientific foundations](foundations.md) explain the assumptions behind the risk bounds in the paper and the guarantees that CertHead computes for fixed evaluation sets.
 
 ## Describe a result precisely
 
-When reporting your own study, give the software version, decision rule, encoder identity, task, comparator, clipping interval, privacy unit, budget, registered cohort sizes, coverage and evidence identifier. State which records the guarantee covers and identify any simulated conditions. Cite the dataset provider as well as the framework.
+A reader should be able to identify the evaluated model, the data covered by the result and the sources of uncertainty.
 
-For example, a description of the included demonstration could read as follows.
+- Describe the prediction task, fixed encoder, target range, decision rule and reference model. Identify the software version.
+- For each privacy guarantee, specify what can change in the input, what information the software releases and the privacy budget.
+- Give the planned and observed size of each evaluation set. State which records the bounds cover, which source of randomness determines their coverage probability and which conditions were simulated.
+- Include the evidence identifier and cite the dataset provider, software and research.
 
-> We used CertHead 2.1.0 to verify the recorded v2.0 wind study. The selected head met the nine registered requirements in each of five fixed cohorts. The study used ENGIE turbine measurements distributed by OpenOA and simulated delayed labels. Its statistical coverage concerns the noise added for differential privacy on the observed cohorts.
+The following example describes the included wind study.
+
+> We used CertHead 2.1.0 to verify five model selection decisions from the v2.0 wind study. The study used ENGIE turbine measurements distributed by OpenOA and simulated delays in the availability of measured power values. In each period, the selected model met all nine requirements. For the fixed evaluation sets, the seven performance bounds hold simultaneously with probability at least 96% over the noise added for differential privacy.
 
 ## Licensing
 
-The original code is offered under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0). The original documentation is offered under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Attribute the documentation to Mohit Kumar, identify the version and indicate changes. See the distributed license texts, NOTICE and THIRD_PARTY.md for source attribution and exclusions.
+The [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) covers the original code. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) covers the original documentation. When reusing the documentation, credit Mohit Kumar, identify the version and indicate any changes. The distributed license texts, `NOTICE` and `THIRD_PARTY.md` specify the sources and exclusions.
 
-No raw wind measurements, third-party encoder weights or earlier image benchmark bundles are distributed. The paper has its own authorship and publication terms.
+The distribution excludes raw wind measurements, third-party encoder weights and image benchmark packages from other experiments. The paper has its own authorship and publication terms.

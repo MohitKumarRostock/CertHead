@@ -1,74 +1,80 @@
 ---
-title: Trustworthy AI assurance
-description: See why a head can pass all nine CertHead checks while a review team still needs evidence about missed groups, workload and permission to predict.
+title: Subgroup performance and review capacity
+description: Two examples show how overall recall can hide low recall in a subgroup and why the expected number of reviews differs from the probability of exceeding capacity.
 ---
 
-# When should a qualified model stay on hold?
+<a id="when-should-a-qualified-model-stay-on-hold"></a>
 
-A quality team can have strong evidence for average recall and still miss most defects in one part of its process. It can also meet an average workload target and run out of review slots on a busy shift. These are different questions from the ones the [nine certificates](certificates.md) answer.
+# What can average performance conceal?
+
+The **recall** of an inspection model is the fraction of defective parts that it flags for review. The **review workload** is the fraction of all parts that it flags. CertHead’s [nine certificates](certificates.md) bound the expected values of these quantities over the randomized predictions.
+
+Does high overall recall imply high recall for every group of parts? If the expected number of reviews is below the team’s capacity, how often can demand still exceed capacity?
 
 <div class="ch-scope" markdown="1">
 
-**Experimental study · Phase 6.2**
+**Scope of the examples**
 
-The project tested five safeguards in a separate prototype using synthetic tasks and previously released statistics. **CertHead v2.1.0 ships nine certificates.** The additional safeguards are research results outside the released package. The prototype cannot approve a site or authorize service.
+The two calculations below use synthetic data and known probabilities of review. A separate prototype tested five additional safeguards using synthetic tasks and released statistics from the wind study. The nine certificates in CertHead v2.1.0 exclude these additional safeguards. The experiments provide no authorization for operational use.
 
 </div>
 
-## Five questions before a shadow trial
+<a id="why-an-average-can-hide-missed-events"></a>
 
-| Question for the operator | What the prototype checked | What remains for the site |
-|---|---|---|
-| **Who might we miss?** | Bounds on squared risk and expected recall for prespecified groups formed from complete score intervals. | Define each critical group before assessment. A missing label or too little support leaves the requirement unresolved. |
-| **Can the team handle a burst?** | Probability of exceeding the available slots in one fixed window, assuming independent randomized outputs. | Specify the review window, service time, backlog and safe overflow procedure. |
-| **Is the same encoder running?** | The enrolled weights, preprocessing, feature order, score selection and outputs on known public examples. | Verify the actual pretrained encoder, loader, hardware and independently retained configuration. The experiment used a deterministic linear example. |
-| **Will a stop persist?** | A local hold after a monitoring failure, including a restart and a check that the decoder belongs to the issuing assessment. | Demonstrate that every worker honors the stop and reconcile any work already in progress. |
-| **Has this unit already been used?** | A local registry linked known aliases and refused reuse across protected roles and fresh input requests. | Establish the privacy unit, identity mapping and freshness of the registry after restoration. Unknown links cannot be inferred from the evidence. |
+## How can overall recall exceed 80% when subgroup recall is below 12%?
 
-A failed requirement and an unresolved requirement both justify withholding a prediction. They call for different follow-up. A demonstrated failure calls for a review of the model or process. An unresolved result may mean that the evidence cannot answer the question.
+A prediction head divides the range of a sensor feature into two intervals. The head assigns one index to the lower interval and another to the upper interval. The device applies randomized response to each assigned index. It sends the assigned index with probability 369/419 and the alternative with probability 50/419. The receiver requests review only when it receives the index for the upper interval.
 
-## Why an average can hide missed events
-
-In a synthetic inspection task, 4,000 of the 4,200 positives took the high route and 200 took the low route. Only the highest randomized output triggered review. The two-symbol head flagged a positive with probability 369/419 on the high route and 50/419 on the low route.
+Of the 4,200 defective parts, 4,000 fall in the upper interval and 200 in the lower interval. The probability of review is 369/419 for each part in the upper interval and 50/419 for each part in the lower interval.
 
 <div class="ch-compare" markdown="1">
 <div markdown="1">
 
 **84.44%**
 
-Expected recall across all 4,200 positives
+Expected recall across all 4,200 defective parts
 
 </div>
 <div markdown="1">
 
 **11.93%**
 
-Expected recall among the 200 low-route positives
+Expected recall among the 200 defective parts in the lower interval
 
 </div>
 </div>
 
-The overall value is (4,000 × 369 + 200 × 50) / (4,200 × 419). Both figures are exact expectations rounded for display, calculated from a known synthetic design. Their difference does not identify the cause of a missed event. A defect subtype absent from the released statistics cannot be reconstructed from an interval label.
+Expected overall recall is a weighted average of the two review probabilities. The weights are the fractions of defective parts in each interval.
 
-Even with more observations, the same head would still flag each low-route positive with probability 50/419. A 70% recall requirement in every low interval is therefore an intentionally demanding diagnostic. A site should specify meaningful groups and obligations before seeing outcomes.
+**Expected recall = (4,000 × 369 + 200 × 50) / (4,200 × 419) ≈ 84.44%.**
 
-## Why a mean cannot size a queue
+Most defective parts fall in the upper interval. Their high probability of review accounts for the high overall recall. Even with a larger evaluation sample, the fixed model would still flag each defective part in the lower interval with probability 50/419.
 
-Suppose a fixed window contains 20 high-route inputs and 80 low-route inputs. One independent randomized symbol per input gives **27.16 expected reviews**. With 28 slots, the chance of needing a 29th slot is **33.17%**. The illustrative target of at most 5% overflow requires 33 slots for this mix.
+The intervals define groups by sensor value. Measuring recall for a particular defect type would require labels identifying that type. The sensor intervals alone cannot supply the missing labels.
 
-| Fixed mix of 100 inputs | Slots | Chance of more reviews than slots |
+<a id="why-a-mean-cannot-size-a-queue"></a>
+
+## How often will review demand exceed capacity?
+
+Consider a separate batch of 100 parts. The model assigns 20 to the upper interval and 80 to the lower interval. The device randomizes each response independently. The expected number of reviews is (20 × 369 + 80 × 50) / 419, or **27.16**.
+
+The number of reviews in the upper interval has a binomial distribution with 20 trials and probability 369/419 per trial. The corresponding count in the lower interval has a binomial distribution with 80 trials and probability 50/419 per trial. Demand exceeds 28 available slots when the sum of these independent counts is at least 29. The probability of that event is **33.17%**.
+
+For this mix of parts, 33 is the smallest number of slots that keeps the probability of excess demand at or below 5%. The table also shows the result when all parts fall in the upper interval.
+
+| Inputs in the upper and lower intervals | Available slots | Probability of exceeding capacity |
 |---|---:|---:|
-| 20 high and 80 low | 28 | 33.17% |
-| 20 high and 80 low | 32 | 5.30% |
-| 20 high and 80 low | 33 | 2.86% |
-| Worst mix for this two-symbol head | 92 | 7.90% |
-| Worst mix for this two-symbol head | 93 | 3.83% |
+| 20 upper, 80 lower | 28 | 33.17% |
+| 20 upper, 80 lower | 32 | 5.30% |
+| 20 upper, 80 lower | 33 | 2.86% |
+| 100 upper, 0 lower | 92 | 7.90% |
+| 100 upper, 0 lower | 93 | 3.83% |
 
-Moving any input to the high route increases its probability of review. All 100 high therefore give the largest overflow probability. The 93-slot figure protects against every fixed mix in this example. Actual staffing needs depend on arrival patterns, time per review and the consequences of delay.
+Moving a part from the lower interval to the upper interval increases its probability of review. For a fixed number of slots, the probability of excess demand is therefore greatest when all 100 parts fall in the upper interval. With 93 slots, this probability stays below 5% for every mix of 100 parts. To estimate waiting times, a team also needs the arrival times, service times and number of unfinished reviews from earlier batches.
 
 ### Reproduce the illustration with Python
 
-This calculation counts the possible flags using integer weights. It needs no data, external libraries or CertHead installation. It reproduces the two illustrations above. It does not run the experimental controls or create a certificate.
+The function `window(high, slots)` returns the probability that demand exceeds `slots` when `high` of the 100 parts fall in the upper interval. After processing *n* parts, the probability of exactly *j* reviews is `weights[j]` divided by 419<sup>*n*</sup>. The script uses only the Python standard library. It calculates probabilities for this example without issuing a certificate.
 
 ```python
 from fractions import Fraction
@@ -85,15 +91,33 @@ def window(high, slots):
     return Fraction(sum(weights[slots + 1:]), 419**100)
 
 recall = Fraction(4000 * 369 + 200 * 50, 4200 * 419)
-print(f"Overall {float(recall):.2%}, low route {50/419:.2%}")
+print(f"Overall {float(recall):.2%}, lower interval {50/419:.2%}")
 for high, slots in [(20, 28), (20, 32), (20, 33), (100, 92), (100, 93)]:
     print(high, slots, f"{float(window(high, slots)):.2%}")
 ```
 
-The 5% tolerance concerns the draws in a single window. The 96% statistical coverage concerns release noise on fixed assessment cohorts. Neither quantity sets the privacy budget.
+The 5% limit concerns the random number of review requests in one batch. The 96% coverage guarantee concerns the noise added to summary statistics for the fixed evaluation sets. The two percentages refer to different random events.
+
+<a id="five-questions-before-a-shadow-trial"></a>
+
+## What else should a site evaluate?
+
+In a supervised shadow trial, the model runs alongside the existing process. The site records the predictions while people retain responsibility for decisions. The table separates the five tests performed with the prototype from the checks that depend on the site.
+
+| Question | What the prototype tested | What the site would need to establish |
+|---|---|---|
+| Which groups have high prediction error or low recall? | Bounds on risk and recall for groups that consist of one or more whole feature intervals. | Define relevant groups in advance and obtain sufficient labeled examples, including positive cases. |
+| How often will demand exceed capacity? | The probability that requests exceed a specified number of review slots in a batch, assuming independent responses. | Specify deadlines, service times, outstanding work and a procedure for handling excess demand. |
+| Is the encoder unchanged? | A comparison of the weights, preprocessing, feature order, selected feature and outputs on public examples for a deterministic linear encoder. | Verify the actual pretrained model, loading procedure and hardware against an independently stored configuration. |
+| Does suspension persist after a restart? | The local service blocked predictions after a monitoring failure and remained suspended after restart. A separate check compared the decoder with the evaluated model. | Show that every process respects the suspension and account for unfinished requests. |
+| Has a record already been used? | A local registry associated known identifiers with the same record and blocked its reuse across data splits and inference requests. | Define the unit of privacy, resolve duplicate identities and confirm the registry is up to date after recovery. |
+
+If a required safeguard fails, the site should withhold the prediction and investigate the model or operating procedure. If the result is inconclusive, the site should withhold the prediction and identify the missing evidence.
 
 ## Which guarantees stay the same?
 
-The central guarantee is ε ≤ 1, δ = 0 for one fixed-position replacement across disjoint roles. The local guarantee is ε ≤ 2, δ = 0 for one authorized randomized symbol for a fresh input under a fixed model. The additional industrial calculations reused released statistics and drew no new symbols. Measuring an unrecorded attribute on protected records would need a separately reviewed design.
+Central differential privacy limits the effect of replacing one record at a fixed position in one of the disjoint datasets (ε ≤ 1, δ = 0). Local differential privacy applies to one authorized randomized message for an input under a fixed model (ε ≤ 2, δ = 0).
+
+The retrospective analysis used the statistics released in the wind study. It required no further access to protected records or additional randomized messages. Collecting an additional attribute from protected records would require a separate privacy analysis.
 
 [See the evaluation results](evidence.md) · [Review privacy assumptions](privacy.md) · [Plan an independent evaluation](participate.md)

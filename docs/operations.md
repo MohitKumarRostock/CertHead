@@ -1,33 +1,35 @@
 # Monitoring and recovery
 
-**The live authority decides whether a shadow prediction can be issued.** A successful assessment describes a completed cohort. A later expiry, suspension or interrupted review can block service while that historical result still shows nine passes.
+A model can meet all nine requirements on an evaluation set and later lose authorization to issue predictions. **CertHead checks authorization on each request.** Expiry, suspension or an interrupted evaluation can block predictions.
 
 ## What recertification checks
 
-Each planned assessment uses a new, disjoint labeled cohort and the locked candidate list. The current head needs fresh evidence for all nine requirements. CertHead can renew it, select a qualifying replacement under the switching rule, or withhold authorization. A renewal does not retrain the encoder. The scheduled workflow supports up to five assessments.
+Each scheduled evaluation uses a distinct set of labeled records. The encoder and candidate prediction heads remain fixed. CertHead checks all nine requirements for each candidate. It can renew authorization for the current model, select a qualifying replacement or withhold predictions.
 
-The sender checks authorization at request time, including between assessment dates. When labels are delayed, the previous evidence remains available for audit even if permission to send has ended.
+A study can include up to five evaluations, including the first. The application schedules the checks for label delivery. If authorization expires while the application waits for labels, the recorded evaluation results remain available for verification.
 
 ## Before the first request
 
-1. Verify the frozen task, encoder and disjoint rosters. Keep the [privacy ledger](privacy.md) and identity registry on trusted local storage.
-2. Commit the expected delivery windows and rosters. Retain the plan and manifest IDs independently. Start the track and record the initial tip.
-3. Assign one writer to advance the track. Keep labels, delivery receipts and audit data inside the trusted environment.
-4. Establish a human fallback for late data, lost authorization or any failed authority check. Keep equipment control independent of CertHead.
+1. Confirm that the encoder and task definition match the approved plan. Check that the screening, training and evaluation sets share no protected records. Keep the [privacy ledger](privacy.md) and the registry of record identifiers in trusted local storage.
+2. Register the delivery window and ordered list of record identifiers for each evaluation set. Store the identifier for the plan and the identifier for the delivery schedule separately from the files they verify. Start the run and save its initial history identifier (`tip`).
+3. Assign one process to write the run history. Keep labels, delivery confirmations and audit records within the trusted environment.
+4. Arrange human review for cases in which labels arrive late, authorization expires or the model fails a required check. In shadow mode, the model runs alongside the existing process. Operators retain control of the equipment.
 
-## Two clocks to plan for
+<a id="two-clocks-to-plan-for"></a>
 
-The **delivery window** controls when a labeled batch may enter assessment. The **authorization lifetime** controls when a qualifying head may issue a prediction. Assessments can end an authorization before its scheduled expiry. Each new assessment blocks the previous client as soon as the authority enters `CHECKING`.
+## Label delivery and authorization expiry
 
-For example, an approval at 00:00 UTC on 3 March 2015 with a 95-day lifetime expired at 00:00 on 6 June. A new decision on 15 June left a nine-day gap. The wind simulation withheld 36 requests in that gap.
+The **delivery window** specifies when an evaluation may begin. The **authorization lifetime** specifies how long the model may issue predictions after a qualifying decision. Starting the next evaluation interrupts that authorization, even if its expiry time has not arrived. As soon as the run enters `CHECKING`, the existing inference client can no longer issue predictions.
 
-A missed delivery alone does not revoke an unexpired grant. If site policy requires a stop at the delivery deadline, the application must also close its own request path at that time. All requests still need the guarded API.
+In the wind simulation, an authorization issued at 00:00 UTC on 3 March 2015 lasted 95 days. It expired at 00:00 UTC on 6 June. The next decision occurred on 15 June. During the nine days between expiry and the next decision, the service withheld 36 predictions.
 
 ## Can an operator require an earlier stop?
 
-Yes. Treat the monitor’s delivery result, the live grant and any site hold as three separate decisions. A completed delivery schedule can coexist with an expired grant. A monitor failure before assessment starts can leave the earlier grant active. Check the current authorization and permit a request only if the local operating policy also allows it.
+Yes. A site can require the application to withhold predictions after a missed delivery deadline even if the current authorization remains valid. The application must enforce this rule on every request in addition to the authorization check in the inference API.
 
-In a [separate prototype](evidence.md#two-synthetic-tasks), a monitoring exception stopped the next request even though the original grant was still active. The local hold survived reopening the store. CertHead v2.1.0 does not install this extra control. An operator must verify the stop across every worker and keep human review available.
+The scheduler reports whether all planned evaluations have occurred. The inference API checks whether the current model can issue a prediction. The schedule can be complete even after authorization expires. A monitoring error before an evaluation begins can leave the current authorization active.
+
+A [separate prototype](evidence.md#two-synthetic-tasks) blocked predictions after a monitoring error while authorization remained active. The block persisted after the application reopened the database. CertHead v2.1.0 requires the application to implement this additional control if the site needs it. Operators must verify that all processes stop issuing predictions when required and that human review remains available.
 
 ## Register delivery windows
 
@@ -37,7 +39,7 @@ poll(track, encoder, manifest, *, expected_plan, expected_manifest,
      expected_tip, ready, keys, rows)
 ```
 
-The scheduling helper uses integer Unix seconds. Windows must be ordered, nonoverlapping and match every planned period, including the first. A window admits a batch at its opening second and excludes its deadline second. An admitted assessment may finish later.
+`commit` returns a **delivery manifest** and its identifier. The manifest defines a delivery window for each planned evaluation, including the first. Express the opening time and deadline as integer Unix timestamps in seconds. List the windows in chronological order without overlap. An evaluation may start at the opening time but must begin before the deadline. An evaluation that has already started may finish after the deadline.
 
 ```python
 from certhead.monitor20 import commit, poll
@@ -49,17 +51,19 @@ windows = [
 manifest, manifest_id = commit(task.plan, windows, expected_plan=plan_id)
 ```
 
-Use rosters fixed before viewing protected values. The private manifest holds ordered roster digests. Retain it separately from public evidence.
+Choose each ordered list of record identifiers independently of protected values. In this example, `first_roster` and `next_roster` are the lists for the two batches. `first_open` and `next_open` specify when each window begins. `first_due` and `next_due` are the corresponding deadlines. The manifest stores a digest of each ordered list. Keep the manifest and the lists confidential and store `manifest_id` separately.
 
-## Poll for the next batch
+<a id="poll-for-the-next-batch"></a>
 
-A trusted scheduler invokes `poll` once per check. Installing the package starts no worker. Pass three callbacks, each taking the registered period name.
+## Check whether the next batch is ready
+
+The application supplies a scheduler that calls `poll` once for each check. Installing CertHead does not start a background process. During a check, `poll` can call three functions provided by the application. Each function takes the name of the scheduled evaluation as its argument.
 
 | Callback | Return value |
 |---|---|
-| `ready(name)` | A Boolean from a trusted delivery receipt. Mark ready only after the labeled batch is immutable and complete. Read metadata alone. |
-| `keys(name)` | The ordered identities for the exact committed roster. |
-| `rows(name)` | An iterable of `(key, input, label)` triples in roster order. Open measurements inside this callback. |
+| `ready(name)` | Return `True` only when the labeled batch is complete and fixed. Determine readiness from trusted delivery metadata without reading the measurements. Otherwise return `False`. |
+| `keys(name)` | Return the exact sequence of record identifiers registered for the batch. |
+| `rows(name)` | Return an iterable of `(key, input, label)` triples in the registered order. Open the measurements only inside this function. |
 
 ```python
 result = poll(
@@ -73,45 +77,61 @@ result = poll(
 )
 ```
 
-The caller must handle both the returned `status` and any raised exception. Only `EARLY` and `WAITING` are ordinary reasons to repeat a poll with the same tip.
+In this call, `trusted_tip` identifies the current run history. `delivery_complete`, `ordered_keys` and `open_labeled_batch` implement the three functions described above. Check `result["status"]` and handle any exception. Only `EARLY` and `WAITING` normally allow another call for the same batch with the same history identifier.
 
-| Poll result | Operator response |
+| Result | Operator response |
 |---|---|
-| `EARLY` or `WAITING` | Poll again when due. Neither outcome authorizes inference. |
-| `COMMITTED` | Save `result["tip"]` independently, retire prior clients and inspect `action`, `passed` and `state`. Only an active authority can issue a new client. |
-| `COMPLETE` | The registered assessment horizon is exhausted. Follow the current expiry policy. A further study needs a fresh design and privacy accounting. |
-| `STOPPED` | The screen closed the study. Keep the result and use human fallback. |
-| `MISSED` or `CLOCK_FAULT` | Escalate to the operator. Preserve the original window and identities. Never skip ahead. |
-| `INTERRUPTED` or an exception | Withhold predictions through the application. Check for an active writer, committed claims and incomplete evidence. Do not automatically reopen the batch. |
+| `EARLY` or `WAITING` | For `EARLY`, wait until the window opens. For `WAITING`, the batch is incomplete. Check again before the deadline. Neither status authorizes inference. |
+| `COMMITTED` | Store `result["tip"]` separately from the run files. Retire the previous inference clients. Inspect the decision (`action`), the number of requirements met (`passed`) and the current authorization state (`state`). Obtain an inference client only if authorization is active. |
+| `COMPLETE` | All planned evaluations have occurred. Continue to check authorization on each request. Further evaluations require a separate study plan and privacy accounting. |
+| `STOPPED` | Screening ended the study before training. Preserve the result and continue human review. |
+| `MISSED` or `CLOCK_FAULT` | Notify the operator of the missed deadline or clock error. Preserve the registered window and identifiers. Do not skip the batch. |
+| `INTERRUPTED` or an exception | Block predictions in the application. Check whether an evaluation process is still running, whether the database recorded a privacy charge and whether it saved the complete result. Do not reopen the batch automatically. |
 
-The scheduler is optional. Calling `task.observe` directly bypasses delivery checks. Keep direct advancement inaccessible to workers that are required to use the manifest.
+A direct call to `task.observe` or `track.observe` bypasses the delivery checks. Applications that require the registered delivery windows must route all evaluations through `poll`.
 
 ## Read the live dashboard
 
-After installation, run this on the trusted host with an existing track directory, its private SQLite authority and the retained 64-character lowercase hexadecimal **plan ID**.
+Run the dashboard on the trusted host. Replace `TRACK` with the run directory, `LEDGER` with the path to the corresponding SQLite database and `PLAN_ID` with the trusted plan identifier. The plan identifier consists of 64 lowercase hexadecimal characters.
 
 ```sh
 python -m certhead.live20 TRACK --ledger LEDGER --id PLAN_ID --port 0
 ```
 
-Open the URL printed by the terminal in a browser on the same machine. Port zero selects a free loopback port. Stop with Ctrl+C. Keep the terminal, browser history and URL private. Never forward the monitor port. For historical evidence or simulated clocks, use [offline verification](verification.md) instead. Opening a simulation against a real clock can permanently expire its grant.
+Open the URL printed by the command on the same computer. The value `0` instructs the operating system to select an available local port. Stop the dashboard with Ctrl+C. Keep the URL, terminal output and browser history confidential. Never forward the port.
 
-The upper panel checks the authority every five seconds while visible. The lower panel shows recorded periods. Changing the displayed period never changes authorization. Each status check requires ledger write access for time accounting. Refreshing spends no privacy budget and reads no raw measurements.
+Use [offline verification](verification.md) for historical results or simulated clocks. If the dashboard opens a simulated run using the current system clock, the time check may permanently revoke the simulated authorization.
 
-| Authority or display state | Meaning |
+While the dashboard is visible, the upper panel checks authorization every five seconds. The lower panel displays recorded evaluations. Selecting a different period changes only the display. Each refresh requires write access to the database to record the observed time. It reads no raw measurements and consumes no privacy budget.
+
+| State | Meaning |
 |---|---|
-| `PENDING` | The family is locked. Wait for initial assessment. |
-| `ACTIVE` | The current tip passed all nine requirements and is within its lifetime. Check it again on every request. |
-| `CHECKING` | Assessment is underway or an operation was interrupted. Existing clients are blocked. |
-| `STOPPED` | Screening closed the trial before fitting. |
-| `SUSPENDED` | Evidence rejected a requirement or left one unresolved. Wait for the next eligible assessment. |
-| `EXPIRED` | The lifetime elapsed, time moved backwards or reliable time history is missing. |
-| `STALE` or `UNAVAILABLE` | The display cannot establish permission. Use fallback and inspect the local authority. |
+| `PENDING` | Training is complete. The fixed candidates await their first evaluation. |
+| `ACTIVE` | The selected model met all nine requirements and its authorization is current. Check authorization again for each request. |
+| `CHECKING` | An evaluation is in progress or was interrupted. Existing clients are blocked. |
+| `STOPPED` | Screening stopped the run before training. |
+| `SUSPENDED` | A requirement failed or remains unresolved. Wait for the next eligible evaluation. |
+| `EXPIRED` | The authorization expired, the clock moved backwards or reliable time records are missing. |
+| `STALE` or `UNAVAILABLE` | The dashboard cannot confirm authorization. Continue human review and check the local authorization database. |
 
 ## Renew, replace or investigate
 
-The first eligible model is selected by upper expected cost, then upper risk, then index. A challenger must qualify and show a paired lower saving strictly above `minimum_gain` twice in succession under the same cost weights. Assessment decisions draw on the locked family. Retraining is a separate operation.
+At the first evaluation, CertHead selects the qualifying model with the lowest upper bound on expected cost. If several models tie, CertHead chooses the one with the lowest upper bound on prediction risk. If that comparison also produces a tie, the model with the smallest index wins.
 
-An event may record `RENEW` after a gap in live access. That action compares two historical successes. A prior `SUSPENDED` result followed by a new pass on the same head yields `RECERTIFY`. Always use the new tip to obtain a fresh sender.
+To compare a candidate with the current model, CertHead evaluates both on the same records. The expected saving per record equals the current model’s expected cost minus the candidate’s expected cost. The lower bound on this difference must strictly exceed `minimum_gain`.
 
-For upgrades, stop all older serving processes first. Resume the existing track with the same ledger and trusted plan ID. The patched authority persists the latest observed time. An expired tip remains revoked across restarts. `TTL` means the deadline passed, `ROLLBACK` indicates an observed backwards step, and `UNTRACKED` indicates missing matching clock history, including an active v1.9.0 grant on first migration. Restore reliable time at or above `high_water` and require a fresh qualifying assessment on the next scheduled cohort. Preserve interrupted runs and all existing charges.
+If several candidates meet all nine requirements and exceed the savings threshold, CertHead records the highest-ranked one as a possible replacement. At the next evaluation, the same candidate must meet all nine requirements and exceed the savings threshold again. The cost weights must match those in the preceding evaluation. Only then can CertHead replace the current model. Retraining the candidates requires a separate study.
+
+`RENEW` means the same model passed consecutive evaluations. Authorization may have expired between those evaluations. `RECERTIFY` means the same model passed after a recorded suspension. In either case, use the latest history identifier to obtain another inference client.
+
+### Restoring a run after an upgrade
+
+Stop the inference processes that use the earlier software version. Resume the run with its existing database and trusted plan identifier. CertHead retains the greatest observed time (`high_water`) across restarts. Restarting a process cannot restore an expired authorization.
+
+| Expiry reason | Meaning |
+|---|---|
+| `TTL` | The authorization lifetime elapsed. |
+| `ROLLBACK` | The system observed the clock moving backwards. |
+| `UNTRACKED` | Clock records for the active decision are missing or refer to a different history identifier. This can occur when importing an active v1.9.0 authorization. |
+
+Restore reliable system time at or above `high_water`. After authorization expires, predictions can resume only if a model qualifies at a later scheduled evaluation and receives authorization. Preserve the files from interrupted runs and retain every recorded privacy charge.

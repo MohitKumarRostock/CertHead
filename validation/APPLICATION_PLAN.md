@@ -1,40 +1,42 @@
 # Register an external application
 
-**CertHead 2.1.0 · Phase 2 · V8**
+**CertHead 2.1.0 · V8 · Application evaluation**
 
-Save a copy outside the repository. Complete the plan with the site or data owner **before opening protected measurements**. Keep the dated original and any approval records locally. One plan covers one application and one fixed encoder.
+One plan covers one prediction task and one fixed encoder. Save a local copy outside the repository. Complete it with the site or data owner **before accessing protected measurements**. Keep the dated plan and approvals at the site.
 
 ## Choose a question
 
-These are proposed designs. Neither has been evaluated here.
+The following examples illustrate possible study designs. Neither example reports an evaluation result.
 
-| Decision | Target and event | Fixed encoder and score |
+| Decision | Target and positive class | Fixed encoder and selected feature |
 |---|---|---|
-| Which parts would warrant visual review? | Binary defect label from an independent inspection. A confirmed defect is 1. | A local ONNX image classifier returning two probabilities in the order acceptable, defective. Freeze resizing, normalization and class order. Use the defect probability at `score_index=1`. |
-| Which production batches would warrant a check for high energy use? | Energy per batch, clipped to predeclared lower and upper bounds in kWh. The event starts at their midpoint. | A prefit tabular transformer using only measurements available at batch start. Use `SklearnEncoder` with `method="transform"` and a fixed standardized load feature at `score_index=0`. |
+| Which parts warrant visual inspection? | An independent inspection assigns label 1 to a defective part and 0 to an acceptable part. | A local ONNX image classifier returns two probabilities in the order acceptable, defective. Specify image resizing, normalization and class order in advance. Select the defect probability with `score_index=1`. |
+| Which production batches warrant a check for high energy use? | The target is energy per batch in kWh, clipped to a specified range. A batch counts as positive if its measured energy reaches or exceeds the midpoint of that range. | A fitted tabular transformer uses only measurements available at the start of the batch. Set `SklearnEncoder` to `method="transform"`. Place the standardized load feature first and select it with `score_index=0`. |
 
-Verify the output order on public examples. Document any alternative design. Use different application tasks and different encoders for the two application contributions. Changing a cutpoint or renaming an encoder does not create a second application.
+Verify feature order using public examples. If you choose another design, describe the task and encoder below. To count as two distinct applications, two studies must use different prediction tasks and different encoders. Changing an interval boundary or renaming the same encoder is insufficient.
 
 ## Complete the registration
 
 | Field | Local record |
 |---|---|
-| Provenance | [Date, owner, evaluator, reviewer, project relationship, assistance, approvals, environment and protocol revision] |
-| Claim | [Task, current decision, primary comparison, acceptance rule, planned attempts and stopping rule] |
-| Setting | [Historical, simulated or prospective. State which timing, costs and outcomes are observed.] |
-| Encoder | [Local model version, integrity check, preprocessing, feature order and evidence of independence from protected values] |
-| Task | [Binary or bounded regression, target definition, range and units where applicable, label source, missing-label rule] |
-| Design | [Public reference, benchmark features and `ambient`, score index, 1–3 ordered cuts chosen on public information, comparison family] |
-| Schedule | [Privacy unit, role sizes, 1–5 assessment windows, label deadlines, authorization lifetime and minimum switching gain] |
-| Decision costs | [Units, miss, false alarm, review cost and expected review capacity for each period] |
-| Fallback | [Responsible person, existing human process, escalation route, conditions for stopping and resuming] |
+| Provenance | [Record the date, site or data owner, evaluator and reviewer. State each person’s relationship to the project. Describe assistance, approvals and the computing environment. Identify the protocol by its commit.] |
+| Claim | [Describe the current decision process and the task being evaluated. Specify the primary comparison, acceptance criterion, number of planned attempts and stopping rule.] |
+| Setting | [Identify historical observations, simulations and prospective measurements. For timing, costs and outcomes, state which values the site measures and which it assumes.] |
+| Encoder | [Identify the local model and its version. Describe how to verify its weights, preprocessing and feature order. Explain how the site fixed these choices independently of the protected values.] |
+| Task | [Choose binary classification or bounded regression. Define the target, its range and units, the source of labels and the procedure for missing labels.] |
+| Design | [Describe the public reference data and model. List the features available to the reference model and their count, `ambient`. Specify the candidate feature, its zero-based index, one to three ordered thresholds chosen from public information, and the family of rules used for excess risk.] |
+| Schedule | [Define the protected unit and the number of records in each dataset. Specify one to five evaluation windows, label deadlines, authorization lifetime and the minimum expected cost saving required to switch models.] |
+| Decision costs | [Choose a common unit and specify the cost of a missed positive case, a false alarm and each review. For each period, state the maximum expected fraction of cases the team can review.] |
+| Fallback | [Name the responsible person. Describe the existing human procedure, who handles exceptions, when to stop predictions and what permits them to resume.] |
 
-Use the [registered nine requirements](../docs/certificates.md) unchanged. Preserve central ε ≤ 1 per disjoint protected record and local ε ≤ 2 for one authorized symbol per fresh input, both with δ = 0. Confirm that the unit matches the intended claim. Repeated records do not establish a whole-machine or whole-person guarantee.
+Keep the [nine requirements](../docs/certificates.md) fixed throughout the study. Central differential privacy covers replacement of one record at a fixed position in disjoint datasets (ε ≤ 1, δ = 0). Local differential privacy covers one authorized randomized message per input under a fixed model (ε ≤ 2, δ = 0).
+
+Check that the privacy unit matches the study claim. A guarantee for one measurement does not automatically apply to all measurements from one machine or person.
 
 ## Before starting
 
-- [ ] Install `certhead-ai==2.1.0` using [V1](https://mohitkumarrostock.github.io/CertHead/validation.html#v1-install-from-a-clean-environment). Test the [encoder and public design](../docs/own-data.md) locally. Freeze the comparator and all choices before protected access.
-- [ ] Verify disjoint reference, screening, training, assessment and service groups against prior studies. Check aliases. Use one [persistent trusted ledger](../docs/privacy.md) and fixed rosters independent of measured values.
-- [ ] Save the plan and delivery manifest. Retain their IDs independently. Review the [API requirements](../docs/api.md) and [shadow procedure](SHADOW_TRIAL.md) with the owner.
+- [ ] Install `certhead-ai==2.1.0` using the [V1 installation procedure](https://mohitkumarrostock.github.io/CertHead/validation.html#v1-install-from-a-clean-environment). Test the [encoder and study design](../docs/own-data.md) locally with public data. Fix the reference model, preprocessing and evaluation criteria before accessing protected values.
+- [ ] Check for overlap among the public reference, screening, training, evaluation and inference records. Include records from other studies and check for multiple identifiers referring to the same record. Define membership independently of measured values and use one [persistent privacy ledger](../docs/privacy.md).
+- [ ] Save the plan and the file specifying expected label deliveries. Retain their identifiers independently of the files. Review the [API requirements](../docs/api.md) and [shadow evaluation procedure](SHADOW_TRIAL.md) with the owner.
 
-Complete the [V8 report](REPORT_TEMPLATE.md) even if no head qualifies. A stopped screen leaves training closed. Keep site material private. Only an authorized summary may be posted publicly. Dashboard listing requires separate opt-in.
+If screening stops the study, leave the training records unread. Complete the [V8 report](REPORT_TEMPLATE.md) even if no candidate qualifies. Keep site records local. Only an approved summary may be published. Listing that summary on the dashboard requires separate consent.

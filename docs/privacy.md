@@ -1,38 +1,56 @@
-# Privacy and transport
+<a id="privacy-and-transport"></a>
 
-CertHead uses two mechanisms with different protected units. Define those units before designing the experiment. The profile below applies to the [nine-certificate workflow](certificates.md).
+# Data privacy and communication
 
-| Scope | Protected unit | Bound |
+CertHead uses **central differential privacy** for the records used in model development and evaluation. It uses **local differential privacy** for each input at inference. Each guarantee compares the probabilities of observing the same set of outputs under two possible choices of the protected data.
+
+The [nine-certificate procedure](certificates.md) uses pure differential privacy (δ = 0). For any set of outputs, its probability under one choice of the protected data is at most exp(ε) times its probability under the other choice. The privacy budget ε controls this factor. A smaller ε imposes a tighter limit for the same comparison.
+
+| Mechanism | What changes in the comparison? | Privacy bound |
 |---|---|---|
-| Central | Replacement of one record at a fixed position in a predeclared, disjoint protected roster | ε ≤ 1, δ = 0 |
-| Local | One authorized randomized message about a new input, comparing any two admissible inputs under the same head | ε ≤ 2, δ = 0 |
+| Central differential privacy | One record is replaced at a fixed position in a prespecified screening, training or evaluation set. The sets are disjoint. | ε ≤ 1, δ = 0 |
+| Local differential privacy | One admissible input is replaced by another under the same prediction head. The device sends one authorized randomized message. | ε ≤ 2, δ = 0 |
 
-The 96% statistical coverage concerns performance bounds over release noise. Privacy follows separately from the mechanisms. A claim about a single turbine reading cannot be extended to a turbine's entire history without further accounting.
+For fixed evaluation records, the seven performance bounds hold simultaneously with probability at least 96% over the noise added to the summary statistics. The privacy bounds follow from the mechanisms and their assumptions. A guarantee for one turbine reading does not extend to the turbine’s entire history without further accounting.
 
-## Central records
+<a id="central-records"></a>
 
-The encoder, public reference and design are fixed independently of protected values. A trusted local process reads the protected records. It releases noisy summaries for screening, conditional training and each disjoint assessment cohort. The ledger reserves the central allowance before the screen opens.
+## Privacy of the training and evaluation data
 
-The bound of 1 relies on each protected unit entering only one of those releases. Under that assumption the maximum role budget applies. Comparing locked candidates, selecting a head and replaying released evidence all use the same summaries. Reusing a record in two batches, adapting the public encoder on private rows or revealing a data-dependent roster can invalidate this argument.
+The encoder, public reference data and study design must be fixed independently of the protected values. A trusted process computes summary statistics and adds independent Laplace noise for screening, training and each scheduled evaluation. Only a positive screening decision permits the process to read training records.
 
-Assign stable, unique record keys independently of measurement values. Configure the same identity registry across all studies with potentially shared records. `disjoint=True` records an operator assertion. The ledger can catch repeated keys, but cannot infer that two names refer to the same specimen. Protect roster commitments and source file checksums. A digest can reveal membership if an observer can guess the inputs.
+Each protected record contributes to at most one release. Replacing a record at a fixed position therefore affects the statistics of at most one dataset. By parallel composition, the largest privacy budget of any one release bounds the overall central privacy loss, giving ε ≤ 1.
 
-## One new input
+Comparing candidates, selecting a prediction head and verifying results require only the released statistics and public information. These calculations incur no additional privacy expenditure. Reusing records, tuning the encoder on protected data or disclosing membership based on protected values can invalidate the analysis.
 
-The trusted device owns the input, encoder, private routing decision and ledger. It sends only the randomized index to the receiver. For a head with `k` output symbols, the assigned index has probability `369 / (319 + 50k)`. Each other index has probability `50 / (319 + 50k)`. The largest likelihood ratio is `369/50`, below `exp(2)`.
+Each record needs a stable, unique identifier assigned independently of its values. Studies that may share records need a common registry of identifiers. The option `disjoint=True` records the operator’s assertion that the sets are disjoint. The privacy ledger can detect repeated identifiers, but it cannot infer that two different identifiers refer to the same specimen.
 
-The receiver decodes a score and a review flag from the same symbol. Decoding an existing symbol again costs no additional draw. A detached decoder cannot consult the ledger. The receiver needs an independently trusted mapping to the current model and a way to retire stale mappings.
+Even a checksum of a record list or source file may reveal membership if an observer can guess the file’s contents. The site must restrict access to those checksums.
 
-Use an opaque input token allocated by the trusted application. Reuse the binding across retries, devices, model versions and restarts. Keep the token, timestamps, operator identity, local exceptions and labels inside the trusted environment. A client that can invent its own subject tokens can defeat repeat-use controls.
+<a id="one-new-input"></a>
 
-The query account and central record registry are separate. If the same underlying unit is used for both, neither account establishes a combined bound. The industrial simulation separated inference records from fitting and assessment for this reason.
+<a id="privacy-of-a-new-input-at-inference"></a>
+
+## Privacy of an input at inference
+
+The input, encoder, feature values and assigned index remain on the trusted device. The prediction head maps the selected feature value to an index. The device applies **randomized response** and sends only the resulting output index, called a *symbol*.
+
+With *k* possible symbols, the device sends the assigned index with probability 369/(319 + 50*k*) and each alternative with probability 50/(319 + 50*k*). For example, when *k* = 2, these probabilities are 369/419 and 50/419. For any given symbol, the ratio of its probabilities under two inputs is at most 369/50. This ratio is below exp(2), giving ε ≤ 2 for one authorized message.
+
+The receiver derives the prediction score and the review decision from that message. Decoding the same symbol again incurs no additional privacy expenditure. A separate decoder has no access to the ledger. The receiver must therefore associate each message with the correct model and withdraw obsolete decoders.
+
+The trusted application assigns each input an identifier that does not disclose the identity of the person or device supplying the input. That identifier must remain the same across retries, devices, model versions and restarts. If a client can choose arbitrary identifiers, the ledger cannot reliably detect repeated requests for the same input. The identifier, timestamps, operator identity, local errors and labels stay within the trusted environment.
+
+CertHead accounts for inference and model development separately. If the same record contributes to both, the two accounts alone cannot establish a combined privacy guarantee. The wind simulation used separate records for inference, training and evaluation.
 
 ## Provision and inspect the ledger
+
+The **privacy ledger** is a persistent database of privacy budgets and their use. CertHead reserves the central budget before screening. In the example, `ledger_path` is the path to the database, `cohort_alias` identifies the study and `input_token` identifies one input at inference.
 
 ```python
 from certhead import PrivacyLedger
 
-# One-time provisioning in a new trusted environment
+# Provision the ledger once in a trusted environment
 ledger = PrivacyLedger(ledger_path)
 
 # Normal operation after provisioning
@@ -42,22 +60,28 @@ central = ledger.balance("training", cohort_alias)
 local = ledger.balance("query", input_token)
 ```
 
-Use a persistent regular SQLite file in protected local storage, outside source control and outside any export directory. All workers must share the same authority. After provisioning, `create=False` prevents accidental replacement of a missing database. `Task.start` needs a fresh cohort alias. Let it create and reserve the account. Predeclaring that training account would make the cohort appear already registered.
+All processes involved in the study must use the same SQLite database. The database must be a regular file in protected local storage, outside source control and export directories. After initial setup, `create=False` prevents the application from silently creating an empty database if the original file is missing.
 
-Cohort aliases and input tokens accept 1–256 ASCII letters, digits and the characters `_ . : -`. Accounts are case-sensitive. Keep raw identity mappings separate. The ledger stores pseudonyms and the key used to derive them together, so restrict access to both files and backups.
+The study identifier, called a *cohort alias* in the API, must be unused when `Task.start` runs. This call creates the training account and reserves the budget. Creating the account in advance would make the study appear to be registered already.
 
-`balance` returns `None` for an unseen account. Otherwise `spent`, `limit` and `remaining` are exact numeric strings.
+Study identifiers and input tokens are case-sensitive strings of 1 to 256 characters. The permitted characters are ASCII letters, digits, underscores, periods, colons and hyphens. The site must store the mapping to original identities separately. The ledger stores pseudonyms together with the key used to derive them. Access to the database and its backups must be restricted.
+
+For an unknown account, `balance` returns `None`. Otherwise, `spent`, `limit` and `remaining` are strings representing exact numbers. The training account records an additive privacy budget. The input account records a likelihood ratio, so the remaining allowance is the limit divided by the ratio already spent.
 
 | After one authorized charge | Spent | Limit | Remaining |
 |---|---:|---:|---:|
-| Training account, additive epsilon | 1 | 1 | 0 |
-| Input account, multiplicative ratio | 369/50 | 369/50 | 1 |
+| Training account, additive ε | 1 | 1 | 0 |
+| Input account, multiplicative likelihood ratio | 369/50 | 369/50 | 1 |
 
-A remaining ratio of **1** permits no further informative draw. The sender reserves before encoding. A malformed input, expiry during a message, network failure or lost response can leave the charge spent. Never restore stale database snapshots, create a new account for the same input or retry by changing identifiers. After an error, preserve the evidence and ledger for [operator review](operations.md).
+A remaining ratio of **1** permits no additional informative response. The device reserves the budget before encoding the input. If the input is invalid, authorization expires during processing or the response is lost, the reservation may already have consumed the budget.
+
+After an error, preserve the evidence and ledger for [operator review](operations.md). Restoring an outdated database, creating a second account or changing the identifier to retry the same input can invalidate the privacy accounting.
 
 ## Optional HTTP adapter
 
-Prefer the [in-process API](api.md) for a single trusted application. When two trusted processes on one device need HTTP, use a fresh local server per active tip.
+The [in-process API](api.md) allows a single trusted application to request a prediction directly. Two trusted processes on the same device can communicate over local HTTP. The server is tied to one authorization decision. When a different decision takes effect, the application must start a separate server instance.
+
+The example uses a configured task (`task`), its evaluation history (`track`) and the independently stored identifier of the current decision (`trusted_tip`). The server chooses an available port and uses a randomly generated token to authenticate the local client.
 
 ```python
 from secrets import token_hex
@@ -70,7 +94,7 @@ with loopback(api, token=token, port=0) as server:
     server.serve_forever()
 ```
 
-The server accepts HTTP/1.1 `POST /message` on `127.0.0.1` only. A client can issue a single request as follows. Run this in the separate trusted client process with its configured port and token.
+The server accepts HTTP/1.1 `POST /message` requests only on `127.0.0.1`. The example below runs in a separate trusted process. The client receives `port` and `token` through a trusted local channel. The variable `feature_list` contains the raw numeric input in the order expected by the encoder.
 
 ```python
 from http.client import HTTPConnection
@@ -92,6 +116,8 @@ finally:
     conn.close()
 ```
 
-Send exactly two fields. The input is a nonempty, flat list of finite numbers in the encoder's input order. The request body is limited to 65,536 bytes. The adapter checks the host, header names, content length and token. The example client supplies the host and length automatically. A successful body is a single integer. An empty 403 response conceals the rejection reason. A timeout or denial must trigger fallback without an automatic retry.
+The request body must contain exactly two fields. The `subject` field holds the input identifier. The `input` field holds a nonempty, flat list of finite numbers. The maximum body size is 65,536 bytes. The adapter checks the host, header names, content length and token. The example client supplies the host and content length automatically.
 
-Both HTTP processes see raw input. Use no public proxy, external network listener or request logging. Keep credentials out of URLs and command lines. The output privacy claims exclude side channels such as execution timing, service availability and failure logs. The operator is responsible for trusted execution, stable identity, reliable time, access controls and protection against ledger rollback.
+A successful response contains one integer representing the randomized symbol. An empty HTTP 403 response withholds the reason for rejection. After a timeout or denial, the application must follow the site’s alternative procedure without automatically retrying the request.
+
+Both local processes see the raw input. The interface must remain local, with no public proxy, external network listener or request logging. Credentials must stay out of URLs and command lines. The privacy guarantee for the message excludes timing, service availability and failure logs. The site must control access to the execution environment, preserve stable identifiers, maintain a reliable clock and prevent rollback of the ledger.

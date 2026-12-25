@@ -1,6 +1,6 @@
 ---
-title: Evaluate a trustworthy AI claim
-description: Test a CertHead v2.1.0 claim about risk, privacy or model qualification. Choose a method review, release reproduction or registered application.
+title: Independent evaluation of CertHead
+description: Reproduce the published results, review the mathematical and privacy guarantees, or evaluate CertHead v2.1.0 on another classification or regression task.
 hide: [toc]
 ---
 
@@ -8,9 +8,9 @@ hide: [toc]
 
 **Open call · CertHead 2.1.0** · [Demo on Hugging Face](https://huggingface.co/spaces/MohitKumarRostock/CertHead) · [Evaluation kit](evaluation.md) · [Report without GitHub](https://certhead-evaluation.coyswordfish5.chatgpt.site/)
 
-Can a task-specific model meet a risk limit while protecting the records used to fit it and each new input? An independent calculation, a review of the privacy mechanism and a replay of published evidence test different parts of that question. Choose the part you can evaluate. Document failures and uncertainties as well as passes.
+Can a model meet a specified bound on prediction risk while protecting training records, evaluation records and each input at inference? Different tests address different parts of this question. Reproduction checks whether the software reconstructs a recorded decision. A mathematical review derives the result from the stated assumptions. A privacy review identifies the information released and the records or inputs covered by each guarantee.
 
-For an independent calculation, read only the [V3 worksheet](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/INDEPENDENT_REVIEW.md) until you have saved your solution. The protocol and dashboard contain comparison results.
+For an independent mathematical calculation (experiment V3), begin with the [V3 worksheet](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/INDEPENDENT_REVIEW.md). The protocol and dashboard contain reference results. Save your solution before reading either source.
 
 <div class="ch-lessons ch-tracks" markdown="1">
 <div markdown="1">
@@ -19,7 +19,7 @@ For an independent calculation, read only the [V3 worksheet](https://github.com/
 
 ### Reproduce a model decision
 
-Install the pinned software, replay five qualification decisions and test whether a changed copy fails for the right reason. The example uses historical wind measurements and simulated timing.
+Install the specified software version and reconstruct five decisions from historical wind measurements and simulated request times. In a copy of the evidence, change the number of candidate reports from 60 to 61. Check whether the verifier detects the discrepancy.
 
 [Run the check](reproduce.md)
 
@@ -30,7 +30,7 @@ Install the pinned software, replay five qualification decisions and test whethe
 
 ### Check the method
 
-Derive the minimum risk on a small tree or review the privacy accounting. For the calculation, save your own answer before opening the protocol or dashboard.
+Calculate the minimum expected squared error for a small decision tree, or examine how the software accounts for privacy loss. For the calculation, save your answer before opening the protocol or dashboard.
 
 [Open the worksheet without answers](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/INDEPENDENT_REVIEW.md)
 
@@ -41,7 +41,7 @@ Derive the minimum risk on a small tree or review the privacy accounting. For th
 
 ### Test a different encoder
 
-Register a new binary or bounded regression task. Choose the encoder, preprocessing and one score before opening protected records.
+Register a binary classification or bounded regression task. Before accessing protected records, specify the encoder, the preprocessing steps and the feature and thresholds that define the model’s input intervals.
 
 [Plan an application](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/APPLICATION_PLAN.md)
 
@@ -52,7 +52,7 @@ Register a new binary or bounded regression task. Choose the encoder, preprocess
 
 ### Observe a live process
 
-Run a separate trial alongside real operations. Keep operators in control, with no path from trial predictions to equipment or decisions. Keep records at the site.
+A shadow evaluation runs alongside normal operations. Operators retain control, and trial predictions cannot influence their decisions or the equipment. Records remain at the site.
 
 [Review the shadow procedure](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/SHADOW_TRIAL.md)
 
@@ -61,17 +61,25 @@ Run a separate trial alongside real operations. Keep operators in control, with 
 
 ## Define success before you start
 
-For reproduction, record the version, evidence identifier, environment and every planned attempt. For a privacy review, identify the protected unit, the released output and any repeated use across roles. For a new application, specify the critical groups, available review slots, time window and fallback before opening records. A shadow trial keeps ordinary decisions with the human team.
+| Evaluation | What to specify in advance |
+|---|---|
+| Reproduction | Identify the software version, evidence identifier, operating system, Python version and number of planned attempts. |
+| Privacy review | Define the unit protected by differential privacy and the information released. State whether the same record can appear in more than one dataset or serve more than one purpose. |
+| Application at a site | Identify the groups to evaluate. Specify how many cases the team can review in a given period and what operators will do when the model withholds a prediction. Complete the plan before accessing protected records. |
 
-The [results guide](evidence.md) identifies which checks can be reproduced from the release. The additional assurance study is internal. A review of that study should identify the particular calculation or assumption tested. Reading the example or rerunning a published calculation alone cannot count as an independent derivation.
+The [results guide](evidence.md) distinguishes the wind study results that the software can reproduce from the project’s experiments with a separate prototype. A review of the prototype should identify the specific calculation or assumption under examination.
 
 ## Reproduce five decisions
 
-The [wind case study](wind.md) illustrates a distinction between a qualifying model and an authorized request. To test it, [use the evaluation kit](reproduce.md) for a local JSON record, a separate reader and the option to work offline. For a console-only check with a single script, use the following steps.
+In the [wind case study](wind.md), the model selected in each period met all nine requirements. One authorization expired before labels arrived for the next evaluation. The service withheld 36 predictions during this interval.
 
-1. Record your planned checks, expected results and repetitions in a local copy of the [report template](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/REPORT_TEMPLATE.md). Use [V1, V2 and V4](validation.md#v1-install-from-a-clean-environment) together. Record any prior involvement or help received.
-2. [Inspect the standalone script](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/benchmark.py) and save it as `benchmark.py` in an empty folder. Compare the wheel hash in the script with the [release record](https://github.com/MohitKumarRostock/CertHead/blob/main/RELEASE.md). Keep the script revision or its printed digest.
-3. From that folder, run the following with Python 3.10 or newer and `venv` support. Internet access is needed for the temporary PyPI installation. The script removes the temporary environment and submits nothing.
+The [evaluation kit](reproduce.md) saves the test results in a local JSON file. It includes a separate program that reconstructs decisions using the published interval endpoints. The kit also supports offline installation.
+
+For a shorter test that prints the results to the console, a single script is sufficient.
+
+1. In a local copy of the [report template](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/REPORT_TEMPLATE.md), specify the expected results and number of attempts for [installation (V1), decision verification (V2) and detection of altered evidence (V4)](validation.md#v1-install-from-a-clean-environment). Disclose prior involvement and any assistance received.
+2. [Inspect the standalone script](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/benchmark.py) and save it as `benchmark.py` in an empty folder. Compare the hash it specifies for the Python package file (the wheel) with the [release record](https://github.com/MohitKumarRostock/CertHead/blob/main/RELEASE.md). Record the exact source commit or the script hash printed by the program.
+3. Run the following command from that folder with Python 3.10 or later and `venv`. The script needs internet access to install the package from PyPI. It removes the temporary environment and sends no report.
 
 ```sh
 python -I benchmark.py --reproduce
@@ -79,20 +87,34 @@ python -I benchmark.py --reproduce
 
 | Check | What to inspect |
 |---|---|
-| V1 · Installation | The wheel hash, dependencies and reported version agree with the v2.1.0 release. |
-| V2 · Replay | The original export verifies, the five decisions agree with the [recorded sequence](validation.md#v2-reproduce-the-wind-decisions), and replay grants no authority to serve. |
-| V4 · Altered evidence | Increasing the report count by one causes an evidence mismatch. An unrelated error cannot establish this result. |
+| V1 · Installation | The wheel hash, dependencies and software version agree with the v2.1.0 release. |
+| V2 · Decision verification | The original file passes verification. The five decisions match the [recorded sequence](validation.md#v2-reproduce-the-wind-decisions). Verification grants no permission to make predictions. |
+| V4 · Altered evidence | Increasing the report count by one causes the verifier to report an evidence mismatch. An unrelated error leaves this test unresolved. |
 
-If the command stops, use the [manual procedure](validation.md). Record the last stage reached, the obstacle and any assistance. A missing dependency can block a check. A contradictory result deserves investigation. Never publish logs or sensitive details.
+If the command stops, use the [manual procedure](validation.md). Record the last step reached, the obstacle and any assistance. A missing dependency can prevent a test from running. A result that contradicts the expected outcome calls for investigation. Keep logs and sensitive details private.
 
-For a guided walkthrough, try the [wind notebook](community.md). The historical study used simulated delays and costs. Replay checks the published decisions without spending a new privacy budget. It gives no assurance about future performance at another site.
+The [wind notebook](community.md) explains the procedure. The study simulated delays and costs. Verifying the published results uses no additional privacy budget. Performance at another site remains unknown.
 
 ## Share what happened
 
-**Keep a full report locally.** You can [send a summary without GitHub](https://certhead-evaluation.coyswordfish5.chatgpt.site/). The maintainer receives your report and publication requires separate consent. A public summary is optional. If approved for sharing, [open a validation report](https://github.com/MohitKumarRostock/CertHead/issues/new?template=validation.yml). For a reproduction, select V2 as primary and include a separate outcome for V1, V2 and V4 in the same issue. Describe your steps and observations in your own words. Include failed, blocked and inconclusive attempts. For a new application, separate correct operation from whether any head qualified.
+**Keep the full report locally and choose one submission route.**
 
-**The issue and your GitHub username are public.** Opt in separately to the dashboard. An additional choice covers the two register numbers and site status for a new application. Never share records, identifiers, logs, ledgers or confidential designs. Use [private reporting](https://github.com/MohitKumarRostock/CertHead/security/policy) for suspected privacy, certification or authorization faults.
+- [Send a summary without GitHub](https://certhead-evaluation.coyswordfish5.chatgpt.site/). A maintainer receives the submission. Publication of a summary is optional and requires separate consent.
+- [Open a validation report](https://github.com/MohitKumarRostock/CertHead/issues/new?template=validation.yml) if the summary is approved for sharing. **The issue and your GitHub username become public immediately.**
 
-A second person reviews each listed submission. The [dashboard](dashboard.md#phase-2-progress) tracks five independent reproduction reports, two independent method reviews, two external applications using distinct fixed encoders and one real industrial shadow evaluation. A verified finding can be a failure. A trial may contribute to both application targets.
+For a reproduction, select V2 as the primary experiment. Report the outcomes for V1, V2 and V4 separately in the same submission. Describe the procedure and observations, including failed, blocked and inconclusive attempts.
+
+For an application trial, state whether the software followed the registered procedure. Report separately whether any candidate model met all nine requirements.
+
+Listing a report on the dashboard requires separate consent. For an application trial, you can also decide whether to publish the two registration numbers and the site status. Exclude individual records, sensitive identifiers, logs, privacy accounting files and confidential designs. Use [private reporting](https://github.com/MohitKumarRostock/CertHead/security/policy) for suspected privacy violations, incorrect certificates or unauthorized predictions.
+
+A second person checks the evidence for each listed report. A verified report can document a failed experiment. The [dashboard](dashboard.md#phase-2-progress) tracks four goals.
+
+- Five independent reproduction reports.
+- Two independent reviews of the mathematics or privacy accounting.
+- Two external applications using distinct fixed encoders.
+- One industrial shadow evaluation alongside actual operations.
+
+An industrial shadow evaluation can also count toward the target for external applications.
 
 [Ask a public question](https://github.com/MohitKumarRostock/CertHead/discussions/categories/q-a) · [Get installation help](https://github.com/MohitKumarRostock/CertHead/issues/new?template=integration.yml) · [Cite the research and software](citation.md)

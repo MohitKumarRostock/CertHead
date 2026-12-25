@@ -11,7 +11,7 @@ OPEN = "<!-- begin community report register -->"
 CLOSE = "<!-- end community report register -->"
 TESTS = dict(V1="Installation", V2="Wind replay", V3="Independent calculation",
              V4="Evidence integrity", V5="Privacy accounting", V6="Insufficient evidence",
-             V7="Lifecycle", V8="New application")
+             V7="Lifecycle", V8="Application study")
 STATES = ("Submitted", "Verified", "Disputed", "Withdrawn")
 OUTCOMES = ("Pass", "Fail", "Inconclusive", "Blocked", "Not run")
 FIELDS = {"issue", "date", "relationship", "state", "review_comment", "consent", "outcomes"}
@@ -92,8 +92,8 @@ def phase_two(reviewed, independent):
     return [
         ("Independent reproduction reports", reproductions, 5, "V1, V2 and V4"),
         ("Independent method reviews", reviews, 2, "V3 or V5"),
-        ("External applications", distinct_applications(trials), 2, "V8 with distinct fixed encoders"),
-        ("Industrial shadow evaluations", len(shadow), 1, "V8 at a site during operation"),
+        ("External applications", distinct_applications(trials), 2, "V8 studies of distinct applications using distinct encoders"),
+        ("Industrial shadow evaluations", len(shadow), 1, "V8 conducted alongside industrial operations with human oversight"),
     ]
 
 
@@ -109,17 +109,17 @@ def reproduction_breakdown(independent):
         elif any(x is not None for x in values):
             partial += 1
     return [
-        "### Phase 4 independent reproduction", "",
+        '<a id="phase-4-independent-reproduction"></a>', "", "### Independent reproduction of the wind study", "",
         "[Reproduce the wind study](reproduce.md) · [How reports are reviewed](#phase-2-counting-rules)", "",
-        "Only verified independent reports appear here. Each row below counts reports, "
-        "so repeating a run within one evaluation does not increase the count.", "",
+        "The table counts verified independent reports on installation, reproduction of the wind study and detection of altered results. "
+        "Repeated runs in one evaluation count as a single report.", "",
         "| V1, V2 and V4 together | Reports | Interpretation |",
         "|---|---:|---|",
         f"| All three checks passed | {passed} | Successful reproductions |",
-        f"| Complete with a failure | {failed} | All checks resolved, at least one failed |",
-        f"| Partial or unresolved | {partial} | Missing, inconclusive or blocked checks |",
-        "", "The first two rows contribute to the existing five-report target. "
-        "The first row alone measures successful reproductions.",
+        f"| Complete with a failure | {failed} | All three checks have a result and at least one failed |",
+        f"| Partial or unresolved | {partial} | At least one check is missing, inconclusive or blocked |",
+        "", "Reports in the first two rows count toward the target of five complete evaluations. "
+        "A successful reproduction requires all three checks to pass.",
     ]
 
 
@@ -135,8 +135,8 @@ def render(rows):
         lines.append(f'<div><strong>{count}</strong><span>{name}</span></div>')
     lines.extend(['</div>', ''])
     if not rows:
-        lines.append("**No external reports are listed yet.** A first contribution can cover "
-                     "just one check, including an inconclusive or blocked attempt.")
+        lines.append("**The register contains no external reports.** An evaluator may report "
+                     "one experiment, including a test that was inconclusive or could not be completed.")
     else:
         lines.extend(["| Report | Relationship | Outcomes | Review |", "|---|---|---|---|"])
         for r in sorted(rows, key=lambda x: (x["date"], x["issue"]), reverse=True):
@@ -147,12 +147,12 @@ def render(rows):
                 review = f'[{review}]({link}#issuecomment-{r["review_comment"]})'
             outcomes = " · ".join(f"{k} {v}" for k, v in sorted(r["outcomes"].items()))
             lines.append(f'| {title} | {r["relationship"]} | {outcomes} | {review} |')
-    lines.extend(["", *reproduction_breakdown(independent), "", "### Phase 2 progress", "",
+    lines.extend(["", *reproduction_breakdown(independent), "", '<a id="phase-2-progress"></a>', "", "### Evaluation targets", "",
                   "| Contribution | Verified | Target | Evidence |",
                   "|---|---:|---:|---|"])
     for name, count, target, evidence in phase_two(reviewed, independent):
         lines.append(f"| {name} | {count} | {target} | {evidence} |")
-    lines.extend(["", "[Join Phase 2](participate.md) · [How the totals work](#phase-2-counting-rules)",
+    lines.extend(["", "[Choose an evaluation](participate.md) · [How the totals work](#phase-2-counting-rules)",
                   "", "### Coverage by experiment", "",
                   "| Experiment | Verified independent | Pass | Fail | Inconclusive | Blocked |",
                   "|---|---:|---:|---:|---:|---:|"])
@@ -172,13 +172,13 @@ def main():
     if page.count(OPEN) != 1 or page.count(CLOSE) != 1 or page.index(OPEN) >= page.index(CLOSE):
         raise SystemExit("Expected a single register section")
     data = json.loads((HERE / "reports.json").read_text(encoding="utf-8"))
-    updated = page.split(OPEN)[0] + OPEN + "\n\n" + render(data) + "\n\n" + CLOSE + page.split(CLOSE)[1]
+    rendered_page = page.split(OPEN)[0] + OPEN + "\n\n" + render(data) + "\n\n" + CLOSE + page.split(CLOSE)[1]
     if args.check:
-        if page != updated:
+        if page != rendered_page:
             raise SystemExit("Stale dashboard. Run python validation/dashboard.py")
         print("Dashboard matches the reviewed public register.")
     else:
-        PAGE.write_text(updated, encoding="utf-8")
+        PAGE.write_text(rendered_page, encoding="utf-8")
 
 
 if __name__ == "__main__":

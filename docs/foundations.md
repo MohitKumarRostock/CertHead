@@ -1,66 +1,70 @@
 # Scientific foundations
 
-[**Certified Private Task Adaptation for Trustworthy AI: A Model-Agnostic Framework**](https://arxiv.org/abs/2612.36569v1) by Mohit Kumar and Somayeh Kargaran asks how well a task-specific rule can predict from a fixed representation when the release must protect its input.
+How accurately can a model predict a target from a fixed set of features if its prediction must protect the input? Mohit Kumar and Somayeh Kargaran study this question in [*Certified Private Task Adaptation for Trustworthy AI: A Model-Agnostic Framework*](https://arxiv.org/abs/2612.36569v1).
 
-The encoder stays fixed. A small head chooses how to compress its features into an index, randomize that index and decode the result. Randomization protects the input and changes the prediction risk. Central differential privacy separately protects the records used to select and assess the rule.
+An **encoder** maps an input to a vector of features. The encoder’s parameters remain fixed while CertHead learns a task-specific prediction rule, called a **prediction head**. At inference, the head assigns an index to the feature vector. The device uses *randomized response* to send the assigned index or one of the alternatives with specified probabilities. A decoder maps the transmitted index to a prediction.
 
-CertHead v2.1.0 implements parts of that theory and adds a scheduled workflow for [nine checks](certificates.md), monitoring and recertification. The distinction matters when interpreting an experiment. A theorem about independent samples and a check on a completed cohort answer different questions.
+Randomized response provides local differential privacy for the input. It also affects the expected prediction error because the same input can produce different predictions. A separate mechanism adds noise to summary statistics to provide central differential privacy for the records used in model selection and evaluation. CertHead v2.1.0 uses both mechanisms in its [nine checks](certificates.md).
 
 ## From a theorem to a service decision
 
-| Layer | What to examine | Where the claim ends |
+A bound on prediction risk for a fixed set of measurements describes the expected loss on those measurements. Extending the bound to a population requires assumptions about how the measurements were sampled. Permission to issue a prediction also depends on the application’s authorization policy.
+
+| Source | Question | Scope |
 |---|---|---|
-| Scientific framework | Private selection, randomized decoding and risk assessment under the stated sampling design | Each theorem depends on its hypotheses. |
-| CertHead v2.1.0 | The same fixed head must meet [nine requirements](certificates.md) on the assessed cohort. | A later request still needs current authorization. |
-| [Experimental assurance](assurance.md) | Group support, review bursts, encoder consistency, suspension and identity linkage | The project tested these controls separately. They add no theorem or certificate to the released package. |
+| Scientific framework | How do privacy-preserving model selection and randomized prediction affect risk? | The risk bounds depend on the sampling method, the family of prediction rules and the privacy mechanisms. |
+| CertHead v2.1.0 | Does one prediction head meet [all nine requirements](certificates.md) in a given evaluation? | Each evaluation uses a specified set of labeled records. The service checks authorization on each prediction request. |
+| [Experimental evaluation](assurance.md) | Can performance vary across groups? Can review demand exceed capacity? | A separate prototype also tested whether the encoder remained fixed, whether a suspension survived a restart and whether a record had already been used. These tests fall outside the nine certificates. |
 
 ## Choose the claim first
 
-| Question | Entry point | Evidence needed |
-|---|---|---|
-| How well does the fitted predictor perform under a common sampling law? | `fit_and_certify` | Independent training and assessment samples, each drawn independently and identically from that law. The head is fixed before assessment. |
-| Could further training improve a predictor enough on a fixed binary pool? | `fit_pool` | A public predictor, a predefined gain and a uniform assessment subset sampled without replacement. Access to the reserve depends on the decision. |
-| Does one head meet all nine requirements on a labeled batch? | `Task` and `Renewal` | A fixed public design, disjoint rosters and one assessment release with differential privacy per scheduled cohort. Evidence covers those cohorts. |
+The question of interest determines which records to collect and how to allocate them to training and evaluation.
 
-A chronological split can separate identities without establishing independent sampling or a common distribution. Use the third interpretation for the delayed-label wind trial. Its evidence cannot establish accuracy for the next month.
+| Question | Python interface | Required study design |
+|---|---|---|
+| What is the expected loss on another observation drawn from the same population? | `fit_and_certify` | All training and evaluation observations are independent draws from the same distribution. The prediction head is fixed before evaluation. |
+| On a fixed dataset with binary labels, could training reduce the risk of a public reference model by a specified amount? | `fit_pool` | The study specifies the reference model and required gain in advance. CertHead draws a uniform sample without replacement for evaluation. The result determines whether CertHead may read the remaining records for training. |
+| Does one head satisfy all nine requirements on a fixed, labeled dataset? | `Task` and `Renewal` | The study specifies the data splits and evaluation schedule in advance. Each record belongs to one split. Each scheduled evaluation releases one set of differentially private summary statistics. |
+
+The wind study assigned measurements to periods in chronological order and simulated delays in the delivery of labels. The study supports conclusions about the records in each period. Separating records by time does not establish that measurements are independent or follow the same distribution. The results therefore cannot establish accuracy for the following month.
 
 ## The prediction being assessed
 
-A local device encodes a record, finds the corresponding leaf and looks up its assigned index. It randomizes that index once and sends the resulting symbol. A public decoder maps the symbol to a score. In the nine-check workflow the same score determines whether to request review.
+Each leaf of a decision tree represents a region of the feature space. The device locates the leaf containing the input’s feature vector and looks up the index assigned to that leaf. Randomized response produces one output index, also called a **symbol**. The public decoder converts this symbol to a score. In scheduled evaluations, the score also determines whether to flag the case for review.
 
-For a normalized target *y*, let *μ* and *ν* be the conditional means of the randomized score and its square, respectively, at the assigned index. The expected squared loss of that record is
+Let *y* denote the normalized target and *s* the decoded score. For a fixed input, let *μ* be the mean of *s* and *ν* the mean of *s*² over the possible outcomes of randomized response. Expanding the square gives the expected loss for this record.
 
-**y² − 2μy + ν.**
+**E[(*y* − *s*)²] = *y*² − 2*μy* + *ν*.**
 
-Using the squared error of *μ* alone would omit the variance *ν − μ²*. For example, if a true target of 1 receives a score of 1 with probability 0.8 and 0 otherwise, the expected loss is 0.20. Squaring the error of the average score would give only 0.04. This example illustrates the loss definition independently of any particular privacy budget.
+Computing the loss from the mean prediction alone would omit the variance, *ν* − *μ*². Suppose the target is 1 and the model predicts 1 with probability 0.8 and 0 with probability 0.2. Only the second outcome contributes to the error, so the expected squared loss is 0.20. The mean prediction is 0.8, whose squared error is 0.04. The difference of 0.16 is the variance of the prediction.
 
-The identity also explains why aggregated statistics suffice. For a given decoder and assignment, only the constant and linear terms vary across candidates. The target-square term is shared. CertHead can evaluate many candidate losses from one release without sending another message about a new input.
+The term *y*² is the same for every candidate evaluated on that record. For a given candidate, *μ* and *ν* are constant within a leaf. Summing the remaining terms over a leaf therefore requires only the number of records and the sum of their targets. CertHead can compare many heads using one release of noisy summary statistics. The calculation uses the probabilities of the possible messages and requires no inference requests.
 
 ## Trace a result to its implementation
 
-Section and theorem numbers refer to [Kumar and Kargaran, version 1](https://arxiv.org/abs/2612.36569v1). Module names are relative to `src/certhead/`.
+The section and theorem numbers in the table refer to [Kumar and Kargaran, version 1](https://arxiv.org/abs/2612.36569v1). Module paths are relative to `src/certhead/`.
 
-| Relationship | Scientific result | Implementation and limits |
+| Scientific result | Implementation | Calculation |
 |---|---|---|
-| Direct | §2, randomized decoding and squared risk | `optimizer.moments` and `privacy.randomize` implement the response law using the registered ratio. |
-| Specialized | §3, Propositions 3.1 and 3.2 | `statistics.release` and `statistics.solve` use scaled sums and exact pruning on the supported public tree and finite decoder catalog. |
-| Specialized | §4, Theorem 4.1 and Proposition 4.2 | `population.replay` and `bounds.grid_allowance` distinguish selection error from decoder approximation. A larger comparison class needs the required catalog and separate assumptions about the representation. |
-| Specialized | §5, Theorems 5.1 and 5.2 and Proposition 5.3 | `population` and `comparison` combine independent assessment, gain bounds and fixed-role accounting. The built-in population comparison uses a one-leaf baseline. |
-| Specialized | §6, Theorem 6.1 | `pool.fit_pool` and `paired.paired_rules` compare policies for deciding whether to open the training reserve. The fixed binary pool and sampling design matter. |
-| Specialized | §7 and Appendix F, numerical error | `statistics`, `privacy` and `bounds` implement integer releases and outward error allowances. The industrial profile uses its own scaling and interval calibration. |
+| §2, randomized decoding and squared risk | `optimizer.moments`, `privacy.randomize` | The first function computes the moments of the decoded score. The second draws a message from the specified response distribution. |
+| §3, Propositions 3.1 and 3.2 | `statistics.release`, `statistics.solve` | The optimizer uses noisy sums to select which branches to retain in a fixed public decision tree. It minimizes the specified training objective over the permitted trees and the finite set of decoders. |
+| §4, Theorem 4.1 and Proposition 4.2 | `population.replay`, `bounds.grid_allowance` | The bounds distinguish error from model selection and error from approximating decoder values on a grid. Extending the comparison to other predictors requires assumptions about the available decoder values and the information retained by the features. |
+| §5, Theorems 5.1 and 5.2 and Proposition 5.3 | `population`, `comparison` | An independent evaluation sample supports bounds on the reduction in risk relative to a model with one leaf. The privacy calculation assumes fixed data splits. |
+| §6, Theorem 6.1 | `pool.fit_pool`, `paired.paired_rules` | The evaluation sample determines whether to use the remaining records for training. Both decision rules assume uniform sampling without replacement from a fixed dataset with binary labels. |
+| §7 and Appendix F, numerical error | `statistics`, `privacy`, `bounds` | The software releases integer statistics and widens the bounds to account for numerical error. The scheduled evaluations use a separate integer scale and a joint bound on the errors in the released statistics. |
 
 ## What the industrial workflow adds
 
-The SDK screens for a possible **relative** improvement on a fixed screening cohort. A pass permits fitting. The eventual head still needs a separate assessment. The best member of the screening family need not satisfy the operational constraints.
+Screening examines a separate set of records. It tests whether the best rule in the comparison family can reduce prediction risk by at least 5% relative to the public reference model. A positive result permits training. The fitted model must still meet the workload limit and all other requirements on separate evaluation records.
 
-The pilot fixes two to four intervals of one encoder feature. `operations_math.fit_candidates` fits a decoder for each assignment that uses every output symbol. It combines public reference statistics with the noisy fitting table. Only the highest output level triggers review. This restricted search differs from the general tree-pruning algorithm.
+In the scheduled evaluations, the prediction head divides one encoder feature into two to four fixed intervals. Each interval receives an index. A candidate uses two or three indices, each assigned to at least one interval. For each such assignment, `operations_math.fit_candidates` fits a decoder using public reference statistics and differentially private training statistics. Only the highest output score triggers review. The interval boundaries remain fixed during fitting. The general tree algorithm also allows branches to be pruned.
 
-The nine-check procedure freezes the candidate **list** before assessment and may select a head after observing the assessment release. The justification is a simultaneous region for the entire table. Applying a theorem for one independently chosen predictor to that selected head would miss the selection step.
+CertHead fixes the list of candidate heads before evaluation. The bounds for every candidate follow from the same set of intervals for the underlying statistics. Whenever those intervals contain the true statistics, the performance bounds hold for all candidates simultaneously. CertHead can therefore select a head after observing the evaluation results. A guarantee derived for a single head chosen before evaluation would leave this selection step unaccounted for.
 
-The [nine certificates](certificates.md), paired operating costs, workload limit, authorization expiry and delayed-label replay are software extensions. Cite the software version for these features and describe the actual study design when reporting results.
+The [nine certificates](certificates.md), paired cost comparisons, workload limit, authorization expiry and simulation of delayed labels are features of the software. A report of an experiment should identify the software version, the sampling method and the records used at each stage.
 
 ## Scientific citation
 
 Mohit Kumar and Somayeh Kargaran (2026). [*Certified Private Task Adaptation for Trustworthy AI: A Model-Agnostic Framework*](https://arxiv.org/abs/2612.36569v1). arXiv:2612.36569v1. [Preprint DOI](https://doi.org/10.48550/arXiv.2612.36569).
 
-The [authors’ reference implementation](https://github.com/MohitKumarRostock/certified-private-task-adaptation/tree/fe20e938ebb77215d01a4341c9e207f865d810cc) preserves the software and numerical artifacts cited by the paper. The preprint DOI identifies the scientific work. Use the specific CertHead release identifier separately for software reproducibility.
+The [authors’ reference implementation](https://github.com/MohitKumarRostock/certified-private-task-adaptation/tree/fe20e938ebb77215d01a4341c9e207f865d810cc) preserves the code and numerical results cited in the paper. The preprint DOI identifies the scientific work. The CertHead release identifier specifies the software used in an application.

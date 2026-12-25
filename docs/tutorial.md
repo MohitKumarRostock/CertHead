@@ -1,12 +1,14 @@
 # Five-minute tutorial · When should a bearing be reviewed?
 
-A bearing is running 14 °C above room temperature. Should the operator review it? Build a small binary classifier, inspect its certificates and see how a tighter workload limit can prevent it from sending a prediction.
+A bearing reaches 35 °C in a room at 21 °C. Will the classifier flag the bearing for inspection? This example shows how CertHead evaluates the expected fraction of bearings flagged for inspection and how it makes a decision for one bearing.
 
-This exercise runs locally with Python 3.10+ and synthetic data. The sensor rule is deliberately simple. It has no industrial safety significance. You need only the [published package](https://pypi.org/project/certhead-ai/2.1.0/).
+The example uses synthetic measurements. Its results cannot establish a safe inspection policy for equipment in service. The script runs locally with Python 3.10 or later and the [published package](https://pypi.org/project/certhead-ai/2.1.0/).
 
-## 1. Set up a fresh environment
+<a id="1-set-up-a-fresh-environment"></a>
 
-On Windows PowerShell, use `.venv\Scripts\Activate.ps1` in place of the `source` command.
+## 1. Create a virtual environment
+
+In Windows PowerShell, use `.venv\Scripts\Activate.ps1` in place of the `source` command.
 
 ```sh
 python -m venv .venv
@@ -14,11 +16,19 @@ source .venv/bin/activate
 python -m pip install certhead-ai==2.1.0
 ```
 
-## 2. Fit and assess a head
+<a id="2-fit-and-assess-a-head"></a>
 
-Save the following block as `bearing.py`. The fixed encoder returns room temperature and bearing temperature rise. The public benchmark sees only the first feature. The head splits the second at 12 °C. Every fifth artificial unit is a fault by construction, so this comparison illustrates the value of an informative feature.
+## 2. Train and evaluate the classifier
 
-The design sets the maximum expected review fraction to 9/20 (45%). Screening, training and assessment each use 12,000 distinct synthetic units. The temporary ledger is appropriate only for this demonstration.
+The **encoder** computes two features from the temperature readings. The first is room temperature. The second is the difference between the bearing temperature and room temperature. The encoder remains fixed during training.
+
+The public reference model uses only room temperature. The task-specific classifier, called the **prediction head**, uses the temperature difference. The threshold of 12 °C divides this feature into two intervals. A difference of exactly 12 °C belongs to the upper interval.
+
+In the synthetic data, one bearing in five has a fault. The temperature difference is 14 °C for a faulty bearing and 10 °C for every other bearing. The two intervals therefore separate the classes exactly. At inference, the device sends a randomized message. The recipient derives both the prediction score and the review decision from this message. A score of at least 0.5 triggers review.
+
+The evaluation plan limits the expected fraction of bearings flagged for review to 9/20 (45%). The script uses 500 public records to define the task. Screening, training and evaluation each use a separate set of 12,000 synthetic records. The script stores the privacy charges in a temporary database because the data are synthetic.
+
+Save the following code as `bearing.py`.
 
 ```python
 from fractions import Fraction
@@ -85,11 +95,13 @@ with TemporaryDirectory() as tmp:  # Synthetic data only.
     live = track.status()
     if live["state"] == "ACTIVE" and live["tip"] == tip:
         client = task.inference(track, expected_id=tip)
-        symbol = client.message((21, 35), subject="new-bearing")
+        symbol = client.message((21, 35), subject="bearing-21-35")
         print("Review requested", client.decode(symbol).flag)
     else:
         print("Prediction withheld", live["state"])
 ```
+
+Run the script from the directory containing `bearing.py`.
 
 ```sh
 python bearing.py
@@ -97,7 +109,7 @@ python bearing.py
 
 ## 3. Read the decision
 
-Here is the beginning of one possible output.
+A successful run may begin with the following output.
 
 ```text
 Screen PROCEED
@@ -105,23 +117,28 @@ Decision CERTIFY
 9/9 checks passed
 ```
 
-The screen decides whether fitting may proceed. The separate test cohort determines whether a candidate qualifies. The script replays the released evidence against its expected identifier and then checks the live state before sending a single randomized symbol. The decoder uses that symbol to decide whether to request review.
+`PROCEED` means that screening allowed training to begin. `CERTIFY` means that a single classifier met all nine requirements in the evaluation. The script verifies the recorded calculations against the saved identifier for the run history. It then checks whether the classifier still has authorization to issue a prediction.
 
-- **Risk** is an upper bound on expected squared error for the normalized test labels. The cap is 0.10.
-- **Capacity** bounds the expected fraction of inputs flagged for review. The cap is 0.45.
-- **Central** and **local** give the privacy limits for disjoint records and one fresh input, respectively.
+| Output field | Interpretation |
+|---|---|
+| `risk` | The upper bound on mean squared error, averaged over the evaluation records and the randomization at inference, must be at most 0.10. |
+| `capacity` | The upper bound on the expected fraction of evaluation records flagged for review must be at most 0.45. |
+| `central` | Central differential privacy applies to the replacement of one record at a fixed position in the disjoint screening, training and evaluation sets. The limit is ε ≤ 1 with δ = 0. |
+| `local` | Local differential privacy applies to one authorized randomized message for an input at inference. The limit is ε ≤ 2 with δ = 0. |
 
-Displayed endpoints are rounded. Use the recorded check statuses. Privacy noise changes the bounds, and the randomized message can produce either flag even for the same temperature rise. A passing result does not guarantee the correct decision on one bearing.
+CertHead uses exact values to decide whether each bound meets its limit. The script rounds the displayed numbers. When a displayed bound equals its limit, use the recorded status to determine the outcome.
+
+For the bearing in the opening example, the temperature difference is 35 − 21 = 14 °C. The bearing belongs to the upper interval. The classifier can still return either `True` or `False` for `Review requested` because it randomizes the message. The bound on average error does not guarantee a correct decision for this bearing.
 
 ## 4. Change one condition
 
-Run each variation as a fresh **synthetic** exercise. Restore the original values before trying the next row.
+Run each experiment separately on the synthetic data. Change only the indicated value and leave the other settings at their initial values.
 
 | Edit near the top of `bearing.py` | What to inspect |
 |---|---|
-| Set `capacity = "1/10"` | Review capacity falls to 10%. Look for a rejected capacity check, a suspended decision and a withheld prediction. |
-| Set `N = 50` | The screen may become inconclusive. A stopped screen leaves the training records unopened. |
+| Set `capacity = "1/10"`. | The limit on the expected fraction flagged falls from 45% to 10%. Inspect the capacity status of each candidate and check whether any classifier qualifies. |
+| Set `N = 50`. | Screening, training and evaluation each have only 50 records. Check whether screening permits training. If screening stops the run, CertHead leaves the training records unread. |
 
-The exact outcomes vary. Keep the original evidence and ledger for any real trial. Repeatedly resetting a trial on protected records would invalidate the privacy accounting. A real operator also needs to store trusted identifiers independently of the evidence.
+CertHead adds random noise to the statistics used for screening, training and evaluation. Results can therefore differ across runs. For a study with protected records, keep the database of privacy charges and the evaluation results after the study ends. Deleting the charges before repeating the study would invalidate the privacy accounting. Store the identifiers used to verify the results separately from the result files.
 
 Continue with [your own fixed encoder](own-data.md#choose-an-encoder), [the regression example](quickstart.md) or [the mathematics of the nine checks](certificates.md).

@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 285" role="img" aria-labelledby="title desc">
-  <title id="title">Five assessment decisions in the La Haute Borne wind study</title>
-  <desc id="desc">Each selected head passed all nine checks. Head 6 was certified and renewed. During a simulated delay before the third decision the service withheld 36 requests over nine days. Head 0 replaced head 6 and was renewed twice. Columns represent decisions, not elapsed time.</desc>
+  <title id="title">Five model evaluations in the La Haute Borne wind study</title>
+  <desc id="desc">Each selected prediction head met all nine requirements. Head 6 was certified and renewed. During the nine days before the third decision, authorization had expired. The simulated service withheld 36 predictions. Head 0 replaced head 6 and was renewed twice. Each column represents one evaluation.</desc>
   <rect width="940" height="285" rx="16" fill="#103340"/>
   <g font-family="Lato, Arial, sans-serif" fill="#f5fcfa" text-anchor="middle">
     <g font-size="16" font-weight="700" letter-spacing="1.5">
-      <text x="32" y="35" text-anchor="start" fill="#89ddcd">WIND STUDY  /  FIVE ASSESSMENTS</text>
+      <text x="32" y="35" text-anchor="start" fill="#89ddcd">WIND STUDY  /  FIVE EVALUATIONS</text>
       <text x="908" y="35" text-anchor="end" fill="#cae6e5" letter-spacing=".5">258,392 records</text>
     </g>
     <g font-size="21" font-weight="700">
@@ -26,10 +26,10 @@
       <text x="470" y="157">Head 0</text><text x="655" y="157">Head 0</text><text x="840" y="157">Head 0</text>
     </g>
     <g font-size="18" font-weight="700" fill="#8fe3cd">
-      <text x="100" y="185">9/9 passed</text><text x="285" y="185">9/9 passed</text>
-      <text x="470" y="185">9/9 passed</text><text x="655" y="185">9/9 passed</text><text x="840" y="185">9/9 passed</text>
+      <text x="100" y="185">9 checks passed</text><text x="285" y="185">9 checks passed</text>
+      <text x="470" y="185">9 checks passed</text><text x="655" y="185">9 checks passed</text><text x="840" y="185">9 checks passed</text>
     </g>
     <rect x="25" y="210" width="890" height="52" rx="8" fill="#234550"/>
-    <text x="470" y="243" font-size="20" fill="#ffcf99" font-weight="700">Authorization expired  ·  36 requests withheld during a simulated nine-day gap</text>
+    <text x="470" y="243" font-size="20" fill="#ffcf99" font-weight="700">Authorization expired  ·  36 predictions withheld during a simulated nine-day gap</text>
   </g>
 </svg>

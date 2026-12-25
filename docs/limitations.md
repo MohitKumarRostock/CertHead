@@ -1,34 +1,38 @@
 # Scope and limitations
 
-**Trustworthy AI has a specific scope here.** CertHead provides evidence about a particular prediction head, privacy mechanism and decision policy. The certificates do not establish fairness across groups, robustness to distribution shift, the safety of an autonomous system or compliance with a regulatory regime. Each needs its own evidence.
+CertHead evaluates the performance of a task-specific prediction model and the privacy guarantees of the mechanisms used to train, evaluate and apply it. The certificates apply to the specified model, datasets and decision rules. They do not establish fairness across groups, robustness to changes in the data distribution, safety in autonomous operation or regulatory compliance.
 
-The guarantees apply to the specified task adaptation and inference protocol. They do not certify how a pretrained encoder was originally trained. A privacy review must identify the protected record, the released information and the trusted environment.
+The privacy guarantees cover task-specific training, evaluation and inference. They exclude the training of the pretrained encoder. A privacy review must specify the protected record, the information released and the processes that can read the original data.
 
-A site pilot starts with a decision that a person can review. Define the action to take when evidence is missing before requesting any predictions. The software can withhold a symbol, but it cannot arrange a human handoff, verify a replacement measurement or operate equipment.
+In a supervised pilot study, human operators retain control of the equipment. The study plan should specify who reviews cases when CertHead withholds a prediction, which alternative measurements are available and how operators verify those measurements.
 
 ## What does an unresolved result mean?
 
-A requirement may be unresolved because there are too few positives, an interval crosses a threshold or the released table lacks the requested group. Withhold the affected decision and document the reason. A missing group cannot be recovered by relabeling a score interval. See the [experimental safeguards](assurance.md) and the [retrospective results](evidence.md#five-completed-industrial-cohorts).
+A requirement is inconclusive when the available evidence cannot establish whether the model meets it. For example, if the risk interval extends from 0.08 to 0.12, it includes values on both sides of the 0.10 limit. The model cannot qualify on that evaluation. The operator should record the unresolved requirement and use the planned alternative procedure.
+
+A different limitation arises when the released statistics omit a group of interest. For example, if the records contain no labels for defect type, grouping parts by predicted score cannot establish recall for a particular type of defect. The [experimental safeguards](assurance.md) and [retrospective results](evidence.md#five-completed-industrial-cohorts) illustrate which group comparisons the available statistics support.
 
 ## Questions to settle before a pilot
 
-| Question | Consequence |
+| Question | Implication for the study |
 |---|---|
-| What is the unit of privacy? | Protecting a single item or timestamp does not protect all items belonging to a person or every reading of a machine. Repeated or linked identities require new accounting. |
-| Is the encoder genuinely fixed? | Training a representation on the protected cohort or tuning its cutpoints after inspection can invalidate the stated analysis. Bind preprocessing and weights to a controlled identity. |
-| Can the site justify the benchmark? | A gain over a weaker comparator may reflect its available inputs. Evaluate against the actual incumbent and document the differences. |
-| Are labels available for every planned record? | Missingness can change the target population and the privacy assumptions. Reject incomplete batches under this profile and preserve the ledger. |
-| How are rare events handled? | Too little support can leave recall or the false alarm rate inconclusive. Register an adequate sample and a human fallback in advance. |
-| What happens when permission ends? | Stop new predictions. Do not extend the window, restore an old database or reinterpret a prior pass as current permission. |
+| What is the unit of privacy? | A record can represent one item or measurement. Protecting all records linked to a person or machine requires further privacy accounting. |
+| Is the encoder genuinely fixed? | Training the encoder on protected data or adjusting feature thresholds after inspecting those data can invalidate the analysis. Record the exact preprocessing steps, feature thresholds and model weights under an identifier that the site can verify independently. |
+| Can the site justify the reference model? | A reduction in risk may reflect a difference in the inputs available to the two models. Identify those inputs and include a comparison with the model currently in use. |
+| Are labels available for every planned record? | Omitting unlabeled records can change which cases the evaluation represents and invalidate the privacy assumptions. The scheduled procedure requires complete evaluation sets. Reject an incomplete set and preserve the privacy ledger. |
+| How are rare events handled? | Few positive cases can leave recall inconclusive. Few negative cases can have the same effect on the false positive rate. Plan the sample size for each class and specify who will review cases if a rate remains inconclusive. |
+| What happens when authorization expires? | The service must stop issuing predictions until another evaluation authorizes a model. A report from an earlier evaluation or a restored database cannot establish current permission. |
 
 ## Interpretation of risk
 
-The nine-check profile covers fixed cohorts. It averages over the randomized response mechanism. It does not certify future months, unseen sites, individual predictions, subgroups, peak queue sizes or a hard service-level limit. A change in a model’s relative benefit can come from the benchmark improving.
+The seven performance bounds describe fixed evaluation sets. They average over the randomization used to produce a prediction. An individual prediction can have a larger error than the bound on mean squared error. The results also leave performance in future periods, at other sites and within individual subgroups undetermined.
 
-The mathematical core also includes methods for independent population samples and fixed binary pools. Those claims need their own assumptions. They do not automatically apply to a chronological industrial replay.
+The expected workload is the mean fraction of cases flagged for review. To estimate peak queue size or the probability of missing a deadline, a site also needs information about arrivals, review times and unfinished work. Similarly, a decline in relative risk reduction can result from a decrease in the reference model’s risk even if the candidate’s risk stays constant.
+
+The mathematical framework also covers independent samples from a population and fixed datasets with binary labels evaluated by uniform sampling without replacement. Placing industrial measurements in chronological order does not establish either sampling design.
 
 ## Integration boundaries
 
-Use the supplied local HTTP sender only inside a trusted process boundary. Network deployment, trusted time, anti-rollback storage, sensor provenance, access control and operator training are site responsibilities. The included code has no independent security review or regulatory approval. The simulation used no hardware intervention.
+The local HTTP interface supports trusted processes on one computer. The site is responsible for any network deployment, reliable timekeeping, protection against database rollback, verification of sensor data, access controls and operator training. The supplied code has no independent security review or regulatory approval. The industrial simulation issued no commands to equipment.
 
-The release supports a single fixed score feature divided into two to four intervals for the pilot candidates, a midpoint threshold and at most five assessment periods. Changing these features requires checking the comparison family and the simultaneous coverage calculation. A sixth batch is outside this profile.
+The scheduled evaluations in v2.1.0 use one encoder feature divided into two to four intervals and at most five evaluation periods. A normalized prediction score of at least 0.5 triggers review. For regression, the midpoint of the specified target range defines the positive class. A sixth evaluation falls outside the simultaneous coverage calculation. Changing the feature intervals, decision threshold or schedule requires checking the family of prediction rules and deriving the bounds for the proposed design.

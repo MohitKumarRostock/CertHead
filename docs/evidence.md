@@ -1,65 +1,86 @@
 ---
 title: Validation and reproducibility
-description: Separate CertHead v2.1.0 release verification from synthetic assurance tests, retrospective analysis and independent evaluation.
+description: CertHead v2.1.0 can reproduce five model selection decisions. Separate experiments examine recall within subgroups and the probability that review requests exceed capacity.
 ---
 
 # What can you reproduce?
 
-Start with the claim you want to check. The released software can verify a historical decision. A short calculation can test a workload assumption. Establishing performance at a different site requires new evidence.
+CertHead v2.1.0 includes the statistics and event log from a simulation using historical wind turbine measurements. The verifier reconstructs five model selection decisions and checks when the service issued or withheld predictions. The project also tested a separate prototype that assesses subgroup performance and the probability of exceeding review capacity.
 
-| Claim | Evidence available | How to check it |
-|---|---|---|
-| The released study can be reconstructed. | The v2.1.0 wheel contains the recorded evidence. | [Reproduce the five decisions and test a changed copy](reproduce.md). |
-| Aggregate recall and expected workload can conceal operational risks. | Public synthetic counts and exact channel probabilities. | [Repeat the arithmetic](assurance.md#reproduce-the-illustration-with-python) or try **Assurance** in the [demo](https://mohitkumarrostock.github.io/CertHead/demo/). |
-| The prototype withheld predictions in specific tests. | Project-reported findings below. The prototype is outside v2.1.0. | Review the assumptions and design an independent test. The release verifier covers only the original study. |
-| An independent team reproduced a claim. | Only reviewed, consented reports count. | [Inspect the community register](dashboard.md#community-reports). |
+| Research question | Evidence and method |
+|---|---|
+| Can another team reproduce the five decisions? | The installation package contains the statistics used in the wind study. [Reconstruct the decisions and test a deliberately altered copy](reproduce.md). |
+| Can a model meet the overall recall and workload requirements yet miss most positive cases in a subgroup or exceed review capacity? | The synthetic examples specify group sizes and the probability of review for each input. [Repeat the calculation](assurance.md#reproduce-the-illustration-with-python) or open **Review demand** in the [demo](https://mohitkumarrostock.github.io/CertHead/demo/). |
+| When did the prototype withhold predictions? | The internal experiments below describe the conditions and outcomes. The v2.1.0 verifier covers the wind study. Testing the additional safeguards requires a separate experiment. |
+| Which results have independent evaluators reported? | The [community register](dashboard.md#community-reports) lists reports after review and with the evaluator’s consent. |
 
 ## Released evidence
 
-Install `certhead-ai==2.1.0` in an isolated environment with Python 3.10 or newer. The package name used for imports is `certhead`.
+Install `certhead-ai==2.1.0` in an isolated environment with Python 3.10 or later. The Python import name is `certhead`.
 
 ```sh
 python -m pip install certhead-ai==2.1.0
 python -I -m certhead verify
 ```
 
-Expect `verified: true` and `deployable: false`. Compare the evidence identifier with the [verification guide](verification.md). The [evaluation kit](evaluation.md) also tests whether a deliberately changed copy is rejected for the intended reason. Preserve failures and incomplete runs.
+A successful run returns `"verified": true` and `"deployable": false`. The first value confirms that the verifier reproduced the recorded decisions. The second indicates that the report grants no permission to issue predictions.
 
-The study used historical measurements from four ENGIE turbines at La Haute Borne, made available through OpenOA. Label delays, costs and request timing were simulated. Across five assessment periods, the selected head met all nine requirements on its own cohort. The service withheld 36 simulated requests during an authorization gap. A historical pass cannot authorize another request.
+The [verification guide](verification.md) lists the expected evidence identifier. The [evaluation kit](evaluation.md) also changes the number of reports in a copy of the file and checks whether the verifier rejects the copy because of that change. A reproducibility report should include failed and incomplete attempts.
+
+The wind study used historical measurements from four ENGIE turbines at La Haute Borne, available through OpenOA. The study simulated the request times, delays in receiving measured power values and costs. The selected model met all nine requirements in each of five periods. Its authorization expired once before the next decision, so the service withheld 36 predictions during that interval.
 
 ## Additional project evaluation
 
-**Internal, AI-assisted evaluation · Phase 6.2 · 24 December 2026.** The project checked a separate prototype against the pinned v2.1.0 wheel. All 50 additional tests passed with no skips. All 109 installed package files matched the wheel. These are project checks and contribute zero independent reports.
+On 24 December 2026, the project team used AI assistance to test a separate prototype with the published CertHead v2.1.0 package. The team ran all 50 tests. All passed, and all 109 installed package files matched the distribution. The community register excludes these internal tests from the count of independent reports.
 
 ### Two synthetic tasks
 
-Each task had 20,000 assessment records. The prototype required lower support bounds of 1,000 records and 100 positives per named group, squared risk at most 0.10 and expected recall at least 70%. It also required at most 5% probability of excess review demand for the whole cohort and for any fixed mix in a separate 100-item window. The groups and staffing choices deliberately differed between tasks to exercise both paths.
+The inspection and regression experiments each used 20,000 labeled evaluation records. The prototype applied four requirements to each group specified in the evaluation plan.
 
-| Example | Evidence from v2.1.0 | Additional decision |
+| Quantity for the group | Requirement |
+|---|---|
+| Number of records | The lower bound must be at least 1,000. |
+| Number of positive cases | The lower bound must be at least 100. |
+| Expected squared error on the normalized target | The upper bound must be at most 0.10. |
+| Expected fraction of positive cases flagged for review | The lower bound must be at least 70%. |
+
+The prototype also checked whether the probability that requests would exceed review capacity was at most 5%. This requirement applied both to the full evaluation set and to every possible mix of feature intervals in a separate batch of 100 inputs.
+
+| Task | CertHead v2.1.0 results | Decision under the additional safeguards |
 |---|---|---|
-| Inspection | All nine passed. The original lower bound for aggregate recall exceeded 83%. | **Hold.** Low-signal recall and high-signal risk failed their respective limits. A required subtype was unobservable. The 28-slot window also remained unresolved. The input reader stayed closed. |
-| Bounded regression | All nine passed for synthetic targets of 2 or 8 hours on a 0–10 hour scale. | **Eligible for human review.** The full group and high-signal interval met their limits. The window had 93 slots. Simulated approval allowed one symbol. A monitoring fault blocked the next input, and the hold persisted after restart. |
+| Inspection | The classifier met all nine requirements. The lower bound on overall recall exceeded 83%. | **The prototype withheld the prediction before reading the input.** Recall fell below the required level in the lower feature interval. Risk exceeded its limit in the upper interval. The available data could not identify one required defect type or establish that 28 review slots per 100 inputs were sufficient. |
+| Bounded regression | The model met all nine requirements. The targets were 2 or 8 hours within a range of 0 to 10 hours. | **The prototype allowed human review.** The full dataset and the upper feature interval met the group requirements. The simulation allowed 93 reviews per 100 inputs. After simulated approval, the device sent one randomized message. |
 
-The outcomes do not rank the models. In the second example the original permission was still active when the additional control stopped further work. The test covered a single host. Site-wide enforcement, trusted clocks, restored state and the actual encoder still need verification.
+In the regression experiment, a monitoring error blocked the next input while the model still had a valid authorization. The suspension persisted after the computer restarted.
 
-### Five completed industrial cohorts
+The two experiments used different groups and review capacities, so their outcomes cannot establish which model performs better. The team tested one computer. A site would need to verify the encoder, clock accuracy, recovery after a restart and enforcement of a suspension across all processes.
 
-A retrospective stress test added the aggregate and each of three individual score intervals as groups. It applied the same support, risk and recall thresholds and an illustrative 45-slot limit per 100 inputs. These criteria were chosen after the original study.
+<a id="five-completed-industrial-cohorts"></a>
 
-| Period | Records | Original decision | Intervals failing | Intervals unresolved | Added decision |
+### Five evaluation periods in the wind study
+
+The team selected the following conditions after the wind study. For each period, the team applied the four group requirements to the entire evaluation set and separately to each of three wind speed intervals. It also assessed a review capacity of 45 cases per 100 inputs. The analysis used the statistics released for the wind study.
+
+A prediction head is a task-specific model fitted to features from a fixed encoder. The table identifies each head by its number in the study. A failed interval violated at least one requirement. An inconclusive interval lacked sufficient evidence to establish whether all requirements held.
+
+| Period | Records | Decision in the simulation | Intervals that failed | Inconclusive intervals | Decision under the additional safeguards |
 |---|---:|---|---:|---:|---|
-| 1 | 51,754 | Certify head 6 | 0 | 3 | Hold |
-| 2 | 50,960 | Renew head 6 | 2 | 1 | Hold |
-| 3 | 51,865 | Switch to head 0 | 2 | 1 | Hold |
-| 4 | 51,791 | Renew head 0 | 0 | 3 | Hold |
-| 5 | 52,022 | Renew head 0 | 2 | 1 | Hold |
+| 1 | 51,754 | Select head 6 | 0 | 3 | Withhold predictions |
+| 2 | 50,960 | Renew authorization for head 6 | 2 | 1 | Withhold predictions |
+| 3 | 51,865 | Switch to head 0 | 2 | 1 | Withhold predictions |
+| 4 | 51,791 | Renew authorization for head 0 | 0 | 3 | Withhold predictions |
+| 5 | 52,022 | Renew authorization for head 0 | 2 | 1 | Withhold predictions |
 
-Across **258,392 records**, each whole cohort met the extra aggregate checks, including the workload calculation at its existing 45% limit. The short-window calculation could not establish the 5% overflow target for every mix in any period. Six of 15 interval checks failed and nine remained inconclusive. The lowest interval lacked sufficient positive support in every period.
+The five evaluation sets contained **258,392 records**. In every period, the full set met the group requirements and the workload requirement at the 45% limit. The results differed across wind speed intervals. Six of the 15 interval evaluations failed and nine were inconclusive. In the lowest interval, the evidence could not establish that at least 100 cases were positive in any period.
 
-These are hypothetical holds. The original actions stand. The analysis measured no actual queue overflows and made no new protected release. Requiring high recall within every low-score interval puts a structural limit of the randomized rule under stress. It does not establish a defect subtype or a fairness disparity.
+The separate test for batches of 100 inputs remained inconclusive in all five periods. The analysis could not establish that the probability of more than 45 reviews was at most 5% for every possible mix of wind speeds. The study measured no actual queue lengths. These retrospective calculations had no effect on the decisions in the simulation.
+
+The prediction rule assigns a low probability of review to inputs in the lowest wind speed interval. Low recall in that interval alone cannot identify a defect type or establish a disparity between demographic groups.
 
 ## How to contribute evidence
 
-Choose a specific claim, fix the plan in advance and keep unsuccessful attempts. For a blind mathematical review, save your own solution to the [worksheet](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/INDEPENDENT_REVIEW.md) before opening reference answers. For application work, document the encoder, privacy unit, benchmark, critical groups, review capacity and human fallback. Keep all protected records and operational state at the site.
+An independent evaluation should specify the claim in advance and document all attempts. For an independent mathematical derivation, save the solution to the [worksheet](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/INDEPENDENT_REVIEW.md) before consulting the reference answers.
+
+For an application at another site, describe the encoder, the unit protected by differential privacy, the reference model and the groups to evaluate. Specify how many cases the team can review in a given period and what operators will do when a prediction is unavailable. Keep protected data and operational records at the site.
 
 [Choose an evaluation](participate.md) · [Read the protocol](validation.md) · [View independent results](dashboard.md#community-reports) · [Cite the software and research](citation.md)

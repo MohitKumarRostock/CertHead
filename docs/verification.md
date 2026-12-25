@@ -1,6 +1,6 @@
 # Verify an outcome independently
 
-The installed package includes the historical wind evidence. Run the command from any directory after installation. The built-in reviewer has no need for the original data, a site ledger or a running service.
+The CertHead package contains the results and event log from the historical wind study. After installing the package, run the following commands in a directory where you can save the output. The verifier needs no raw turbine measurements, local privacy accounting files or running prediction service.
 
 ```sh
 python -m certhead verify
@@ -8,35 +8,41 @@ python -m certhead export --out evidence.json
 python -m certhead report --out wind.html
 ```
 
-The first command prints a JSON summary. The second creates a portable copy. The third produces a self-contained, offline explorer. Output files must have new names. The explorer displays the historical simulation and cannot grant permission to make a prediction.
+The first command reconstructs the model decisions and prints a JSON summary. The second saves the evidence in `evidence.json`. The third creates an interactive report, `wind.html`, that works offline. Choose file names that do not already exist. Verifying these results grants no permission to issue predictions.
 
 ## Check the expected outcome
 
-| Field | Expected value |
-|---|---|
-| `verified`, `deployable` | true, false |
-| `passed` | 9, 9, 9, 9, 9 |
-| `reports`, `journal_entries` | 60, 3,461 |
-| `served`, `joined`, `expired` | 1,525, 1,525, 36 |
-| `replay_privacy_spend` | 0 |
+| Field | Expected value | Interpretation |
+|---|---|---|
+| `verified` | `true` | The verifier reproduced the recorded calculations. |
+| `deployable` | `false` | The report cannot authorize deployment. |
+| `passed` | `[9, 9, 9, 9, 9]` | The selected model met all nine requirements in each of five periods. |
+| `reports` | 60 | The study evaluated 12 candidate models in each of five periods. |
+| `journal_entries` | 3,461 | The event log contains 3,461 entries. |
+| `served` | 1,525 | The service issued predictions for 1,525 requests. |
+| `joined` | 1,525 | Each prediction was matched to a subsequent power measurement. |
+| `expired` | 36 | The service withheld 36 predictions after authorization expired. |
+| `replay_privacy_spend` | 0 | Verification consumes no additional privacy budget. |
 
-To compare an exported file against an independently retained identifier, use the following single command.
+The following command checks the exported file against the published evidence identifier. Obtain both the verifier and the expected identifier independently of the file being checked.
 
 ```sh
 python -m certhead verify --file evidence.json --id 3f91a281078ae67ec1ed8dbdd86ab96762f103fd59e68bf92f80bbf6d630eb29
 ```
 
-This identifier covers the canonical evidence body without its own identifier field. It differs from a checksum of the formatted file. A mismatch, unavailable file or invalid release stops the comparison. Keep your verifier and trusted identifier independent of untrusted evidence.
+The software computes the identifier from a standardized representation of the evidence. It excludes the field that stores the identifier. A checksum of the formatted JSON file therefore differs from the evidence identifier. Verification stops if the file is unavailable, the identifiers disagree or the evidence fails a consistency check.
 
 ## What is reconstructed?
 
-The reviewer checks the registered source profile and protocol. It reconstructs the candidate list from the earlier releases, repeats the calculations and compares all reports and transitions. A second chronology check identifies the decision available at each request, the expiry boundary and the response alphabet. Rebuilding the journal checks the order in which predictions and label joins were recorded.
+The verifier compares the software and study protocol with the versions recorded in the evidence. It reconstructs the candidate models from the released statistics and repeats the calculations for each model and period. It then compares all 60 candidate reports and five decisions with the recorded results.
 
-The original profile includes a hash of the v2.0 package initializer. To verify it, the v2.1 reviewer reconstructs its historical bytes by reverting exactly one version literal in memory. All other bytes of that file and all other source files in the registered profile must match. An additional check compares the full evidence ID. This preserves the original historical claim. It does not authenticate a new executable or independently validate the machine that ran the study.
+For each request, the verifier identifies the decision in force at the time and determines whether the authorization had expired. It checks whether the randomized message was a possible output of the selected model. It also checks the sequence in which the service recorded predictions and matched them to measured power values.
+
+The study records a hash of the v2.0 package initialization file. The v2.1.0 verifier substitutes the v2.0 version string in memory before checking that hash. All other bytes in the file and all other source files listed in the study must match the recorded versions. The verifier also checks the identifier of the complete evidence. These comparisons cannot establish the origin of an executable or verify the state of the computer that ran the study.
 
 ## Your own pilot
 
-Use the generic verifier for your own exported renewal history. The built-in command above checks only the published wind study.
+The commands above apply to the published wind study. For another application, `verify_renewal` checks the saved sequence of model evaluations and decisions.
 
 ```python
 from certhead import verify_renewal
@@ -46,24 +52,30 @@ for event in history["events"]:
     print(event["name"], event["passed"], event["action"])
 ```
 
-The expected ID is the independently retained history tip. It is the latest event ID, or the base digest from `track.status()["tip"]` if there have been no events. Compare the plan and cohort definitions with the separately registered protocol. The general verifier checks a renewal history. It does not validate a site's independent label-delivery system.
+The variable `export_path` identifies the file containing the exported history. Supply the latest event identifier as `trusted_event_id` from a record kept separately from that file. Before the first event, use the initial identifier from `track.status()["tip"]`.
+
+The verifier reconstructs the recorded decisions. The site must compare the plan and the definition of each evaluation set with the registered protocol. It must also check how the application receives labels, detects missing values and records delivery times.
 
 ## Scientific examples
 
-From the installed project’s source root, run both calculations.
+The following examples run from the root of the project source tree with CertHead installed.
 
 ```sh
 python -m examples.finite_law
 python -m examples.covertype
 ```
 
-The first derives the minimum risk of 4/25 at a four-leaf cap in the finite-law example. The second recovers the full-pool upper bound of 0.00603608 for the published Covertype comparison. This is below 0.01, so the decision leaves 61,012 reserved records untouched. Both examples use public inputs and no new noise draws. See [the paper and reference revision](citation.md).
+The first example uses a finite probability distribution and a decision tree with at most four leaves. The minimum expected squared error over the permitted predictors is 4/25.
 
-For the complete six-table arithmetic replay, holders of the earlier research fixture can run `python -m certhead.paper_replay PATH_TO_COUNTS` with the authorized v2.0 `examples/paper_counts.json`. The required SHA-256 is `a226ffd1658ec82a7e69646fc3574194b48de9bf6e10d3ae46f34180b6adc789`. The retained simulation draws are excluded from this package.
+The second example evaluates how much training could reduce expected squared error relative to the public predictor in the Covertype study. The upper bound on this reduction for the full data pool is 0.00603608. The study required a reduction of 0.01 to justify training. Since the upper bound is below that threshold, the procedure leaves all 61,012 records reserved for training unused.
+
+Both examples use public inputs and require no additional random noise. See [the paper and source code for the experiments](citation.md).
+
+Reproducing the calculations in all six tables requires an authorized copy of `examples/paper_counts.json` from v2.0. Its SHA-256 checksum must be `a226ffd1658ec82a7e69646fc3574194b48de9bf6e10d3ae46f34180b6adc789`. The v2.1.0 package excludes the saved random draws from that simulation. With the file available, run `python -m certhead.paper_replay PATH_TO_COUNTS` and substitute the file path for `PATH_TO_COUNTS`.
 
 ## Optional source check
 
-If you hold the original [OpenOA archive](https://raw.githubusercontent.com/NatLabRockies/OpenOA/main/examples/data/la_haute_borne.zip), you can reconstruct the registered roster and public design. The archive must match SHA-256 `be5ea66a3355286e491f5618250dc83e85252a8cb337748d7ba19edc50df6138`. The upstream file can change. The check uses the 2014–2015 turbine table. It does not refit the candidates or renew the grant.
+The [OpenOA archive](https://raw.githubusercontent.com/NatLabRockies/OpenOA/main/examples/data/la_haute_borne.zip) contains turbine measurements from 2014 and 2015. Verify that its SHA-256 checksum equals `be5ea66a3355286e491f5618250dc83e85252a8cb337748d7ba19edc50df6138`. The following command reconstructs the assignment of records to study datasets and checks the study design derived from the public records. It leaves the fitted models and their authorization unchanged.
 
 ```sh
 python -m certhead rebuild-public --raw la_haute_borne.zip

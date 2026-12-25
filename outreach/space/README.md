@@ -19,39 +19,49 @@ tags:
 
 **Develop task-specific AI models with mathematically certified prediction risk, privacy-preserving training and inference, and continuous operational monitoring.**
 
-CertHead **v2.1.0** supports privacy-preserving classification and bounded regression. It fits a prediction rule, called a *head*, on a fixed encoder.
+CertHead **v2.1.0** supports binary classification and bounded regression. An encoder converts an input into numerical features. CertHead keeps the encoder fixed and trains a task-specific model called a *prediction head*. At inference, the device sends one randomized message. The recipient uses this message to compute a score and decide whether to request human review.
 
-Monitoring checks the current authorization on each request. Reassessment uses scheduled labels. Start with **Framework** to choose a claim and inspect its limits. In this workflow, a single head must pass all nine checks on the same assessment cohort. Fix the encoder and preprocessing independently of protected records. The design uses one preselected feature divided into two to four intervals.
+The encoder, preprocessing steps and feature selection must be independent of the protected records. The scheduled evaluation protocol divides one feature into two to four intervals. A prediction head must meet all nine requirements. CertHead evaluates its seven performance measures on the same labeled records. The service checks authorization before issuing each prediction.
 
-| Interactive view | Question |
+<a id="explore-the-six-examples"></a>
+
+## What can I examine in the demonstration?
+
+| View | Question |
 |---|---|
-| Framework | What do the two risk, two privacy and five operational checks establish? |
-| Privacy & risk | How does a single randomized symbol change expected squared loss? |
-| Review capacity | When does uncertain evidence block renewal in a synthetic example? |
-| Assurance | How often could a synthetic review queue exceed the available slots? |
-| Wind study | Which heads qualified in five assessments of historical turbine data? |
-| Expiry replay | Why were 36 simulated requests withheld despite a prior pass? |
+| Framework | What can the nine certificates establish about a model? |
+| Privacy & risk | How does randomized response affect expected squared error? |
+| Review capacity | When is the evidence sufficient to renew authorization? |
+| Review demand | For a specified batch of 100 inputs, what is the probability of exceeding the available review slots? |
+| Wind study | Which models met all nine requirements in five evaluations of turbine data? |
+| Expiry | Why did the service withhold 36 predictions after an earlier approval? |
 
-Open `index.html` locally or serve it as a static page. The demo uses no external scripts or uploads. It cannot accept site records or issue authorization. The seven performance bounds cover fixed cohorts with at least 96% simultaneous coverage over release noise. The two privacy claims depend on the mechanisms and their assumptions. These checks do not certify future accuracy, fairness or regulatory compliance.
+The demonstration runs in a browser. All calculations use the examples in `index.html`. The page accepts no data uploads and cannot authorize predictions.
 
-[Scientific foundations](https://mohitkumarrostock.github.io/CertHead/foundations.html) · [Nine certificates](https://mohitkumarrostock.github.io/CertHead/certificates.html) · [Reproduce the evidence](https://mohitkumarrostock.github.io/CertHead/evaluation.html) · [Join the independent evaluation](https://mohitkumarrostock.github.io/CertHead/participate.html) · [Progress](https://mohitkumarrostock.github.io/CertHead/dashboard.html)
+For fixed evaluation datasets, all seven performance bounds hold simultaneously with probability at least 96%. The probability refers to the noise added to the statistics for differential privacy. The two privacy guarantees follow from the mechanisms used for model development, evaluation and inference. The nine certificates do not establish future accuracy, subgroup fairness or regulatory compliance.
 
-## What can nine passes leave unresolved?
+[Scientific foundations](https://mohitkumarrostock.github.io/CertHead/foundations.html) · [Nine certificates](https://mohitkumarrostock.github.io/CertHead/certificates.html) · [Reproduce the evidence](https://mohitkumarrostock.github.io/CertHead/evaluation.html) · [Join the independent evaluation](https://mohitkumarrostock.github.io/CertHead/participate.html) · [Evaluation results](https://mohitkumarrostock.github.io/CertHead/dashboard.html)
 
-In a two-symbol illustration with 20 high-route inputs and 80 low-route inputs, the expected workload is 27.16 reviews. The chance of exceeding 28 slots is 33.17%. Open **Assurance** to change the mix or capacity, then compare the result with the expected-workload rule in **Review capacity**. Use hypothetical inputs only.
+<a id="what-can-nine-passes-leave-unresolved"></a>
 
-[Trustworthy AI assurance](https://mohitkumarrostock.github.io/CertHead/assurance.html) explains five experimental safeguards outside the released package. The [results guide](https://mohitkumarrostock.github.io/CertHead/evidence.html) distinguishes the project’s AI-assisted tests from independent evidence.
+## Is the average workload sufficient for planning?
+
+Consider a synthetic batch of 100 inputs. For the 20 inputs in the upper feature interval, the probability of review is 369/419. For the 80 inputs in the lower interval, the probability is 50/419. Under independent randomization, the mean number of review requests is 27.16. With 28 slots, the probability that at least 29 requests arrive is 33.17%.
+
+The **Review demand** view calculates this probability for different input counts and numbers of review slots. The **Review capacity** view shows how CertHead compares the upper bound on expected workload with the specified limit. Both views use synthetic examples.
+
+[Subgroup performance and review capacity](https://mohitkumarrostock.github.io/CertHead/assurance.html) explains two of the five safeguards tested in a separate prototype. The [results guide](https://mohitkumarrostock.github.io/CertHead/evidence.html) distinguishes the project’s AI-assisted tests from independent evidence.
 
 ## Evidence and scope
 
-The browser displays a frozen extract of the public report from **certhead-ai 2.1.0**. To reproduce the underlying checks, install `python -m pip install certhead-ai==2.1.0` in a fresh Python 3.10+ environment. Run `python -I -m certhead verify` and compare the evidence ID with `3f91a281078ae67ec1ed8dbdd86ab96762f103fd59e68bf92f80bbf6d630eb29`. [Review the full procedure](https://mohitkumarrostock.github.io/CertHead/validation.html).
+The browser displays selected results from `certhead-ai` version 2.1.0. In a separate Python 3.10 or later environment, install the package with `python -m pip install certhead-ai==2.1.0`. Run `python -I -m certhead verify`. The evidence identifier should match `3f91a281078ae67ec1ed8dbdd86ab96762f103fd59e68bf92f80bbf6d630eb29`. The [verification procedure](https://mohitkumarrostock.github.io/CertHead/validation.html) specifies the expected results and how to report discrepancies.
 
-The scheduled privacy bounds are ε ≤ 1 for a single fixed-position replacement across disjoint roles and ε ≤ 2 for one authorized symbol per fresh input under a fixed model. Both have δ = 0. Repeated draws or linked records need separate accounting.
+Central differential privacy covers the replacement of one record at a fixed position (ε ≤ 1, δ = 0). Screening, training and evaluation must use disjoint datasets. Local differential privacy covers one authorized randomized message per input under a fixed model (ε ≤ 2, δ = 0). Reusing a record or transmitting additional randomized messages requires a separate privacy calculation.
 
-Historical measurements from four ENGIE turbines at La Haute Borne via OpenOA underlie the [wind study](https://mohitkumarrostock.github.io/CertHead/wind.html). Service timing, delays and costs are simulated. The display contains released results and selected randomized receipts. It includes no raw measurements or power labels. The separate synthetic examples are teaching aids. No future performance or real operating approval is implied.
+The [wind study](https://mohitkumarrostock.github.io/CertHead/wind.html) used historical measurements from four ENGIE turbines at La Haute Borne, available through OpenOA. The study simulated the timing of prediction requests, delays in receiving power measurements and costs. The display includes recorded evaluation results and selected simulated requests. It contains no raw sensor readings or measured power values.
 
 ## Attribution
 
 - **Research** by Mohit Kumar and Somayeh Kargaran (2026). [Certified Private Task Adaptation for Trustworthy AI: A Model-Agnostic Framework](https://arxiv.org/abs/2612.36569). [Version 1](https://arxiv.org/abs/2612.36569v1).
-- **Software** by Mohit Kumar (2026). [CertHead 2.1.0](https://doi.org/10.5281/zenodo.25585259). The nine-check workflow and wind simulation extend the original research.
+- **Software** by Mohit Kumar (2026). [CertHead 2.1.0](https://doi.org/10.5281/zenodo.25585259). The software implements scheduled evaluations and includes the wind simulation.
 - Copyright 2026 Mohit Kumar. Original code [Apache 2.0](https://github.com/MohitKumarRostock/CertHead/blob/main/LICENSE), original documentation [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Third-party material](https://github.com/MohitKumarRostock/CertHead/blob/main/THIRD_PARTY.md).

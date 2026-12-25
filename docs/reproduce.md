@@ -1,6 +1,6 @@
 ---
 title: Reproduce a CertHead decision
-description: Test whether released evidence supports a model decision and whether a changed export is rejected. Use the pinned CertHead v2.1.0 evaluation kit.
+description: Reconstruct five model evaluation decisions and check whether the CertHead v2.1.0 verifier detects a change to one report count.
 hide: [toc]
 ---
 
@@ -10,7 +10,7 @@ hide: [toc]
 
 # Can you verify a model decision?
 
-Check that the released evidence leads to the recorded decisions. Then change one count in a copy. Can you tell whether the verifier detects that specific change?
+The test reconstructs five decisions from the wind study. It then changes the number of candidate reports from 60 to 61 in a copy of the evidence and checks whether the verifier detects the discrepancy.
 
 <div class="ch-links" markdown="1">
 
@@ -19,63 +19,75 @@ Check that the released evidence leads to the recorded decisions. Then change on
 </div>
 </div>
 
-**The test case.** A historical wind simulation recorded five decisions and 36 requests withheld after permission expired. Reconstruct how a head could pass nine checks and still be unable to serve. The timing and costs were simulated. This checks the release and its evidence. The [independent worksheet](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/INDEPENDENT_REVIEW.md) addresses the mathematics and privacy accounting separately.
+The wind study used historical measurements and simulated request times, label delays and costs. The model selected in each evaluation period met all nine requirements. Why did the service withhold 36 predictions after authorization expired? The test compares the expiry time with the time at which the next set of labels became available.
 
-**You need** Python 3.10 or newer with `venv` and `ensurepip`, and access to PyPI or a [saved wheel](#use-a-saved-wheel). The public evidence is included in the wheel. No GitHub account, training records, sensor files or API keys are needed.
+This exercise checks the software and the published results. The [independent worksheet](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/INDEPENDENT_REVIEW.md) covers the mathematics and privacy accounting separately.
+
+**Requirements.** The script uses Python 3.10 or later with `venv` and `ensurepip`. It obtains the Python package file (the wheel) from PyPI or a [saved copy](#use-a-saved-wheel). The wheel contains the public evidence. No GitHub account, training records, sensor files or API keys are necessary.
 
 ## Run one attempt
 
-1. Compare the ZIP with its downloaded checksum before extracting it. On Linux use `sha256sum -c CertHead-2.1.0-Evaluation-Kit.zip.sha256`. On macOS use `shasum -a 256 -c CertHead-2.1.0-Evaluation-Kit.zip.sha256`. On Windows compare the value from `Get-FileHash .\CertHead-2.1.0-Evaluation-Kit.zip` with the checksum.
-2. Extract the ZIP into a new folder. Read `START_HERE.md`. Make a working copy of `SHORT_REPORT.md` and record your relationship to the project, environment, planned attempts and any help before starting.
-3. Review the scripts. Compare the pinned wheel hash in `wheel.txt` and the ID in `EVIDENCE_ID.txt` with the [release record](https://github.com/MohitKumarRostock/CertHead/blob/main/RELEASE.md). Stop if they differ.
-4. In the folder containing `reproduce.py`, run the command below. Use `py -3` in place of `python` on Windows if needed.
+1. Verify the downloaded ZIP against its checksum before extracting it. On Linux, use `sha256sum -c CertHead-2.1.0-Evaluation-Kit.zip.sha256`. On macOS, use `shasum -a 256 -c CertHead-2.1.0-Evaluation-Kit.zip.sha256`. On Windows, compare the result of `Get-FileHash .\CertHead-2.1.0-Evaluation-Kit.zip` with the checksum.
+2. Extract the ZIP into an empty folder and read `START_HERE.md`. Before starting, use a copy of `SHORT_REPORT.md` to describe your relationship to the project, computing environment, planned attempts and any assistance.
+3. Inspect the scripts. Compare the wheel hash in `wheel.txt` and the identifier in `EVIDENCE_ID.txt` with the [release record](https://github.com/MohitKumarRostock/CertHead/blob/main/RELEASE.md). Stop if either differs.
+4. Run the following command in the folder containing `reproduce.py`. On Windows, substitute `py -3` for `python` if necessary.
 
 ```sh
 python -I reproduce.py
 ```
 
-This downloads the pinned wheel, installs it in a temporary environment, performs the checks and removes the environment. **Nothing is submitted.** Keep `attempt-01.json` locally. It records the kit ID, script and wheel hashes, environment, stage and checked observations. Use a new name such as `--out attempt-02.json` for each further planned run. An existing record is never overwritten.
+The script downloads the specified wheel, installs the package in a temporary environment, runs the checks and removes the environment. It sends no report.
+
+Keep `attempt-01.json` locally. It records the kit identifier, hashes of the script and wheel, computing environment, last step reached and observations. The script preserves existing results. Use a distinct file name for each planned repetition, for example `--out attempt-02.json`.
 
 ## What counts as a result?
 
+The validation protocol assigns a code to each experiment. This exercise covers three of them.
+
 | Check | Evidence for a pass |
 |---|---|
-| **V1 · Installation** | The published wheel hash matches, dependency checks succeed and the CLI reports CertHead 2.1.0. |
-| **V2 · Historical replay** | The original export verifies under the published evidence ID, all [specified values](validation.md#v2-reproduce-the-wind-decisions) match and the replay spends zero additional privacy budget. It grants no permission to serve predictions. |
-| **V4 · Altered copy** | The original verifies. Changing the report count from 60 to 61 produces a nonzero exit specifically for an evidence mismatch. |
+| **V1 · Installation** | The wheel hash matches the published value, dependency checks succeed and the command-line interface (CLI) reports CertHead 2.1.0. |
+| **V2 · Historical decisions** | The verifier accepts the original file with the published evidence identifier. All [specified results](validation.md#v2-reproduce-the-wind-decisions) match. Verification uses no additional privacy budget and grants no permission to make predictions. |
+| **V4 · Altered copy** | The verifier accepts the original. Changing the report count from 60 to 61 causes a nonzero exit code specifically because the evidence differs. |
 
-**Explain the gap in your own words.** Compare the simulated expiry time with the next assessment. Which head was active before the gap? Which head qualified when labels arrived? A correct installation alone cannot answer those questions.
+**Explain the interruption.** A prediction head is the task-specific model fitted to features from a fixed encoder. Identify the head in use before authorization expired and the head selected when the next set of labels arrived. Compare the expiry time with the time of the next decision. Explain why predictions were unavailable between those times.
 
-A contradiction is a **Fail**. Missing prerequisites can leave a check **Blocked**. An unrelated error can leave it **Inconclusive**. Keep skipped checks as **Not run**. If the script stops, record the last stage, preserve every attempt and consult the [manual procedure](validation.md). A failure to run the script is also worth reporting.
+Record **Fail** if the result contradicts a stated condition. Use **Blocked** when a missing prerequisite prevents testing. Use **Inconclusive** when an unrelated error leaves the question open and **Not run** for checks omitted from the plan.
 
-## Look beyond the CLI
+If the script stops, record the last step reached and consult the [manual procedure](validation.md). Keep all attempts, including unsuccessful ones.
 
-The kit also runs [a separate Python reader](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/inspect_wind.py). It reads the pinned wheel as an archive without importing CertHead. It compares the released bounds and paired margins against the nine thresholds for 12 candidates in each of five periods. It reconstructs the decisions and checks the simulated authorization clock against the request and label journal.
+<a id="look-beyond-the-cli"></a>
 
-The reader records its own result under `cross_check`. Report any disagreement even if all three main checks pass. This extra check starts with the published interval endpoints. It cannot establish the original fit, interval derivations, privacy proofs, sensor provenance or future performance. Both tools come from the project. Running them alone does not establish an independent mathematical review.
+## Check the decisions with a separate program
+
+The kit runs [a separate Python program](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/inspect_wind.py) that reads the wheel as an archive without importing CertHead. The program checks each of 12 candidates against all nine requirements in each of five periods. It uses the published interval endpoints and paired comparisons to reconstruct the decisions. It then compares authorization periods with the recorded times of requests and label arrivals.
+
+The result appears under `cross_check`. Report discrepancies even if V1, V2 and V4 pass.
+
+The program assumes the published interval endpoints are correct. It cannot verify model training, the derivation of the intervals, the privacy proofs, the source of the sensor measurements or future performance. The project supplies both programs. An independent mathematical review requires a separate derivation.
 
 ### Use a saved wheel
 
-Download the wheel once on a connected computer using the extracted `wheel.txt`.
+On a computer with internet access, download the wheel once using the extracted `wheel.txt`.
 
 ```sh
 python -m pip download --only-binary=:all: --no-deps --require-hashes -r wheel.txt
 ```
 
-Transfer the checked ZIP and wheel to the evaluation machine. Place the wheel beside `reproduce.py` and run the following for a complete attempt without using a package index.
+Transfer the verified ZIP and wheel to the evaluation computer. Place the wheel beside `reproduce.py`. The following command runs the complete test offline.
 
 ```sh
 python -I reproduce.py --wheel certhead_ai-2.1.0-py3-none-any.whl
 ```
 
-For a separate inspection without installing the wheel, run `python -I inspect_wind.py certhead_ai-2.1.0-py3-none-any.whl`. This covers only the additional reader.
+To run only the separate Python program without installing the wheel, use `python -I inspect_wind.py certhead_ai-2.1.0-py3-none-any.whl`.
 
 ## Share one short report
 
-[Send a report without GitHub](https://certhead-evaluation.coyswordfish5.chatgpt.site/) or [open a public validation issue](https://github.com/MohitKumarRostock/CertHead/issues/new?template=validation.yml). Choose **V2** as the primary experiment. Include separate V1, V2 and V4 outcomes in the same report. Describe what you observed, your kit ID, installation route, assistance, repeated attempts and any disagreements. Use one route only.
+[Send a report without GitHub](https://certhead-evaluation.coyswordfish5.chatgpt.site/) or [open a public validation issue](https://github.com/MohitKumarRostock/CertHead/issues/new?template=validation.yml). Use one route. Select **V2** as the primary experiment and report the V1, V2 and V4 outcomes separately in that submission. Include the kit identifier, installation method, assistance, repeated attempts, observations and any discrepancies.
 
-Keep JSON records, raw logs, credentials, personal details and private data out of submissions. If you suspect a privacy leak, incorrect certificate or unauthorized inference, use the [private reporting route](https://github.com/MohitKumarRostock/CertHead/security/policy).
+Exclude JSON files, raw logs, credentials, personal details and private data. For suspected privacy violations, incorrect certificates or unauthorized inference, use the [private reporting route](https://github.com/MohitKumarRostock/CertHead/security/policy).
 
-A GitHub issue is public immediately. The alternative form asks separately for permission to list a redacted summary. A second person reviews provenance, evidence and independence before a result counts. Project rehearsals stay separate from [external results](dashboard.md#phase-4-independent-reproduction).
+GitHub displays the issue and your username immediately. The alternative form requests separate consent for publication of a redacted summary. A second person checks the source of the evidence, the conclusions it supports and the evaluator’s independence. The project reports its own tests separately from [external results](dashboard.md#phase-4-independent-reproduction).
 
 [Wind study and simulation assumptions](wind.md) · [Other evaluations](evaluation.md) · [Cite the research and software](citation.md)

@@ -4,7 +4,7 @@ repo_url: https://github.com/MohitKumarRostock/CertHead
 repo_name: MohitKumarRostock/CertHead
 edit_uri: ""
 site_author: Mohit Kumar
-site_description: CertHead — Risk and Privacy Certificates for Trustworthy AI. Inspect nine guarantees for a fixed encoder, reproduce v2.1.0 evidence and examine experimental safeguards.
+site_description: CertHead — Risk and Privacy Certificates for Trustworthy AI. CertHead v2.1.0 bounds prediction risk and the expected demand for human review. It provides differential privacy guarantees for training, evaluation and inference.
 copyright: "CertHead 2.1.0 · Documentation © 2026 Mohit Kumar · CC BY 4.0"
 use_directory_urls: false
 theme:
@@ -25,6 +25,8 @@ plugins:
   - search
 extra_css:
   - stylesheets/extra.css
+extra_javascript:
+  - javascripts/reading.js
 markdown_extensions:
   - md_in_html
   - tables
@@ -35,15 +37,15 @@ markdown_extensions:
   - pymdownx.superfences
 nav:
   - Trustworthy AI: index.md
-  - Understand the guarantees:
+  - Risk, privacy and performance:
     - Scientific foundations: foundations.md
     - The nine certificates: certificates.md
-    - Trustworthy AI assurance: assurance.md
+    - Subgroup performance and review capacity: assurance.md
     - Architecture: architecture.md
-    - Privacy and transport: privacy.md
+    - Data privacy and communication: privacy.md
     - Scope and limitations: limitations.md
   - Build a task-specific model:
-    - Five-minute tutorial: tutorial.md
+    - First classifier in Python: tutorial.md
     - Classification and regression: quickstart.md
     - Pretrained encoders and data: own-data.md
     - Python API: api.md
@@ -51,12 +53,12 @@ nav:
   - Applications and evidence:
     - Validation and reproducibility: evidence.md
     - Examples and notebooks: community.md
-    - Historical wind study: wind.md
-    - Verify the evidence: verification.md
+    - Wind power estimation: wind.md
+    - Verify the recorded decisions: verification.md
   - Independent evaluation:
-    - Choose a claim: participate.md
+    - Choose an evaluation: participate.md
     - Demo and evaluation kit: evaluation.md
-    - Reproduce a decision: reproduce.md
+    - Reproduce a model evaluation: reproduce.md
     - Validation protocol: validation.md
-    - Results and benchmarks: dashboard.md
+    - Results and community reports: dashboard.md
     - Citation and reuse: citation.md

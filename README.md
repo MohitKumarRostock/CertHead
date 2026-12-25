@@ -2,53 +2,70 @@
 
 **Develop task-specific AI models with mathematically certified prediction risk, privacy-preserving training and inference, and continuous operational monitoring.**
 
-CertHead **v2.1.0** fits a small prediction rule, called a *head*, on a fixed encoder for binary classification or bounded regression. The device keeps a new input and its features local. It sends a single randomized symbol from which the receiver derives both a score and a review flag.
+CertHead **v2.1.0** supports binary classification and bounded regression. In binary classification, the target has two possible values. In bounded regression, the target is a numerical value within a specified range. An encoder maps each input to features. CertHead keeps the encoder fixed and trains a task-specific model, called a *prediction head*, on those features.
 
-The scheduled workflow bounds average risk on assessed cohorts. The service checks authorization on each request and reassesses performance when scheduled labels arrive. A passing result cannot guarantee the next prediction.
+CertHead bounds the model’s expected squared error on a labeled evaluation set. It provides central differential privacy for individual records used in screening, training and evaluation. At inference, the input and its features stay on the device. The device uses randomized response to send one message. This mechanism provides local differential privacy for that input.
+
+The service checks authorization for every prediction request. The application initiates up to five scheduled evaluations on separate sets of labeled records. Each evaluation determines which models, if any, qualify to issue predictions.
 
 [Try the interactive demo](https://mohitkumarrostock.github.io/CertHead/demo/) · [Build a classifier](docs/tutorial.md) · [Documentation](https://mohitkumarrostock.github.io/CertHead/) · [PyPI v2.1.0](https://pypi.org/project/certhead-ai/2.1.0/) · [Scientific paper](https://arxiv.org/abs/2612.36569v1)
 
+## How CertHead works
+
+Consider a classifier that flags bearings for inspection. Its encoder calculates how far the bearing temperature exceeds room temperature. The prediction head uses this temperature difference to assign a score to the bearing.
+
+1. **Screening and training.** Screening assesses whether a candidate could reduce prediction risk by the required amount relative to a reference model. If training can proceed, CertHead adds noise to summary statistics from a separate training set. It uses these statistics to fit candidate prediction heads.
+2. **Evaluation.** CertHead evaluates the fixed candidates on a separate set of labeled records. One candidate must satisfy all nine requirements. CertHead computes that candidate’s seven performance bounds on the same records.
+3. **Inference.** The prediction head assigns an index to the input. The device uses *randomized response* to send the assigned index or an alternative. The recipient converts this message into a prediction score and uses the score to decide whether to request human review.
+4. **Monitoring.** The service checks the model’s authorization for every request. When all labels for a scheduled evaluation are available within the prescribed time window, the application can initiate the evaluation. If authorization expires before the next decision, the service withholds predictions.
+
+![A fixed encoder processes the input locally. The receiver obtains one randomized message. A reviewer can separately verify the evaluation results.](docs/flow.svg)
+
+The [architecture](docs/architecture.md) shows where each computation runs. The [Python API](docs/api.md) documents the corresponding functions. The [monitoring guide](docs/operations.md) explains when authorization expires and which conditions allow renewal.
+
 ## What does CertHead certify?
 
-A model can have low average error and still refer more cases than a team can review. CertHead evaluates both requirements alongside privacy and the value of the model relative to a public benchmark. In the scheduled workflow, **the same head must pass all nine checks on the same assessment cohort**.
+A certificate states a mathematical guarantee under specified assumptions. For regression, CertHead clips the target to the specified range and rescales it to [0, 1]. A normalized score of at least 0.5 triggers review. To compute recall and the false positive rate, CertHead treats a regression target at or above the midpoint of its range as a positive case.
 
-| Decision | Certificates in v2.1.0 |
+| Certificate | What CertHead checks |
 |---|---|
-| How much error can the head incur? | **1** Normalized squared risk and **2** excess risk relative to the best rule in the registered family |
-| What does the protocol protect? | **3** Central differential privacy for one record in disjoint roles (ε ≤ 1) and **4** local differential privacy for one authorized message per fresh input (ε ≤ 2). Both have δ = 0. |
-| Can a team use the model within its review policy? | **5** Recall, **6** false positive rate, **7** risk reduction against the benchmark, **8** expected cost savings and **9** expected review workload |
+| 1. Prediction risk | The upper bound on mean squared error, averaged over randomized predictions on the evaluation set, is at most 0.10. |
+| 2. Excess risk | The upper bound on the difference between the candidate’s risk and the lowest risk in a predefined family of prediction rules is at most 0.01. |
+| 3. Central differential privacy | The released statistics satisfy differential privacy when one record at a fixed position is replaced (ε ≤ 1, δ = 0). The screening, training and evaluation sets must be disjoint. |
+| 4. Local differential privacy | One authorized randomized message protects the input under a fixed model (ε ≤ 2, δ = 0). |
+| 5. Recall | The lower bound on the expected fraction of positive cases flagged for review is at least 70%. |
+| 6. False positive rate | The upper bound on the expected fraction of negative cases flagged for review is at most 20%. |
+| 7. Relative risk reduction | A paired comparison on the same records establishes a reduction of at least 5% relative to a public reference model with positive risk. |
+| 8. Expected cost savings | The lower bound on the reference model’s expected cost minus the candidate’s expected cost is strictly positive. The calculation includes errors and reviews. |
+| 9. Expected review workload | The upper bound on the expected fraction of cases flagged for review is at or below the limit specified in the evaluation plan. |
 
-The seven performance bounds have at least **96% simultaneous coverage** over the noise added for differential privacy for the scheduled fixed cohorts. The two privacy guarantees follow from the mechanisms under their [assumptions](docs/privacy.md). An inconclusive check blocks qualification. [See all thresholds](docs/certificates.md) and [interpret the limits](docs/limitations.md).
+For the fixed evaluation datasets, the probability that all seven performance bounds hold together is **at least 96%**. This probability refers to the noise added for differential privacy. It gives no accuracy guarantee for an individual prediction or for future data. The privacy guarantees follow separately from the [privacy mechanisms and their assumptions](docs/privacy.md).
 
-The [research by Mohit Kumar and Somayeh Kargaran](https://arxiv.org/abs/2612.36569v1) establishes the framework for privacy-preserving task adaptation. The [paper-to-code map](docs/foundations.md) explains the sampling assumptions and how CertHead extends the research with operational checks, monitoring and recertification.
+If the entire interval for a performance measure violates its threshold, the candidate fails that requirement. If the interval includes values on both sides of the threshold, the result is inconclusive. Either outcome prevents the candidate from qualifying. The [nine decision rules](docs/certificates.md) specify how each measure is tested. The [scope and limitations](docs/limitations.md) explain which conclusions require additional evidence.
 
-## When can nine passes still leave a question open?
+<a id="when-can-nine-passes-still-leave-a-question-open"></a>
 
-Consider a synthetic inspection task. The qualified head had **84.44% expected recall overall** and **11.93% in the low-signal interval**. In a separate 100-input illustration, a mean of 27.16 reviews still left a **33.17% chance of exceeding 28 slots**. A team needs to know which groups and which review windows matter before assessing a model.
+<a id="why-averages-need-context"></a>
 
-| Where to start | What you can check |
-|---|---|
-| [Scientific foundations](docs/foundations.md) | How randomized prediction connects privacy with squared loss |
-| [The nine certificates](docs/certificates.md) | Which bounds a head must meet together |
-| [Trustworthy AI assurance](docs/assurance.md) | Why a subgroup or a busy shift may need additional evidence |
-| [Validation and reproducibility](docs/evidence.md) | Which results the public release can reproduce and where the evidence ends |
-| [Independent evaluation](docs/participate.md) | How to check one claim, record an inconclusive result or plan a new application |
+## What can average recall and workload conceal?
 
-**Experimental work.** A separate Phase 6.2 prototype examined group performance, overload probability, encoder identity, persistent suspension and reuse of identities across roles. The project’s AI-assisted tests carry no independent validation credit. The released package retains its nine certificates and privacy budgets.
+In a synthetic inspection example, 4,000 defective parts fell in the upper feature interval and 200 in the lower interval. Expected recall was **84.44%** across all 4,200 defective parts. In the lower interval, the model flagged only **11.93%** of the defective parts in expectation.
 
-## How a fixed encoder fits into the system
+In a separate batch of 100 parts, 20 fell in the upper interval and 80 in the lower interval. The expected number of reviews was **27.16**. A team with 28 slots still had a **33.17% probability** of receiving at least 29 review requests.
 
-**Model-agnostic** means that the encoder architecture can vary. Freeze the encoder, preprocessing and score selection independently of the protected records. The scheduled workflow uses one preselected score split into two to four intervals. [Choose an adapter](docs/own-data.md#choose-an-encoder) for numeric features, a local function or a pretrained model.
+The [worked examples](docs/assurance.md) give the probabilities and calculations for both cases. In separate tests, the project team checked whether a prototype detected encoder changes and record reuse, and whether a suspension persisted after a restart. The [evaluation results](docs/evidence.md) distinguish these internal, AI-assisted experiments from the nine guarantees in CertHead v2.1.0.
 
-![A trusted sender checks authorization and sends a single randomized symbol. A separate verifier reconstructs a decision from the released evidence and a retained identifier.](docs/flow.svg)
+<a id="how-a-fixed-encoder-fits-into-the-system"></a>
 
-A reviewer can reconstruct a decision without the original records. A live request still needs current authorization and an unused allowance for that input. If authorization expires while labels are delayed, the sender withholds predictions. [System architecture](docs/architecture.md) · [Monitoring and recertification](docs/operations.md) · [Python API](docs/api.md)
+## Which encoders can I use?
 
-CertHead supports research and human-supervised shadow evaluation. The checks do not establish future accuracy, end-to-end security, subgroup fairness or the safety of autonomous decisions. They give no privacy guarantee for the encoder’s original training or for an entire history of linked records.
+CertHead is **model-agnostic** in the sense that different encoder architectures can supply the features. The encoder, preprocessing and choice of feature must be fixed independently of the protected records. The scheduled evaluation divides the selected feature into two to four intervals. The [encoder guide](docs/own-data.md#choose-an-encoder) covers numeric features, local functions and pretrained models.
+
+CertHead supports research and supervised *shadow evaluation*, in which the model runs alongside the existing process without influencing operational decisions. The guarantees do not cover the encoder’s original training, a person’s entire history of linked records, subgroup fairness, end-to-end security or the safety of autonomous decisions.
 
 ## Get started
 
-Use Python 3.10 or newer. The package has no required runtime dependencies. Install **certhead-ai** and import **certhead**. The PyPI package named `certhead` is unrelated. On Windows PowerShell, use `.venv\Scripts\Activate.ps1` for activation.
+CertHead requires Python 3.10 or later and has no required third-party runtime dependencies. The distribution name is **certhead-ai**. The Python import name is `certhead`. The PyPI package named `certhead` is unrelated. On Windows PowerShell, use `.venv\Scripts\Activate.ps1` for activation.
 
 ```sh
 python -m venv .venv
@@ -63,34 +80,44 @@ python examples/first_task.py
 python examples/renewal19_demo.py
 ```
 
-The examples use artificial data, fresh randomization and temporary ledgers. A real pilot requires a durable trusted ledger and disjoint rosters. For offline installation, save the [wheel](https://pypi.org/project/certhead-ai/2.1.0/#files) and install it with `python -m pip install --no-index certhead_ai-2.1.0-py3-none-any.whl`.
+The examples use synthetic data. A temporary database records how much of the privacy budget each procedure uses. In an operational study, use disjoint datasets and keep the privacy ledger in trusted storage across runs. The ledger records privacy expenditure. For offline installation, save the [wheel](https://pypi.org/project/certhead-ai/2.1.0/#files) and install it with `python -m pip install --no-index certhead_ai-2.1.0-py3-none-any.whl`.
 
 ## Explore three applications
 
 | Task | Exercise | Notebook |
 |---|---|---|
-| [Binary classification](notebooks/02-private-head.ipynb) | Fit a head on synthetic bearing temperatures. Tighten the workload limit and inspect the outcome. | [Open 02 in Colab](https://colab.research.google.com/github/MohitKumarRostock/CertHead/blob/main/notebooks/02-private-head.ipynb) |
-| [Bounded regression](notebooks/03-monitor-renew.ipynb) | Follow a synthetic estimator through renewal, suspension and recertification. | [Open 03 in Colab](https://colab.research.google.com/github/MohitKumarRostock/CertHead/blob/main/notebooks/03-monitor-renew.ipynb) |
+| [Binary classification](notebooks/02-private-head.ipynb) | Train a classifier on synthetic bearing temperatures and vary the review limit. | [Open 02 in Colab](https://colab.research.google.com/github/MohitKumarRostock/CertHead/blob/main/notebooks/02-private-head.ipynb) |
+| [Bounded regression](notebooks/03-monitor-renew.ipynb) | Compare four evaluations of a power estimator as the limit on expected reviews changes. | [Open 03 in Colab](https://colab.research.google.com/github/MohitKumarRostock/CertHead/blob/main/notebooks/03-monitor-renew.ipynb) |
 | [Historical wind evidence](notebooks/01-verify-wind.ipynb) | Reproduce five decisions and test whether a deliberately changed count is detected. | [Open 01 in Colab](https://colab.research.google.com/github/MohitKumarRostock/CertHead/blob/main/notebooks/01-verify-wind.ipynb) |
 
-Use the supplied public or synthetic data in hosted notebooks. The [wind study](docs/wind.md) uses historical measurements with simulated delays and costs. The service withheld 36 requests after authorization expired even though the selected heads had passed all nine checks.
+Use the supplied public or synthetic data in hosted notebooks. The [wind study](docs/wind.md) estimates power from historical measurements. The simulation uses hypothetical costs and label delays. The service withheld 36 predictions during the nine days between expiry and the next authorization decision.
 
 ```sh
 python -m certhead verify
 python -m certhead report --out wind.html
 ```
 
-The wheel contains the evidence. Expect `verified: true` and `deployable: false`. Choose a fresh output filename, then open the local report or [explore it online](https://mohitkumarrostock.github.io/CertHead/explorer.html). The [verification guide](docs/verification.md) lists the expected counts and evidence identifier.
+The installation package includes the recorded results. Successful verification returns `"verified": true` and `"deployable": false`. The report command requires an unused output path. Open the local report or [explore it online](https://mohitkumarrostock.github.io/CertHead/explorer.html). The [verification guide](docs/verification.md) lists the expected counts and evidence identifier.
 
-## Test a claim independently
+> **Verification and authorization.** Verification confirms that the five recorded decisions can be reconstructed from the published statistics. Issuing a prediction requires current authorization and an unused privacy allowance for that input.
 
-- **Check the mathematics or privacy accounting.** Start with the [worksheet](validation/INDEPENDENT_REVIEW.md). For V3, save your own calculation before consulting the source, protocol or reference results.
-- **Reproduce the release.** [Download and verify the kit](https://mohitkumarrostock.github.io/CertHead/reproduce.html). Run `python -I reproduce.py` in the extracted folder. Report installation, replay and the altered-copy check together, including any failures.
-- **Evaluate a new application.** [Register a task and fixed encoder](validation/APPLICATION_PLAN.md) before accessing protected records. For a prospective site evaluation, use the [human-supervised shadow procedure](validation/SHADOW_TRIAL.md).
+<a id="test-a-claim-independently"></a>
+
+## Independent evaluation
+
+- **Mathematics and privacy.** The [independent review worksheet](validation/INDEPENDENT_REVIEW.md) defines the problem. For a blind mathematical review (V3), record the derivation before consulting the source code, protocol or reference answers.
+- **Reproducibility.** [Download and verify the evaluation kit](https://mohitkumarrostock.github.io/CertHead/reproduce.html). Run `python -I reproduce.py` in the extracted folder. Report installation, verification of the original results and the test on an intentionally modified copy. Include any failures.
+- **Application studies.** [Specify the task and encoder](validation/APPLICATION_PLAN.md) before accessing protected records. The [supervised evaluation procedure](validation/SHADOW_TRIAL.md) describes a prospective study.
 
 [Choose an evaluation](docs/participate.md) · [Hugging Face demo](https://huggingface.co/spaces/MohitKumarRostock/CertHead) · [Evaluation guide](docs/evaluation.md) · [Protocol](docs/validation.md) · [Report template](validation/REPORT_TEMPLATE.md) · [Dashboard](https://mohitkumarrostock.github.io/CertHead/dashboard.html)
 
-Share only an approved, non-sensitive summary through the [form without GitHub](https://certhead-evaluation.coyswordfish5.chatgpt.site/) or a [public issue](https://github.com/MohitKumarRostock/CertHead/issues/new?template=validation.yml). Public listing requires separate consent. Use [private reporting](SECURITY.md) for suspected disclosure or incorrect certification. [Community guide](docs/community.md) · [Discussions](https://github.com/MohitKumarRostock/CertHead/discussions)
+Share only an approved, non-sensitive summary through the [submission form that requires no GitHub account](https://certhead-evaluation.coyswordfish5.chatgpt.site/) or a [public issue](https://github.com/MohitKumarRostock/CertHead/issues/new?template=validation.yml). Public listing requires separate consent. Use [private reporting](SECURITY.md) for suspected disclosure or incorrect certification.
+
+[Community guide](docs/community.md) · [Discussions](https://github.com/MohitKumarRostock/CertHead/discussions)
+
+## Scientific basis
+
+The [research by Mohit Kumar and Somayeh Kargaran](https://arxiv.org/abs/2612.36569v1) studies privacy-preserving task adaptation. The [scientific foundations](docs/foundations.md) explain the sampling assumptions and identify which results the software implements.
 
 ## Cite the software and the research separately
 
@@ -98,10 +125,10 @@ Share only an approved, non-sensitive summary through the [form without GitHub](
 
 **Scientific framework** · Mohit Kumar and Somayeh Kargaran (2026). [*Certified Private Task Adaptation for Trustworthy AI: A Model-Agnostic Framework*](https://arxiv.org/abs/2612.36569v1). [DOI](https://doi.org/10.48550/arXiv.2612.36569) · [Reference experiments](https://github.com/MohitKumarRostock/certified-private-task-adaptation/tree/fe20e938ebb77215d01a4341c9e207f865d810cc)
 
-CertHead extends this research with fixed-cohort industrial checks and operational controls. See [how to cite a result](docs/citation.md).
+CertHead extends this research with scheduled evaluations on fixed datasets and controls on when a model can issue predictions. See [how to cite a result](docs/citation.md).
 
 ## Development and licensing
 
-Read [the contribution guide](CONTRIBUTING.md) for the tests, documentation build and packaging steps. See [security reporting](SECURITY.md) and [release notes](CHANGELOG.md).
+Read [the contribution guide](CONTRIBUTING.md) for instructions on running tests, building the documentation and packaging the software. See [security reporting](SECURITY.md) and [release notes](CHANGELOG.md).
 
 Original code is licensed under [Apache 2.0](LICENSE). Original documentation is licensed under [CC BY 4.0](LICENSES/CC-BY-4.0.txt). See [third-party notices](THIRD_PARTY.md) for exclusions and provenance.
