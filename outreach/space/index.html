@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Explore prediction risk, differential privacy and human review in CertHead v2.1.0. See how CertHead selects a model and checks whether it may issue a prediction.">
+<meta name="description" content="CertHead assesses prediction risk and privacy in AI services. The nine certificates in v2.1.0 determine which models qualify for supervised evaluation.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>CertHead — Risk and Privacy Certificates for Trustworthy AI</title>
 <style>
@@ -386,117 +386,35 @@ input[type=range]{min-height:30px}
 </svg>
 <div><div class="label">Binary classification &nbsp; / &nbsp; Bounded regression</div>
 <h1>CertHead — Risk and Privacy Certificates for <em>Trustworthy AI</em></h1>
-<p>CertHead trains a task-specific model on features from a fixed encoder. For a given set of labeled records, it computes an upper bound on the model’s prediction risk.</p>
-<p>Central differential privacy protects individual records during model development and evaluation. For each authorized prediction, the device sends one randomized message. Local differential privacy limits what the recipient can learn about the input from that message.</p>
+<p>CertHead is a framework for assessing prediction risk and privacy in AI services. Each assessment specifies the task, the records or requests it covers, the information disclosed and the conditions a model or service must meet. The resulting guarantees apply under those conditions.</p>
+<p>CertHead v2.1.0 evaluates a task-specific model, called a prediction head, on features from a fixed encoder. It supports binary classification and bounded regression.</p>
 <details class="riskDetail"><summary>What does the risk bound mean?</summary>
 <p>The same input can lead to different predictions because the device randomizes its message. For each record, we multiply the squared error of each possible prediction by its probability and add the results. Prediction risk is the average of these expected squared errors over the evaluation set.</p>
 <p>CertHead adds noise to summary statistics to protect individual records. The upper confidence bound on risk accounts for the uncertainty introduced by this noise.</p>
 <p>For fixed screening and evaluation records, all seven performance bounds hold simultaneously with probability at least 96%. This probability refers to the noise added to the screening and evaluation statistics. The guarantee covers every candidate model fixed before evaluation, across up to five scheduled evaluations. It gives no estimate of accuracy on future inputs.</p></details></div>
 </div>
 <noscript><p>This interactive display needs JavaScript. Read the <a href="https://mohitkumarrostock.github.io/CertHead/certificates.html">nine certificates</a> and <a href="https://mohitkumarrostock.github.io/CertHead/wind.html">wind case study</a> as text.</p></noscript>
-<aside class="start" aria-label="Language service research"><span><b>When does a language service need review?</b> Change the mix of requests and see whether review demand exceeds capacity in a separate laboratory study.</span><a href="https://mohitkumarrostock.github.io/CertHead/language-services/demo/" target="_blank" rel="noopener noreferrer">Explore the study ↗</a></aside>
-<aside class="start" aria-label="Independent mathematical evaluation"><span><b>Reviewing the mathematics independently?</b> Find the minimum prediction risk. Then compare the probabilities of each possible message across input indices. Record both results before exploring the examples or reading the code.</span><a href="https://github.com/MohitKumarRostock/CertHead/blob/main/validation/INDEPENDENT_REVIEW.md" target="_blank" rel="noopener noreferrer">Open the worksheet ↗</a></aside>
+
+<aside class="start" aria-label="Independent mathematical evaluation"><span><b>Independent mathematical review.</b> Reviewers record their results before consulting the examples or code.</span><a href="https://github.com/MohitKumarRostock/CertHead/blob/main/validation/INDEPENDENT_REVIEW.md" target="_blank" rel="noopener noreferrer">Open the worksheet</a></aside>
 <nav aria-label="Explore CertHead">
-<button aria-controls="experiments" aria-pressed="true">Experiments</button>
-<button aria-controls="framework" aria-pressed="false">Nine certificates</button>
-<button aria-controls="real" aria-pressed="false">Model selection</button>
+<button aria-controls="framework" aria-pressed="true">Nine certificates</button>
 <button aria-controls="scope" aria-pressed="false">Assumptions and limits</button>
 <button aria-controls="privacy" aria-pressed="false">Privacy and risk</button>
+<button aria-controls="experiments" aria-pressed="false">Experiments</button>
+<button aria-controls="real" aria-pressed="false">Model selection</button>
 <button aria-controls="policy" aria-pressed="false">Workload limit</button>
 <button aria-controls="assure" aria-pressed="false">Review demand</button>
 <button aria-controls="gap" aria-pressed="false">Authorization expiry</button>
 </nav>
-<section id="experiments" aria-label="Three short experiments">
-<div class="introCases"><h2>Prediction error, review capacity and delayed labels</h2><p>The first two experiments use synthetic data. The third simulates a delay in receiving power measurements from wind turbines. Each experiment shows the calculation after you choose an answer.</p></div>
-<div class="chooser" role="group" aria-label="Choose an experiment">
-<button aria-pressed="false" aria-controls="caseLoss"><span>01</span> Prediction error<small>Does the squared error of the mean score equal the expected squared error?</small><i aria-hidden="true">→</i></button>
-<button aria-pressed="false" aria-controls="caseSlots"><span>02</span> Human review capacity<small>How likely is review demand to exceed capacity?</small><i aria-hidden="true">→</i></button>
-<button aria-pressed="false" aria-controls="caseTime"><span>03</span> Delayed labels<small>How many predictions must the service withhold if authorization expires before the labels arrive?</small><i aria-hidden="true">→</i></button>
+<section id="framework" aria-label="The nine certificates">
+<div class="section-intro"><h2>What does CertHead certify?</h2>
+<div class="opening">
+<p>A prediction head qualifies only if it meets all nine requirements in a single evaluation. Seven certificates give confidence bounds on expected performance on the same labeled records. Two establish differential privacy.</p>
+<p>A trusted process releases noisy statistics for screening, training and evaluation. Central differential privacy protects individual records in these releases. At inference, the device sends one randomized message per authorized prediction. Local differential privacy limits what the recipient can infer about the input from that message.</p>
+<p>The encoder converts each input into numerical features. Its parameters stay fixed during training. The study team chooses the encoder and the evaluation plan independently of the protected records.</p>
 </div>
-<article id="caseLoss" class="task" hidden>
-<div>
-<div class="label">Synthetic example &nbsp; / &nbsp; One input</div>
-<h2>How does a randomized message affect prediction error?</h2>
-<p>In this binary classification example, the true label is 0 or 1. The model uses the input features to assign each input to one of two categories, low or high.</p>
-<p>The device sends a single randomized message. It reports the assigned category with probability 369/419 and the other category with probability 50/419. The recipient converts a high message to a score of 0.8 and a low message to a score of 0.2.</p>
-<p>For either message, the squared error is the square of the difference between its score and the true label.</p>
-<div class="settings">
-<label for="assigned">Assigned category<select id="assigned"><option value="1">High</option><option value="0">Low</option></select></label>
-<label for="actual">True label<select id="actual"><option>1</option><option>0</option></select></label>
-</div>
-</div>
-<div class="answer">
-<h3>Which calculation gives the larger error?</h3>
-<p>The input and true label stay fixed. In both calculations, the weight of each score is the probability of receiving its message.</p>
-<div class="options" role="group" aria-label="Compare two ways of calculating error">
-<button data-value="risk">Square each error, then average the squared errors</button>
-<button data-value="mean">Average the scores, then calculate the squared error</button>
-<button data-value="equal">Both calculations give the same value</button>
-</div>
-<div class="explain" role="status" aria-atomic="true"></div>
-<div class="follow" hidden><button id="inspectLoss">Inspect the probabilities</button><button class="cta" data-step="1">Explore human review capacity →</button></div>
-</div>
-</article>
-<article id="caseSlots" class="task" hidden>
-<div>
-<div class="label">Synthetic example &nbsp; / &nbsp; 100 inputs</div>
-<h2>How much capacity does the review team need?</h2>
-<p>The model divides the range of one feature into a lower interval and an upper interval. The device sends one message per input. It randomly selects “high” or “low” independently for each input.</p>
-<p>The system requests one human review for each “high” message. A “low” message triggers no review.</p>
-<div class="settings">
-<label for="upper">Inputs in the upper interval<select id="upper"><option>20</option><option selected>22</option><option>25</option></select></label>
-<label for="slots">Available review slots<select id="slots"></select></label>
-</div>
-<table class="mix"><caption>Review probabilities for this batch</caption>
-<thead><tr><th scope="col">Feature interval</th><th scope="col">Inputs</th><th scope="col">Probability of a request per input</th></tr></thead>
-<tbody><tr><th scope="row">Upper</th><td id="upperN">22</td><td>369/419 ≈ 88.07%</td></tr>
-<tr><th scope="row">Lower</th><td id="lowerN">78</td><td>50/419 ≈ 11.93%</td></tr></tbody></table>
-<p>Each slot allows the team to review one case. Demand exceeds capacity when the number of requests exceeds the number of slots. The team wants the probability of this event to be at most 5% for this batch.</p>
-</div>
-<div class="answer">
-<h3>How many additional slots does the team need to meet the 5% target?</h3>
-<p id="compare"></p>
-<div class="options" role="group" aria-label="Number of additional review slots">
-<button data-value="enough">None</button>
-<button data-value="extra">One</button>
-<button data-value="more">Two or more</button>
-</div>
-<div class="explain" role="status" aria-atomic="true"></div>
-<div class="follow" hidden><button id="showDist">See the distribution of requests</button><button data-cert="9">What does Certificate 9 cover?</button><button class="cta" data-step="2">Try the delay example →</button></div>
-</div>
-</article>
-<article id="caseTime" class="task" hidden><div>
-<div class="label">Authorization with delayed labels · Simulation</div>
-<h2>When do delayed labels prevent the service from issuing predictions?</h2>
-<p>The model uses wind speed to estimate the active power output of a wind turbine. The label is the measured active power. The wind speed and power measurements refer to the same turbine and the same ten-minute interval.</p>
-<p>The third evaluation uses records from March through May 2015. The delay is the time from 00:00 UTC on 1 June until all labels for this evaluation are available.</p>
-<p>The service can issue a prediction only if the model has valid authorization. The current authorization is scheduled to expire at 00:00 UTC on 6 June.</p>
-<p>The service suspends predictions when the next evaluation starts, even if the current authorization has not yet expired. Predictions can resume only after a model meets all nine requirements and the service authorizes its use.</p>
-<div class="control">
-<label class="row" for="waitDays"><span>Delay in receiving evaluation labels</span><output id="delayText" for="waitDays">14 days</output></label>
-<input type="range" min="0" max="21" value="14" step="1" id="waitDays" aria-describedby="delayScope">
-<div class="row ticks" aria-hidden="true"><span>0 days</span><span>21 days</span></div>
-<p id="delayScope" class="sub">The wind study simulated a 14-day delay. All other settings are hypothetical.</p>
-</div>
-</div><div class="answer">
-<div id="scenario" class="label">Recorded simulation</div>
-<div class="figure">
-<div class="pair"><span>Evaluation period ends</span><b>1 June · 00:00 UTC</b></div>
-<div class="pair"><span>Authorization due to expire</span><b>6 June · 00:00 UTC</b></div>
-<div class="pair"><span>Labels available</span><b id="arrive">15 June · 00:00 UTC</b></div>
-</div>
-<p>The exercise assumes four prediction requests per day, at 00:10, 06:10, 12:10 and 18:10 UTC.</p>
-<p>The evaluation starts when the labels arrive. The exercise assumes that a model meets all nine requirements and receives authorization before the first request that day.</p>
-<p id="timing" aria-live="polite"></p>
-<h3>How many predictions would the service withhold while waiting for the evaluation labels?</h3>
-<div id="choices" class="options" role="group" aria-label="Number of predictions withheld"></div>
-<div id="feedback" role="status" aria-atomic="true" class="explain"></div>
-<div class="follow" hidden><button data-show="gap">Inspect the simulated delay</button><button data-third>Inspect the replacement decision</button></div></div></article>
-<div class="sub row end" hidden><span>Your answers stay in this browser. Changing a setting clears your answer for that experiment.</span><button id="clearCases">Reset experiments</button></div>
-</section>
-<section id="framework" hidden aria-label="The nine certificates">
-<div class="section-intro"><h2>What does CertHead certify?</h2><div class="opening"><p>An encoder converts an input into numerical features. CertHead keeps the encoder’s parameters fixed and trains a task-specific model on these features. This model is called a prediction head.</p><p>To qualify, the same prediction head must meet all nine requirements in a single evaluation. Seven certificates bound the model’s expected performance on the same set of labeled records.</p><p>Two certificates establish differential privacy. Central differential privacy protects individual records when CertHead releases statistics during model development and evaluation. Local differential privacy protects an individual input when the device sends a randomized message at inference.</p></div>
-<p>A model cannot qualify if any requirement fails or remains inconclusive. Each certificate includes a result for the same model, head 0, on the 51,865 records in the third evaluation of the wind study.</p>
+<p>A failed or inconclusive result prevents qualification. The service must also check that the selected model has valid authorization before each prediction.</p>
+<p class="sub">Each certificate includes a worked example for the same model, head 0, on 51,865 records from the third evaluation of the wind study.</p>
 <button class="plain" data-show="scope">When do these guarantees apply? →</button></div>
 <div class="catalog">
 <div class="topicarea"><div id="topics" role="group" aria-label="Choose a certificate"><button aria-controls="cert1" data-cert="1" aria-pressed="true"><span>01</span>Prediction risk</button><button aria-controls="cert2" data-cert="2" aria-pressed="false"><span>02</span>Excess risk</button><button aria-controls="cert3" data-cert="3" aria-pressed="false"><span>03</span>Central differential privacy</button><button aria-controls="cert4" data-cert="4" aria-pressed="false"><span>04</span>Local differential privacy</button><button aria-controls="cert5" data-cert="5" aria-pressed="false"><span>05</span>Recall</button><button aria-controls="cert6" data-cert="6" aria-pressed="false"><span>06</span>False positive rate</button><button aria-controls="cert7" data-cert="7" aria-pressed="false"><span>07</span>Relative reduction in prediction risk</button><button aria-controls="cert8" data-cert="8" aria-pressed="false"><span>08</span>Expected cost savings</button><button aria-controls="cert9" data-cert="9" aria-pressed="false"><span>09</span>Expected human review workload</button></div>
@@ -760,7 +678,7 @@ input[type=range]{min-height:30px}
 <div class="stepfoot"><div><button data-show="policy">Vary the workload limit</button><button data-show="assure">Explore review capacity</button></div><button class="cta" data-show="scope">Assumptions and limits →</button></div></article></div>
 </div></section>
 <article id="scope" hidden aria-label="Assumptions and limits"><div class="scopeintro">
-<h2>When do these guarantees apply?</h2><p>For fixed screening and evaluation records, CertHead gives simultaneous confidence bounds on seven performance measures. The confidence level is at least 96%. It describes how often the bounds hold under repeated draws of noise for these same records.</p>
+<h2>When do these guarantees apply?</h2><p>For fixed screening and evaluation records, all seven performance bounds hold simultaneously with probability at least 96%. This probability refers to repeated draws of noise for the same records.</p>
 <p>The two privacy guarantees follow from the release mechanisms under separate assumptions. A qualifying result permits the study team to consider a model for evaluation under human supervision.</p>
 <details class="context" id="context0"><summary>What does the study team specify in advance?</summary><p>The study team fixes the encoder, preprocessing steps, selected feature and interval boundaries independently of the protected records. The encoder and preprocessing steps operate on one record at a time.</p><p>Before accessing the protected records, the team specifies the public reference model, privacy budgets, costs, workload limit and evaluation schedule.</p><p>In the scheduled evaluation protocol in v2.1.0, each candidate uses one feature from the fixed encoder. The team divides the range of this feature into two, three or four intervals. It fixes the candidate models before evaluating them.</p><p>A study can include up to five scheduled evaluations, including the first. Each evaluation uses a separate set of labeled records.</p></details>
 <details class="context" id="context1"><summary>How does CertHead obtain the 96% confidence guarantee?</summary><p>For fixed screening and evaluation records, all seven performance bounds hold simultaneously with probability at least 96%. This probability refers to the noise that CertHead adds to the screening and evaluation statistics.</p><p>This joint guarantee covers all candidates fixed before evaluation and all scheduled evaluations in the study, up to five in total. The confidence level gives no estimate of prediction accuracy or of the probability that a model will qualify.</p><p>The protocol uses at most four feature intervals. With four intervals, CertHead releases 18 statistics for screening and 20 for each evaluation. Screening and five evaluations therefore require at most 18 + 5 × 20 = 118 statistics. The wind study used three intervals and 14 + 5 × 16 = 94 statistics.</p>
@@ -776,11 +694,103 @@ input[type=range]{min-height:30px}
 </div><div class="box"><strong>What remains outside the certificates?</strong>The performance bounds describe averages on fixed evaluation records. They do not limit the largest error on an individual case or guarantee accuracy on future inputs. The certificates do not establish fairness across subgroups, regulatory compliance or the security of the entire system. Expected workload alone cannot establish whether a team has enough review slots for a particular batch.</div>
 <div class="links"><button data-show="framework">Nine certificates</button><a href="https://mohitkumarrostock.github.io/CertHead/foundations.html" target="_blank" rel="noopener noreferrer">Scientific foundations</a>
 <a href="https://mohitkumarrostock.github.io/CertHead/certificates.html" target="_blank" rel="noopener noreferrer">Derivation of the bounds</a><a href="https://mohitkumarrostock.github.io/CertHead/limitations.html" target="_blank" rel="noopener noreferrer">Limitations</a></div></article>
+<section id="experiments" hidden aria-label="Three short experiments">
+<div class="introCases"><h2>Prediction error, review capacity and delayed labels</h2><p>The first two experiments use synthetic data to illustrate prediction risk and review workload. The third illustrates authorization expiry using historical measurements and simulated delays. Each experiment shows the calculation after you choose an answer.</p></div>
+<div class="chooser" role="group" aria-label="Choose an experiment">
+<button aria-pressed="false" aria-controls="caseLoss"><span>01</span> Prediction error<small>Does the squared error of the mean score equal the expected squared error?</small><i aria-hidden="true">→</i></button>
+<button aria-pressed="false" aria-controls="caseSlots"><span>02</span> Human review capacity<small>How likely is review demand to exceed capacity?</small><i aria-hidden="true">→</i></button>
+<button aria-pressed="false" aria-controls="caseTime"><span>03</span> Delayed labels<small>How many predictions must the service withhold if authorization expires before the labels arrive?</small><i aria-hidden="true">→</i></button>
+</div>
+<article id="caseLoss" class="task" hidden>
+<div>
+<div class="label">Synthetic example &nbsp; / &nbsp; One input</div>
+<h2>How does a randomized message affect prediction error?</h2>
+<p>Certificate 1 bounds the average expected squared error over the evaluation records. This illustration examines a single input.</p>
+<p>In this binary classification example, the true label is 0 or 1. The model uses the input features to assign each input to one of two categories, low or high.</p>
+<p>The device sends a single randomized message. It reports the assigned category with probability 369/419 and the other category with probability 50/419. The recipient converts a high message to a score of 0.8 and a low message to a score of 0.2.</p>
+<p>For either message, the squared error is the square of the difference between its score and the true label.</p>
+<div class="settings">
+<label for="assigned">Assigned category<select id="assigned"><option value="1">High</option><option value="0">Low</option></select></label>
+<label for="actual">True label<select id="actual"><option>1</option><option>0</option></select></label>
+</div>
+</div>
+<div class="answer">
+<h3>Which calculation gives the larger error?</h3>
+<p>The input and true label stay fixed. In both calculations, the weight of each score is the probability of receiving its message.</p>
+<div class="options" role="group" aria-label="Compare two ways of calculating error">
+<button data-value="risk">Square each error, then average the squared errors</button>
+<button data-value="mean">Average the scores, then calculate the squared error</button>
+<button data-value="equal">Both calculations give the same value</button>
+</div>
+<div class="explain" role="status" aria-atomic="true"></div>
+<div class="follow" hidden><button id="inspectLoss">Inspect the probabilities</button><button class="cta" data-step="1">Explore human review capacity →</button></div>
+</div>
+</article>
+<article id="caseSlots" class="task" hidden>
+<div>
+<div class="label">Synthetic example &nbsp; / &nbsp; 100 inputs</div>
+<h2>How much capacity does the review team need?</h2>
+<p>Certificate 9 bounds the expected fraction of cases flagged for review. A separate staffing calculation gives the probability that requests exceed the available slots in a batch.</p>
+<p>The model divides the range of one feature into a lower interval and an upper interval. The device sends one message per input. It randomly selects “high” or “low” independently for each input.</p>
+<p>The system requests one human review for each “high” message. A “low” message triggers no review.</p>
+<div class="settings">
+<label for="upper">Inputs in the upper interval<select id="upper"><option>20</option><option selected>22</option><option>25</option></select></label>
+<label for="slots">Available review slots<select id="slots"></select></label>
+</div>
+<table class="mix"><caption>Review probabilities for this batch</caption>
+<thead><tr><th scope="col">Feature interval</th><th scope="col">Inputs</th><th scope="col">Probability of a request per input</th></tr></thead>
+<tbody><tr><th scope="row">Upper</th><td id="upperN">22</td><td>369/419 ≈ 88.07%</td></tr>
+<tr><th scope="row">Lower</th><td id="lowerN">78</td><td>50/419 ≈ 11.93%</td></tr></tbody></table>
+<p>Each slot allows the team to review one case. Demand exceeds capacity when the number of requests exceeds the number of slots. The team wants the probability of this event to be at most 5% for this batch.</p>
+</div>
+<div class="answer">
+<h3>How many additional slots does the team need to meet the 5% target?</h3>
+<p id="compare"></p>
+<div class="options" role="group" aria-label="Number of additional review slots">
+<button data-value="enough">None</button>
+<button data-value="extra">One</button>
+<button data-value="more">Two or more</button>
+</div>
+<div class="explain" role="status" aria-atomic="true"></div>
+<div class="follow" hidden><button id="showDist">See the distribution of requests</button><button data-cert="9">What does Certificate 9 cover?</button><button class="cta" data-step="2">Try the delay example →</button></div>
+</div>
+</article>
+<article id="caseTime" class="task" hidden><div>
+<div class="label">Authorization with delayed labels · Simulation</div>
+<h2>When do delayed labels prevent the service from issuing predictions?</h2>
+<p>If authorization expires before the next evaluation decision, the service withholds predictions until it authorizes a qualifying model.</p>
+<p>In this illustration, a model uses wind speed to estimate the active power output of a wind turbine. The label is the measured active power. The wind speed and power measurements refer to the same turbine and the same ten-minute interval.</p>
+<p>The third evaluation uses records from March through May 2015. The delay is the time from 00:00 UTC on 1 June until all labels for this evaluation are available.</p>
+<p>The current authorization is scheduled to expire at 00:00 UTC on 6 June.</p>
+<p>The service suspends predictions when the next evaluation starts, even if the current authorization has not yet expired. Predictions can resume only after a model meets all nine requirements and the service authorizes its use.</p>
+<div class="control">
+<label class="row" for="waitDays"><span>Delay in receiving evaluation labels</span><output id="delayText" for="waitDays">14 days</output></label>
+<input type="range" min="0" max="21" value="14" step="1" id="waitDays" aria-describedby="delayScope">
+<div class="row ticks" aria-hidden="true"><span>0 days</span><span>21 days</span></div>
+<p id="delayScope" class="sub">The wind study simulated a 14-day delay. All other settings are hypothetical.</p>
+</div>
+</div><div class="answer">
+<div id="scenario" class="label">Recorded simulation</div>
+<div class="figure">
+<div class="pair"><span>Evaluation period ends</span><b>1 June · 00:00 UTC</b></div>
+<div class="pair"><span>Authorization due to expire</span><b>6 June · 00:00 UTC</b></div>
+<div class="pair"><span>Labels available</span><b id="arrive">15 June · 00:00 UTC</b></div>
+</div>
+<p>The exercise assumes four prediction requests per day, at 00:10, 06:10, 12:10 and 18:10 UTC.</p>
+<p>The evaluation starts when the labels arrive. The exercise assumes that a model meets all nine requirements and receives authorization before the first request that day.</p>
+<p id="timing" aria-live="polite"></p>
+<h3>How many predictions would the service withhold while waiting for the evaluation labels?</h3>
+<div id="choices" class="options" role="group" aria-label="Number of predictions withheld"></div>
+<div id="feedback" role="status" aria-atomic="true" class="explain"></div>
+<div class="follow" hidden><button data-show="gap">View the recorded 14-day delay</button><button data-third>View the replacement in evaluation 3</button></div></div></article>
+<div class="sub row end" hidden><span>Your answers stay in this browser. Changing a setting clears your answer for that experiment.</span><button id="clearCases">Reset experiments</button></div>
+</section>
 <section id="assure" hidden aria-label="Review demand in a synthetic batch">
 <div class="grid">
 <article>
 <div class="label">Synthetic batch &nbsp; / &nbsp; 100 inputs</div>
 <h2>How likely is review demand to exceed capacity?</h2>
+<p>Expected workload alone cannot determine whether a review team has enough slots. The calculation below gives the probability of exceeding a specified number of slots in a fixed batch.</p>
 <p>The model divides the range of one feature into two intervals. Each “high” message generates one review request. For each input, the probability of a review request is 369/419 in the upper interval and 50/419 in the lower interval. The sliders specify how many inputs lie in the upper interval and how many review slots the team has. Each slot covers one review.</p>
 <label for="hCount" class="pair">Inputs in the upper interval <output id="hVal" for="hCount">22</output></label>
 <input id="hCount" type="range" min="0" max="100" step="1" value="22">
@@ -807,7 +817,7 @@ input[type=range]{min-height:30px}
 <article>
 <div class="label">Recall by feature interval</div>
 <h2>How does recall differ between subgroups?</h2>
-<p>In a separate synthetic batch, 4,000 defective parts fell in the upper interval and 200 in the lower interval. Expected recall is the average probability of flagging a defective part in this batch. With the probabilities above, expected recall was <strong>84.44%</strong> overall and <strong>11.93%</strong> in the lower interval. In the lower interval the model therefore misses 88.07% of defective parts on average. The overall recall bound alone cannot establish a minimum recall for that group.</p>
+<p>Overall recall can conceal a low probability of review in a subgroup. In a separate synthetic batch, 4,000 defective parts fell in the upper interval and 200 in the lower interval. Expected recall is the average probability of flagging a defective part in this batch. With the probabilities above, expected recall was <strong>84.44%</strong> overall and <strong>11.93%</strong> in the lower interval. In the lower interval the model therefore misses 88.07% of defective parts on average. The overall recall bound alone cannot establish a minimum recall for that group.</p>
 <details><summary>Which safeguards were tested separately?</summary>
 <p>The CertHead team used a separate prototype to examine subgroup performance and the probability of exceeding review capacity. It also tested whether the prototype detected encoder changes and record reuse, and whether a suspension persisted after a restart. These internal, AI-assisted tests are separate from the nine certificates in v2.1.0.</p>
 </details>
@@ -815,11 +825,14 @@ input[type=range]{min-height:30px}
 </article>
 </section>
 <section id="real" hidden>
-<div class="row"><h2>How does CertHead select a qualifying model?</h2><small>La Haute Borne, France &nbsp; · &nbsp; Decision dates in UTC</small></div>
-<p>A candidate qualifies only if it meets all nine requirements in the same evaluation. When several candidates qualify, the selection rule determines which model the service authorizes.</p>
-<p>The study used historical measurements from four wind turbines. The candidate models estimated power from wind speed in the same ten-minute interval. The public reference model used wind direction. The study simulated prediction requests, delays in receiving measured power values and costs. The records used to simulate service requests were separate from the evaluation records.</p>
-<p>The study evaluated the same 12 task-specific models, called prediction heads, in five periods. The five evaluation sets contained 258,392 records in total. Of the 60 reports, 12 showed that the model met all nine requirements for that period. The service selected one qualifying head in each period. Head 6 qualified in every period. The service switched to head 0 after the third evaluation because of the additional expected savings. The study kept the fitted models fixed throughout.</p>
-<p>Each button shows the decision date and the selected head. The display opens at the third evaluation, when the service switched models. The menu in the certificate report lists all 12 heads for that period. Choosing another head displays its results and leaves the recorded decision unchanged.</p>
+<div class="row"><h2>How does CertHead select a qualifying model?</h2><small>Recorded simulation &nbsp; · &nbsp; Decision dates in UTC</small></div>
+<p>A candidate qualifies only if it meets all nine requirements in the same evaluation. A separate selection rule determines which qualifying model the service authorizes. A replacement decision compares a qualifying alternative with the model already in use.</p>
+<p><strong>Historical simulation.</strong> The study evaluated 12 fixed prediction heads in five periods. In 12 of the 60 reports, the candidate met all nine requirements. The service selected one qualifying head in each period and switched models once.</p>
+<details><summary>What did the study measure and simulate?</summary>
+<p>The study used historical data from four wind turbines at La Haute Borne, France. The candidates estimated power from wind speed in the same ten-minute interval. The public reference model used wind direction.</p>
+<p>The five evaluation sets contained 258,392 records in total. Separate records supplied the simulated prediction requests. The study also simulated delays in receiving measured power values and assigned hypothetical costs.</p>
+<p>Head 6 qualified in every period. The service switched to head 0 after the third evaluation because of the additional expected savings. The fitted models remained fixed throughout.</p></details>
+<p class="sub">Each button shows the decision date and selected head. The display opens at evaluation 3. Choosing a different head in the report shows its results and leaves the recorded decision unchanged.</p>
 <div id="periods" role="group" aria-label="Recorded decisions"></div>
 <div class="grid">
 <article>
@@ -830,7 +843,7 @@ input[type=range]{min-height:30px}
 <div class="box warn" id="interruption"><strong>Why did the service withhold predictions?</strong>Authorization expired before the labels for the third evaluation arrived. The service withheld four predictions per day from 6 to 14 June 2015, inclusive.</div>
 <button id="inspectGap" data-show="gap">Inspect the gap in authorization</button>
 <details><summary>Which features and targets were used?</summary><p>Four ENGIE turbines supplied historical measurements via OpenOA. The target was the active power measured during the same ten minutes, clipped to the range 0–1,600 kW. The team divided wind speed into three intervals using boundaries of 5 and 7.7 m/s. The reference model used wind direction alone. Because the models used different features, the comparison cannot isolate the effect of privacy-preserving training. The reference model returned either 400 or 560 kW. Neither value reached the 800 kW threshold for review. The study simulated timing, label delays and costs. The results describe the historical records. They provide no forecast of future turbine power.</p></details>
-<details><summary>When does the service switch models?</summary><p>Certificate 8 compares each candidate with the public reference model. To decide whether to replace an authorized model, the service compares the expected cost of a qualifying alternative with that of the authorized model.</p><p>The same alternative must qualify in two consecutive periods under the same cost assumptions. In each period, the lower bound on its additional expected savings must exceed 1 cost unit per 1,000 records. In periods 2 and 3, the lower bounds for head 0 relative to head 6 were 104.37 and 46.26 cost units per 1,000 records. The service selected head 0 after the third evaluation.</p></details>
+<details><summary>When does the service switch models?</summary><p>Certificate 8 compares each candidate with the public reference model. To decide whether to replace an authorized model, the service compares the expected cost of a qualifying alternative with that of the authorized model.</p><p>In this simulation, the same alternative had to qualify in two consecutive periods under the same cost assumptions. In each period, the lower bound on its additional expected savings had to exceed 1 cost unit per 1,000 records. In periods 2 and 3, the lower bounds for head 0 relative to head 6 were 104.37 and 46.26 cost units per 1,000 records. The service selected head 0 after the third evaluation.</p></details>
 <div class="links"><button id="uncertain">Inspect an inconclusive result</button><button id="selection">Show the selected head</button></div>
 </article>
 <article>
@@ -856,10 +869,12 @@ input[type=range]{min-height:30px}
 <article>
 <div class="label">Authorization expiry &nbsp; / &nbsp; Simulation</div>
 <h2>When must the service withhold a prediction?</h2>
-<p>The wind study simulated prediction requests. The predictions had no effect on turbine control. On 3 March, the service authorized a model called head 6 for 95 days. Authorization expired at 00:00 UTC on 6 June. The measured power values for the 51,865 records in the third evaluation arrived at 00:00 UTC on 15 June, 14 days after the evaluation period ended. The service then authorized head 0.</p>
+<p>Once authorization expires, the service must withhold predictions until it authorizes a qualifying model again. A previous qualification cannot extend the authorization.</p>
+<p>In the wind study, the service simulated prediction requests without affecting turbine control. On 3 March 2015, it authorized head 6 for 95 days. Authorization for head 6 expired on 6 June at 00:00 UTC. The service withheld predictions until the next authorization decision on 15 June.</p>
+<p>The measured power values for all 51,865 records in the third evaluation arrived on 15 June at 00:00 UTC, 14 days after the evaluation period ended. The service then authorized head 0.</p>
 <div class="box warn"><strong>36 predictions withheld</strong>Four requests arrived each day from 6 to 14 June. The service withheld all 36 predictions. The first and last marks show the requests immediately before and after this gap. Each mark between them represents one withheld prediction.</div>
 <div class="strip" id="strip" role="group" aria-label="Recorded requests"></div>
-<div class="row"><small>5 June</small><small>Expired · 6–14 June</small><small>15 June</small></div>
+<div class="row"><small>5 June</small><small>No authorization · 6–14 June</small><small>15 June</small></div>
 <label class="pair" for="receipt">Inspect a request <b id="which"></b></label>
 <input id="receipt" type="range" min="0" max="37" value="1">
 <div class="row"><button id="before">Last before expiry</button><button id="firstHeld">First withheld</button><button id="lastHeld">Last withheld</button><button id="after">First after authorization</button></div>
@@ -870,18 +885,19 @@ input[type=range]{min-height:30px}
 <p>For each issued prediction, the corresponding power measurement arrived 48 simulated hours later. The 14-day delay applied to the evaluation dataset. The device sent no message during the nine days without authorization.</p>
 <p class="sub">The service received 1,931 requests. It issued 1,525 predictions and withheld 370 before initial authorization and 36 after expiry.</p>
 <details><summary>How does the request schedule affect the number of withheld predictions?</summary><p>During a gap in authorization, the service withholds one prediction for each request it receives. The exercise holds the request schedule fixed at four per day to isolate the effect of label delay. The wind simulation included each scheduled request only when a reading was available for the designated turbine. All four requests occurred on every day from 6 through 14 June. On 16 June there was one request and on 17 June there were two.</p></details>
-<div class="links"><button data-third>Inspect the replacement decision</button><button id="returnTime">Explore delayed labels</button></div>
+<div class="links"><button data-third>View the replacement in evaluation 3</button><button id="returnTime">Explore delayed labels</button></div>
 </article></section>
 <section id="policy" class="grid equal" hidden>
 <article><div class="label">Synthetic example &nbsp; / &nbsp; One model</div>
 <h2>Is the expected workload within the limit?</h2>
+<p>For Certificate 9, the upper confidence bound on expected review workload must be at or below the limit specified in the evaluation plan.</p>
 <p>At the second evaluation, the model meets the first eight requirements. The lower and upper bounds on its expected workload are 240 and 280 review requests per 1,000 evaluation records. How does the limit on expected workload affect renewal?</p>
 <label class="pair" for="cap">Maximum expected requests per 1,000 evaluation records <b id="limit"></b></label>
 <input id="cap" type="range" min="100" max="450" step="10" value="200">
 <div class="row"><button data-limit="200">200</button><button data-limit="260">260</button><button data-limit="280">280</button><button data-limit="450">450</button></div>
 </article>
 <article><div class="label">Illustrative outcome</div><h2 id="capacityResult" aria-live="polite"></h2>
-<div class="flow"><div>First evaluation<strong>Certify</strong></div><div id="second">Second evaluation<strong id="renew"></strong></div><div>Third evaluation<strong id="recover"></strong></div></div>
+<div class="flow"><div>First evaluation<strong>Certified</strong></div><div id="second">Second evaluation<strong id="renew"></strong></div><div>Third evaluation<strong id="recover"></strong></div></div>
 <p id="why"></p>
 <p>The third evaluation uses a separate labeled dataset. Its plan allows up to 450 expected review requests per 1,000 evaluation records. In this example the model meets all nine requirements on the third dataset. Raising the limit alone cannot restore an expired or suspended authorization.</p>
 <p class="sub">Each slider setting represents a separate hypothetical study plan. The study team specifies the limit before examining the protected records. The number of requests in a batch can exceed the expected number. The wind study used a fixed limit of 450 expected review requests per 1,000 records.</p><div class="links"><button data-cert="9">Read Certificate 9</button><button data-show="assure">Explore review capacity</button></div></article>
@@ -889,7 +905,8 @@ input[type=range]{min-height:30px}
 <section id="privacy" class="grid equal" hidden>
 <article><div class="label">Synthetic example &nbsp; / &nbsp; Two possible messages</div>
 <h2>How does the device randomize a message?</h2>
-<p>The model assigns an input to a low or high category. The device uses randomized response to send one message. The recipient predicts 0.2 for a low message and 0.8 for a high message. Either prediction is possible for the same input.</p>
+<p>Under a fixed model, local differential privacy limits how much the probability of any message can vary across inputs.</p>
+<p>In this example, the model assigns an input to a low or high category. The device uses randomized response to send one message. The recipient predicts 0.2 for a low message and 0.8 for a high message. Either prediction is possible for the same input.</p>
 <label for="symbol">Assigned category &nbsp;</label><select id="symbol"><option value="0">Low</option><option value="1" selected>High</option></select>
 <div id="prob" aria-live="polite"></div>
 <h3>What can the recipient learn from one message?</h3>
@@ -906,12 +923,21 @@ input[type=range]{min-height:30px}
 <p>For this input, the expected squared error equals the squared error of the mean score plus the variance of the randomized score. Averaging the scores first omits the variance. The values here describe one input. The risk bound for a model concerns the full evaluation set.</p>
 <div class="box"><strong>Screening, training and evaluation</strong>Central differential privacy applies when one record at a fixed position is replaced (ε ≤ 1, δ = 0). Screening, training and each evaluation use separate sets of records. The study team chooses the encoder, preprocessing and features independently of those records. Protecting all records from one person or machine requires a separate analysis.</div>
 </article></section>
+<section class="sheet" id="research" aria-labelledby="research-title">
+<div class="label">Separate research &nbsp; / &nbsp; Phase 12.0</div>
+<h2 id="research-title">How does the mix of requests affect expected review workload?</h2>
+<p>A language service can keep the request and proposed answer local. A coordinator sees a randomized review instruction at a scheduled time. The privacy guarantee limits how much the probability of either instruction can vary across requests.</p>
+<p>For a specified request distribution, the study sets a 20% limit on the expected fraction sent for review. Among unreviewed requests, the probability of an incorrect, incomplete or withheld answer must be at most 5%. A separate assessment limits what its decision reveals about one assessment record.</p>
+<p>The interactive study varies the request distribution. It specifies no number of review slots. These research results are separate from the nine certificates in v2.1.0.</p>
+<div class="links"><a href="https://mohitkumarrostock.github.io/CertHead/language-services/" target="_blank" rel="noopener noreferrer">Research overview</a>
+<a href="https://mohitkumarrostock.github.io/CertHead/language-services/demo/" target="_blank" rel="noopener noreferrer">Interactive workload study</a></div>
+</section>
 <article class="sheet">
 <div class="label">Independent evaluation</div>
 <h2>How can an independent team verify a certificate or a decision?</h2>
-<p>The <a href="https://github.com/MohitKumarRostock/CertHead/blob/main/validation/INDEPENDENT_REVIEW.md" target="_blank" rel="noopener noreferrer">independent review worksheet</a> contains two exercises. The first exercise asks you to find the minimum prediction risk. The second asks you to calculate the probabilities of the possible messages for each input index and compare them across indices. Record both results before consulting the examples, source code or reference answers. Indicate which results you have already seen.</p>
+<p>The <a href="https://github.com/MohitKumarRostock/CertHead/blob/main/validation/INDEPENDENT_REVIEW.md" target="_blank" rel="noopener noreferrer">independent review worksheet</a> contains two mathematical exercises and a separate privacy review. Reviewers derive the minimum prediction risk and compare the probabilities of each possible message across input indices. The worksheet asks them to record their results before consulting examples, source code or reference answers and to indicate which results they have already seen.</p>
 <p>The software evaluation requires Python 3.10 or later. It checks the installation of CertHead v2.1.0, reconstructs five recorded decisions and tests whether the verifier detects a change in a copy of the evidence. A complete report gives the outcome of each check, including any failed or incomplete attempts.</p>
-<details><summary>What does the software evaluation establish?</summary><p>The study evaluated 12 models in each of five periods, producing 60 reports. The kit changes this count to 61 in a copy. The verifier should accept the original evidence and reject the altered copy. A successful replay shows that the software can reconstruct the recorded results. It cannot establish whether the original measurements were accurate or whether the privacy proofs are correct.</p></details><p class="sub">The examples on this page use published results and synthetic inputs. Your answers stay in this browser. The links below open separate websites.</p>
+<details><summary>What does the software evaluation establish?</summary><p>The verifier reconstructs five decisions from 60 candidate reports and 3,461 event log entries. The model selected in each period met all nine requirements. Verification consumes no additional privacy budget.</p><p>In the historical simulation, the study evaluated 12 models in each of five periods, producing 60 reports. The kit changes this count to 61 in a copy. The verifier should accept the original evidence and reject the altered copy. Reproducing a decision cannot authorize a prediction. It also cannot establish whether the original measurements were accurate or whether the privacy proofs are correct.</p></details><p class="sub">The examples on this page use published results and synthetic inputs. Your answers stay in this browser. The links below open separate websites.</p>
 <div class="links">
 <a class="cta" href="https://mohitkumarrostock.github.io/CertHead/evaluation.html" target="_blank" rel="noopener noreferrer">Evaluation kit</a>
 <a href="https://mohitkumarrostock.github.io/CertHead/participate.html" target="_blank" rel="noopener noreferrer">Choose a study</a>
@@ -926,7 +952,7 @@ input[type=range]{min-height:30px}
 <p class="sub"><a target="_blank" rel="noopener noreferrer" href="https://certhead-evaluation.coyswordfish5.chatgpt.site/reach">Check in voluntarily or see participation totals</a>. A check-in records participation. It does not count as an evaluation report.</p>
 </main>
 <footer>
-<p><b>CertHead v2.1.0</b> &nbsp;·&nbsp; The Space accepts no uploads and cannot authorize predictions.</p>
+<p><b>CertHead v2.1.0</b> &nbsp;·&nbsp; This demonstration accepts no uploads and cannot authorize predictions.</p>
 <p><a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.5281/zenodo.25585259">Software by Mohit Kumar</a> &nbsp;·&nbsp; <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2612.36569v1">Research by Mohit Kumar and Somayeh Kargaran</a></p>
 </footer>
 <script id="paired" type="application/json">[[{"B":["0.055532","0.057513"],"M":["0.014719","0.017049"]},{"B":["0.055532","0.057513"],"M":["-0.023165","-0.020698"]},{"B":["0.055532","0.057513"],"M":["-0.007126","-0.005059"]},{"B":["0.055532","0.057513"],"M":["-0.078419","-0.076616"]},{"B":["0.055532","0.057513"],"M":["-0.068020","-0.066305"]},{"B":["0.055532","0.057513"],"M":["-0.105775","-0.104497"]},{"B":["0.055532","0.057513"],"M":["0.020352","0.022897"]},{"B":["0.055532","0.057513"],"M":["-0.013377","-0.011224"]},{"B":["0.055532","0.057513"],"M":["0.012691","0.015250"]},{"B":["0.055532","0.057513"],"M":["-0.024366","-0.021926"]},{"B":["0.055532","0.057513"],"M":["-0.067780","-0.065940"]},{"B":["0.055532","0.057513"],"M":["-0.070880","-0.068909"]}],[{"B":["0.108644","0.110653"],"M":["0.030379","0.032873"]},{"B":["0.108644","0.110653"],"M":["-0.050130","-0.047636"]},{"B":["0.108644","0.110653"],"M":["0.015663","0.017749"]},{"B":["0.108644","0.110653"],"M":["-0.056663","-0.054755"]},{"B":["0.108644","0.110653"],"M":["-0.026277","-0.024409"]},{"B":["0.108644","0.110653"],"M":["-0.055869","-0.054570"]},{"B":["0.108644","0.110653"],"M":["0.026132","0.028819"]},{"B":["0.108644","0.110653"],"M":["-0.000305","0.001873"]},{"B":["0.108644","0.110653"],"M":["0.018328","0.021083"]},{"B":["0.108644","0.110653"],"M":["-0.050917","-0.048432"]},{"B":["0.108644","0.110653"],"M":["-0.037775","-0.035790"]},{"B":["0.108644","0.110653"],"M":["-0.061372","-0.059291"]}],[{"B":["0.071275","0.073252"],"M":["0.017542","0.020037"]},{"B":["0.071275","0.073252"],"M":["-0.035943","-0.033448"]},{"B":["0.071275","0.073252"],"M":["-0.002805","-0.000695"]},{"B":["0.071275","0.073252"],"M":["-0.058632","-0.056752"]},{"B":["0.071275","0.073252"],"M":["-0.042333","-0.040490"]},{"B":["0.071275","0.073252"],"M":["-0.076267","-0.074987"]},{"B":["0.071275","0.073252"],"M":["0.018911","0.021611"]},{"B":["0.071275","0.073252"],"M":["-0.011405","-0.009208"]},{"B":["0.071275","0.073252"],"M":["0.010383","0.013136"]},{"B":["0.071275","0.073252"],"M":["-0.036194","-0.033714"]},{"B":["0.071275","0.073252"],"M":["-0.046719","-0.044761"]},{"B":["0.071275","0.073252"],"M":["-0.056971","-0.054918"]}],[{"B":["0.056949","0.058928"],"M":["0.013902","0.016199"]},{"B":["0.056949","0.058928"],"M":["-0.037835","-0.035389"]},{"B":["0.056949","0.058928"],"M":["-0.015707","-0.013665"]},{"B":["0.056949","0.058928"],"M":["-0.067782","-0.065989"]},{"B":["0.056949","0.058928"],"M":["-0.053559","-0.051859"]},{"B":["0.056949","0.058928"],"M":["-0.096605","-0.095329"]},{"B":["0.056949","0.058928"],"M":["0.016729","0.019239"]},{"B":["0.056949","0.058928"],"M":["-0.021727","-0.019597"]},{"B":["0.056949","0.058928"],"M":["0.010537","0.013061"]},{"B":["0.056949","0.058928"],"M":["-0.037370","-0.034950"]},{"B":["0.056949","0.058928"],"M":["-0.055544","-0.053719"]},{"B":["0.056949","0.058928"],"M":["-0.063104","-0.061145"]}],[{"B":["0.084202","0.086173"],"M":["0.023844","0.026222"]},{"B":["0.084202","0.086173"],"M":["-0.041873","-0.039421"]},{"B":["0.084202","0.086173"],"M":["0.003402","0.005457"]},{"B":["0.084202","0.086173"],"M":["-0.056544","-0.054715"]},{"B":["0.084202","0.086173"],"M":["-0.034322","-0.032559"]},{"B":["0.084202","0.086173"],"M":["-0.068641","-0.067368"]},{"B":["0.084202","0.086173"],"M":["0.022802","0.025384"]},{"B":["0.084202","0.086173"],"M":["-0.007858","-0.005714"]},{"B":["0.084202","0.086173"],"M":["0.015113","0.017731"]},{"B":["0.084202","0.086173"],"M":["-0.042026","-0.039592"]},{"B":["0.084202","0.086173"],"M":["-0.041560","-0.039677"]},{"B":["0.084202","0.086173"],"M":["-0.057276","-0.055279"]}]]</script>
@@ -986,15 +1012,16 @@ let pos=2;
 d.windows.forEach((w,i)=>{
  const button=add(el('periods'),'button','');
  add(button,'span',date(w[2]),'year');add(button,'span',date(w[2]).slice(0,-5).replace('Sept','Sep')+' ’'+date(w[2]).slice(-2),'short');
- add(button,'b',w[6]==='REPLACE'?'Switch to':w[6]==='CERTIFY'?'Authorize':'Renew');add(button,'small','Head '+w[5]);
- button.setAttribute('aria-label',date(w[2])+' · '+(w[6]==='REPLACE'?'Switch to':w[6]==='CERTIFY'?'Authorize':'Renew')+' head '+w[5]);button.onclick=()=>pick(i);
+ const decision=w[6]==='REPLACE'?'Switched to':w[6]==='CERTIFY'?'Authorized':'Renewed';
+ add(button,'b',decision);add(button,'small','Head '+w[5]);
+ button.setAttribute('aria-label',date(w[2])+' · '+decision+' head '+w[5]);button.onclick=()=>pick(i);
 });
 function pick(i){
  pos=i;
  Array.from(el('periods').children).forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));
  const [start,end,opened,expires,n,head,action,count]=d.windows[pos];
  el('window').textContent='Evaluation '+(pos+1)+' of 5';
- el('action').textContent=action==='REPLACE'?'Replace head '+d.windows[pos-1][5]+' with head '+head:(action==='CERTIFY'?'Authorize':'Renew')+' head '+head;
+ el('action').textContent=action==='REPLACE'?'Switched from head '+d.windows[pos-1][5]+' to head '+head:(action==='CERTIFY'?'Authorized head ':'Renewed authorization for head ')+head;
  el('interruption').hidden=el('inspectGap').hidden=pos!==2;
  el('reason').textContent=notes[pos];
  facts('facts',[['Measurement dates',date(start)+' – '+date(end-1)],['Records',fmt(n)],['Delay in receiving labels',(opened-end)/86400+' days'],['Qualifying heads',d.bands[pos].flatMap((r,k)=>r.every(t=>t[0]==='P')?[k]:[]).join(', ')],['Candidates evaluated',d.books.length]]);
@@ -1027,7 +1054,7 @@ el('uncertain').onclick=()=>{pick(1);el('model').value='7';inspect();el('pairHel
 el('selection').onclick=()=>{pick(pos);el('model').focus()};
 pick(2);
 d.requests.forEach((r,i)=>{
- const b=add(el('strip'),'button','',r[1]==='ACTIVE'?'live':'');b.title='Request '+fmt(d.first+i);b.setAttribute('aria-label',b.title);b.tabIndex=-1;b.onclick=()=>receipt(i);
+ const b=add(el('strip'),'button','',r[1]==='ACTIVE'?'live':'');b.title='Request '+fmt(d.first+i)+(r[1]==='ACTIVE'?' · Prediction issued':' · Prediction withheld after authorization expired');b.setAttribute('aria-label',b.title);b.tabIndex=-1;b.onclick=()=>receipt(i);
 });
 function receipt(i){
  const [t,state,h,z,joined]=d.requests[i];
@@ -1035,7 +1062,7 @@ function receipt(i){
  el('which').textContent=fmt(d.first+i)+' of 1,931';
  el('receipt').setAttribute('aria-valuetext','Request '+el('which').textContent);
  Array.from(el('strip').children).forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));
- el('status').textContent=state==='ACTIVE'?'Issued · Head '+h:'Withheld · Expired';
+ el('status').textContent=state==='ACTIVE'?'Issued · Head '+h:'Withheld · Authorization expired';
  facts('receiptData',[['Requested',date(t)+' · '+new Date(1000*t).toISOString().slice(11,16)+' UTC'],['Message index',joined?z:'None'],['Power estimate',joined?d.books[h][z]+' kW':'Withheld'],['Power measurement received',joined?date(joined)+' · '+new Date(1000*joined).toISOString().slice(11,16)+' UTC':'No prediction to assess']]);
 }
 el('firstHeld').onclick=()=>receipt(1);el('lastHeld').onclick=()=>receipt(36);el('before').onclick=()=>receipt(0);el('after').onclick=()=>receipt(37);
@@ -1045,7 +1072,7 @@ function trial(n){
  const ok=n>=280;
  el('capacityResult').textContent=ok?'The model meets the workload limit':n<240?'Expected workload exceeds the limit':'The evidence is inconclusive';
  el('second').classList.toggle('warn',!ok);
- el('renew').textContent=ok?'Renew':'Suspend';el('recover').textContent=ok?'Renew':'Recertify';
+ el('renew').textContent=ok?'Renewed':'Suspended';el('recover').textContent=ok?'Renewed':'Recertified';
  el('why').textContent=ok?'The upper bound of 280 expected review requests per 1,000 evaluation records is within the limit. All nine checks pass, allowing renewal.':n<240?'The lower bound of 240 expected review requests per 1,000 evaluation records exceeds the limit. The service suspends predictions.':'Some values in the interval satisfy the limit and others exceed it. The evidence is inconclusive, so the service suspends predictions.';
 }
 document.querySelectorAll('[data-limit]').forEach(b=>b.onclick=()=>trial(+b.dataset.limit));
@@ -1269,6 +1296,23 @@ overload();
  }
  el('returnTime').onclick=()=>{show('experiments',false);step(2,true)};
  el('clearCases').onclick=()=>{reset(true);setMix(22,33);el('symbol').value='1';el('target').value='100';channel();receipt(1)};reset(false);
+ // Show the matching view for links to certificates, examples and assumptions.
+ function openBookmark(){
+  const target=el(location.hash.slice(1));
+  if(!target)return;
+  const view=views.find(b=>el(b.getAttribute('aria-controls')).contains(target));
+  if(!view)return;
+  show(view.getAttribute('aria-controls'));
+  const card=target.closest('.certificate');
+  if(card)certificate(Number(card.id.slice(4)),false);
+  const task=target.closest('.task');
+  if(task)step(cases.indexOf(task),false);
+  const detail=target.closest('details');
+  if(detail)detail.open=true;
+  target.scrollIntoView({block:'start'});
+ }
+ window.addEventListener('hashchange',openBookmark);
+ openBookmark();
 })();
 </script>
 </body></html>

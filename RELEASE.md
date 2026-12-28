@@ -37,7 +37,9 @@ python -m certhead export --out evidence.json
 python -m certhead verify --file evidence.json --id 3f91a281078ae67ec1ed8dbdd86ab96762f103fd59e68bf92f80bbf6d630eb29
 ```
 
-The [frozen wind profile](docs/verification.md) should return 60 reports, five nine-pass decisions, 3,461 journal entries and zero replay privacy spend. This expected ID applies only to that evidence. Compare the exported evidence across installations. Open the explorer offline and inspect a withheld request and a later authorized one.
+The verifier reconstructs five decisions from 60 candidate reports and 3,461 event log entries. The model selected in each period met all nine requirements. Verification consumes no additional privacy budget and grants no authorization to issue predictions.
+
+The evidence identifier above applies only to the [historical wind power simulation](docs/verification.md). Compare the exported evidence across installations. In the offline explorer, compare a withheld prediction with a later authorized prediction.
 
 Have a second reader follow the quickstart without the development workspace. Check the public-facing description of simulated timing, fixed cohorts, illustrative costs and record-level privacy. Keep any unresolved limitations in the release notes.
 

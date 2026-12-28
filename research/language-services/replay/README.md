@@ -1,8 +1,8 @@
 # CertHead · Public evidence replay
 
-This module reproduces **three recorded laboratory decisions** and descriptive results from a separate retrieval study. It uses fixed public outcomes, the original referral draws and the original approval draws. It never requests a new decision. It contains no model weights, document text, customer data or external service calls.
+This module reproduces **three recorded laboratory decisions** and descriptive results from a separate retrieval study. It uses fixed public outcomes, the original referral draws and the original approval draws. Reproduction leaves the recorded decisions unchanged. It contains no model weights, document text, customer data or external service calls.
 
-## Run offline
+## Offline reproduction
 
 From this directory, run the following commands with Python 3.12 and the standard library. No installation is required.
 
@@ -20,11 +20,11 @@ The laboratory model retains the answer locally. An external coordinator would o
 
 | Experiment | Requests | Reviews | Failures without review | Recorded result |
 | --- | ---: | ---: | ---: | --- |
-| 11.8 · Verified RFC date with local citation | 1,000 | 160 | 17 | Approved under the simulated law |
+| 11.8 · Verified RFC date with local citation | 1,000 | 160 | 17 | Approved under the specified simulation |
 | 11.10 A · MiniLM, workload and risk | 2,000 | 387 | 37 | No approval |
 | 11.10 B · MiniLM, workload, risk and savings against both alternatives | 2,000 | 358 | 38 | No approval |
 
-**Phase 11.10.** The 1,733 requests specify the manual revision, product scope and exact task in 61 public Toro manuals. The reference requires all matching summary positions, consistent intervals and the complete matching procedure sections. The verifier already has the exact structural index. Restricting the candidate to its five highest ranked sections can lose answers. It cannot improve on that direct index under this rule.
+**Phase 11.10.** MiniLM is a sentence encoder. Term frequency–inverse document frequency (TF–IDF) weights matching words and character sequences. The 1,733 requests specify the manual revision, product scope and exact task in 61 public Toro manuals. The reference requires all matching summary positions, consistent intervals and the complete matching procedure sections. The verifier already has the exact structural index. Restricting the candidate to its five highest ranked sections can lose answers. It cannot improve on that direct index under this rule.
 
 | Fixed procedure | Correct admissions | Expected review | Failure given no review | Illustrative cost |
 | --- | ---: | ---: | ---: | ---: |
@@ -32,11 +32,11 @@ The laboratory model retains the answer locally. An external coordinator would o
 | TF–IDF | 1,556 | 17.90% | 2.49% | 0.5876 |
 | Direct index | 1,620 | 15.35% | 1.54% | 0.4143 |
 
-The table gives equal weight to each task. Giving equal weight to each of the 61 manuals raises MiniLM workload to 20.29%. The two assessments used independent simulated draws with replacement under the equal-task law. Assessment A did not provide sufficient statistical evidence at its realized workload. In B, the two cost comparisons favored the alternatives. The exact register and the statistical decisions answer different questions. The 4,000 draws can repeat the same tasks.
+The table gives equal weight to each task. Giving equal weight to each of the 61 manuals raises MiniLM workload to 20.29%. The two assessments used independent simulated draws with replacement with equal probability for each task and manual pair. Assessment A did not provide sufficient statistical evidence at its realized workload. In B, the two cost comparisons favored the alternatives. The exact register and the statistical decisions answer different questions. The 4,000 draws can repeat the same tasks.
 
-**Phase 11.9.** A previous study removed structural links in 35 held-out Toro manuals and asked for all matching schedule entries. The conventional matcher recovered 467 of 577 exact sets. Adding MiniLM recovered 462. On the AskUbuntu question retrieval benchmark, MiniLM found a related first citation on 137 of 200 questions, compared with 104 for TF–IDF. These results concern table recovery and question similarity. They do not establish safe maintenance advice or issue resolution. No approval was drawn.
+**Phase 11.9.** A separate study removed structural links in 35 held-out Toro manuals and asked for all matching schedule entries. The conventional matcher recovered 467 of 577 exact sets. Adding MiniLM recovered 462. On the AskUbuntu question retrieval benchmark, MiniLM found a related first citation on 137 of 200 questions, compared with 104 for TF–IDF. These results concern table recovery and question similarity. They do not establish safe maintenance advice or issue resolution. No approval was drawn.
 
-The reported oracle floor allows perfect knowledge of each error, a workload of at most 20% and any private binary referral rule on the **fixed proposals**. For an error fraction $q$ strictly between zero and one, set $W=0.20$ and $R=7.38$. The maximum referral probability on errors at full workload is
+The **minimum attainable risk** is the lowest failure probability among unreviewed requests when the review rule knows which proposals are wrong. The proposals remain fixed. The rule must meet the stated privacy condition and send at most 20% of requests for review in expectation. For an error fraction $q$ strictly between zero and one, set $W=0.20$ and $R=7.38$. The maximum referral probability on errors at full workload is
 
 $$
 u=\min\left(\frac{WR}{1+(R-1)q},\frac{W+(1-q)(R-1)}{q+R(1-q)}\right).

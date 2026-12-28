@@ -34,11 +34,11 @@ An evaluator can derive a risk bound independently, examine the information that
 
 ### Explore risk, workload and delayed labels
 
-How does the expected squared error differ from the squared error of the mean score? How many review slots keep the probability of excess demand at or below 5%? How many predictions must the service withhold when labels arrive after authorization expires?
+The demonstration opens with **Nine certificates**. Each certificate identifies the quantity under assessment, the decision rule and its assumptions.
 
-Each experiment shows the calculation after you choose an answer. The **Nine certificates** view explains what each result establishes and which assumptions it requires.
+The **Experiments** view illustrates three questions. How does expected squared error differ from the squared error of the mean score? How many review slots keep the probability of excess demand at or below 5%? What happens when authorization expires before the labels arrive?
 
-[Explore the experiments](https://mohitkumarrostock.github.io/CertHead/demo/)
+[Explore the framework and examples](https://mohitkumarrostock.github.io/CertHead/demo/)
 
 </div>
 <div markdown="1">

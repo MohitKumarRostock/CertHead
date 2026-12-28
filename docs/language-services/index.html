@@ -2,40 +2,56 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Research on private review instructions and statistical decisions for language services. Replay three laboratory decisions and vary the mix of requests.">
-<title>Joint privacy and risk certificates for language services · CertHead research</title>
+<meta name="description" content="CertHead studies what a review instruction can disclose and how a service can bound failures among requests that receive no human review.">
+<title>Joint privacy and risk certificates for trustworthy language-model services · CertHead</title>
+
 <style>
 :root{color-scheme:light;--ink:#112c47;--teal:#006f67;--muted:#466176;--line:#c6dce1;--rust:#933f21}
 *{box-sizing:border-box}body{font:17px/1.58 system-ui,sans-serif;color:var(--ink);margin:0;font-variant-numeric:tabular-nums}header{border-bottom:1px solid var(--line)}header div,main,footer{max-width:1040px;width:90%;margin:auto}a{color:var(--teal);text-underline-offset:.22em}a:focus-visible{outline:3px solid #d88935;outline-offset:4px}header div,nav{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px}header div{padding:18px 0;justify-content:space-between;font-size:.89rem}header strong{font-size:1.38rem;letter-spacing:-.06em}header span{color:var(--teal)}.eyebrow{font-size:.77rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}.intro{padding:clamp(24px,5.2vw,68px) 0 36px}h1,h2{font-family:Georgia,serif;line-height:1.12;letter-spacing:-.028em;text-wrap:balance}h1{font-size:clamp(2.15rem,4.8vw,3.65rem);margin:12px 0 18px;max-width:1000px}h2{font-size:clamp(1.6rem,3vw,2.12rem);margin:0 0 14px}p{margin:0 0 18px;max-width:81ch}.lead{font-size:1.18rem;color:var(--muted);max-width:73ch}nav{padding-top:8px;font-size:.97rem;font-weight:650}.btn{color:white;background:var(--teal);text-decoration:none;padding:.72em 1.1em;border-radius:6px}.btn:hover{background:#045c56}.panel{padding:28px clamp(16px,3vw,35px);background:#edf6f5;border-left:4px solid var(--teal)}.panel p:last-child{margin:0}.duo{display:grid;gap:6%;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);padding:32px 0 21px}section{margin-bottom:30px}table{width:100%;border-collapse:collapse;font-size:.98rem}th,td{padding:14px 11px;border-bottom:1px solid var(--line);text-align:right}th{color:var(--muted);font-size:.89rem;vertical-align:bottom}th:first-child,td:first-child{text-align:left;padding-left:0}td:last-child{font-weight:650;color:var(--rust)}tbody tr:first-child td:last-child{color:var(--teal)}.small,footer{font-size:.9rem;color:var(--muted)}.small{margin:15px 0 2px}footer{padding:24px 0 50px;border-top:1px solid var(--line)}footer p{max-width:none}code{font-size:.91rem;white-space:pre-wrap;overflow-wrap:anywhere}pre{padding:16px 20px;background:#112c47;color:#f5fffd;border-radius:5px;line-height:1.65} @media(max-width:720px){.duo{grid-template-columns:1fr;gap:19px}.duo article{min-width:0}header div{gap:5px}table,tbody,td,tr{display:block}thead{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%)}tr{padding:12px 0;border-bottom:1px solid var(--line)}td{display:flex;justify-content:space-between;gap:12px;padding:3px 0;border:0}td:first-child{font-weight:700}td:before{content:attr(data-label);font-weight:400;color:var(--muted)}td:first-child:before{display:none}nav{align-items:flex-start;flex-direction:column}.lead{font-size:1.07rem}body{font-size:16px}}
+.intro{padding-bottom:28px}.duo{gap:clamp(18px,4vw,50px)}.duo h2{font-size:clamp(1.45rem,2.5vw,1.82rem)}.duo article p:last-child{margin-bottom:0}.panel{margin-bottom:34px}.intro p{max-width:79ch}.k{color:var(--teal);font-weight:700}pre{margin-bottom:0}.evidence{padding-top:26px;border-top:1px solid var(--line)}tbody td:first-child{max-width:18em}@media(max-width:720px){tbody td:first-child{max-width:100%;font-weight:700}td:before{text-align:left}td{text-align:right;align-items:baseline}td:first-child{text-align:left}.duo{padding-top:22px}article{min-width:0}h1{font-size:clamp(1.88rem,7vw,2.3rem)}}
 </style>
 <header><div><strong>Cert<span>Head</span></strong><a href="https://mohitkumarrostock.github.io/CertHead/">Stable software · v2.1.0</a></div></header>
 <main>
 <div class="intro">
 <p class="eyebrow">Research report &nbsp; / &nbsp; Phase 12.0 &nbsp; / &nbsp; 28 December 2026</p>
 <h1>Joint privacy and risk certificates for trustworthy language-model services</h1>
-<p class="lead">A request for human review can reveal information. How often can a language service ask for help while keeping that instruction private and limiting errors on requests that receive no review?</p>
-<nav aria-label="Research materials"><a class="btn" href="demo/index.html">Explore the request mix →</a><a href="CertHead-Phase-12.0.pdf">Read the report (PDF)</a><a href="https://github.com/MohitKumarRostock/CertHead/raw/main/research/language-services/CertHead-Phase-12.0-Kit.zip">Download the kit (ZIP)</a></nav>
+<p class="lead">How can a language service limit what a request for human review reveals while keeping the risk of failure low for requests that receive no review?</p>
+<p>CertHead assesses a fixed service under a specified distribution of requests. The assessment identifies the evidence an answer must contain, the information each observer receives and the conditions for approval.</p>
+<nav aria-label="Research materials"><a class="btn" href="CertHead-Phase-12.0.pdf">Read the report (PDF)</a><a href="#requirements">Assessment criteria</a><a href="#illustrations">Illustrations</a><a href="https://github.com/MohitKumarRostock/CertHead/raw/main/research/language-services/CertHead-Phase-12.0-Kit.zip">Research kit (ZIP)</a></nav>
 </div>
-<section>
-<h2>What did the assessments decide?</h2>
-<p>The studies allowed review of at most 20% of requests and failure on at most 5% of those without review. A withheld answer that bypassed review counted as a failure.</p>
-<table><thead><tr><th scope="col">Laboratory assessment</th><th scope="col">Draws</th><th scope="col">Reviews</th><th scope="col">Failures without review</th><th scope="col">Recorded decision</th></tr></thead>
+<div class="duo" id="requirements">
+<article><h2>What does the coordinator learn?</h2>
+<p>The service keeps the request and answer local. An external coordinator sees one randomized instruction at a scheduled time. It indicates whether to reserve human review. The coordinator does not see the request, response, identity, retrieval traffic or subsequent handling.</p>
+<p>For either instruction, its probability in one local state is at most <strong>7.38 times</strong> its probability in any other state in the same time slot. A state includes the request, the proposed answer and the result of the evidence check.</p></article>
+<article><h2>Which risks does the service assess?</h2>
+<p><span class="k">Review workload.</span> The expected fraction of requests sent for review must be at most <strong>20%</strong>. An individual batch can exceed that fraction.</p>
+<p><span class="k">Failure without review.</span> Among requests that receive no review, the probability of an incorrect, incomplete or withheld answer must be at most <strong>5%</strong>. A withheld answer counts as a failure if nobody reviews it.</p>
+<p>These limits belong to the research study. They give no assurance about the outcome of human review.</p></article>
+</div>
+<section class="panel"><h2>How does the assessment reach a decision?</h2>
+<p>The assessment plan specifies the service, the reference used to check answers and the sampling procedure before any requests are drawn. The assessor observes independent requests and releases one decision. Replacing one assessment record can change the probability of either decision by a factor of at most <strong>8/3</strong>.</p>
+<p>If any required condition fails, the probability of approval is at most <strong>5%</strong> for that fixed assessment under its sampling assumptions. This probability concerns the statistical decision. The failure rate above concerns unreviewed requests. Section 7 of the report gives the additional assumptions needed when one observer sees both the instruction and the decision.</p></section>
+<section id="illustrations">
+<h2>What do the laboratory examples illustrate?</h2>
+<p>An assessment can withhold approval even when the observed rates fall below the limits. The table gives the recorded decisions for simulated requests drawn from public sources.</p>
+<table><thead><tr><th scope="col">Illustrative assessment</th><th scope="col">Draws</th><th scope="col">Reviews</th><th scope="col">Failures among unreviewed requests</th><th scope="col">Recorded decision</th></tr></thead>
 <tbody>
-<tr><td>Publication date and citation</td><td data-label="Draws">1,000</td><td data-label="Reviews">160</td><td data-label="Failures without review">17 of 840</td><td data-label="Decision">Approved</td></tr>
-<tr><td>Complete sections with MiniLM</td><td data-label="Draws">2,000</td><td data-label="Reviews">387</td><td data-label="Failures without review">37 of 1,613</td><td data-label="Decision">Withheld</td></tr>
-<tr><td>MiniLM with savings required</td><td data-label="Draws">2,000</td><td data-label="Reviews">358</td><td data-label="Failures without review">38 of 1,642</td><td data-label="Decision">Withheld</td></tr>
+<tr><td>Publication date and citation</td><td data-label="Draws">1,000</td><td data-label="Reviews">160</td><td data-label="Failures among unreviewed requests">17 of 840</td><td data-label="Decision">Approved in simulation</td></tr>
+<tr><td>Complete procedure sections</td><td data-label="Draws">2,000</td><td data-label="Reviews">387</td><td data-label="Failures among unreviewed requests">37 of 1,613</td><td data-label="Decision">Approval withheld</td></tr>
+<tr><td>Procedure sections with a savings requirement</td><td data-label="Draws">2,000</td><td data-label="Reviews">358</td><td data-label="Failures among unreviewed requests">38 of 1,642</td><td data-label="Decision">Approval withheld</td></tr>
 </tbody></table>
-<p class="small">All three samples used public sources and simulated requests. The approval covers a fixed publication index, uniform requests and an 8% simulated retrieval fault rate. Direct extraction gave the same answers. No assessment authorized deployment.</p>
+<p class="small">The date service used a fixed publication index, uniform requests and an 8% simulated retrieval fault rate. Direct extraction gave the same answers. Neither assessment of procedure retrieval approved that service. The second also required savings over two alternatives. No decision authorized deployment.</p>
 </section>
-<section class="panel"><h2>Why did the mix of requests matter?</h2>
-<p>Across 1,733 known tasks from 61 manuals, MiniLM required 18.58% expected review when each task had equal weight. Giving each manual equal weight raised review to 20.29%. The same service crossed its workload limit without any change to the model.</p>
-<p>The verifier already knew the sections required for each task. Direct lookup recovered 81 more complete responses than MiniLM. The cost comparison used assumed prices. It established no industrial savings.</p></section>
-<div class="duo"><article><h2>What is protected?</h2>
-<p>An outside coordinator sees one randomized instruction in a scheduled slot. Its likelihood ratio is at most 7.38 across complete local states. The separate assessment decision has ratio at most 8/3 under replacement of one row.</p><p>The request, response, identity, timing and subsequent review stay outside the coordinator’s view. The test checks specified source sections. It cannot certify arbitrary generated answers.</p></article>
-<article><h2>How can I check the results?</h2><p>The extracted kit includes the three recorded decisions and a Python replay. From the kit directory, these commands use the Python 3.12 standard library.</p>
+<section class="evidence"><h2>How does the mix of requests affect expected review workload?</h2>
+<p>In the procedure example, a sentence encoder called MiniLM ranks headings. When each of the 1,733 task and manual pairs is equally likely, the expected review rate is <strong>18.58%</strong>. Selecting one of the 61 manuals uniformly and then a task uniformly within it raises the rate to <strong>20.29%</strong>. The same service crosses the workload limit.</p>
+<p>The verifier already had an index of the required sections. Direct lookup recovered 81 more complete responses than the ranking method. The study checks source coverage. It cannot establish the safety of generated advice or savings under operating conditions.</p>
+<a href="demo/index.html">Explore the request mix →</a></section>
+<section class="evidence"><h2>How can readers reproduce the decisions?</h2>
+<p>The kit includes the report, its source, an offline demonstration and a record of the simulated draws. The following commands use the Python 3.12 standard library in the extracted directory. They reproduce the decisions without issuing another certificate.</p>
 <pre><code>python3 -IB replay/replay.py
 python3 -IB replay/test_replay.py</code></pre>
-<p><a href="https://github.com/MohitKumarRostock/CertHead/tree/main/research/language-services">Inspect the public research record</a></p></article></div>
+<nav aria-label="Research evidence"><a href="https://github.com/MohitKumarRostock/CertHead/tree/main/research/language-services">Methods and evidence</a><a href="https://github.com/MohitKumarRostock/CertHead/releases/tag/research-12.0">Archived research release</a><a href="https://mohitkumarrostock.github.io/CertHead/citation.html">Citation and reuse</a></nav>
+</section>
 </main>
 <footer><p><strong>CertHead research series</strong> · This AI-assisted project report has not undergone external peer review. It is separate from the <a href="https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.1.0">v2.1.0 software</a> and the <a href="https://arxiv.org/abs/2612.36569v1">underlying scientific paper</a>.</p></footer>
 </html>
