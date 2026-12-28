@@ -10,30 +10,28 @@ hide: [toc]
 
 # <span class="ch-name">CertHead —</span> Risk and Privacy Certificates for Trustworthy AI
 
-CertHead trains a task-specific model on features from a fixed encoder. It bounds the model’s expected squared error on a labeled evaluation set.
+CertHead is a framework for assessing prediction risk and privacy in AI services. Each assessment specifies the task, the records or requests it covers, the information disclosed and the conditions a model or service must meet. The resulting guarantees apply under those conditions.
 
 <div class="ch-links" markdown="1">
 
-[Try the interactive demo](https://mohitkumarrostock.github.io/CertHead/demo/) [Build a classifier](tutorial.md)
+[The nine certificates](certificates.md) [Scientific foundations](foundations.md)
 
 </div>
 </div>
 
-CertHead supports binary classification and bounded regression. Central differential privacy protects individual records during screening, training and evaluation. Local differential privacy protects the input to each authorized prediction under a fixed model.
+**Prediction models.** CertHead v2.1.0 supports binary classification and bounded regression. For a fixed set of labeled records, it bounds the expected squared prediction error. Central differential privacy protects individual records during screening, training and evaluation. Local differential privacy limits what a recipient can infer about an input from one authorized randomized message under a fixed model.
 
-The service checks authorization on every prediction request. CertHead v2.1.0 supports up to five scheduled evaluations, including the first. Each evaluation uses a separate set of labeled records.
+**Language-model services.** The [Phase 12.0 research report](https://mohitkumarrostock.github.io/CertHead/language-services/) studies a different decision. A service keeps its request and answer local. An external coordinator observes a randomized instruction about human review. The study asks how much that instruction can disclose and how often the service can fail on requests that receive no review. The research is separate from the v2.1.0 software.
 
 <div class="ch-paths" markdown="1">
 
-[Scientific foundations](foundations.md)
-[Nine certificates](certificates.md)
-[Subgroups and review capacity](assurance.md)
+[Assumptions and limits](limitations.md)
+[Privacy guarantees](privacy.md)
+[Interactive illustrations](https://mohitkumarrostock.github.io/CertHead/demo/)
 [Validation and reproducibility](evidence.md)
 [Independent evaluation](participate.md)
 
 </div>
-
-**Research on language-model services.** [Explore the assessment of private review and residual failure](https://mohitkumarrostock.github.io/CertHead/language-services/). The study includes three recorded laboratory decisions and an interactive comparison of request distributions. This experimental work is separate from the v2.1.0 software.
 
 <a id="what-makes-a-prediction-eligible-for-use"></a>
 
@@ -41,9 +39,9 @@ The service checks authorization on every prediction request. CertHead v2.1.0 su
 
 ## How does CertHead train a task-specific model?
 
-An **encoder** converts an input into numerical features. For example, a pretrained vision model can extract features from an image of a manufactured part. A **prediction head** uses these features to predict a target, such as whether the part has a defect. CertHead trains the prediction head while keeping the encoder fixed.
+An **encoder** converts an input into numerical features. A **prediction head** uses these features to predict a target. CertHead trains the prediction head while keeping the encoder fixed.
 
-In binary classification, the target is one of two classes, such as defective or nondefective. In bounded regression, the target is a numerical value within a specified range, such as power between 0 and 1,600 kW.
+In binary classification, the target takes one of two values. In bounded regression, the target lies within a specified numerical range.
 
 For scheduled evaluations in CertHead v2.1.0, each prediction head uses one feature. The evaluation plan divides the range of that feature into two to four intervals. The encoder, preprocessing steps, feature and interval boundaries must be chosen independently of the protected records.
 
@@ -102,13 +100,27 @@ A model cannot qualify if it fails any requirement or if the evidence leaves any
 
 [The nine requirements](certificates.md) · [Privacy assumptions](privacy.md) · [Scope and limitations](limitations.md)
 
+<a id="from-research-to-software"></a>
+
+## Scientific basis of the risk and privacy guarantees
+
+Mohit Kumar and Somayeh Kargaran developed the mathematical framework in [*Certified Private Task Adaptation for Trustworthy AI: A Model-Agnostic Framework*](https://arxiv.org/abs/2612.36569v1). The [scientific foundations](foundations.md) explain when a bound on prediction risk extends from an evaluation sample to a population.
+
+Mohit Kumar developed CertHead.
+
+## When may a model issue a prediction?
+
+CertHead v2.1.0 supports up to five scheduled evaluations, including the first. Each evaluation uses a separate set of labeled records. The application starts a scheduled evaluation when all labels for that batch are available within the specified time window. The results determine whether CertHead can authorize a model, renew its authorization or select a replacement.
+
+The service checks authorization and the remaining privacy allowance for the input before every prediction. If authorization expires, the service withholds predictions until a model is authorized again. During a **shadow evaluation**, operators compare the predictions with observed outcomes while continuing to make decisions through the existing process.
+
 <a id="would-28-review-slots-be-enough"></a>
 
 ## How likely is review demand to exceed capacity?
 
 Certificate 9 bounds the expected fraction of cases flagged for human review. To plan staffing, a team may also need the probability that the number of review requests will exceed its capacity.
 
-Consider a synthetic batch of 100 parts. The team can inspect 28 parts per batch. A sensor measurement places 20 parts in the upper feature interval and 80 in the lower interval. The model decides independently whether to flag each part. The probability of review is 369/419 (88.07%) for a part in the upper interval and 50/419 (11.93%) for a part in the lower interval.
+A synthetic batch of 100 parts illustrates the distinction. The team can inspect 28 parts per batch. A sensor measurement places 20 parts in the upper feature interval and 80 in the lower interval. The model decides independently whether to flag each part. The probability of review is 369/419 (88.07%) for a part in the upper interval and 50/419 (11.93%) for a part in the lower interval.
 
 <div class="ch-compare" markdown="1">
 <div markdown="1">
@@ -131,23 +143,11 @@ In this example, the mean number of reviews is below 28. Even so, a team with 28
 
 In the [interactive demo](https://mohitkumarrostock.github.io/CertHead/demo/), the **20 upper inputs and 28 slots** option under **Review demand** reproduces this example.
 
-<a id="from-research-to-software"></a>
-
-## Scientific basis of the risk and privacy guarantees
-
-Mohit Kumar and Somayeh Kargaran developed the mathematical framework in [*Certified Private Task Adaptation for Trustworthy AI: A Model-Agnostic Framework*](https://arxiv.org/abs/2612.36569v1). The [scientific foundations](foundations.md) explain when a bound on prediction risk extends from an evaluation sample to a population.
-
-Mohit Kumar developed CertHead.
-
-## When may a model issue a prediction?
-
-The application starts a scheduled evaluation when all labels for that batch are available within the specified time window. The results determine whether CertHead can authorize a model, renew its authorization or select a replacement.
-
-The service checks authorization before every prediction. If authorization expires, the service withholds predictions until a model is authorized again. During a **shadow evaluation**, operators compare the predictions with observed outcomes while continuing to make decisions through the existing process.
-
 <a id="try-a-task"></a>
 
-## Evaluation of classification and regression models
+<a id="evaluation-of-classification-and-regression-models"></a>
+
+## How do the examples illustrate model evaluation?
 
 <div class="ch-lessons ch-tracks" markdown="1">
 <div markdown="1">

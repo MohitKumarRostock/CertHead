@@ -29,7 +29,7 @@ def prepare_explorer(path):
     header, marker, scripts = raw.partition(b"<script")
     if not marker or not scripts.startswith(b' id="trial" type="application/json">'):
         raise ValueError("Unexpected wind report structure")
-    # Restrict presentation changes to the static text preceding the trial data.
+    # Edit the static prose and the display strings separately from the trial data.
     # Repeated assembly must leave both the report and its scripts unchanged.
     prose = header.decode("utf-8")
     passages = (
@@ -55,7 +55,7 @@ def prepare_explorer(path):
         ),
         (
             'Five delayed batches supported one model change. A nine-day gap in authorization blocked 36 requests while CertHead waited for labels.',
-            'In this simulation, the selected model met all nine requirements in each of five evaluations. CertHead v2.1.0 reproduced the decisions from the v2.0 wind study. The service switched models once. It withheld 36 predictions during the nine days between the expiry of one authorization and the next decision.',
+            'A model must qualify at evaluation and have current authorization to issue predictions. The wind simulation illustrates the distinction. The model selected in each period met all nine requirements. The service switched models once. It withheld 36 predictions during the nine days between expiry and the next decision.',
         ),
         (
             'Assessment readings',
@@ -119,7 +119,24 @@ def prepare_explorer(path):
             prose = prose.replace(before, after, 1)
         elif before in prose or prose.count(after) != 1:
             raise ValueError("Unexpected wind report wording")
-    rendered = prose.encode("utf-8") + marker + scripts
+    # Historical decision labels follow the trial JSON. Preserve its bytes exactly.
+    trial, end, presentation = scripts.partition(b"</script>")
+    if not end:
+        raise ValueError("Missing end of trial data")
+    display = presentation.decode("utf-8")
+    labels = (
+        (
+            "Head 6 expired on 6 June. The delayed batch arrived on 15 June, restoring service with head 0 after a second qualifying cost comparison. Both heads passed all nine checks.",
+            "Authorization for head 6 expired on 6 June. The service withheld predictions until 15 June, when the evaluation labels arrived. Both models met all nine requirements. The second cost comparison supported replacing head 6 with head 0.",
+        ),
+        ("['Certify','Renew','Replace','Renew','Renew']", "['Certified','Renewed','Replaced','Renewed','Renewed']"),
+    )
+    for before, after in labels:
+        if display.count(before) == 1 and after not in display:
+            display = display.replace(before, after, 1)
+        elif before in display or display.count(after) != 1:
+            raise ValueError("Unexpected historical decision label")
+    rendered = prose.encode("utf-8") + marker + trial + end + display.encode("utf-8")
     if rendered != raw:
         path.write_bytes(rendered)
 

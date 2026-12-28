@@ -10,6 +10,8 @@ The three notebooks demonstrate how to train a binary classifier, evaluate a reg
 
 The [demo and evaluation kit](evaluation.md) provide instructions for reproducing published results, checking the mathematical calculations and evaluating CertHead on other tasks.
 
+The [interactive demonstration](https://mohitkumarrostock.github.io/CertHead/demo/) explains the nine requirements before illustrating their use. A separate [language-service experiment](https://mohitkumarrostock.github.io/CertHead/language-services/demo/) illustrates the effect of the request distribution on expected review workload. Neither demonstration authorizes predictions.
+
 ## Choose a notebook
 
 Start a separate kernel with Python 3.10 or later. In Colab, inspect the code and select **Runtime → Run all**. In local Jupyter, download the notebook from GitHub and run the cells in order. The examples require no API keys, cloud drives or data uploads. On hosted services, use only the public or synthetic data supplied in the notebook.

@@ -1,31 +1,31 @@
 # CertHead — Risk and Privacy Certificates for Trustworthy AI
 
-CertHead trains a task-specific model on features from a fixed encoder. It bounds the model’s expected squared error on a labeled evaluation set.
+CertHead is a framework for assessing prediction risk and privacy in AI services. Each assessment specifies the task, the records or requests it covers, the information disclosed and the conditions a model or service must meet. The resulting guarantees apply under those conditions.
 
-CertHead **v2.1.0** supports binary classification and bounded regression. In binary classification, the target has two possible values. In bounded regression, the target is a numerical value within a specified range. An encoder maps each input to features. The task-specific model fitted to these features is called a *prediction head*.
+**CertHead v2.1.0** evaluates prediction models for binary classification and bounded regression. A fixed encoder converts each input into numerical features. A task-specific model, called a *prediction head*, uses these features to predict a target. The software bounds the model’s expected squared error on a fixed set of labeled records.
 
-Central differential privacy protects individual records during screening, training and evaluation. At inference, the input and its features stay on the device. The device sends one message using randomized response. Under a fixed model, this mechanism provides local differential privacy for that input.
+A prediction head qualifies only if it meets seven performance requirements and two privacy requirements in the same evaluation. Central differential privacy protects individual records during screening, training and evaluation. Local differential privacy limits what a recipient can infer about an input from one authorized randomized message under a fixed model.
 
-The service checks authorization on every prediction request. CertHead supports up to five scheduled evaluations, including the first. Each evaluation uses a separate set of labeled records to determine which models, if any, qualify to issue predictions.
+**Phase 12.0** studies [joint privacy and risk certification for language-model services](https://mohitkumarrostock.github.io/CertHead/language-services/). This experimental extension considers a randomized request for human review and a separate statistical decision on service performance. It leaves the v2.1.0 software and its guarantees unchanged.
 
-[Try the interactive demo](https://mohitkumarrostock.github.io/CertHead/demo/) · [Build a classifier](docs/tutorial.md) · [Documentation](https://mohitkumarrostock.github.io/CertHead/) · [PyPI v2.1.0](https://pypi.org/project/certhead-ai/2.1.0/) · [Scientific paper](https://arxiv.org/abs/2612.36569v1)
+[Scientific foundations](docs/foundations.md) · [Nine certificates](docs/certificates.md) · [Scope and limitations](docs/limitations.md) · [Documentation](https://mohitkumarrostock.github.io/CertHead/) · [PyPI v2.1.0](https://pypi.org/project/certhead-ai/2.1.0/) · [Scientific paper](https://arxiv.org/abs/2612.36569v1)
 
 [PDF manual](https://mohitkumarrostock.github.io/CertHead/downloads/CertHead_2.1.0_Manual.pdf) · [Single-page HTML manual](https://mohitkumarrostock.github.io/CertHead/downloads/CertHead_2.1.0_Manual.html)
 
-**Language-model services.** The separate [Phase 12.0 research report and replay](https://github.com/MohitKumarRostock/CertHead/tree/main/research/language-services) examine when a service can limit disclosure, workload and failures without review. One restricted laboratory service received approval. Two assessments of a second service withheld approval. These experiments leave the v2.1.0 guarantees unchanged.
+## Scientific basis
+
+The [research by Mohit Kumar and Somayeh Kargaran](https://arxiv.org/abs/2612.36569v1) studies privacy-preserving task adaptation. The [scientific foundations](docs/foundations.md) explain the sampling assumptions and identify which results the software implements.
 
 <a id="how-certhead-works"></a>
 
 ## How does CertHead train, evaluate and authorize a model?
 
-CertHead trains a prediction head on features from a fixed encoder. It evaluates each candidate against the same nine requirements and checks authorization before each prediction.
-
-For example, consider a classifier that flags bearings for inspection. Its encoder calculates how far the bearing temperature exceeds room temperature. The prediction head uses this temperature difference to assign a score to the bearing.
+The encoder, feature and decision rules are specified independently of the protected records. The software supports up to five scheduled evaluations, including the first. Each uses a separate set of labeled records.
 
 1. **Screening and training.** Screening assesses whether a candidate could reduce prediction risk by the required amount relative to a reference model. If training can proceed, CertHead adds noise to summary statistics from a separate training set. It uses these statistics to fit candidate prediction heads.
 2. **Evaluation.** CertHead evaluates the fixed candidates on a separate set of labeled records. One candidate must satisfy all nine requirements. CertHead computes that candidate’s seven performance bounds on the same records.
-3. **Inference.** The prediction head assigns an index to the input. The device uses *randomized response* to send the assigned index or an alternative. The recipient converts this message into a prediction score and uses the score to decide whether to request human review.
-4. **Monitoring.** The service checks the model’s authorization for every request. When all labels for a scheduled evaluation are available within the prescribed time window, the application can initiate the evaluation. If authorization expires before the next decision, the service withholds predictions.
+3. **Inference.** The input and its features stay on the device. The prediction head assigns an index to the input. The device uses *randomized response* to send the assigned index or an alternative. The recipient converts this message into a prediction score and uses the score to decide whether to request human review.
+4. **Monitoring.** The service checks the model’s authorization and the input’s remaining privacy allowance for every request. When all labels for a scheduled evaluation are available within the prescribed time window, the application can initiate the evaluation. If authorization expires before the next decision, the service withholds predictions.
 
 ![A fixed encoder processes the input locally. The receiver obtains one randomized message. A reviewer can separately verify the evaluation results.](docs/flow.svg)
 
@@ -51,6 +51,22 @@ For the fixed evaluation datasets, the probability that all seven performance bo
 
 If the entire interval for a performance measure violates its threshold, the candidate fails that requirement. If the interval includes values on both sides of the threshold, the result is inconclusive. Either outcome prevents the candidate from qualifying. The [nine decision rules](docs/certificates.md) specify how each measure is tested. The [scope and limitations](docs/limitations.md) explain which conclusions require additional evidence.
 
+<a id="how-a-fixed-encoder-fits-into-the-system"></a>
+
+## Which encoders can I use?
+
+CertHead is **model-agnostic** in the sense that different encoder architectures can supply the features. The encoder, preprocessing and choice of feature must be fixed independently of the protected records. The scheduled evaluation divides the selected feature into two to four intervals. The [encoder guide](docs/own-data.md#choose-an-encoder) covers numeric features, local functions and pretrained models.
+
+CertHead supports research and supervised *shadow evaluation*, in which the model runs alongside the existing process without influencing operational decisions. The guarantees do not cover the encoder’s original training, a person’s entire history of linked records, subgroup fairness, end-to-end security or the safety of autonomous decisions.
+
+<a id="get-started"></a>
+
+## How does the framework apply to language-model services?
+
+A service can retain the request and its answer locally while sending a randomized review instruction to a coordinator. The [research assessment](https://github.com/MohitKumarRostock/CertHead/tree/main/research/language-services) limits the information disclosed by that instruction and by the assessment decision. It examines the expected fraction of requests sent for review and the probability of failure among those left without review.
+
+For a specified distribution of simulated requests, one assessment approved a service that retrieved publication dates and citations. Two assessments withheld approval for a service that retrieved procedure sections. These examples illustrate decisions about fixed services. The results provide no authorization for deployment.
+
 <a id="when-can-nine-passes-still-leave-a-question-open"></a>
 
 <a id="why-averages-need-context"></a>
@@ -66,16 +82,6 @@ In a synthetic inspection example, 4,000 defective parts fell in the upper featu
 In a separate batch of 100 parts, 20 fell in the upper interval and 80 in the lower interval. The expected number of reviews was **27.16**. A team with 28 slots still had a **33.17% probability** of receiving at least 29 review requests.
 
 The [worked examples](docs/assurance.md) give the probabilities and calculations for both cases. In separate tests, the project team checked whether a prototype detected encoder changes and record reuse, and whether a suspension persisted after a restart. The [evaluation results](docs/evidence.md) distinguish these internal, AI-assisted experiments from the nine guarantees in CertHead v2.1.0.
-
-<a id="how-a-fixed-encoder-fits-into-the-system"></a>
-
-## Which encoders can I use?
-
-CertHead is **model-agnostic** in the sense that different encoder architectures can supply the features. The encoder, preprocessing and choice of feature must be fixed independently of the protected records. The scheduled evaluation divides the selected feature into two to four intervals. The [encoder guide](docs/own-data.md#choose-an-encoder) covers numeric features, local functions and pretrained models.
-
-CertHead supports research and supervised *shadow evaluation*, in which the model runs alongside the existing process without influencing operational decisions. The guarantees do not cover the encoder’s original training, a person’s entire history of linked records, subgroup fairness, end-to-end security or the safety of autonomous decisions.
-
-<a id="get-started"></a>
 
 ## Install CertHead and train a model
 
@@ -98,7 +104,11 @@ The examples use synthetic data. A temporary database records how much of the pr
 
 <a id="explore-three-applications"></a>
 
-## Classification, regression and model selection
+<a id="classification-regression-and-model-selection"></a>
+
+## How do the demonstrations illustrate the framework?
+
+The [interactive demonstration](https://mohitkumarrostock.github.io/CertHead/demo/) presents the nine requirements and their assumptions. The [language-service demonstration](https://mohitkumarrostock.github.io/CertHead/language-services/demo/) illustrates how the mix of requests changes the expected review workload. The notebooks below use synthetic data or historical measurements to illustrate individual decisions.
 
 | Task | Exercise | Notebook |
 |---|---|---|
@@ -131,10 +141,6 @@ Share only an approved, non-sensitive summary through the [submission form that 
 
 [Community guide](docs/community.md) · [Discussions](https://github.com/MohitKumarRostock/CertHead/discussions)
 
-## Scientific basis
-
-The [research by Mohit Kumar and Somayeh Kargaran](https://arxiv.org/abs/2612.36569v1) studies privacy-preserving task adaptation. The [scientific foundations](docs/foundations.md) explain the sampling assumptions and identify which results the software implements.
-
 ## Cite the software and the research separately
 
 **Software** · Mohit Kumar (2026). *CertHead: Private prediction and risk certificates for fixed encoders*, version 2.1.0. Zenodo. [DOI 10.5281/zenodo.25585259](https://doi.org/10.5281/zenodo.25585259) · [CITATION.cff](CITATION.cff) · [BibTeX](CITATION.bib)
@@ -142,6 +148,8 @@ The [research by Mohit Kumar and Somayeh Kargaran](https://arxiv.org/abs/2612.36
 **Scientific framework** · Mohit Kumar and Somayeh Kargaran (2026). [*Certified Private Task Adaptation for Trustworthy AI: A Model-Agnostic Framework*](https://arxiv.org/abs/2612.36569v1). [DOI](https://doi.org/10.48550/arXiv.2612.36569) · [Reference experiments](https://github.com/MohitKumarRostock/certified-private-task-adaptation/tree/fe20e938ebb77215d01a4341c9e207f865d810cc)
 
 CertHead extends this research with scheduled evaluations on fixed datasets and controls on when a model can issue predictions. See [how to cite a result](docs/citation.md).
+
+**Language-service research** · CertHead (2026). [*Joint Privacy and Risk Certificates for Trustworthy Language-Model Services*](https://mohitkumarrostock.github.io/CertHead/language-services/). CertHead research series, Phase 12.0. [Research materials and citation](https://github.com/MohitKumarRostock/CertHead/tree/main/research/language-services)
 
 ## Development and licensing
 
