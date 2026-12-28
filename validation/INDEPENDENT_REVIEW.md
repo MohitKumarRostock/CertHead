@@ -30,9 +30,11 @@ The eight positions in the table are the leaves of an ordered, balanced binary t
 
 **Record your result.** Give the exact minimum and one pruning, decoder and assignment that attain it. Explain why every permitted choice has risk at least as large. Giving a single feasible model establishes only an upper bound on the minimum. As an optional cross-check, calculate the minima when the maximum number of leaves is 1, 2 or 3.
 
-### B. Industrial channel
+<a id="b-industrial-channel"></a>
 
-This part uses the randomized response mechanism for industrial evaluations. Construct a matrix for *k* = 2 and another for *k* = 3. Each row represents the index assigned by the model. Each column represents a possible transmitted index, also called a *symbol*. In each row, give the assigned symbol weight 369 and each alternative symbol weight 50. Divide each entry by the sum of the weights in its row.
+### B. Randomized response and the privacy of an input
+
+This calculation examines how the probability of each transmitted symbol depends on the input. It uses the randomized response mechanism for industrial evaluations. Construct a matrix for *k* = 2 and another for *k* = 3. Each row represents the index assigned by the model. Each column represents a possible transmitted index, also called a *symbol*. In each row, give the assigned symbol weight 369 and each alternative symbol weight 50. Divide each entry by the sum of the weights in its row.
 
 **Record your result.** Give both probability matrices and their row sums. For each column, consider all ordered pairs of rows and calculate the largest ratio of their probabilities in that column. Report the maximum of these ratios over columns for each matrix.
 

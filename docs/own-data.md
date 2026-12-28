@@ -1,4 +1,6 @@
-# Use your own data and frozen encoder
+<a id="use-your-own-data-and-frozen-encoder"></a>
+
+# Use a fixed encoder with your own data
 
 An **encoder** maps an input to a vector of features. A **prediction head** uses one selected feature to make a task-specific prediction. CertHead fits the prediction head while the encoder remains fixed.
 
@@ -11,7 +13,7 @@ CertHead accepts different encoder architectures. Each call to an encoder must p
 | Input or model | Adapter | Required inputs |
 |---|---|---|
 | Numeric features | `IdentityEncoder` | The input is an ordered vector, as in the CSV example below. |
-| Local feature extraction | `CallableEncoder` | A fixed function computes features locally, as in the [bearing tutorial](tutorial.md). |
+| Local feature extraction | `CallableEncoder` | A fixed function computes features locally, as in the [classification tutorial](tutorial.md). |
 | Fitted scikit-learn estimator | `SklearnEncoder` | The estimator must implement `transform` or `predict_proba`. |
 | Local ONNX model | `ONNXEncoder` | Supply a self-contained graph, its SHA-256 digest and preprocessing for one record. |
 | PyTorch model, text transformer or vision transformer | `TorchEncoder` or `TransformerEncoder` | Supply a dedicated local model and its preprocessing. These experimental adapters freeze the parameters of the supplied model in place. |
@@ -33,7 +35,7 @@ Check the order of the class probabilities on public examples. If the second cla
 
 ## Define the task before accessing protected records
 
-In the power example, each record describes one item. The record is the **privacy unit** for central differential privacy. The target is measured power output clipped to the range from 0 to 1,000 kW. A measured output of at least 500 kW defines a positive case. A predicted output of at least 500 kW triggers review. The two thresholds equal the midpoint of the specified range.
+The **privacy unit** for central differential privacy is one record. In the power example, each record describes one item. The target is measured power output clipped to the range from 0 to 1,000 kW. A measured output of at least 500 kW defines a positive case. A predicted output of at least 500 kW triggers review. The two thresholds equal the midpoint of the specified range.
 
 Before adopting this example, check that the power range and the threshold of 500 kW represent the intended prediction task. Select a public reference model that represents the alternative against which to compare the candidate models. Assign each item a stable identifier that reveals no sensitive information. Use the same identifier wherever the item appears. Changing filenames or adding different prefixes can conceal repeated use of the same item.
 
@@ -150,7 +152,9 @@ else:
 
 An evaluation result remains in the report after authorization expires. The [inference API](api.md) checks whether the model has current authorization before each prediction.
 
-## Decide what to do next
+<a id="decide-what-to-do-next"></a>
+
+## When may the model issue a prediction?
 
 - **Active.** Request an inference client with the latest trusted event identifier. The device may send one randomized message for each authorized input. The receiver derives both the score and the review flag from that message.
 - **Inconclusive.** Identify the requirement that the evidence could not resolve. If the plan includes another evaluation, wait for the next disjoint dataset. Otherwise, further evaluation requires a separate study using records outside the completed study.

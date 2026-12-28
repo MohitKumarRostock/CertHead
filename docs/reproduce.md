@@ -1,6 +1,6 @@
 ---
-title: Reproduce a CertHead decision
-description: Reconstruct five model evaluation decisions and check whether the CertHead v2.1.0 verifier detects a change to one report count.
+title: Reproduce model selection decisions
+description: Reconstruct model selection decisions, check when authorization expired and test whether the CertHead v2.1.0 verifier detects altered evidence.
 hide: [toc]
 ---
 
@@ -8,9 +8,11 @@ hide: [toc]
 
 <div class="ch-label">CertHead 2.1.0 &nbsp; / &nbsp; Independent reproduction</div>
 
-# Can you verify a model decision?
+<a id="can-you-verify-a-model-decision"></a>
 
-The test reconstructs five decisions from the wind study. It then changes the number of candidate reports from 60 to 61 in a copy of the evidence and checks whether the verifier detects the discrepancy.
+# How can you verify model selection decisions?
+
+The evaluation kit checks whether CertHead reproduces the recorded model selection decisions. It then changes the number of candidate reports from 60 to 61 in a copy of the evidence and tests whether the verifier detects the discrepancy.
 
 <div class="ch-links" markdown="1">
 
@@ -19,7 +21,7 @@ The test reconstructs five decisions from the wind study. It then changes the nu
 </div>
 </div>
 
-The wind study used historical measurements and simulated request times, label delays and costs. The model selected in each evaluation period met all nine requirements. Why did the service withhold 36 predictions after authorization expired? The test compares the expiry time with the time at which the next set of labels became available.
+The example uses historical wind turbine measurements and simulated request times, label delays and costs. The model selected in each of five periods met all nine requirements. Why did the service still withhold 36 predictions between two evaluations? The test compares the expiry time of the previous authorization with the time at which the next set of labels became available.
 
 This exercise checks the software and the published results. The [independent worksheet](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/INDEPENDENT_REVIEW.md) covers the mathematics and privacy accounting separately.
 
@@ -47,10 +49,10 @@ The validation protocol assigns a code to each experiment. This exercise covers 
 | Check | Evidence for a pass |
 |---|---|
 | **V1 · Installation** | The wheel hash matches the published value, dependency checks succeed and the command-line interface (CLI) reports CertHead 2.1.0. |
-| **V2 · Historical decisions** | The verifier accepts the original file with the published evidence identifier. All [specified results](validation.md#v2-reproduce-the-wind-decisions) match. Verification uses no additional privacy budget and grants no permission to make predictions. |
+| **V2 · Model selection** | The verifier accepts the original file with the published evidence identifier. All [specified results](validation.md#model-selection-verification) match. Verification uses no additional privacy budget and grants no permission to make predictions. |
 | **V4 · Altered copy** | The verifier accepts the original. Changing the report count from 60 to 61 causes a nonzero exit code specifically because the evidence differs. |
 
-**Explain the interruption.** A prediction head is the task-specific model fitted to features from a fixed encoder. Identify the head in use before authorization expired and the head selected when the next set of labels arrived. Compare the expiry time with the time of the next decision. Explain why predictions were unavailable between those times.
+**Check when authorization expired.** A prediction head is the task-specific model fitted to features from a fixed encoder. Identify the head in use before authorization expired and the head selected when the next set of labels arrived. Compare the expiry time with the time of the next decision. Explain why predictions were unavailable between those times.
 
 Record **Fail** if the result contradicts a stated condition. Use **Blocked** when a missing prerequisite prevents testing. Use **Inconclusive** when an unrelated error leaves the question open and **Not run** for checks omitted from the plan.
 
@@ -90,4 +92,4 @@ Exclude JSON files, raw logs, credentials, personal details and private data. Fo
 
 GitHub displays the issue and your username immediately. The alternative form requests separate consent for publication of a redacted summary. A second person checks the source of the evidence, the conclusions it supports and the evaluator’s independence. The project reports its own tests separately from [external results](dashboard.md#phase-4-independent-reproduction).
 
-[Wind study and simulation assumptions](wind.md) · [Other evaluations](evaluation.md) · [Cite the research and software](citation.md)
+[Model selection and authorization](wind.md) · [Other evaluations](evaluation.md) · [Cite the research and software](citation.md)

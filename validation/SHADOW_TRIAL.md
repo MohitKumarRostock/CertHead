@@ -26,7 +26,7 @@ A team can rehearse the procedure with historical records, synthetic data or sim
 
 ## Close and review
 
-At the planned end of the trial, stop accepting requests. Ask a second person to check the retained plan, delivery receipts, authorization at each request and exported history. Run the [renewal verifier](../docs/verification.md#your-own-pilot) against the latest independently retained history identifier. Reproducing the recorded decisions checks the history. The site needs separate evidence of actual event times and isolation from production.
+At the planned end of the trial, stop accepting requests. Ask a second person to check the retained plan, delivery receipts, authorization at each request and exported history. Run the [renewal verifier](../docs/verification.md#verify-decisions-for-another-application) against the latest independently retained history identifier. Reproducing the recorded decisions checks the history. The site needs separate evidence of actual event times and isolation from production.
 
 Complete one row for every planned period, including periods without predictions. Keep the detailed record at the site.
 

@@ -1,6 +1,8 @@
-# CertHead 2.1.0 wind reproduction
+# CertHead 2.1.0 model selection and verification report
 
-Complete one local record for each attempt. This test uses the evidence distributed with CertHead. It requires no raw turbine measurements.
+<a id="certhead-210-wind-reproduction"></a>
+
+For each attempt, record the outcome of the installation, model selection and evidence integrity checks in a separate local report. The test uses published results from a simulation with historical wind turbine measurements. It requires no raw turbine measurements.
 
 ## Before running
 
@@ -27,7 +29,7 @@ Choose an outcome for each experiment.
 | Check | Conditions for a Pass | Outcome | What did you observe? |
 |---|---|---|---|
 | V1 · Installation | The wheel hash matches the published value. The package installs in a clean environment, the dependency check succeeds and the program reports CertHead 2.1.0. | Not run | |
-| V2 · Recorded decisions | The verifier accepts the original export with the published evidence identifier. All [V2 results](https://mohitkumarrostock.github.io/CertHead/validation.html#v2-reproduce-the-wind-decisions) match, including all five decisions. Verification consumes no additional privacy budget and grants no permission to deploy. | Not run | |
+| V2 · Model selection | The verifier accepts the original export with the published evidence identifier. All [V2 results](https://mohitkumarrostock.github.io/CertHead/validation.html#v2-reproduce-model-selection-decisions) match, including all five decisions. Verification consumes no additional privacy budget and grants no permission to deploy. | Not run | |
 | V4 · Altered evidence | The original export passes verification. Increasing the number of reports by one in a copy causes the verifier to exit with a nonzero status specifically because the evidence differs. An unrelated error leaves the result inconclusive. | Not run | |
 
 Record the details below for each attempt.

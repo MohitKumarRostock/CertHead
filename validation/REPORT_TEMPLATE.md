@@ -30,7 +30,7 @@ Choose **Pass**, **Fail**, **Inconclusive**, **Blocked** or **Not run** accordin
 | ID | Experiment | Outcome | Expected and observed result | Safe evidence reference |
 |---|---|---|---|---|
 | V1 | Installation | Not run | [Compare the installed version and package hash with the release record.] | [Cite the public release record.] |
-| V2 | Wind study verification | Not run | [Compare the five recorded decisions with the verifier’s output.] | [Give the public evidence identifier.] |
+| V2 | Model selection | Not run | [Compare the five recorded decisions in the wind power simulation with the verifier’s output.] | [Give the public evidence identifier.] |
 | V3 | Independent calculation | Not run | [Compare your saved calculation with the reference results.] | [Identify the worksheet and any public calculation.] |
 | V4 | Altered evidence | Not run | [State which value you changed in a copy and why the verifier accepted or rejected it.] | [Identify the public test or procedure.] |
 | V5 | Privacy accounting | Not run | [Summarize the derivation and the ledger test results.] | [Cite the relevant source files and tests.] |

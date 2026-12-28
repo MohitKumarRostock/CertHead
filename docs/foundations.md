@@ -6,7 +6,9 @@ An **encoder** maps an input to a vector of features. The encoder’s parameters
 
 Randomized response provides local differential privacy for the input. It also affects the expected prediction error because the same input can produce different predictions. A separate mechanism adds noise to summary statistics to provide central differential privacy for the records used in model selection and evaluation. CertHead v2.1.0 uses both mechanisms in its [nine checks](certificates.md).
 
-## From a theorem to a service decision
+<a id="from-a-theorem-to-a-service-decision"></a>
+
+## How risk bounds inform authorization decisions
 
 A bound on prediction risk for a fixed set of measurements describes the expected loss on those measurements. Extending the bound to a population requires assumptions about how the measurements were sampled. Permission to issue a prediction also depends on the application’s authorization policy.
 
@@ -16,7 +18,9 @@ A bound on prediction risk for a fixed set of measurements describes the expecte
 | CertHead v2.1.0 | Does one prediction head meet [all nine requirements](certificates.md) in a given evaluation? | Each evaluation uses a specified set of labeled records. The service checks authorization on each prediction request. |
 | [Experimental evaluation](assurance.md) | Can performance vary across groups? Can review demand exceed capacity? | A separate prototype also tested whether the encoder remained fixed, whether a suspension survived a restart and whether a record had already been used. These tests fall outside the nine certificates. |
 
-## Choose the claim first
+<a id="choose-the-claim-first"></a>
+
+## Which sampling assumptions does each guarantee require?
 
 The question of interest determines which records to collect and how to allocate them to training and evaluation.
 
@@ -28,7 +32,9 @@ The question of interest determines which records to collect and how to allocate
 
 The wind study assigned measurements to periods in chronological order and simulated delays in the delivery of labels. The study supports conclusions about the records in each period. Separating records by time does not establish that measurements are independent or follow the same distribution. The results therefore cannot establish accuracy for the following month.
 
-## The prediction being assessed
+<a id="the-prediction-being-assessed"></a>
+
+## Expected squared error under randomized response
 
 Each leaf of a decision tree represents a region of the feature space. The device locates the leaf containing the input’s feature vector and looks up the index assigned to that leaf. Randomized response produces one output index, also called a **symbol**. The public decoder converts this symbol to a score. In scheduled evaluations, the score also determines whether to flag the case for review.
 
@@ -53,7 +59,9 @@ The section and theorem numbers in the table refer to [Kumar and Kargaran, versi
 | §6, Theorem 6.1 | `pool.fit_pool`, `paired.paired_rules` | The evaluation sample determines whether to use the remaining records for training. Both decision rules assume uniform sampling without replacement from a fixed dataset with binary labels. |
 | §7 and Appendix F, numerical error | `statistics`, `privacy`, `bounds` | The software releases integer statistics and widens the bounds to account for numerical error. The scheduled evaluations use a separate integer scale and a joint bound on the errors in the released statistics. |
 
-## What the industrial workflow adds
+<a id="what-the-industrial-workflow-adds"></a>
+
+## Screening and model selection across scheduled evaluations
 
 Screening examines a separate set of records. It tests whether the best rule in the comparison family can reduce prediction risk by at least 5% relative to the public reference model. A positive result permits training. The fitted model must still meet the workload limit and all other requirements on separate evaluation records.
 

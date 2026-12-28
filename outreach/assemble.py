@@ -33,9 +33,17 @@ def prepare_explorer(path):
     # Repeated assembly must leave both the report and its scripts unchanged.
     prose = header.decode("utf-8")
     passages = (
+        ('<h1>Nine checks passed in all five periods.</h1>',
+         '<h1>Model selection and authorization</h1>'),
+        ('When could CertHead respond?', 'When was the model authorized to issue predictions?'),
+        ('Follow one prediction', 'How does authorization affect a prediction request?'),
+        ('Why change a model that still passed?', 'When can a qualifying model be replaced?'),
+        ('How fast was the local API?', 'How long did prediction and verification take?'),
+        ('Data, assumptions and limits', 'Which assumptions limit the interpretation of the results?'),
+        ('Choose assessment', 'Choose an evaluation period'),
         (
             '<title>CertHead 2.0 · Wind farm simulation</title>',
-            '<title>CertHead v2.1.0 · Historical wind study</title>',
+            '<title>CertHead v2.1.0 · Model selection and authorization</title>',
         ),
         (
             '<span class="pill">2.0</span>',
@@ -47,7 +55,7 @@ def prepare_explorer(path):
         ),
         (
             'Five delayed batches supported one model change. A nine-day gap in authorization blocked 36 requests while CertHead waited for labels.',
-            'CertHead v2.1.0 reproduced all five decisions from the v2.0 wind study. The service switched models once. It withheld 36 predictions during the nine days between the expiry of one authorization and the next decision.',
+            'In this simulation, the selected model met all nine requirements in each of five evaluations. CertHead v2.1.0 reproduced the decisions from the v2.0 wind study. The service switched models once. It withheld 36 predictions during the nine days between the expiry of one authorization and the next decision.',
         ),
         (
             'Assessment readings',

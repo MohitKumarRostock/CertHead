@@ -34,7 +34,7 @@ The continuous integration workflow runs tests with Python 3.10, 3.12 and 3.13. 
 |---|---|
 | Calculation or privacy mechanism | State the affected claim, assumptions and bounds. Include an example that a reader can solve by hand, a test at the decision threshold and an independent calculation. |
 | Authorization, scheduling or inference | Show when a prediction is permitted and when it must be withheld. Where relevant, test clients with expired authorization, interrupted evaluations and duplicate identifiers. |
-| Verifier or packaging | Reproduce the [recorded wind study decisions](docs/verification.md) from an installed wheel outside the source tree. Check that altered evidence is rejected. |
+| Verifier or packaging | Reproduce the [model selection decisions](docs/verification.md) from the wind power simulation using an installed wheel outside the source tree. Check that altered evidence is rejected. |
 | Tutorial or documentation | Run each documented command. Inspect the local site on wide and narrow screens. Check the printed guide if it includes the page. |
 
 Use synthetic records, temporary directories and isolated test ledgers. For tests of exact arithmetic, include an example with fixed inputs and a known result. Randomized procedures can produce inconclusive results. Retain all attempts. Never reuse protected data to obtain a favorable outcome.

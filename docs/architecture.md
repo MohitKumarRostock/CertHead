@@ -2,7 +2,9 @@
 
 The application supplies a fixed encoder, the data and the decision rules. A **trusted environment** consists of the devices and processes authorized to read the original records. CertHead trains and evaluates candidate models there. A reviewer can reproduce the model selection decision from the released statistics without reading the original records.
 
-## Follow one prediction
+<a id="follow-one-prediction"></a>
+
+## From a fixed encoder to an authorized prediction
 
 A [fixed encoder](own-data.md#choose-an-encoder) maps an input to a vector of features. A **prediction head** is a task-specific model that uses these features to predict a target. CertHead fits several candidate heads using differentially private training statistics. It fixes the candidate list before examining the labeled evaluation records.
 
@@ -22,7 +24,9 @@ The study assigns disjoint sets of protected records to screening, training and 
 
 The **privacy ledger** is a persistent database. It records privacy expenditure, identifiers of records already used, clock readings and current permissions. The **evaluation report** records the conclusions derived from the released statistics. A verified report cannot restore an expired authorization.
 
-## At the prediction boundary
+<a id="at-the-prediction-boundary"></a>
+
+## How the device protects the input at inference
 
 1. A trusted application supplies the input, an identifier that remains the same for every request involving that input, and the identifier of the expected model selection decision.
 2. The device checks authorization and reserves the privacy budget for one randomized response. The encoder computes the features locally. The prediction head locates the interval containing the selected feature value and looks up the index assigned to that interval.
@@ -31,7 +35,9 @@ The **privacy ledger** is a persistent database. It records privacy expenditure,
 
 The input, feature values, interval, original index, identifiers, ledger and labels remain in the trusted environment. A decoder held by a recipient can convert a message to a score even after the device’s authorization expires. A remote application must associate messages with the correct decoder and withdraw obsolete decoders. The supplied HTTP service supports trusted processes on the same computer.
 
-## Keep the evidence reproducible
+<a id="keep-the-evidence-reproducible"></a>
+
+## How to reproduce a model selection decision
 
 The study plan specifies the number of records in each data split, feature thresholds, time limits and review policies. Each evaluation report identifies the preceding decision, records the results for all candidates and names the selected head, if any. CertHead computes a decision identifier from this information. A reviewer compares the computed identifier with an expected identifier obtained independently of the files under review.
 

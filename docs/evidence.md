@@ -1,20 +1,24 @@
 ---
 title: Validation and reproducibility
-description: CertHead v2.1.0 can reproduce five model selection decisions. Separate experiments examine recall within subgroups and the probability that review requests exceed capacity.
+description: The CertHead v2.1.0 verifier reconstructs model selection decisions and checks when a model was authorized to issue predictions. Separate experiments examine recall within subgroups and the probability that review requests exceed capacity.
 ---
 
-# What can you reproduce?
+<a id="what-can-you-reproduce"></a>
 
-CertHead v2.1.0 includes the statistics and event log from a simulation using historical wind turbine measurements. The verifier reconstructs five model selection decisions and checks when the service issued or withheld predictions. The project also tested a separate prototype that assesses subgroup performance and the probability of exceeding review capacity.
+# Evidence for model selection and performance guarantees
+
+The CertHead v2.1.0 verifier reconstructs model selection decisions and checks when the service issued or withheld predictions. The package includes the statistics and event log for five evaluations in a simulation using historical wind turbine measurements. The project also tested a separate prototype that assesses subgroup performance and the probability of exceeding review capacity.
 
 | Research question | Evidence and method |
 |---|---|
-| Can another team reproduce the five decisions? | The installation package contains the statistics used in the wind study. [Reconstruct the decisions and test a deliberately altered copy](reproduce.md). |
+| Can another team reproduce the model selection decisions? | The installation package contains the statistics used in the wind study. [Reconstruct the decisions and test a deliberately altered copy](reproduce.md). |
 | Can a model meet the overall recall and workload requirements yet miss most positive cases in a subgroup or exceed review capacity? | The synthetic examples specify group sizes and the probability of review for each input. [Repeat the calculation](assurance.md#reproduce-the-illustration-with-python) or open **Review demand** in the [demo](https://mohitkumarrostock.github.io/CertHead/demo/). |
 | When did the prototype withhold predictions? | The internal experiments below describe the conditions and outcomes. The v2.1.0 verifier covers the wind study. Testing the additional safeguards requires a separate experiment. |
 | Which results have independent evaluators reported? | The [community register](dashboard.md#community-reports) lists reports after review and with the evaluator’s consent. |
 
-## Released evidence
+<a id="released-evidence"></a>
+
+## Reproducing model selection decisions
 
 Install `certhead-ai==2.1.0` in an isolated environment with Python 3.10 or later. The Python import name is `certhead`.
 
@@ -29,13 +33,17 @@ The [verification guide](verification.md) lists the expected evidence identifier
 
 The wind study used historical measurements from four ENGIE turbines at La Haute Borne, available through OpenOA. The study simulated the request times, delays in receiving measured power values and costs. The selected model met all nine requirements in each of five periods. Its authorization expired once before the next decision, so the service withheld 36 predictions during that interval.
 
-## Additional project evaluation
+<a id="additional-project-evaluation"></a>
+
+## Prototype tests of subgroup performance and review capacity
 
 On 24 December 2026, the project team used AI assistance to test a separate prototype with the published CertHead v2.1.0 package. The team ran all 50 tests. All passed, and all 109 installed package files matched the distribution. The community register excludes these internal tests from the count of independent reports.
 
-### Two synthetic tasks
+<a id="two-synthetic-tasks"></a>
 
-The inspection and regression experiments each used 20,000 labeled evaluation records. The prototype applied four requirements to each group specified in the evaluation plan.
+### Subgroup requirements for classification and regression
+
+The team tested a binary classifier for inspection and a bounded regression model. Each experiment used 20,000 synthetic labeled evaluation records. The prototype applied four requirements to each group specified in the evaluation plan.
 
 | Quantity for the group | Requirement |
 |---|---|
@@ -57,9 +65,11 @@ The two experiments used different groups and review capacities, so their outcom
 
 <a id="five-completed-industrial-cohorts"></a>
 
-### Five evaluation periods in the wind study
+<a id="five-evaluation-periods-in-the-wind-study"></a>
 
-The team selected the following conditions after the wind study. For each period, the team applied the four group requirements to the entire evaluation set and separately to each of three wind speed intervals. It also assessed a review capacity of 45 cases per 100 inputs. The analysis used the statistics released for the wind study.
+### Retrospective evaluation of subgroup and capacity requirements
+
+The team examined whether the selected models would have met the additional requirements in each of the five evaluation periods. It specified these requirements after the [wind power simulation](wind.md) and used only the released statistics. In each period, the team applied the four group requirements to the entire evaluation set and separately to each of three wind speed intervals. It also assessed a review capacity of 45 cases per 100 inputs.
 
 A prediction head is a task-specific model fitted to features from a fixed encoder. The table identifies each head by its number in the study. A failed interval violated at least one requirement. An inconclusive interval lacked sufficient evidence to establish whether all requirements held.
 

@@ -8,7 +8,9 @@ Certificates **1–2** bound the model’s prediction risk and its excess risk r
 
 Suppose a model satisfies the first eight requirements. The interval for the expected fraction of cases flagged for review extends from 12% to 15%. The entire interval satisfies a 20% workload limit and exceeds a 10% limit. A 14% limit lies inside the interval, so the evidence is inconclusive. These three limits illustrate how the decision rule works. The study plan must specify the actual limit before anyone examines the protected data.
 
-## Read the decision
+<a id="read-the-decision"></a>
+
+## Decision rules for the nine certificates
 
 The table gives the decision rules for scheduled evaluations with `Task`. CertHead compares exact fractions with each threshold. Two distinct fractions can round to the same decimal value, so the report includes the decision as well as the numerical bounds.
 
@@ -28,7 +30,9 @@ For a requirement with a single threshold, the report states `CERTIFIED` if ever
 
 The result is `INCONCLUSIVE` if the interval contains both acceptable and unacceptable values or if CertHead cannot bound the quantity. For example, recall is inconclusive if the released statistics cannot establish that the evaluation set contains any positive cases. A rejection or an inconclusive result prevents qualification.
 
-## Compare the right quantities
+<a id="compare-the-right-quantities"></a>
+
+## How CertHead calculates the performance measures
 
 **Targets and review decisions.** For classification, the target is 0 or 1. For bounded regression, CertHead clips the target to the specified range and rescales it to [0, 1]. A regression case counts as positive if its target reaches or exceeds the midpoint of the specified range before numerical rounding. For both tasks, the model flags a case for review if the decoded score is at least 0.5 on the normalized scale.
 
@@ -86,17 +90,25 @@ The screening and evaluation releases contain noisy statistics. CertHead constru
 
 The coverage guarantee concerns repeated draws of privacy noise with the evaluation sets held fixed. It gives no probability that an individual prediction or a particular reported decision is correct. A longer schedule requires a separate joint coverage calculation. The [scientific foundations](foundations.md) describe the sampling assumptions needed to draw conclusions about a population.
 
-### Read a bound in operational units
+<a id="read-a-bound-in-operational-units"></a>
+
+### Bound the root mean squared error in the target units
+
+For bounded regression, multiply the square root of the upper bound on normalized risk by the width of the target range. This gives an upper bound on root mean squared error in the original units of the clipped target.
 
 In the third evaluation of the [wind study](wind.md), prediction head 0 had an upper bound of 0.051105 on normalized risk. The target range had a width of 1,600 kW. The upper bound on root mean squared error was therefore 1,600 × √0.051105, or **362 kW** rounded up. The mean is taken over the evaluation records and the randomized predictions for the clipped target. Individual prediction errors can exceed 362 kW.
 
 The upper bound on expected review demand was 228.43 reviews per 1,000 requests, below the limit of 450. A team that must enforce an hourly limit needs a separate rule for accepting or deferring requests. The team must also evaluate the consequences of deferring a review.
 
-## What the averages can hide
+<a id="what-the-averages-can-hide"></a>
+
+## Limits of overall recall and expected workload
 
 Overall recall can be high even when the model misses most positives in one group. Mean workload can be low even when demand frequently exceeds capacity. The [worked examples](assurance.md) quantify both effects using synthetic data.
 
-## What a pass permits
+<a id="what-a-pass-permits"></a>
+
+## Model selection and authorization to issue predictions
 
 At the first evaluation, CertHead selects the qualifying candidate with the lowest upper bound on expected cost. If costs tie, it compares the upper bounds on risk and chooses the smallest. If those bounds also tie, it chooses the smallest candidate index. To renew authorization, the selected head must meet all nine requirements again.
 

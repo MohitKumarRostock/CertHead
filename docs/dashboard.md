@@ -5,7 +5,7 @@ hide: [toc]
 
 # Benchmark and validation dashboard
 
-**CertHead 2.1.0** · [Choose an evaluation](participate.md) · [Reproduce the wind study](reproduce.md) · [Independent results](#phase-4-independent-reproduction) · [Validation protocol](validation.md) · [Submit a public summary](https://github.com/MohitKumarRostock/CertHead/issues/new?template=validation.yml) · [Download the report template](https://raw.githubusercontent.com/MohitKumarRostock/CertHead/main/validation/REPORT_TEMPLATE.md)
+**CertHead 2.1.0** · [Choose an evaluation](participate.md) · [Reproduce model selection decisions](reproduce.md) · [Independent results](#phase-4-independent-reproduction) · [Validation protocol](validation.md) · [Submit a public summary](https://github.com/MohitKumarRostock/CertHead/issues/new?template=validation.yml) · [Download the report template](https://raw.githubusercontent.com/MohitKumarRostock/CertHead/main/validation/REPORT_TEMPLATE.md)
 
 The dashboard reports independent evaluations, project tests and participation in the online demonstration separately. A reviewer verifies a report by checking the evidence for its stated outcome. An experiment may fail even when a reviewer verifies the report of that failure.
 
@@ -23,7 +23,7 @@ The totals for independent evaluations exclude demo visits, downloads and submis
 
 The register lists reports approved for publication. A project reviewer checks each submission before adding it. If a contributor has no GitHub account, a maintainer can publish a summary after removing sensitive information and obtaining the contributor’s consent.
 
-The register uses eight experiment codes. **V1** checks installation, **V2** reconstructs the wind study decisions and **V4** tests whether the verifier detects an altered report count. **V3** checks an independent mathematical calculation. **V5** examines how the software accounts for privacy loss. **V6** tests whether insufficient evidence prevents prediction. **V7** tests expiry, suspension and recertification. **V8** evaluates the software on a task registered by an application team.
+The register uses eight experiment codes. **V1** checks installation, **V2** reconstructs the model selection decisions and **V4** tests whether the verifier detects an altered report count. **V3** checks an independent mathematical calculation. **V5** examines how the software accounts for privacy loss. **V6** tests whether insufficient evidence prevents prediction. **V7** tests expiry, suspension and recertification. **V8** evaluates the software on a task registered by an application team.
 
 <!-- begin community report register -->
 
@@ -37,11 +37,13 @@ The register uses eight experiment codes. **V1** checks installation, **V2** rec
 
 <a id="phase-4-independent-reproduction"></a>
 
-### Independent reproduction of the wind study
+<a id="independent-reproduction-of-the-wind-study"></a>
 
-[Reproduce the wind study](reproduce.md) · [How reports are reviewed](#phase-2-counting-rules)
+### Independent reproduction of model selection decisions
 
-The table counts verified independent reports on installation, reproduction of the wind study and detection of altered results. Repeated runs in one evaluation count as a single report.
+[Reproduce model selection decisions](reproduce.md) · [How reports are reviewed](#phase-2-counting-rules)
+
+The table counts verified independent reports on installation, model selection and detection of altered evidence. The model selection test uses the results of the wind power simulation. Repeated runs in one evaluation count as a single report.
 
 | V1, V2 and V4 together | Reports | Interpretation |
 |---|---:|---|
@@ -69,7 +71,7 @@ Reports in the first two rows count toward the target of five complete evaluatio
 | Experiment | Verified independent | Pass | Fail | Inconclusive | Blocked |
 |---|---:|---:|---:|---:|---:|
 | V1 · Installation | 0 | 0 | 0 | 0 | 0 |
-| V2 · Wind replay | 0 | 0 | 0 | 0 | 0 |
+| V2 · Model selection | 0 | 0 | 0 | 0 | 0 |
 | V3 · Independent calculation | 0 | 0 | 0 | 0 | 0 |
 | V4 · Evidence integrity | 0 | 0 | 0 | 0 | 0 |
 | V5 · Privacy accounting | 0 | 0 | 0 | 0 | 0 |
@@ -125,13 +127,15 @@ A separate program checked nine requirements for each of 12 models across five p
 
 <a id="historical-wind-replay"></a>
 
-### Verification of the wind study
+<a id="verification-of-the-wind-study"></a>
 
-The verifier reconstructed the decisions from the 60 candidate reports without access to the raw turbine measurements. A prediction head is the task-specific model fitted to features from a fixed encoder. The head selected in each period met all nine requirements.
+### Verification of model selection and authorization
 
-In the [recorded wind simulation](wind.md), one authorization expired before the next set of labels arrived. The service withheld 36 predictions during this interval.
+The verifier reconstructed five model selection decisions from 60 candidate reports. It used only the published evidence from a simulation with historical wind turbine measurements. A prediction head is the task-specific model fitted to features from a fixed encoder. The head selected in each period met all nine requirements.
 
-![Five wind evaluations. The service selected prediction head 6 twice and head 0 three times. Authorization lapsed for nine days.](decisions.svg)
+The [authorization history](wind.md) shows that one authorization expired before the next set of labels arrived. The service withheld 36 predictions during this interval.
+
+![Five model selection decisions in a historical wind power simulation. The service selected prediction head 6 twice and head 0 three times. Authorization lapsed for nine days.](decisions.svg)
 
 | Measurement | Recorded result |
 |---|---|
@@ -143,7 +147,7 @@ In the [recorded wind simulation](wind.md), one authorization expired before the
 | Additional privacy expenditure for verification | 0 |
 | Permission to deploy after verification | None |
 
-[Inspect the wind study](https://mohitkumarrostock.github.io/CertHead/explorer.html) · [Machine-readable reference results](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/reference.json)
+[Inspect the recorded decisions](https://mohitkumarrostock.github.io/CertHead/explorer.html) · [Machine-readable reference results](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/reference.json)
 
 ### Arithmetic and synthetic checks
 

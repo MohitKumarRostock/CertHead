@@ -1,6 +1,10 @@
-# Verify an outcome independently
+<a id="verify-an-outcome-independently"></a>
 
-The CertHead package contains the results and event log from the historical wind study. After installing the package, run the following commands in a directory where you can save the output. The verifier needs no raw turbine measurements, local privacy accounting files or running prediction service.
+# Verification of model selection and authorization
+
+The CertHead verifier reconstructs the model selection decisions and checks whether the service had permission to issue each prediction. The package includes published statistics and an event log from a simulation with historical wind turbine measurements. The verifier needs no raw turbine measurements, local privacy accounting files or running prediction service.
+
+After installing the package, run the following commands in a directory where you can save the output.
 
 ```sh
 python -m certhead verify
@@ -10,7 +14,9 @@ python -m certhead report --out wind.html
 
 The first command reconstructs the model decisions and prints a JSON summary. The second saves the evidence in `evidence.json`. The third creates an interactive report, `wind.html`, that works offline. Choose file names that do not already exist. Verifying these results grants no permission to issue predictions.
 
-## Check the expected outcome
+<a id="check-the-expected-outcome"></a>
+
+## Expected verification results
 
 | Field | Expected value | Interpretation |
 |---|---|---|
@@ -40,7 +46,9 @@ For each request, the verifier identifies the decision in force at the time and 
 
 The study records a hash of the v2.0 package initialization file. The v2.1.0 verifier substitutes the v2.0 version string in memory before checking that hash. All other bytes in the file and all other source files listed in the study must match the recorded versions. The verifier also checks the identifier of the complete evidence. These comparisons cannot establish the origin of an executable or verify the state of the computer that ran the study.
 
-## Your own pilot
+<a id="your-own-pilot"></a>
+
+## Verify decisions for another application
 
 The commands above apply to the published wind study. For another application, `verify_renewal` checks the saved sequence of model evaluations and decisions.
 
@@ -56,7 +64,9 @@ The variable `export_path` identifies the file containing the exported history. 
 
 The verifier reconstructs the recorded decisions. The site must compare the plan and the definition of each evaluation set with the registered protocol. It must also check how the application receives labels, detects missing values and records delivery times.
 
-## Scientific examples
+<a id="scientific-examples"></a>
+
+## Minimum prediction risk and screening before training
 
 The following examples run from the root of the project source tree with CertHead installed.
 

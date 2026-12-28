@@ -17,9 +17,11 @@ For an independent mathematical calculation (experiment V3), begin with the [V3 
 
 **01 &nbsp; / &nbsp; Python users**
 
-### Reproduce a model decision
+<a id="reproduce-a-model-decision"></a>
 
-Install the specified software version and reconstruct five decisions from historical wind measurements and simulated request times. In a copy of the evidence, change the number of candidate reports from 60 to 61. Check whether the verifier detects the discrepancy.
+### Verify model selection
+
+The kit reconstructs five model selection decisions from a simulation with historical wind turbine measurements. It then changes the number of candidate reports from 60 to 61 in a copy of the evidence and checks whether the verifier detects the discrepancy.
 
 [Run the check](reproduce.md)
 
@@ -28,7 +30,9 @@ Install the specified software version and reconstruct five decisions from histo
 
 **02 &nbsp; / &nbsp; Independent reviewers**
 
-### Check the method
+<a id="check-the-method"></a>
+
+### Review risk and privacy guarantees
 
 Calculate the minimum expected squared error for a small decision tree, or examine how the software accounts for privacy loss. For the calculation, save your answer before opening the protocol or dashboard.
 
@@ -67,11 +71,13 @@ A shadow evaluation runs alongside normal operations. Operators retain control, 
 | Privacy review | Define the unit protected by differential privacy and the information released. State whether the same record can appear in more than one dataset or serve more than one purpose. |
 | Application at a site | Identify the groups to evaluate. Specify how many cases the team can review in a given period and what operators will do when the model withholds a prediction. Complete the plan before accessing protected records. |
 
-The [results guide](evidence.md) distinguishes the wind study results that the software can reproduce from the project’s experiments with a separate prototype. A review of the prototype should identify the specific calculation or assumption under examination.
+The [results guide](evidence.md) identifies the model selection decisions that CertHead v2.1.0 can reproduce. It describes the project’s experiments with a separate prototype for subgroup performance and review capacity. A review of the prototype should identify the specific calculation or assumption under examination.
 
-## Reproduce five decisions
+<a id="reproduce-five-decisions"></a>
 
-In the [wind case study](wind.md), the model selected in each period met all nine requirements. One authorization expired before labels arrived for the next evaluation. The service withheld 36 predictions during this interval.
+## Reproduce model selection decisions
+
+The verifier checks which model CertHead selected and when the service had permission to issue predictions. In a [simulation using historical wind turbine measurements](wind.md), the selected model met all nine requirements in each of five periods. One authorization expired before labels arrived for the next evaluation. The service withheld 36 predictions during this interval.
 
 The [evaluation kit](reproduce.md) saves the test results in a local JSON file. It includes a separate program that reconstructs decisions using the published interval endpoints. The kit also supports offline installation.
 
@@ -88,14 +94,16 @@ python -I benchmark.py --reproduce
 | Check | What to inspect |
 |---|---|
 | V1 · Installation | The wheel hash, dependencies and software version agree with the v2.1.0 release. |
-| V2 · Decision verification | The original file passes verification. The five decisions match the [recorded sequence](validation.md#v2-reproduce-the-wind-decisions). Verification grants no permission to make predictions. |
+| V2 · Model selection | The original file passes verification. The five decisions match the [recorded sequence](validation.md#model-selection-verification). Verification grants no permission to make predictions. |
 | V4 · Altered evidence | Increasing the report count by one causes the verifier to report an evidence mismatch. An unrelated error leaves this test unresolved. |
 
 If the command stops, use the [manual procedure](validation.md). Record the last step reached, the obstacle and any assistance. A missing dependency can prevent a test from running. A result that contradicts the expected outcome calls for investigation. Keep logs and sensitive details private.
 
-The [wind notebook](community.md) explains the procedure. The study simulated delays and costs. Verifying the published results uses no additional privacy budget. Performance at another site remains unknown.
+The [verification notebook](community.md#verify-model-selection-decisions) explains the procedure. The study simulated delays and costs. Verifying the published results uses no additional privacy budget. Performance at another site remains unknown.
 
-## Share what happened
+<a id="share-what-happened"></a>
+
+## Report the evaluation results
 
 **Keep the full report locally and choose one submission route.**
 

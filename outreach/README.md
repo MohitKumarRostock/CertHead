@@ -18,9 +18,11 @@ The **Human review capacity** experiment and the **Review demand** view start wi
 
 The **20 upper inputs and 28 slots** option in **Review demand** reproduces the [worked example](../docs/assurance.md#how-often-will-review-demand-exceed-capacity). With 20 inputs in the upper interval and 80 in the lower interval, the team expects 27.16 requests. The probability of excess demand is 33.17% with 28 slots and 2.86% with 33 slots.
 
-## How can a reader verify the results?
+<a id="how-can-a-reader-verify-the-results"></a>
 
-The **Wind study** view shows the nine certificate results for each of 12 models in five evaluation periods. The [reproduction guide](../docs/reproduce.md) explains how to reconstruct the five selection decisions and test whether the verifier detects a change to a copy of the evidence.
+## How can a reader verify model selection decisions?
+
+The **Model selection** view shows how the nine requirements determine which candidates qualify. The example compares 12 models across five evaluation periods in a historical wind power simulation. The [reproduction guide](../docs/reproduce.md) explains how to reconstruct the five selection decisions and test whether the verifier detects a change to a copy of the evidence.
 
 The verification procedure requires Python 3.10 or later. The commands below assume that the current directory is the repository root and that a separate virtual environment is active.
 

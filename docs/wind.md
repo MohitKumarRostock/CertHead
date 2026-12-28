@@ -1,10 +1,23 @@
+---
+title: Model selection and authorization
+description: How CertHead selects a model, renews or replaces it and withholds predictions when authorization expires. A historical simulation illustrates all three decisions.
+---
+
 <a id="industrial-case-study"></a>
 
-# Estimating wind turbine power when meter readings are delayed
+<a id="estimating-wind-turbine-power-when-meter-readings-are-delayed"></a>
+
+# Model selection and authorization
+
+CertHead evaluates each candidate against nine requirements. If a candidate meets them all, it can qualify for selection. A service may issue a prediction only while the selected model has valid authorization and the input has an unused privacy allowance. The example below shows how delayed labels can interrupt predictions even when the selected model meets every requirement.
 
 When a meter reading is delayed, an operator may need an estimate of the turbine’s current power output. The La Haute Borne study estimated active power using wind measurements from the same ten-minute interval. The turbine measurements were historical. The study simulated when requests arrived and when measured power values became available. The predictions had no effect on turbine control.
 
-## How the records were used
+<a id="how-the-records-were-used"></a>
+
+## How are records assigned to training, evaluation and inference?
+
+CertHead uses separate records for screening, training and evaluation. The simulation also reserves records for prediction requests.
 
 The [OpenOA example](https://openoa.readthedocs.io/en/latest/examples/01_utils_examples.html) provides data from four ENGIE turbines in France. The study identified each record by the turbine and its timestamp in Coordinated Universal Time (UTC). Of 420,480 source readings, 96 had ambiguous duplicate identifiers and 2,569 had missing inputs. The study excluded these readings and 17,732 others that fell outside the sampling plan.
 
@@ -20,9 +33,11 @@ The fixed encoder represents wind direction by its sine and cosine. Its third fe
 
 Screening, training and evaluation use disjoint sets of records and differentially private summary statistics. The reference model and the candidates use different features. A comparison of their prediction errors therefore cannot isolate the effect of privacy-preserving training.
 
-## What changed the decision?
+<a id="what-changed-the-decision"></a>
 
-In each period, the selected model met all nine requirements. The final column gives bounds on the percentage reduction in expected squared error relative to the public reference model. CertHead evaluated both models on the same records in each period.
+## When does the service renew authorization or replace a model?
+
+The service can authorize a model, renew its authorization or select a replacement. In each period of this simulation, the selected model met all nine requirements. The final column gives bounds on the percentage reduction in expected squared error relative to the public reference model. CertHead evaluated both models on the same records in each period.
 
 | Evaluation period | Labeled records | Selected head | Decision | Reduction in expected squared error |
 |---|---:|---:|---|---:|
@@ -38,7 +53,11 @@ Head 6 continued to qualify in every period. The service switched to head 0 beca
 
 The study assigned 5 cost units to a missed positive case, 1 unit to a false alarm and 0.1 units to each review. The cost comparisons use these assumptions. The study measured no financial savings at the site.
 
-## What happened during the delay?
+<a id="what-happened-during-the-delay"></a>
+
+## How can delayed labels interrupt predictions?
+
+If authorization expires before the next evaluation, the service withholds predictions until a model receives authorization.
 
 The simulation scheduled one request at 00:10, 06:10, 12:10 and 18:10 UTC each day. It rotated among the four turbines and used a request only when the designated turbine had data. These records were excluded from the evaluation sets.
 
@@ -50,7 +69,9 @@ Each request that received a prediction had a separate delay of 48 simulated hou
 
 The model selected in each of the first four periods also met all nine requirements on the following evaluation set. Some measurements in those sets occurred before the model received authorization. No complete evaluation set followed the last 116 requests. These [limitations](limitations.md) restrict the conclusions that can be drawn about performance after authorization.
 
-## Inspect the replacement decision
+<a id="inspect-the-replacement-decision"></a>
+
+## How do the nine certificates support model selection?
 
 Heads 0, 6 and 8 met all nine requirements in the third evaluation. The table reports the results for head 0 on 51,865 records. Calculation of prediction risk uses squared error after scaling power to the interval [0, 1]. Excess risk compares the model with the best rule in the specified family.
 
@@ -70,10 +91,14 @@ The displayed intervals round lower bounds down and upper bounds up. CertHead us
 
 The savings interval in the table compares head 0 with the **public reference model**. The lower bound of 46.26 units per 1,000 records compares head 0 with **head 6, the model in use**. The replacement decision uses the latter comparison.
 
-## Would a stricter operating policy have changed the decision?
+<a id="would-a-stricter-operating-policy-have-changed-the-decision"></a>
+
+## How do subgroup and review capacity requirements affect eligibility?
 
 An [internal retrospective analysis](evidence.md#five-completed-industrial-cohorts) applied additional requirements to each wind speed interval. It also asked whether the probability of more than 45 review requests could be bounded by 5% for every possible mix of 100 inputs. Under these criteria, the service would have withheld predictions in all five periods. The analysis used the released statistics. The study collected no data on staffing or actual queues.
 
-## Reproduce the evidence
+<a id="reproduce-the-evidence"></a>
 
-The [interactive wind study](https://mohitkumarrostock.github.io/CertHead/explorer.html) displays the recorded results. For a local copy, run `python -m certhead verify` followed by `python -m certhead report --out wind.html`. The [verification guide](verification.md) explains how to check the evidence identifier and reproduce the decisions offline. CertHead v2.1.0 verifies the results recorded in the v2.0 study without releasing further statistics from protected data.
+## How can an independent team reproduce the decisions?
+
+The [interactive model selection report](https://mohitkumarrostock.github.io/CertHead/explorer.html) displays the recorded results. For a local copy, run `python -m certhead verify` followed by `python -m certhead report --out wind.html`. The [verification guide](verification.md) explains how to check the evidence identifier and reproduce the decisions offline. CertHead v2.1.0 verifies the results recorded in the v2.0 study without releasing further statistics from protected data.

@@ -1,4 +1,6 @@
-# Monitoring and recovery
+<a id="monitoring-and-recovery"></a>
+
+# Monitoring, recertification and recovery
 
 A model can meet all nine requirements on an evaluation set and later lose authorization to issue predictions. **CertHead checks authorization on each request.** Expiry, suspension or an interrupted evaluation can block predictions.
 
@@ -114,7 +116,9 @@ While the dashboard is visible, the upper panel checks authorization every five 
 | `EXPIRED` | The authorization expired, the clock moved backwards or reliable time records are missing. |
 | `STALE` or `UNAVAILABLE` | The dashboard cannot confirm authorization. Continue human review and check the local authorization database. |
 
-## Renew, replace or investigate
+<a id="renew-replace-or-investigate"></a>
+
+## Model selection, renewal and recertification
 
 At the first evaluation, CertHead selects the qualifying model with the lowest upper bound on expected cost. If several models tie, CertHead chooses the one with the lowest upper bound on prediction risk. If that comparison also produces a tie, the model with the smallest index wins.
 

@@ -1,8 +1,13 @@
-# Five-minute tutorial · When should a bearing be reviewed?
+<a id="five-minute-tutorial-when-should-a-bearing-be-reviewed"></a>
+<a id="five-minute-tutorial--when-should-a-bearing-be-reviewed"></a>
 
-A bearing reaches 35 °C in a room at 21 °C. Will the classifier flag the bearing for inspection? This example shows how CertHead evaluates the expected fraction of bearings flagged for inspection and how it makes a decision for one bearing.
+# Train and evaluate a privacy-preserving classifier
 
-The example uses synthetic measurements. Its results cannot establish a safe inspection policy for equipment in service. The script runs locally with Python 3.10 or later and the [published package](https://pypi.org/project/certhead-ai/2.1.0/).
+Can a binary classifier meet all nine requirements, including the limit on the expected fraction of cases flagged for human review? This tutorial shows how to train the classifier with a fixed encoder, evaluate it and check whether it may issue a prediction.
+
+The example uses synthetic temperature measurements to identify bearings that may need inspection. If a bearing reaches 35 °C in a room at 21 °C, will the classifier flag it for review? The example cannot establish a safe inspection policy for equipment in service.
+
+The script runs locally with Python 3.10 or later and the [published package](https://pypi.org/project/certhead-ai/2.1.0/).
 
 <a id="1-set-up-a-fresh-environment"></a>
 
@@ -107,7 +112,9 @@ Run the script from the directory containing `bearing.py`.
 python bearing.py
 ```
 
-## 3. Read the decision
+<a id="3-read-the-decision"></a>
+
+## 3. Interpret the certificates and check authorization
 
 A successful run may begin with the following output.
 
@@ -130,7 +137,9 @@ CertHead uses exact values to decide whether each bound meets its limit. The scr
 
 For the bearing in the opening example, the temperature difference is 35 − 21 = 14 °C. The bearing belongs to the upper interval. The classifier can still return either `True` or `False` for `Review requested` because it randomizes the message. The bound on average error does not guarantee a correct decision for this bearing.
 
-## 4. Change one condition
+<a id="4-change-one-condition"></a>
+
+## 4. Test how the workload limit and sample size affect the decision
 
 Run each experiment separately on the synthetic data. Change only the indicated value and leave the other settings at their initial values.
 

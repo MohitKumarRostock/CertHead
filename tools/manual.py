@@ -36,7 +36,7 @@ def content(filename):
     page = BeautifulSoup(markdown.markdown(raw, extensions=["meta", "md_in_html", "tables", "fenced_code", "toc"]), "html.parser")
     assert len(page.select("h1")) == 1, filename
     if stem == "index":
-        page.h1.string = "What CertHead does"
+        page.h1.string = "Risk and privacy certificates for trustworthy AI"
     for element in page.select("[id]"):
         element["id"] = stem + "-" + element["id"]
     for link in page.select("a[href]"):
@@ -103,7 +103,7 @@ def reader():
 <h1>CertHead</h1><div class="tagline">Risk and Privacy Certificates<br>for Trustworthy AI</div>
 {motif()}
 <div class="byline"><b>{AUTHOR}</b><br>Software and documentation</div>
-<div class="edition">Version {VERSION} &nbsp; / &nbsp; Public release &nbsp; / &nbsp; 23 December 2026</div>
+<div class="edition">Version {VERSION} &nbsp; / &nbsp; Software release &nbsp; / &nbsp; 23 December 2026</div>
 </header>
 <div id="contents"><div class="kicker">Guide to this edition</div><h1>Contents</h1>
 {''.join(toc)}

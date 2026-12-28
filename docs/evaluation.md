@@ -30,31 +30,37 @@ An evaluator can derive a risk bound independently, examine the information that
 
 <a id="explore-the-nine-checks"></a>
 
-### Three interactive experiments
+<a id="three-interactive-experiments"></a>
+
+### Explore risk, workload and delayed labels
 
 How does the expected squared error differ from the squared error of the mean score? How many review slots keep the probability of excess demand at or below 5%? How many predictions must the service withhold when labels arrive after authorization expires?
 
 Each experiment shows the calculation after you choose an answer. The **Nine certificates** view explains what each result establishes and which assumptions it requires.
 
-[Try the three experiments](https://mohitkumarrostock.github.io/CertHead/demo/)
+[Explore the experiments](https://mohitkumarrostock.github.io/CertHead/demo/)
 
 </div>
 <div markdown="1">
 
 **Python 3.10+**
 
-### Reproduce the result
+<a id="reproduce-the-result"></a>
 
-The evaluation kit installs the specified version of the Python package in a temporary environment. It verifies the published results from the wind study and tests whether the verifier detects a change in the number of candidate reports from 60 to 61.
+### Reproduce model selection decisions
 
-[Run the reproduction](reproduce.md)
+The evaluation kit installs CertHead in a temporary Python environment and reconstructs the recorded decisions. It changes the number of candidate reports from 60 to 61 in a copy of the evidence and checks whether the verifier detects the discrepancy.
+
+[Verify the decisions](reproduce.md)
 
 </div>
 <div markdown="1">
 
 **Independent review**
 
-### Test the method
+<a id="test-the-method"></a>
+
+### Review risk and privacy guarantees
 
 You can derive the minimum expected squared error for a small decision tree or examine how the software accounts for privacy loss. For the mathematical exercise, save your solution before consulting the reference results or the dashboard.
 
@@ -63,11 +69,11 @@ You can derive the minimum expected squared error for a small decision tree or e
 </div>
 </div>
 
-The [historical wind study](wind.md) combined turbine measurements with simulated request times, delays in receiving measured power values and costs. The demo displays the published results. Reproducing those results requires an independent installation, reconstruction of the five decisions and a test of the verifier on an altered copy of the evidence.
+The demo shows how CertHead selected a model and checked its authorization in a [simulation with historical wind turbine measurements](wind.md). The simulation specified request times, delays in receiving measured power values and costs. Reproducing the results requires a separate installation, reconstruction of the five decisions and a test of the verifier on an altered copy of the evidence.
 
 ## Which results does this kit cover?
 
-The kit checks the wind study evidence distributed with v2.1.0. The [synthetic examples](assurance.md) provide a separate Python calculation of overall recall, subgroup recall and the probability of exceeding review capacity. The kit does not test the experimental safeguards described in the [summary of the internal evaluation](evidence.md).
+The kit checks the recorded decisions and the integrity of the evidence distributed with v2.1.0. These checks cover the wind power simulation. The [synthetic examples](assurance.md) provide a separate Python calculation of overall recall, subgroup recall and the probability of exceeding review capacity. The kit does not test the experimental safeguards described in the [summary of the internal evaluation](evidence.md).
 
 ## Run the kit
 

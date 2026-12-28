@@ -8,13 +8,15 @@ Choose an evaluation from the table. The worksheets are plain text. Save a separ
 |---|---|
 | V3 · Derive the minimum prediction risk independently | Open [INDEPENDENT_REVIEW.md](INDEPENDENT_REVIEW.md) first. Save your calculation before consulting the protocol, source code or dashboard. |
 | V5 · Check privacy accounting | Use the second part of [INDEPENDENT_REVIEW.md](INDEPENDENT_REVIEW.md) with the source code tagged v2.1.0. |
-| V1, V2 and V4 · Reproduce the wind study decisions | Follow the steps below. Record the installation, verification and altered evidence test outcomes in [SHORT_REPORT.md](SHORT_REPORT.md). |
+| V1, V2 and V4 · Reproduce model selection decisions | Follow the steps below. Record the installation, verification and altered evidence test outcomes in [SHORT_REPORT.md](SHORT_REPORT.md). |
 | V6 and V7 · Check when the service must withhold predictions | Follow the [validation protocol](https://mohitkumarrostock.github.io/CertHead/validation.html) and use [REPORT_TEMPLATE.md](REPORT_TEMPLATE.md). |
 | V8 · Evaluate an application | Complete [APPLICATION_PLAN.md](APPLICATION_PLAN.md) before accessing protected records. For a prospective site trial, also use [SHADOW_TRIAL.md](SHADOW_TRIAL.md). Operators must retain control. |
 
-## Reproduce the wind study
+<a id="reproduce-the-wind-study"></a>
 
-The wind study used historical turbine measurements. The study simulated request times, delays in receiving measured power values and costs. The evaluation kit checks whether the software can reconstruct the five recorded decisions and detect a deliberate change to a copy of the evidence.
+## Reproduce model selection decisions
+
+The evaluation kit checks whether the software can reconstruct the recorded model selection decisions and detect a deliberate change to a copy of the evidence. The five decisions come from a study that used historical wind turbine measurements and simulated request times, delays in receiving measured power values and costs.
 
 1. Save a local copy of [SHORT_REPORT.md](SHORT_REPORT.md). Before testing, record the kit identifier, operating system, Python version, planned attempts and relationship to the project. Keep a record of every attempt, including failures.
 2. Inspect [reproduce.py](reproduce.py), [benchmark.py](benchmark.py) and [inspect_wind.py](inspect_wind.py). Compare the Python package hash in [wheel.txt](wheel.txt) and the evidence identifier in `EVIDENCE_ID.txt` with the [release record](https://github.com/MohitKumarRostock/CertHead/blob/main/RELEASE.md). Stop if either value differs.

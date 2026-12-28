@@ -23,7 +23,9 @@ The plan defines the prediction task and evaluation schedule. The run history re
 
 Store the identifiers separately from the files they verify. After each evaluation, save the history ID returned by that evaluation. An earlier ID can verify the corresponding export. A prediction request requires the current ID.
 
-## Design and restore
+<a id="design-and-restore"></a>
+
+## Define or restore a prediction task
 
 ```text
 Task.design(encoder, reference, *, kind, name, ambient, score_index, cuts,
@@ -59,7 +61,9 @@ periods = [dict(name="initial", n=12000, policy=policy),
 
 <a id="start-and-assess"></a>
 
-## Train and evaluate
+<a id="train-and-evaluate"></a>
+
+## Screening, training and evaluation
 
 ```text
 task.start(reference, screen, training, *, screen_keys, train_keys, ledger,
@@ -74,7 +78,9 @@ Each data reader is a callable that takes no arguments. The keys returned by the
 - `observe` requires the current history ID and the next scheduled set of labeled records. The returned event gives the decision (`action`), the history identifier (`event_id`) and the results for all candidates (`reports`). The field `focus` contains the index of the model under consideration, or `None` if there is no such model. When the index is present, `passed` counts the requirements that model met. Its nine results appear in `event["reports"][event["focus"]]["certificates"]`.
 - `inference` returns a client only if the supplied history ID matches the current history and authorization is active. If the ID has been superseded or authorization has lapsed, the call raises `PermissionError`.
 
-## Restore and verify
+<a id="restore-and-verify"></a>
+
+## Resume a run and verify its recorded decisions
 
 ```text
 Renewal.resume(*, out, ledger, plan_id)
@@ -109,7 +115,9 @@ track.observe(encoder, rows, *, name, keys)
 track.client(encoder, *, expected_id)
 ```
 
-## Issue and decode one message
+<a id="issue-and-decode-one-message"></a>
+
+## Generate and decode one randomized message
 
 ```text
 Inference(track, encoder, *, expected_id)

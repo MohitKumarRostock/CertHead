@@ -40,25 +40,25 @@ nav:
   - Risk, privacy and performance:
     - Scientific foundations: foundations.md
     - The nine certificates: certificates.md
-    - Subgroup performance and review capacity: assurance.md
+    - Subgroup recall and review capacity: assurance.md
     - Architecture: architecture.md
     - Data privacy and communication: privacy.md
     - Scope and limitations: limitations.md
   - Build a task-specific model:
-    - First classifier in Python: tutorial.md
+    - Privacy-preserving classification: tutorial.md
     - Classification and regression: quickstart.md
     - Pretrained encoders and data: own-data.md
     - Python API: api.md
     - Monitoring and recertification: operations.md
-  - Applications and evidence:
+  - Model evaluation and evidence:
     - Validation and reproducibility: evidence.md
     - Examples and notebooks: community.md
-    - Wind power estimation: wind.md
-    - Verify the recorded decisions: verification.md
+    - Model selection and authorization: wind.md
+    - Verify selection and authorization: verification.md
   - Independent evaluation:
     - Choose an evaluation: participate.md
     - Demo and evaluation kit: evaluation.md
-    - Reproduce a model evaluation: reproduce.md
+    - Reproduce model selection decisions: reproduce.md
     - Validation protocol: validation.md
     - Results and community reports: dashboard.md
     - Citation and reuse: citation.md

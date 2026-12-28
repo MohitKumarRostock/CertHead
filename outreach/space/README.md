@@ -25,11 +25,13 @@ CertHead trains a task-specific model on features from a fixed encoder. The enco
 
 For a fixed set of labeled records, CertHead computes an upper confidence bound on the model’s prediction risk. This risk is the average expected squared error over the labeled records. Central differential privacy protects individual records during model development and evaluation. For each authorized prediction, the device sends one randomized message. Local differential privacy limits what the recipient can learn about the input from that message.
 
-**For independent reviewers.** The [independent review worksheet](https://github.com/MohitKumarRostock/CertHead/blob/0193f7659d277d00bda8a6633327d94af08ab8ff/validation/INDEPENDENT_REVIEW.md) contains two mathematical exercises and a separate privacy review. The protocol asks reviewers to record both calculations before exploring the examples or reading the source code.
+**For independent reviewers.** The [independent review worksheet](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/INDEPENDENT_REVIEW.md) contains two mathematical exercises and a separate privacy review. The protocol asks reviewers to record both calculations before exploring the examples or reading the source code.
 
 <a id="explore-the-six-examples"></a>
 
-## Three interactive experiments
+<a id="three-interactive-experiments"></a>
+
+## Prediction error, review capacity and delayed labels
 
 The first two experiments use synthetic examples. The third uses a simulation based on historical measurements. Each experiment asks a question before showing the calculation. The examples run in the browser. The Space accepts no data uploads, sends no answers to a server and cannot authorize predictions.
 
@@ -41,7 +43,7 @@ For one input, different randomized messages can produce different scores. Is th
 
 ### 2. Human review capacity
 
-A team has 33 review slots for a batch of 100 inputs. Each slot allows the team to review one case. Would one additional slot reduce the probability of exceeding capacity to 5% or less?
+A bound on expected workload does not specify how often review requests exceed capacity. In this example, a team has 33 review slots for a batch of 100 inputs. Each slot allows the team to review one case. Would one additional slot reduce the probability of exceeding capacity to 5% or less?
 
 The model divides the range of one feature into two intervals. The probability of a review request depends on which interval contains the input’s feature value. The experiment and the **Review demand** view both start with 22 inputs in the upper interval, 78 in the lower interval and 33 review slots.
 
@@ -49,7 +51,7 @@ The **Workload limit** view shows how Certificate 9 limits the expected fraction
 
 ### 3. Delayed labels
 
-A model uses wind speed to estimate a turbine’s active power. The label is the power measured for the same turbine during the same ten-minute interval. How many predictions must the service withhold if authorization expires before the labels arrive?
+If authorization expires before the next evaluation, the service must withhold predictions until it can authorize a model. In this example, a model uses wind speed to estimate a turbine’s active power. The label is the power measured for the same turbine during the same ten-minute interval. How many predictions must the service withhold if authorization expires before the labels arrive?
 
 The wind study simulated a 14-day delay for the third evaluation. All other delays in this experiment are hypothetical. The exercise assumes four requests per day. It also assumes that the service authorizes a qualifying model before the first request on the day the labels arrive.
 
@@ -57,7 +59,7 @@ The wind study simulated a 14-day delay for the third evaluation. All other dela
 
 To qualify, the same model must meet all nine requirements in a single evaluation. Seven certificates give confidence bounds on expected performance. Two establish differential privacy under the assumptions below.
 
-| Certificate | Requirement in the wind study |
+| Certificate | Qualification requirement |
 |---|---|
 | 1. Prediction risk | The upper bound on average expected squared error is at most 0.10. |
 | 2. Excess risk | The upper bound on excess risk is at most 0.01. |
@@ -67,9 +69,13 @@ To qualify, the same model must meet all nine requirements in a single evaluatio
 | 6. False positive rate | The upper bound on the expected fraction of negative cases flagged for review is at most 20%. |
 | 7. Relative reduction in prediction risk | A paired comparison establishes a reduction of at least 5% relative to the public reference model. |
 | 8. Expected cost savings | The lower bound on average expected savings relative to the public reference model is greater than zero. |
-| 9. Expected human review workload | The upper bound on the expected fraction of all cases flagged for review is at most 45%. |
+| 9. Expected human review workload | The upper bound on the expected fraction of cases flagged for review must not exceed the limit in the evaluation plan. |
 
 For each record, the expected squared error is the weighted average of the squared errors of all possible scores. Each weight is the probability of that score for the input. CertHead averages these expectations over all evaluation records to obtain prediction risk. Excess risk is the candidate’s risk minus the lowest risk among all prediction rules in a prespecified family. This family includes the candidate.
+
+## How do the certificates guide model selection?
+
+The **Model selection** view shows the results for 12 models in five evaluation periods. The evaluation plan for this example limited the expected fraction of cases flagged for human review to 45%.
 
 The [wind study](https://mohitkumarrostock.github.io/CertHead/wind.html) used historical measurements from four ENGIE turbines at La Haute Borne, available through OpenOA. The study team clipped measured power to the range from 0 to 1,600 kW and divided the result by 1,600 kW. A measured value of at least 800 kW defined a positive case. A prediction score of at least 0.5 triggered a review request.
 
@@ -79,11 +85,15 @@ For the 5% requirement, the lower bound on reference risk must be positive. For 
 
 The study assigned 5 cost units to each missed positive case and 0.1 units to each review. A false alarm incurred an additional cost of 1 unit. Expected savings equal the reference model’s expected cost minus the candidate’s expected cost. The study did not measure financial savings at the site.
 
-The **Wind study** view shows all 60 reports from 12 models and five evaluation periods. Twelve reports show that the model met all nine requirements. The service selected one qualifying model in each period.
+In 12 of the 60 reports, the candidate met all nine requirements. The service selected one qualifying model in each period.
+
+### When does the service replace an authorized model?
 
 The service replaced a model only when the same alternative qualified in two consecutive periods under the same cost assumptions. In both periods, the lower bound on additional expected savings relative to the model in use had to exceed 1 cost unit per 1,000 records. The **Authorization expiry** view shows the simulated requests immediately before, during and after the interruption in June 2015. The 14-day delay concerns the evaluation labels. A separate 48-hour delay applies to the measured outcome of each prediction the service issued.
 
-## Which assumptions matter?
+<a id="which-assumptions-matter"></a>
+
+## Under what assumptions do the guarantees hold?
 
 **Study design.** The team chooses the encoder, preprocessing steps, features, interval boundaries, public reference model and study plan independently of the protected records. Each candidate uses one feature whose range the team divides into two, three or four intervals.
 

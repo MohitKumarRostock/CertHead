@@ -1,6 +1,6 @@
 # External validation protocol
 
-**CertHead 2.1.0** · [Reproduce the release](reproduce.md) · [Other evaluations](participate.md) · [Independent calculation and privacy worksheet](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/INDEPENDENT_REVIEW.md)
+**CertHead 2.1.0** · [Reproduce model selection decisions](reproduce.md) · [Other evaluations](participate.md) · [Independent calculation and privacy worksheet](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/INDEPENDENT_REVIEW.md)
 
 **This page contains reference results.** For an independent mathematical calculation (experiment V3), start with the [V3 worksheet](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/INDEPENDENT_REVIEW.md). Record your solution before reading further.
 
@@ -49,9 +49,13 @@ On Windows PowerShell, the activation command is `.venv\Scripts\Activate.ps1`. T
 
 For V3, V5 and V7, keep this environment active and run the source commands from the [tagged source](https://github.com/MohitKumarRostock/CertHead/tree/v2.1.0) at commit `84dd7233e08665cf83180b860c857557f5608d69`. The source commands refer to files in that commit. Record the source of any supporting notebooks separately.
 
-## V2 · Reproduce the wind decisions
+<a id="v2-reproduce-the-wind-decisions"></a>
+<a id="v2--reproduce-the-wind-decisions"></a>
+<a id="model-selection-verification"></a>
 
-This experiment checks whether the published evidence leads to the recorded model decisions. Use the [wind notebook](https://github.com/MohitKumarRostock/CertHead/blob/main/notebooks/01-verify-wind.ipynb) or run the following commands in an empty output directory. Retain the published evidence identifier independently of the exported file.
+## V2 · Reproduce model selection decisions
+
+This experiment checks whether the verifier reconstructs the recorded model selection and authorization decisions. The published evidence comes from a simulation with historical wind turbine measurements. Use the [verification notebook](https://github.com/MohitKumarRostock/CertHead/blob/main/notebooks/01-verify-wind.ipynb) or run the following commands in an empty output directory. Retain the published evidence identifier independently of the exported file.
 
 ```sh
 python -m certhead export --out evidence.json
@@ -153,6 +157,7 @@ Check the [authorization rules](operations.md) at expiry, during suspension and 
 If the experiment never reaches a particular state, record **Inconclusive** for the corresponding test. The clock tests use simulated time and fixed noise values to isolate the decision logic. They cannot establish whether a site’s clock is trustworthy or whether the privacy mechanism samples noise correctly.
 
 <a id="v8-register-a-new-application"></a>
+<a id="v8--register-a-new-application"></a>
 
 ## V8 · Register an application trial
 

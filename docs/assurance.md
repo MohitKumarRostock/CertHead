@@ -5,11 +5,13 @@ description: Two examples show how overall recall can hide low recall in a subgr
 
 <a id="when-should-a-qualified-model-stay-on-hold"></a>
 
-# What can average performance conceal?
+<a id="what-can-average-performance-conceal"></a>
 
-The **recall** of an inspection model is the fraction of defective parts that it flags for review. The **review workload** is the fraction of all parts that it flags. CertHead’s [nine certificates](certificates.md) bound the expected values of these quantities over the randomized predictions.
+# Subgroup recall and human review capacity
 
-Does high overall recall imply high recall for every group of parts? If the expected number of reviews is below the team’s capacity, how often can demand still exceed capacity?
+**Recall** is the fraction of positive cases that a model flags for review. The **review workload** is the fraction of all cases that it flags. CertHead [bounds the expected values of both quantities](certificates.md) over the randomized predictions on a fixed evaluation set.
+
+A model may satisfy the overall recall requirement while missing most positive cases in one subgroup. Review requests may exceed capacity in an individual batch even when the expected workload is below the limit.
 
 <div class="ch-scope" markdown="1">
 
@@ -21,9 +23,11 @@ The two calculations below use synthetic data and known probabilities of review.
 
 <a id="why-an-average-can-hide-missed-events"></a>
 
-## How can overall recall exceed 80% when subgroup recall is below 12%?
+<a id="how-can-overall-recall-exceed-80-when-subgroup-recall-is-below-12"></a>
 
-A prediction head divides the range of a sensor feature into two intervals. The head assigns one index to the lower interval and another to the upper interval. The device applies randomized response to each assigned index. It sends the assigned index with probability 369/419 and the alternative with probability 50/419. The receiver requests review only when it receives the index for the upper interval.
+## Does high overall recall imply high recall in each subgroup?
+
+In this inspection example, a positive case is a defective part. A prediction head divides the range of a sensor feature into two intervals. The head assigns one index to the lower interval and another to the upper interval. The device applies randomized response to each assigned index. It sends the assigned index with probability 369/419 and the alternative with probability 50/419. The receiver requests review only when it receives the index for the upper interval.
 
 Of the 4,200 defective parts, 4,000 fall in the upper interval and 200 in the lower interval. The probability of review is 369/419 for each part in the upper interval and 50/419 for each part in the lower interval.
 
@@ -74,7 +78,9 @@ Moving a part from the lower interval to the upper interval increases its probab
 
 In the [interactive demo](https://mohitkumarrostock.github.io/CertHead/demo/), **Review demand** starts with 22 inputs in the upper interval and 33 review slots. The **20 upper inputs and 28 slots** option reproduces the first row of the table. The sliders let you vary the number of inputs in the upper interval and the number of available slots.
 
-### Reproduce the illustration with Python
+<a id="reproduce-the-illustration-with-python"></a>
+
+### Calculate recall and the probability of exceeding capacity in Python
 
 The function `window(high, slots)` returns the probability that demand exceeds `slots` when `high` of the 100 parts fall in the upper interval. After processing *n* parts, the probability of exactly *j* reviews is `weights[j]` divided by 419<sup>*n*</sup>. The script uses only the Python standard library. It calculates probabilities for this example without issuing a certificate.
 
@@ -102,7 +108,9 @@ The 5% limit concerns the random number of review requests in one batch. The 96%
 
 <a id="five-questions-before-a-shadow-trial"></a>
 
-## What else should a site evaluate?
+<a id="what-else-should-a-site-evaluate"></a>
+
+## Which safeguards require separate evaluation at the site?
 
 In a supervised shadow trial, the model runs alongside the existing process. The site records the predictions while people retain responsibility for decisions. The table separates the five tests performed with the prototype from the checks that depend on the site.
 
@@ -116,7 +124,9 @@ In a supervised shadow trial, the model runs alongside the existing process. The
 
 If a required safeguard fails, the site should withhold the prediction and investigate the model or operating procedure. If the result is inconclusive, the site should withhold the prediction and identify the missing evidence.
 
-## Which guarantees stay the same?
+<a id="which-guarantees-stay-the-same"></a>
+
+## Which privacy guarantees apply to the analysis?
 
 Central differential privacy limits the effect of replacing one record at a fixed position in one of the disjoint datasets (ε ≤ 1, δ = 0). Local differential privacy applies to one authorized randomized message for an input under a fixed model (ε ≤ 2, δ = 0).
 

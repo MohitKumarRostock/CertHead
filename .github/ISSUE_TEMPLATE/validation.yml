@@ -7,7 +7,7 @@ body:
       value: |
         **This issue and your GitHub username will be public.** For suspected incorrect certification, security, privacy or authorization failures, stop here and use the [private reporting policy](https://github.com/MohitKumarRostock/CertHead/security/policy).
 
-        For the Phase 2 reproduction, use V2 as primary and include V1 and V4 outcomes below. For another track, select your main check from the [validation protocol](https://mohitkumarrostock.github.io/CertHead/validation.html). Keep your [full evaluation report](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/REPORT_TEMPLATE.md) locally. Include only information you have permission to publish.
+        To report a reproduction of the model selection decisions, select V2 and include the results for installation (V1) and evidence integrity (V4). For other evaluations, select the main check from the [validation protocol](https://mohitkumarrostock.github.io/CertHead/validation.html). Keep your [full evaluation report](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/REPORT_TEMPLATE.md) locally. Include only information you have permission to publish.
   - type: dropdown
     id: relationship
     attributes:
@@ -26,13 +26,13 @@ body:
       label: Primary experiment
       options:
         - V1 · Installation
-        - V2 · Wind study replay
+        - V2 · Model selection
         - V3 · Independent calculation
         - V4 · Evidence integrity
         - V5 · Privacy accounting
         - V6 · Insufficient evidence
         - V7 · Lifecycle
-        - V8 · New application
+        - V8 · Application study
     validations:
       required: true
   - type: dropdown

@@ -9,7 +9,7 @@ PAGE = HERE.parent / "docs" / "dashboard.md"
 REPO = "https://github.com/MohitKumarRostock/CertHead"
 OPEN = "<!-- begin community report register -->"
 CLOSE = "<!-- end community report register -->"
-TESTS = dict(V1="Installation", V2="Wind replay", V3="Independent calculation",
+TESTS = dict(V1="Installation", V2="Model selection", V3="Independent calculation",
              V4="Evidence integrity", V5="Privacy accounting", V6="Insufficient evidence",
              V7="Lifecycle", V8="Application study")
 STATES = ("Submitted", "Verified", "Disputed", "Withdrawn")
@@ -109,9 +109,12 @@ def reproduction_breakdown(independent):
         elif any(x is not None for x in values):
             partial += 1
     return [
-        '<a id="phase-4-independent-reproduction"></a>', "", "### Independent reproduction of the wind study", "",
-        "[Reproduce the wind study](reproduce.md) · [How reports are reviewed](#phase-2-counting-rules)", "",
-        "The table counts verified independent reports on installation, reproduction of the wind study and detection of altered results. "
+        '<a id="phase-4-independent-reproduction"></a>', "",
+        '<a id="independent-reproduction-of-the-wind-study"></a>', "",
+        "### Independent reproduction of model selection decisions", "",
+        "[Reproduce model selection decisions](reproduce.md) · [How reports are reviewed](#phase-2-counting-rules)", "",
+        "The table counts verified independent reports on installation, model selection and detection of altered evidence. "
+        "The model selection test uses the results of the wind power simulation. "
         "Repeated runs in one evaluation count as a single report.", "",
         "| V1, V2 and V4 together | Reports | Interpretation |",
         "|---|---:|---|",

@@ -4,7 +4,7 @@ CertHead evaluates the performance of a task-specific prediction model and the p
 
 The privacy guarantees cover task-specific training, evaluation and inference. They exclude the training of the pretrained encoder. A privacy review must specify the protected record, the information released and the processes that can read the original data.
 
-In a supervised pilot study, human operators retain control of the equipment. The study plan should specify who reviews cases when CertHead withholds a prediction, which alternative measurements are available and how operators verify those measurements.
+In a supervised pilot study, people retain responsibility for decisions. The study plan should specify who reviews cases when CertHead withholds a prediction, which alternative information is available and how reviewers verify it.
 
 ## What does an unresolved result mean?
 

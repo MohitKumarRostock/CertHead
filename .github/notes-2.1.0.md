@@ -1,26 +1,36 @@
-# CertHead v2.1.0
+<a id="certhead-v210"></a>
 
-CertHead adapts a fixed encoder to a prediction task. It checks the expected loss, operational requirements and privacy guarantees together, and records what an independent reviewer needs to reconstruct the decision.
+# CertHead — Risk and Privacy Certificates for Trustworthy AI
 
-[User guide](https://mohitkumarrostock.github.io/CertHead/) · [Interactive wind study](https://mohitkumarrostock.github.io/CertHead/explorer.html) · [Scientific foundations](https://mohitkumarrostock.github.io/CertHead/foundations.html)
+CertHead v2.1.0 trains a task-specific model on features from a fixed encoder. It evaluates prediction risk, differential privacy and operational requirements. It records the evidence needed to verify which model qualified for use and when its authorization expired.
 
-## Try the verifier
+[User guide](https://mohitkumarrostock.github.io/CertHead/) · [Model selection and authorization](https://mohitkumarrostock.github.io/CertHead/explorer.html) · [Scientific foundations](https://mohitkumarrostock.github.io/CertHead/foundations.html)
+
+[PDF manual](https://mohitkumarrostock.github.io/CertHead/downloads/CertHead_2.1.0_Manual.pdf) · [Single-page HTML manual](https://mohitkumarrostock.github.io/CertHead/downloads/CertHead_2.1.0_Manual.html)
+
+<a id="try-the-verifier"></a>
+
+## Verify model selection and authorization
 
 Download the wheel below and run these commands in a Python 3.10+ virtual environment. The wheel has no third-party runtime dependencies.
 
 ```sh
 python -m pip install --no-index certhead-2.1.0-py3-none-any.whl
 python -m certhead verify
-python -m certhead report --out wind.html
+python -m certhead report --out report.html
 ```
 
-Open the local report and select the third assessment to inspect the switch between two qualifying heads. The source archive includes runnable synthetic tasks in `examples/`.
+The third evaluation in `report.html` shows why CertHead selected a different model even though the previous model still met all nine requirements. The source archive includes synthetic examples in `examples/`.
 
-## Evidence and limits
+<a id="evidence-and-limits"></a>
 
-The verifier reconstructs 60 evaluations across five fixed assessment cohorts in a wind-farm simulation. Each selected head met all nine checks. Central privacy is bounded by ε ≤ 1 per disjoint record and local privacy by ε ≤ 2 per fresh authorized input, both with δ = 0. The replay uses no additional privacy budget.
+## What do the nine certificates establish?
 
-At least 96% simultaneous coverage applies to the performance checks over the release noise on those cohorts. Label timing and operating costs are simulated. This release supports human-supervised evaluation. It does not establish future performance or authorize equipment control.
+In a simulation using historical wind turbine measurements, CertHead evaluated 12 models in each of five periods. The model selected in each period met all nine requirements. The seven performance bounds hold simultaneously with probability at least 96% over the privacy noise for the fixed evaluation sets.
+
+Central differential privacy protects each record in the disjoint data sets under replacement of one record (ε ≤ 1, δ = 0). Local differential privacy protects the input to one authorized prediction under a fixed model (ε ≤ 2, δ = 0). Verifying the recorded results consumes no additional privacy budget.
+
+The simulation uses assumed costs and label delays. The results do not establish future performance or authorize equipment control.
 
 ## Cite the work
 

@@ -10,9 +10,15 @@ The service checks authorization for every prediction request. The application i
 
 [Try the interactive demo](https://mohitkumarrostock.github.io/CertHead/demo/) · [Build a classifier](docs/tutorial.md) · [Documentation](https://mohitkumarrostock.github.io/CertHead/) · [PyPI v2.1.0](https://pypi.org/project/certhead-ai/2.1.0/) · [Scientific paper](https://arxiv.org/abs/2612.36569v1)
 
-## How CertHead works
+[PDF manual](https://mohitkumarrostock.github.io/CertHead/downloads/CertHead_2.1.0_Manual.pdf) · [Single-page HTML manual](https://mohitkumarrostock.github.io/CertHead/downloads/CertHead_2.1.0_Manual.html)
 
-Consider a classifier that flags bearings for inspection. Its encoder calculates how far the bearing temperature exceeds room temperature. The prediction head uses this temperature difference to assign a score to the bearing.
+<a id="how-certhead-works"></a>
+
+## How does CertHead train, evaluate and authorize a model?
+
+CertHead trains a prediction head on features from a fixed encoder. It evaluates each candidate against the same nine requirements and checks authorization before each prediction.
+
+For example, consider a classifier that flags bearings for inspection. Its encoder calculates how far the bearing temperature exceeds room temperature. The prediction head uses this temperature difference to assign a score to the bearing.
 
 1. **Screening and training.** Screening assesses whether a candidate could reduce prediction risk by the required amount relative to a reference model. If training can proceed, CertHead adds noise to summary statistics from a separate training set. It uses these statistics to fit candidate prediction heads.
 2. **Evaluation.** CertHead evaluates the fixed candidates on a separate set of labeled records. One candidate must satisfy all nine requirements. CertHead computes that candidate’s seven performance bounds on the same records.
@@ -47,7 +53,11 @@ If the entire interval for a performance measure violates its threshold, the can
 
 <a id="why-averages-need-context"></a>
 
-## What can average recall and workload conceal?
+<a id="what-can-average-recall-and-workload-conceal"></a>
+
+## What do overall recall and expected workload tell us?
+
+Overall recall can conceal differences between subgroups. The expected workload alone cannot establish how often the number of requests will exceed review capacity.
 
 In a synthetic inspection example, 4,000 defective parts fell in the upper feature interval and 200 in the lower interval. Expected recall was **84.44%** across all 4,200 defective parts. In the lower interval, the model flagged only **11.93%** of the defective parts in expectation.
 
@@ -63,7 +73,9 @@ CertHead is **model-agnostic** in the sense that different encoder architectures
 
 CertHead supports research and supervised *shadow evaluation*, in which the model runs alongside the existing process without influencing operational decisions. The guarantees do not cover the encoder’s original training, a person’s entire history of linked records, subgroup fairness, end-to-end security or the safety of autonomous decisions.
 
-## Get started
+<a id="get-started"></a>
+
+## Install CertHead and train a model
 
 CertHead requires Python 3.10 or later and has no required third-party runtime dependencies. The distribution name is **certhead-ai**. The Python import name is `certhead`. The PyPI package named `certhead` is unrelated. On Windows PowerShell, use `.venv\Scripts\Activate.ps1` for activation.
 
@@ -82,22 +94,24 @@ python examples/renewal19_demo.py
 
 The examples use synthetic data. A temporary database records how much of the privacy budget each procedure uses. In an operational study, use disjoint datasets and keep the privacy ledger in trusted storage across runs. The ledger records privacy expenditure. For offline installation, save the [wheel](https://pypi.org/project/certhead-ai/2.1.0/#files) and install it with `python -m pip install --no-index certhead_ai-2.1.0-py3-none-any.whl`.
 
-## Explore three applications
+<a id="explore-three-applications"></a>
+
+## Classification, regression and model selection
 
 | Task | Exercise | Notebook |
 |---|---|---|
 | [Binary classification](notebooks/02-private-head.ipynb) | Train a classifier on synthetic bearing temperatures and vary the review limit. | [Open 02 in Colab](https://colab.research.google.com/github/MohitKumarRostock/CertHead/blob/main/notebooks/02-private-head.ipynb) |
 | [Bounded regression](notebooks/03-monitor-renew.ipynb) | Compare four evaluations of a power estimator as the limit on expected reviews changes. | [Open 03 in Colab](https://colab.research.google.com/github/MohitKumarRostock/CertHead/blob/main/notebooks/03-monitor-renew.ipynb) |
-| [Historical wind evidence](notebooks/01-verify-wind.ipynb) | Reproduce five decisions and test whether a deliberately changed count is detected. | [Open 01 in Colab](https://colab.research.google.com/github/MohitKumarRostock/CertHead/blob/main/notebooks/01-verify-wind.ipynb) |
+| [Model selection and authorization](notebooks/01-verify-wind.ipynb) | Reproduce the selection decisions from a wind power simulation and check whether the verifier detects an altered report count. | [Open 01 in Colab](https://colab.research.google.com/github/MohitKumarRostock/CertHead/blob/main/notebooks/01-verify-wind.ipynb) |
 
-Use the supplied public or synthetic data in hosted notebooks. The [wind study](docs/wind.md) estimates power from historical measurements. The simulation uses hypothetical costs and label delays. The service withheld 36 predictions during the nine days between expiry and the next authorization decision.
+Use the supplied public or synthetic data in hosted notebooks. The [model selection example](docs/wind.md) uses historical wind turbine measurements to estimate power. The simulation uses hypothetical costs and label delays. The service withheld 36 predictions during the nine days between expiry and the next authorization decision.
 
 ```sh
 python -m certhead verify
 python -m certhead report --out wind.html
 ```
 
-The installation package includes the recorded results. Successful verification returns `"verified": true` and `"deployable": false`. The report command requires an unused output path. Open the local report or [explore it online](https://mohitkumarrostock.github.io/CertHead/explorer.html). The [verification guide](docs/verification.md) lists the expected counts and evidence identifier.
+The installation package includes the recorded results. Successful verification returns `"verified": true` and `"deployable": false`. The report command requires an unused output path. Open the local report or [inspect model selection and authorization online](https://mohitkumarrostock.github.io/CertHead/explorer.html). The [verification guide](docs/verification.md) lists the expected counts and evidence identifier.
 
 > **Verification and authorization.** Verification confirms that the five recorded decisions can be reconstructed from the published statistics. Issuing a prediction requires current authorization and an unused privacy allowance for that input.
 

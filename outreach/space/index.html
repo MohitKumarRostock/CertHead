@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Explore prediction risk, differential privacy and human review in CertHead v2.1.0. Examine five model decisions using historical wind measurements and simulated delays.">
+<meta name="description" content="Explore prediction risk, differential privacy and human review in CertHead v2.1.0. See how CertHead selects a model and checks whether it may issue a prediction.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>CertHead — Risk and Privacy Certificates for Trustworthy AI</title>
 <style>
@@ -394,11 +394,11 @@ input[type=range]{min-height:30px}
 <p>For fixed screening and evaluation records, all seven performance bounds hold simultaneously with probability at least 96%. This probability refers to the noise added to the screening and evaluation statistics. The guarantee covers every candidate model fixed before evaluation, across up to five scheduled evaluations. It gives no estimate of accuracy on future inputs.</p></details></div>
 </div>
 <noscript><p>This interactive display needs JavaScript. Read the <a href="https://mohitkumarrostock.github.io/CertHead/certificates.html">nine certificates</a> and <a href="https://mohitkumarrostock.github.io/CertHead/wind.html">wind case study</a> as text.</p></noscript>
-<aside class="start" aria-label="Independent mathematical evaluation"><span><b>Reviewing the mathematics independently?</b> The worksheet asks you to record both calculations before exploring the examples or reading the code.</span><a href="https://github.com/MohitKumarRostock/CertHead/blob/0193f7659d277d00bda8a6633327d94af08ab8ff/validation/INDEPENDENT_REVIEW.md" target="_blank" rel="noopener noreferrer">Open the worksheet ↗</a></aside>
+<aside class="start" aria-label="Independent mathematical evaluation"><span><b>Reviewing the mathematics independently?</b> The worksheet asks you to record both calculations before exploring the examples or reading the code.</span><a href="https://github.com/MohitKumarRostock/CertHead/blob/main/validation/INDEPENDENT_REVIEW.md" target="_blank" rel="noopener noreferrer">Open the worksheet ↗</a></aside>
 <nav aria-label="Explore CertHead">
 <button aria-controls="experiments" aria-pressed="true">Experiments</button>
 <button aria-controls="framework" aria-pressed="false">Nine certificates</button>
-<button aria-controls="real" aria-pressed="false">Wind study</button>
+<button aria-controls="real" aria-pressed="false">Model selection</button>
 <button aria-controls="scope" aria-pressed="false">Assumptions and limits</button>
 <button aria-controls="privacy" aria-pressed="false">Privacy and risk</button>
 <button aria-controls="policy" aria-pressed="false">Workload limit</button>
@@ -406,10 +406,10 @@ input[type=range]{min-height:30px}
 <button aria-controls="gap" aria-pressed="false">Authorization expiry</button>
 </nav>
 <section id="experiments" aria-label="Three short experiments">
-<div class="introCases"><h2>What would you like to examine?</h2><p>The first two experiments use synthetic data. The third simulates a delay in receiving power measurements from wind turbines. Each experiment shows the calculation after you choose an answer.</p></div>
+<div class="introCases"><h2>Prediction error, review capacity and delayed labels</h2><p>The first two experiments use synthetic data. The third simulates a delay in receiving power measurements from wind turbines. Each experiment shows the calculation after you choose an answer.</p></div>
 <div class="chooser" role="group" aria-label="Choose an experiment">
 <button aria-pressed="false" aria-controls="caseLoss"><span>01</span> Prediction error<small>Does the squared error of the mean score equal the expected squared error?</small><i aria-hidden="true">→</i></button>
-<button aria-pressed="false" aria-controls="caseSlots"><span>02</span> Human review capacity<small>How many cases should the team be able to review in a batch of 100 inputs?</small><i aria-hidden="true">→</i></button>
+<button aria-pressed="false" aria-controls="caseSlots"><span>02</span> Human review capacity<small>How likely is review demand to exceed capacity?</small><i aria-hidden="true">→</i></button>
 <button aria-pressed="false" aria-controls="caseTime"><span>03</span> Delayed labels<small>How many predictions must the service withhold if authorization expires before the labels arrive?</small><i aria-hidden="true">→</i></button>
 </div>
 <article id="caseLoss" class="task" hidden>
@@ -425,7 +425,7 @@ input[type=range]{min-height:30px}
 </div>
 </div>
 <div class="answer">
-<h3>Which calculation gives the larger value?</h3>
+<h3>Which calculation gives the larger error?</h3>
 <p>The input and true label stay fixed. In both calculations, the weight of each score is the probability of receiving its message.</p>
 <div class="options" role="group" aria-label="Compare two ways of calculating error">
 <button data-value="risk">Square each error, then average the squared errors</button>
@@ -439,7 +439,7 @@ input[type=range]{min-height:30px}
 <article id="caseSlots" class="task" hidden>
 <div>
 <div class="label">Synthetic example &nbsp; / &nbsp; 100 inputs</div>
-<h2>How many review slots does the team need?</h2>
+<h2>How much capacity does the review team need?</h2>
 <p>The model divides the range of one feature into a lower interval and an upper interval. The device sends one message per input. It randomly selects “high” or “low” independently for each input.</p>
 <p>The system requests one human review for each “high” message. A “low” message triggers no review.</p>
 <div class="settings">
@@ -465,7 +465,7 @@ input[type=range]{min-height:30px}
 </div>
 </article>
 <article id="caseTime" class="task" hidden><div>
-<div class="label">Wind power simulation · June 2015</div>
+<div class="label">Authorization with delayed labels · Simulation</div>
 <h2>When do delayed labels prevent the service from issuing predictions?</h2>
 <p>The model uses wind speed to estimate the active power output of a wind turbine. The label is the measured active power. The wind speed and power measurements refer to the same turbine and the same ten-minute interval.</p>
 <p>The third evaluation uses records from March through May 2015. The delay is the time from 00:00 UTC on 1 June until all labels for this evaluation are available.</p>
@@ -490,7 +490,7 @@ input[type=range]{min-height:30px}
 <h3>How many predictions would the service withhold while waiting for the evaluation labels?</h3>
 <div id="choices" class="options" role="group" aria-label="Number of predictions withheld"></div>
 <div id="feedback" role="status" aria-atomic="true" class="explain"></div>
-<div class="follow" hidden><button data-show="gap">See the recorded 14-day delay</button><button data-third>See the third evaluation</button></div></div></article>
+<div class="follow" hidden><button data-show="gap">Inspect the simulated delay</button><button data-third>Inspect the replacement decision</button></div></div></article>
 <div class="sub row end" hidden><span>Your answers stay in this browser. Changing a setting clears your answer for that experiment.</span><button id="clearCases">Reset experiments</button></div>
 </section>
 <section id="framework" hidden aria-label="The nine certificates">
@@ -522,8 +522,8 @@ input[type=range]{min-height:30px}
 <p>Certificates 1 and 2 concern the same fixed set of labeled evaluation records. Neither certificate bounds the largest error on an individual record or guarantees accuracy on future records.</p>
 <p>CertHead computes the bounds from summary statistics released with noise to protect individual records. The calculation also accounts for rounding the normalized targets.</p>
 
-</details><div class="windbox"><div class="label">Wind study · Evaluation 3 · Head 0</div><strong>0.048616–0.051105</strong>
-<p>The upper bound is 0.051105 on the normalized scale. The study clipped active power to the range from 0 to 1,600 kW before scaling it.</p><button data-third>View all nine results for head 0</button></div>
+</details><div class="windbox"><div class="label">Example result · Evaluation 3 · Head 0</div><strong>0.048616–0.051105</strong>
+<p>The upper bound is 0.051105 on the normalized scale. The study clipped active power to the range from 0 to 1,600 kW before scaling it.</p><button data-third>View all nine certificate results</button></div>
 <div class="stepfoot"><div><button data-show="privacy">Compare the two errors</button></div><button class="cta" data-cert="2">Certificate 2 →</button></div></article><article class="certificate" id="cert2" aria-labelledby="ct2" hidden="hidden">
 <div class="small">Certificate 2 · Excess risk</div>
 <h2 id="ct2">By how much does the model’s risk exceed the minimum risk in the comparison family?</h2>
@@ -549,8 +549,8 @@ input[type=range]{min-height:30px}
 <p>Certificates 1 and 2 concern the same fixed set of labeled evaluation records. Neither certificate bounds the largest error on an individual record or guarantees accuracy on future records.</p>
 <p>CertHead computes the bounds from summary statistics released with noise to protect individual records. The calculation also accounts for rounding the normalized targets.</p>
 
-</details><div class="windbox"><div class="label">Wind study · Evaluation 3 · Head 0</div><strong>0.001870–0.002417</strong>
-<p>The upper bound is 0.002417 in the same squared-error units as prediction risk. The comparison is an absolute difference.</p><button data-third>View all nine results for head 0</button></div>
+</details><div class="windbox"><div class="label">Example result · Evaluation 3 · Head 0</div><strong>0.001870–0.002417</strong>
+<p>The upper bound is 0.002417 in the same squared-error units as prediction risk. The comparison is an absolute difference.</p><button data-third>View all nine certificate results</button></div>
 <div class="stepfoot"><div><button data-show="scope">Study design and assumptions</button></div><button class="cta" data-cert="3">Certificate 3 →</button></div></article><article class="certificate" id="cert3" aria-labelledby="ct3" hidden="hidden">
 <div class="small">Certificate 3 · Central differential privacy</div>
 <h2 id="ct3">How does CertHead protect records used for screening, training and evaluation?</h2>
@@ -582,8 +582,8 @@ input[type=range]{min-height:30px}
 <p>The trusted process can read the original records. The device can read the inference input. The study team must control access to those records and inputs. The guarantees cover the released statistics and the randomized index. They do not cover identifiers, request timing, system logs or error messages.</p>
 <p>The application must assign the same identifier to the same protected unit whenever it checks for repeated use. Different identifiers can conceal duplicate records or repeated requests.</p>
 </details>
-</details><div class="windbox"><div class="label">Wind study · Evaluation 3 · Head 0</div><strong>ε ≤ 1, δ = 0</strong>
-<p>The guarantee covers replacement of a single record at a fixed position across the disjoint datasets.</p><button data-third>View all nine results for head 0</button></div>
+</details><div class="windbox"><div class="label">Example result · Evaluation 3 · Head 0</div><strong>ε ≤ 1, δ = 0</strong>
+<p>The guarantee covers replacement of a single record at a fixed position across the disjoint datasets.</p><button data-third>View all nine certificate results</button></div>
 <div class="stepfoot"><div><button data-show="scope">Privacy assumptions</button></div><button class="cta" data-cert="4">Certificate 4 →</button></div></article><article class="certificate" id="cert4" aria-labelledby="ct4" hidden="hidden">
 <div class="small">Certificate 4 · Local differential privacy</div>
 <h2 id="ct4">What does the device send when the model makes a prediction?</h2>
@@ -614,8 +614,8 @@ input[type=range]{min-height:30px}
 <p>The trusted process can read the original records. The device can read the inference input. The study team must control access to those records and inputs. The guarantees cover the released statistics and the randomized index. They do not cover identifiers, request timing, system logs or error messages.</p>
 <p>The application must assign the same identifier to the same protected unit whenever it checks for repeated use. Different identifiers can conceal duplicate records or repeated requests.</p>
 </details>
-</details><div class="windbox"><div class="label">Wind study · Evaluation 3 · Head 0</div><strong>ε ≤ 2, δ = 0</strong>
-<p>This budget applies to one authorized randomized message for an input under a fixed model.</p><button data-third>View all nine results for head 0</button></div>
+</details><div class="windbox"><div class="label">Example result · Evaluation 3 · Head 0</div><strong>ε ≤ 2, δ = 0</strong>
+<p>This budget applies to one authorized randomized message for an input under a fixed model.</p><button data-third>View all nine certificate results</button></div>
 <div class="stepfoot"><div><button data-show="privacy">Compare message probabilities</button></div><button class="cta" data-cert="5">Certificate 5 →</button></div></article><article class="certificate" id="cert5" aria-labelledby="ct5" hidden="hidden">
 <div class="small">Certificate 5 · Recall</div>
 <h2 id="ct5">What fraction of positive cases does the model flag for review on average?</h2>
@@ -641,8 +641,8 @@ input[type=range]{min-height:30px}
 <p>Recall and the false positive rate describe the same fixed set of labeled evaluation records. For each case, the probability of review depends on the random choice of message. In a single run, the fraction of cases flagged in either class can differ from the expected fraction for that class.</p>
 <p>CertHead computes the confidence bounds from summary statistics released with noise to protect individual records. It compares the exact bounds with the requirements before rounding the displayed percentages.</p>
 
-</details><div class="windbox"><div class="label">Wind study · Evaluation 3 · Head 0</div><strong>82.17–83.73%</strong>
-<p>The lower bound on expected recall is 82.17%. An observed power of 800 kW or more defines a positive case in this study.</p><button data-third>View all nine results for head 0</button></div>
+</details><div class="windbox"><div class="label">Example result · Evaluation 3 · Head 0</div><strong>82.17–83.73%</strong>
+<p>The lower bound on expected recall is 82.17%. An observed power of 800 kW or more defines a positive case in this study.</p><button data-third>View all nine certificate results</button></div>
 <div class="stepfoot"><div><button data-show="assure">Recall by feature interval</button></div><button class="cta" data-cert="6">Certificate 6 →</button></div></article><article class="certificate" id="cert6" aria-labelledby="ct6" hidden="hidden">
 <div class="small">Certificate 6 · False positive rate</div>
 <h2 id="ct6">What fraction of negative cases does the model flag for review on average?</h2>
@@ -667,8 +667,8 @@ input[type=range]{min-height:30px}
 <p>Recall and the false positive rate describe the same fixed set of labeled evaluation records. For each case, the probability of review depends on the random choice of message. In a single run, the fraction of cases flagged in either class can differ from the expected fraction for that class.</p>
 <p>CertHead computes the confidence bounds from summary statistics released with noise to protect individual records. It compares the exact bounds with the requirements before rounding the displayed percentages.</p>
 
-</details><div class="windbox"><div class="label">Wind study · Evaluation 3 · Head 0</div><strong>12.92–13.10%</strong>
-<p>The upper bound on the expected false positive rate is 13.10%. In this study a negative case has measured power below 800 kW.</p><button data-third>View all nine results for head 0</button></div>
+</details><div class="windbox"><div class="label">Example result · Evaluation 3 · Head 0</div><strong>12.92–13.10%</strong>
+<p>The upper bound on the expected false positive rate is 13.10%. In this study a negative case has measured power below 800 kW.</p><button data-third>View all nine certificate results</button></div>
 <div class="stepfoot"><div></div><button class="cta" data-cert="7">Certificate 7 →</button></div></article><article class="certificate" id="cert7" aria-labelledby="ct7" hidden="hidden">
 <div class="small">Certificate 7 · Relative reduction in prediction risk</div>
 <h2 id="ct7">By what percentage does the candidate reduce prediction risk relative to the reference model?</h2>
@@ -692,8 +692,8 @@ input[type=range]{min-height:30px}
 <summary>Why can the risk and cost comparisons lead to different conclusions?</summary>
 <p>The model requests review when the normalized score is at least 0.5. For a positive case with label 1, one model predicts 0.6 and another predicts 0.9. Both scores trigger review and incur the same cost. Their squared errors are 0.16 and 0.01, respectively.</p>
 
-</details><div class="windbox"><div class="label">Wind study · Evaluation 3 · Head 0</div><strong>28.88–33.18%</strong>
-<p>The lower bound on reference risk is 0.071275. The lower bound on the paired difference (0.95 × reference risk − candidate risk) is 0.017542. Both conditions hold.</p><button data-third>View all nine results for head 0</button></div>
+</details><div class="windbox"><div class="label">Example result · Evaluation 3 · Head 0</div><strong>28.88–33.18%</strong>
+<p>The lower bound on reference risk is 0.071275. The lower bound on the paired difference (0.95 × reference risk − candidate risk) is 0.017542. Both conditions hold.</p><button data-third>View all nine certificate results</button></div>
 <div class="stepfoot"><div></div><button class="cta" data-cert="8">Certificate 8 →</button></div></article><article class="certificate" id="cert8" aria-labelledby="ct8" hidden="hidden">
 <div class="small">Certificate 8 · Expected cost savings</div>
 <h2 id="ct8">Does the candidate model reduce expected cost relative to the reference model?</h2>
@@ -710,7 +710,7 @@ input[type=range]{min-height:30px}
 <details class="more"><summary>What if a confidence bound equals zero?</summary>
 <p>If the lower bound is zero and the upper bound is positive, the result is inconclusive. If the upper bound is zero or negative, the candidate fails the requirement.</p>
 </details>
-<details class="more"><summary>Is this the comparison used to replace a model?</summary>
+<details class="more"><summary>How do expected savings affect model replacement?</summary>
 <p>Certificate 8 compares the candidate with the fixed public reference model. Before replacing a model already in use, CertHead also compares the candidate’s expected cost with that model’s expected cost.</p>
 </details>
 
@@ -718,8 +718,8 @@ input[type=range]{min-height:30px}
 <summary>Why can the risk and cost comparisons lead to different conclusions?</summary>
 <p>The model requests review when the normalized score is at least 0.5. For a positive case with label 1, one model predicts 0.6 and another predicts 0.9. Both scores trigger review and incur the same cost. Their squared errors are 0.16 and 0.01, respectively.</p>
 
-</details><div class="windbox"><div class="label">Wind study · Evaluation 3 · Head 0</div><strong>433.95–445.81 cost units per 1,000 records</strong>
-<p>The lower bound is 433.95 cost units per 1,000 records. The study assigned 5 units to a missed positive case, 1 extra unit to a false alarm and 0.1 units to each review. The study did not measure financial savings at the site.</p><button data-third>View all nine results for head 0</button></div>
+</details><div class="windbox"><div class="label">Example result · Evaluation 3 · Head 0</div><strong>433.95–445.81 cost units per 1,000 records</strong>
+<p>The lower bound is 433.95 cost units per 1,000 records. The study assigned 5 units to a missed positive case, 1 extra unit to a false alarm and 0.1 units to each review. The study did not measure financial savings at the site.</p><button data-third>View all nine certificate results</button></div>
 <div class="stepfoot"><div></div><button class="cta" data-cert="9">Certificate 9 →</button></div></article><article class="certificate" id="cert9" aria-labelledby="ct9" hidden="hidden">
 <div class="small">Certificate 9 · Expected human review workload</div>
 <h2 id="ct9">On average, what fraction of all evaluation records does the model flag for human review?</h2>
@@ -754,8 +754,8 @@ input[type=range]{min-height:30px}
 <p><b>Requirement failed.</b> The lower bound exceeds the limit (<i>L</i> &gt; <i>c</i>).</p>
 <p><b>Inconclusive.</b> The interval includes values at or below the limit and values above it (<i>L</i> ≤ <i>c</i> &lt; <i>U</i>). The result is also inconclusive if CertHead cannot compute a valid interval.</p>
 
-</details><div class="windbox"><div class="label">Wind study · Evaluation 3 · Head 0</div><strong>225.60–228.43 review requests per 1,000 records</strong>
-<p>The study team set a limit of 450 expected review requests per 1,000 evaluation records (45%). The upper bound is 228.43 expected review requests per 1,000 records. The limit depends on the study plan.</p><button data-third>View all nine results for head 0</button></div>
+</details><div class="windbox"><div class="label">Example result · Evaluation 3 · Head 0</div><strong>225.60–228.43 review requests per 1,000 records</strong>
+<p>The study team set a limit of 450 expected review requests per 1,000 evaluation records (45%). The upper bound is 228.43 expected review requests per 1,000 records. The limit depends on the study plan.</p><button data-third>View all nine certificate results</button></div>
 <div class="stepfoot"><div><button data-show="policy">Vary the workload limit</button><button data-show="assure">Explore review capacity</button></div><button class="cta" data-show="scope">Assumptions and limits →</button></div></article></div>
 </div></section>
 <article id="scope" hidden aria-label="Assumptions and limits"><div class="scopeintro">
@@ -779,7 +779,7 @@ input[type=range]{min-height:30px}
 <div class="grid">
 <article>
 <div class="label">Synthetic batch &nbsp; / &nbsp; 100 inputs</div>
-<h2>How likely is demand to exceed capacity?</h2>
+<h2>How likely is review demand to exceed capacity?</h2>
 <p>The model divides the range of one feature into two intervals. Each “high” message generates one review request. For each input, the probability of a review request is 369/419 in the upper interval and 50/419 in the lower interval. The sliders specify how many inputs lie in the upper interval and how many review slots the team has. Each slot covers one review.</p>
 <label for="hCount" class="pair">Inputs in the upper interval <output id="hVal" for="hCount">22</output></label>
 <input id="hCount" type="range" min="0" max="100" step="1" value="22">
@@ -805,16 +805,17 @@ input[type=range]{min-height:30px}
 </div>
 <article>
 <div class="label">Recall by feature interval</div>
-<h2>How often does the model flag defective parts?</h2>
+<h2>How does recall differ between subgroups?</h2>
 <p>In a separate synthetic batch, 4,000 defective parts fell in the upper interval and 200 in the lower interval. Expected recall is the average probability of flagging a defective part in this batch. With the probabilities above, expected recall was <strong>84.44%</strong> overall and <strong>11.93%</strong> in the lower interval. In the lower interval the model therefore misses 88.07% of defective parts on average. The overall recall bound alone cannot establish a minimum recall for that group.</p>
-<details><summary>What did the experimental study test?</summary>
+<details><summary>Which safeguards were tested separately?</summary>
 <p>The CertHead team used a separate prototype to examine subgroup performance and the probability of exceeding review capacity. It also tested whether the prototype detected encoder changes and record reuse, and whether a suspension persisted after a restart. These internal, AI-assisted tests are separate from the nine certificates in v2.1.0.</p>
 </details>
 <div class="links"><a href="https://mohitkumarrostock.github.io/CertHead/assurance.html" target="_blank" rel="noopener noreferrer">Reproduce the calculation</a><a href="https://mohitkumarrostock.github.io/CertHead/evidence.html" target="_blank" rel="noopener noreferrer">Review the results</a><button data-show="policy">Examine the expected workload limit</button><button data-cert="9">Read Certificate 9</button></div>
 </article>
 </section>
 <section id="real" hidden>
-<div class="row"><h2>Which models qualified, and which model did the service select?</h2><small>La Haute Borne, France &nbsp; · &nbsp; Decision dates in UTC</small></div>
+<div class="row"><h2>How does CertHead select a qualifying model?</h2><small>La Haute Borne, France &nbsp; · &nbsp; Decision dates in UTC</small></div>
+<p>A candidate qualifies only if it meets all nine requirements in the same evaluation. When several candidates qualify, the selection rule determines which model the service authorizes.</p>
 <p>The study used historical measurements from four wind turbines. The candidate models estimated power from wind speed in the same ten-minute interval. The public reference model used wind direction. The study simulated prediction requests, delays in receiving measured power values and costs. The records used to simulate service requests were separate from the evaluation records.</p>
 <p>The study evaluated the same 12 task-specific models, called prediction heads, in five periods. The five evaluation sets contained 258,392 records in total. Of the 60 reports, 12 showed that the model met all nine requirements for that period. The service selected one qualifying head in each period. Head 6 qualified in every period. The service switched to head 0 after the third evaluation because of the additional expected savings. The study kept the fitted models fixed throughout.</p>
 <p>Each button shows the decision date and the selected head. The display opens at the third evaluation, when the service switched models. The menu in the certificate report lists all 12 heads for that period. Choosing another head displays its results and leaves the recorded decision unchanged.</p>
@@ -825,11 +826,11 @@ input[type=range]{min-height:30px}
 <h2 id="action"></h2>
 <p id="reason"></p>
 <div id="facts"></div>
-<div class="box warn" id="interruption"><strong>Why did predictions stop for nine days?</strong>Authorization expired before the labels for the third evaluation arrived. The service withheld four predictions per day from 6 to 14 June 2015, inclusive.</div>
-<button id="inspectGap" data-show="gap">Inspect the nine-day gap</button>
-<details><summary>What was measured?</summary><p>Four ENGIE turbines supplied historical measurements via OpenOA. The target was the active power measured during the same ten minutes, clipped to the range 0–1,600 kW. The team divided wind speed into three intervals using boundaries of 5 and 7.7 m/s. The reference model used wind direction alone. Because the models used different features, the comparison cannot isolate the effect of privacy-preserving training. The reference model returned either 400 or 560 kW. Neither value reached the 800 kW threshold for review. The study simulated timing, label delays and costs. The results describe the historical records. They provide no forecast of future turbine power.</p></details>
+<div class="box warn" id="interruption"><strong>Why did the service withhold predictions?</strong>Authorization expired before the labels for the third evaluation arrived. The service withheld four predictions per day from 6 to 14 June 2015, inclusive.</div>
+<button id="inspectGap" data-show="gap">Inspect the gap in authorization</button>
+<details><summary>Which features and targets were used?</summary><p>Four ENGIE turbines supplied historical measurements via OpenOA. The target was the active power measured during the same ten minutes, clipped to the range 0–1,600 kW. The team divided wind speed into three intervals using boundaries of 5 and 7.7 m/s. The reference model used wind direction alone. Because the models used different features, the comparison cannot isolate the effect of privacy-preserving training. The reference model returned either 400 or 560 kW. Neither value reached the 800 kW threshold for review. The study simulated timing, label delays and costs. The results describe the historical records. They provide no forecast of future turbine power.</p></details>
 <details><summary>When does the service switch models?</summary><p>Certificate 8 compares each candidate with the public reference model. To decide whether to replace an authorized model, the service compares the expected cost of a qualifying alternative with that of the authorized model.</p><p>The same alternative must qualify in two consecutive periods under the same cost assumptions. In each period, the lower bound on its additional expected savings must exceed 1 cost unit per 1,000 records. In periods 2 and 3, the lower bounds for head 0 relative to head 6 were 104.37 and 46.26 cost units per 1,000 records. The service selected head 0 after the third evaluation.</p></details>
-<div class="links"><button id="uncertain">Inspect the inconclusive result in period 2</button><button id="selection">Show the selected head</button></div>
+<div class="links"><button id="uncertain">Inspect an inconclusive result</button><button id="selection">Show the selected head</button></div>
 </article>
 <article>
 <div class="row"><div><div class="label">Certificate report</div><h2 id="verdict" aria-live="polite"></h2></div>
@@ -837,7 +838,7 @@ input[type=range]{min-height:30px}
 <p id="about" class="sub"></p>
 <table aria-label="Certificate results"><thead><tr><th>Check</th><th>Rule</th><th>Bound or interval</th><th>Result</th></tr></thead><tbody id="checks"></tbody></table>
 <p class="sub">The model qualifies only if all nine requirements are met. The table rounds lower bounds down and upper bounds up. Decisions use the exact values. Each certificate name opens its definition and an example for head 0 in period 3. The Wind study button returns to the report you selected.</p>
-<details id="pairHelp"><summary>How does the 5% risk reduction test work for this head?</summary>
+<details id="pairHelp"><summary>How does CertHead test for a reduction in prediction risk?</summary>
 <p>Let <i>B</i> be the public reference model’s prediction risk and <i>R</i> the candidate’s risk. The lower bound on <i>B</i> must be positive. The lower bound on the paired difference 0.95<i>B</i> − <i>R</i> must be at least zero.</p>
 <div id="pairedValues"></div><p id="pairStatus"></p>
 <p>The percentage interval in row 7 describes the relative reduction. The decision uses the two bounds above. Pairing the errors on each record can give a tighter comparison than combining separate risk intervals.</p><button data-cert="7">Read Certificate 7</button></details>
@@ -852,8 +853,8 @@ input[type=range]{min-height:30px}
 </section>
 <section id="gap" class="grid equal" hidden>
 <article>
-<div class="label">Wind simulation &nbsp; / &nbsp; June 2015</div>
-<h2>Which requests arrived after authorization expired?</h2>
+<div class="label">Authorization expiry &nbsp; / &nbsp; Simulation</div>
+<h2>When must the service withhold a prediction?</h2>
 <p>The wind study simulated prediction requests. The predictions had no effect on turbine control. On 3 March, the service authorized a model called head 6 for 95 days. Authorization expired at 00:00 UTC on 6 June. The measured power values for the 51,865 records in the third evaluation arrived at 00:00 UTC on 15 June, 14 days after the evaluation period ended. The service then authorized head 0.</p>
 <div class="box warn"><strong>36 predictions withheld</strong>Four requests arrived each day from 6 to 14 June. The service withheld all 36 predictions. The first and last marks show the requests immediately before and after this gap. Each mark between them represents one withheld prediction.</div>
 <div class="strip" id="strip" role="group" aria-label="Recorded requests"></div>
@@ -867,8 +868,8 @@ input[type=range]{min-height:30px}
 <div id="receiptData"></div>
 <p>For each issued prediction, the corresponding power measurement arrived 48 simulated hours later. The 14-day delay applied to the evaluation dataset. The device sent no message during the nine days without authorization.</p>
 <p class="sub">The service received 1,931 requests. It issued 1,525 predictions and withheld 370 before initial authorization and 36 after expiry.</p>
-<details><summary>Why does the delay exercise assume four requests per day?</summary><p>The exercise holds the request schedule fixed so the effect of the delay is clear. The wind simulation included each scheduled request only when a reading was available for the designated turbine. All four requests occurred on every day from 6 through 14 June. On 16 June there was one request and on 17 June there were two.</p></details>
-<div class="links"><button data-third>See the third evaluation</button><button id="returnTime">Explore delayed labels</button></div>
+<details><summary>How does the request schedule affect the number of withheld predictions?</summary><p>During a gap in authorization, the service withholds one prediction for each request it receives. The exercise holds the request schedule fixed at four per day to isolate the effect of label delay. The wind simulation included each scheduled request only when a reading was available for the designated turbine. All four requests occurred on every day from 6 through 14 June. On 16 June there was one request and on 17 June there were two.</p></details>
+<div class="links"><button data-third>Inspect the replacement decision</button><button id="returnTime">Explore delayed labels</button></div>
 </article></section>
 <section id="policy" class="grid equal" hidden>
 <article><div class="label">Synthetic example &nbsp; / &nbsp; One model</div>
@@ -906,20 +907,20 @@ input[type=range]{min-height:30px}
 </article></section>
 <article class="sheet">
 <div class="label">Independent evaluation</div>
-<h2>How can I check a result independently?</h2>
-<p>The <a href="https://github.com/MohitKumarRostock/CertHead/blob/0193f7659d277d00bda8a6633327d94af08ab8ff/validation/INDEPENDENT_REVIEW.md" target="_blank" rel="noopener noreferrer">independent review worksheet</a> asks reviewers to record two calculations before consulting the examples, code or reference answers. Reviewers also indicate which results they have already seen.</p>
+<h2>How can an independent team verify a certificate or a decision?</h2>
+<p>The <a href="https://github.com/MohitKumarRostock/CertHead/blob/main/validation/INDEPENDENT_REVIEW.md" target="_blank" rel="noopener noreferrer">independent review worksheet</a> asks reviewers to record two calculations before consulting the examples, code or reference answers. Reviewers also indicate which results they have already seen.</p>
 <p>The software evaluation requires Python 3.10 or later. It checks the installation of CertHead v2.1.0, reconstructs five recorded decisions and tests whether the verifier detects a change in a copy of the evidence. A complete report gives the outcome of each check, including any failed or incomplete attempts.</p>
 <details><summary>What does the software evaluation establish?</summary><p>The study evaluated 12 models in each of five periods, producing 60 reports. The kit changes this count to 61 in a copy. The verifier should accept the original evidence and reject the altered copy. A successful replay shows that the software can reconstruct the recorded results. It cannot establish whether the original measurements were accurate or whether the privacy proofs are correct.</p></details><p class="sub">The examples on this page use published results and synthetic inputs. Your answers stay in this browser. The links below open separate websites.</p>
 <div class="links">
 <a class="cta" href="https://mohitkumarrostock.github.io/CertHead/evaluation.html" target="_blank" rel="noopener noreferrer">Evaluation kit</a>
 <a href="https://mohitkumarrostock.github.io/CertHead/participate.html" target="_blank" rel="noopener noreferrer">Choose a study</a>
-<a href="https://mohitkumarrostock.github.io/CertHead/reproduce.html" target="_blank" rel="noopener noreferrer">Reproduce five decisions</a>
+<a href="https://mohitkumarrostock.github.io/CertHead/reproduce.html" target="_blank" rel="noopener noreferrer">Reproduce model selection decisions</a>
 <a href="https://certhead-evaluation.coyswordfish5.chatgpt.site/" target="_blank" rel="noopener noreferrer">Report an outcome</a>
-<a href="https://mohitkumarrostock.github.io/CertHead/explorer.html" target="_blank" rel="noopener noreferrer">Wind study report</a>
+<a href="https://mohitkumarrostock.github.io/CertHead/explorer.html" target="_blank" rel="noopener noreferrer">Model selection report</a>
 <a href="https://mohitkumarrostock.github.io/CertHead/dashboard.html" target="_blank" rel="noopener noreferrer">Validation dashboard</a>
 </div>
 <p class="sub">Questions about the examples are welcome in the <a href="https://huggingface.co/spaces/MohitKumarRostock/CertHead/discussions/1" target="_blank" rel="noopener noreferrer">Space discussion</a>. The <a href="https://discuss.huggingface.co/t/when-should-a-trustworthy-ai-system-withhold-a-prediction/194550" target="_blank" rel="noopener noreferrer">Community Calls thread</a> invites reviewers to explain the interruption in the wind simulation. Public comments should exclude records, credentials, logs and personal details. Suspected privacy violations, incorrect certificates and unauthorized predictions belong in the <a href="https://github.com/MohitKumarRostock/CertHead/security/policy" target="_blank" rel="noopener noreferrer">private reporting procedure</a>.</p>
-<details><summary>Wind evidence identifier</summary><code id="digest"></code></details>
+<details><summary>Identifier for the published evaluation results</summary><code id="digest"></code></details>
 </article>
 <p class="sub"><a target="_blank" rel="noopener noreferrer" href="https://certhead-evaluation.coyswordfish5.chatgpt.site/reach">Check in voluntarily or see participation totals</a>. A check-in records participation. It does not count as an evaluation report.</p>
 </main>

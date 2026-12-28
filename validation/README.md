@@ -2,14 +2,16 @@
 
 [Protocol](https://mohitkumarrostock.github.io/CertHead/validation.html) · [Report template](REPORT_TEMPLATE.md) · [Dashboard](https://mohitkumarrostock.github.io/CertHead/dashboard.html) · [Submit an authorized public summary](https://github.com/MohitKumarRostock/CertHead/issues/new?template=validation.yml)
 
-The validation kit tests CertHead 2.1.0 using the published evidence from a simulation of wind turbine power estimation. Record the source commit for the kit and any [notebooks](../notebooks) you use. Identify the software you tested by package name, version and file hash. Reproducing the results grants no permission to deploy a model.
+The validation kit checks installation, model selection and detection of altered evidence. It uses published statistics and an event log from a simulation with historical wind turbine measurements. Record the source commit for the kit and any [notebooks](../notebooks) you use. Identify the software you tested by package name, version and file hash. Reproducing the results grants no permission to deploy a model.
 
 For an independent derivation of the mathematical result in experiment V3, begin with the [method worksheet](INDEPENDENT_REVIEW.md). Save your solution before reading the reference results, source code or dashboard.
 
 <a id="phase-4-independent-reproduction"></a>
 <a id="phase-4--independent-reproduction"></a>
 
-## Reproduce the five wind study decisions
+<a id="reproduce-the-five-wind-study-decisions"></a>
+
+## Reproduce model selection decisions
 
 [Download and extract the evaluation kit](https://mohitkumarrostock.github.io/CertHead/reproduce.html). Run `python -I reproduce.py` in the extracted folder. To build the kit from the repository and test it outside the source tree, run `python -I validation/exercise_kit.py` from the repository root.
 

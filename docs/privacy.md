@@ -11,11 +11,13 @@ The [nine-certificate procedure](certificates.md) uses pure differential privacy
 | Central differential privacy | One record is replaced at a fixed position in a prespecified screening, training or evaluation set. The sets are disjoint. | ε ≤ 1, δ = 0 |
 | Local differential privacy | One admissible input is replaced by another under the same prediction head. The device sends one authorized randomized message. | ε ≤ 2, δ = 0 |
 
-For fixed evaluation records, the seven performance bounds hold simultaneously with probability at least 96% over the noise added to the summary statistics. The privacy bounds follow from the mechanisms and their assumptions. A guarantee for one turbine reading does not extend to the turbine’s entire history without further accounting.
+For fixed evaluation records, the seven performance bounds hold simultaneously with probability at least 96% over the noise added to the summary statistics. The privacy bounds follow from the mechanisms and their assumptions. Protecting all records linked to one person or machine requires separate privacy accounting. For example, a guarantee for one turbine reading covers that record alone.
 
 <a id="central-records"></a>
 
-## Privacy of the training and evaluation data
+<a id="privacy-of-the-training-and-evaluation-data"></a>
+
+## Central differential privacy for screening, training and evaluation
 
 The encoder, public reference data and study design must be fixed independently of the protected values. A trusted process computes summary statistics and adds independent Laplace noise for screening, training and each scheduled evaluation. Only a positive screening decision permits the process to read training records.
 
@@ -31,7 +33,9 @@ Even a checksum of a record list or source file may reveal membership if an obse
 
 <a id="privacy-of-a-new-input-at-inference"></a>
 
-## Privacy of an input at inference
+<a id="privacy-of-an-input-at-inference"></a>
+
+## Local differential privacy for an input at inference
 
 The input, encoder, feature values and assigned index remain on the trusted device. The prediction head maps the selected feature value to an index. The device applies **randomized response** and sends only the resulting output index, called a *symbol*.
 
@@ -43,7 +47,9 @@ The trusted application assigns each input an identifier that does not disclose 
 
 CertHead accounts for inference and model development separately. If the same record contributes to both, the two accounts alone cannot establish a combined privacy guarantee. The wind simulation used separate records for inference, training and evaluation.
 
-## Provision and inspect the ledger
+<a id="provision-and-inspect-the-ledger"></a>
+
+## Record and check privacy expenditure in the ledger
 
 The **privacy ledger** is a persistent database of privacy budgets and their use. CertHead reserves the central budget before screening. In the example, `ledger_path` is the path to the database, `cohort_alias` identifies the study and `input_token` identifies one input at inference.
 

@@ -21,7 +21,7 @@ Start a separate kernel with Python 3.10 or later. In Colab, inspect the code an
 
 ### Fit a privacy-preserving classifier
 
-A classifier uses synthetic temperature readings to flag bearings for inspection. Compare two limits on the expected fraction of bearings flagged for inspection. The first allows at most 45% and the second allows at most 10%. A separate experiment shows what happens when the screening set contains only 50 records.
+A limit on expected review workload can affect whether a classifier qualifies for use. In this example, a classifier uses synthetic temperature readings to flag bearings for inspection. The notebook compares two limits on the expected fraction of bearings flagged for inspection, 45% and 10%. A separate experiment shows what happens when the screening set contains only 50 records.
 
 [Open in Colab](https://colab.research.google.com/github/MohitKumarRostock/CertHead/blob/main/notebooks/02-private-head.ipynb) · [View on GitHub](https://github.com/MohitKumarRostock/CertHead/blob/main/notebooks/02-private-head.ipynb)
 
@@ -32,18 +32,20 @@ A classifier uses synthetic temperature readings to flag bearings for inspection
 
 ### Monitor and recertify
 
-A regression model estimates power output from synthetic data. Four evaluations illustrate how a change in review capacity can affect authorization. After each evaluation, the notebook checks whether the preceding inference client, if one existed, still has access to its decoder.
+Four evaluations illustrate how a change in review capacity can affect authorization. The regression model estimates power output from synthetic data. After each evaluation, the notebook checks whether the preceding inference client, if one existed, still has access to its decoder.
 
 [Open in Colab](https://colab.research.google.com/github/MohitKumarRostock/CertHead/blob/main/notebooks/03-monitor-renew.ipynb) · [View on GitHub](https://github.com/MohitKumarRostock/CertHead/blob/main/notebooks/03-monitor-renew.ipynb)
 
 </div>
 <div markdown="1">
 
-**01 &nbsp; / &nbsp; Historical verification**
+**01 &nbsp; / &nbsp; Reproducibility**
 
-### Audit a decision
+<a id="audit-a-decision"></a>
 
-Reconstruct the five decisions from the historical wind simulation. Inspect the error bound expressed in kilowatts. Change one count in a copy of the results and check whether the verifier detects the discrepancy.
+### Verify model selection decisions
+
+The verifier reconstructs five model selection decisions from a simulation with historical wind turbine measurements. The notebook expresses the error bound in kilowatts and tests whether the verifier detects a change to one count in a copy of the results.
 
 [Open in Colab](https://colab.research.google.com/github/MohitKumarRostock/CertHead/blob/main/notebooks/01-verify-wind.ipynb) · [View on GitHub](https://github.com/MohitKumarRostock/CertHead/blob/main/notebooks/01-verify-wind.ipynb)
 
@@ -60,15 +62,17 @@ For a formal evaluation, begin with [installation in a clean environment](valida
 
 Use the [private reporting process](https://github.com/MohitKumarRostock/CertHead/security/policy) for suspected privacy leaks, incorrect certificates or unauthorized predictions. Never post raw records, identifiers, privacy databases, credentials or confidential logs.
 
-## Application gallery
+<a id="application-gallery"></a>
+
+## Applications of fixed encoders
 
 An encoder maps an input to features. CertHead accepts several [encoder architectures](own-data.md#choose-an-encoder). The encoder, preprocessing, choice of feature and interval boundaries must be fixed independently of the protected records. During scheduled evaluations, each task-specific model uses one feature divided into two to four intervals.
 
-| Application | Example | Available evidence |
+| Evaluation task | Application | Available evidence |
 |---|---|---|
-| Wind energy | [Wind speed and direction](wind.md) | The study used historical turbine measurements and simulated label delays and costs. |
-| Machinery inspection | [Temperature rise](tutorial.md) | A synthetic classification task shows how a stricter limit on expected reviews can prevent authorization. |
-| Power estimation | [Four evaluation periods](https://github.com/MohitKumarRostock/CertHead/blob/main/notebooks/03-monitor-renew.ipynb) | The regression example uses four separate sets of synthetic measurements. |
+| [Model selection and authorization](wind.md) | Wind energy | The study used historical wind speed, wind direction and power measurements. It simulated label delays and costs. |
+| [Binary classification](tutorial.md) | Machinery inspection | A synthetic example using temperature rise shows how a stricter limit on expected reviews can prevent authorization. |
+| [Monitoring and recertification](https://github.com/MohitKumarRostock/CertHead/blob/main/notebooks/03-monitor-renew.ipynb) | Power estimation | The regression example uses four separate sets of synthetic measurements. |
 | Visual inspection | An image classifier assigns a defect score to each image. | The V8 protocol describes how to evaluate this proposed application. |
 | Text triage | A fixed text encoder and a public scoring rule assign a score to each document. | The V8 protocol describes how to evaluate this proposed application. |
 

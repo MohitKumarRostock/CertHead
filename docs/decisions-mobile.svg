@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 474" role="img" aria-labelledby="title desc">
-<title id="title">Five model evaluations in the La Haute Borne wind study</title>
-<desc id="desc">Each selected prediction head met all nine requirements. The simulated service withheld 36 predictions during a nine-day gap before the third evaluation.</desc>
+<title id="title">Model selection and authorization across five evaluations</title>
+<desc id="desc">In the La Haute Borne wind simulation, each selected prediction head met all nine requirements. The simulated service withheld 36 predictions during a nine-day gap before the third evaluation.</desc>
 <rect width="350" height="474" rx="16" fill="#103340"/>
 <g font-family="system-ui, sans-serif" fill="#fff">
-<text x="23" y="32" font-size="14" letter-spacing=".8" fill="#99e9d3" font-weight="700">WIND STUDY  /  FIVE EVALUATIONS</text>
+<text x="23" y="32" font-size="14" letter-spacing=".8" fill="#99e9d3" font-weight="700">MODEL SELECTION AND RENEWAL</text>
 <text x="23" y="57" font-size="16">258,392 records</text>
 <path stroke="#68bcac" stroke-width="2" d="M32 102V404"/>
 <g transform="translate(0 102)">

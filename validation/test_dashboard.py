@@ -74,7 +74,7 @@ class RegisterTests(unittest.TestCase):
         self.assertIn("6</strong><span>Active reports", table)
         self.assertIn("4</strong><span>Verified reports", table)
         self.assertIn("2</strong><span>Verified independent reports", table)
-        self.assertIn("V2 · Wind replay | 2 | 0 | 1 | 1 | 0", table)
+        self.assertIn("V2 · Model selection | 2 | 0 | 1 | 1 | 0", table)
         self.assertIn("V4 · Evidence integrity | 1 | 0 | 0 | 0 | 1", table)
         self.assertIn("V7 · Lifecycle | 1 | 1 | 0 | 0 | 0", table)
 

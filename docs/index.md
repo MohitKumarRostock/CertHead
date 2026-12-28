@@ -98,9 +98,13 @@ A model cannot qualify if it fails any requirement or if the evidence leaves any
 
 [The nine requirements](certificates.md) · [Privacy assumptions](privacy.md) · [Scope and limitations](limitations.md)
 
-## Would 28 review slots be enough?
+<a id="would-28-review-slots-be-enough"></a>
 
-Suppose a team can inspect 28 parts in a batch of 100. In a synthetic example, 20 parts fall in the upper feature interval and 80 in the lower interval. The model flags each part independently. The probability of review is 369/419 (88.07%) for a part in the upper interval and 50/419 (11.93%) for a part in the lower interval.
+## How likely is review demand to exceed capacity?
+
+Certificate 9 bounds the expected fraction of cases flagged for human review. To plan staffing, a team may also need the probability that the number of review requests will exceed its capacity.
+
+Consider a synthetic batch of 100 parts. The team can inspect 28 parts per batch. A sensor measurement places 20 parts in the upper feature interval and 80 in the lower interval. The model decides independently whether to flag each part. The probability of review is 369/419 (88.07%) for a part in the upper interval and 50/419 (11.93%) for a part in the lower interval.
 
 <div class="ch-compare" markdown="1">
 <div markdown="1">
@@ -114,33 +118,43 @@ Expected reviews per 100 inputs
 
 **33.17%**
 
-Chance of exceeding 28 slots
+Probability of more than 28 requests
 
 </div>
 </div>
 
-Certificate 9 bounds the expected fraction of cases flagged for review. In this example, the mean number of reviews is below 28. Even so, a team with 28 slots would receive at least 29 requests in about one out of three batches with this mix of parts. With 33 slots, the probability of exceeding capacity falls to 2.86%. Estimating waiting times also requires information about when requests arrive and how long each review takes.
+In this example, the mean number of reviews is below 28. Even so, a team with 28 slots would receive at least 29 requests in about one out of three batches with this mix of parts. With 33 slots, the probability of exceeding capacity falls to 2.86%. Estimating waiting times also requires information about when requests arrive and how long each review takes.
 
 In the [interactive demo](https://mohitkumarrostock.github.io/CertHead/demo/), the **20 upper inputs and 28 slots** option under **Review demand** reproduces this example.
 
-## From research to software
+<a id="from-research-to-software"></a>
+
+## Scientific basis of the risk and privacy guarantees
 
 Mohit Kumar and Somayeh Kargaran developed the mathematical framework in [*Certified Private Task Adaptation for Trustworthy AI: A Model-Agnostic Framework*](https://arxiv.org/abs/2612.36569v1). The [scientific foundations](foundations.md) explain when a bound on prediction risk extends from an evaluation sample to a population.
 
-Mohit Kumar developed CertHead. Version 2.1.0 supports up to five scheduled evaluations, including the first. The application starts each evaluation when all labels for that batch are available within its scheduled time window. The results determine whether CertHead can authorize a model, renew its authorization or select a replacement.
+Mohit Kumar developed CertHead.
+
+## When may a model issue a prediction?
+
+CertHead v2.1.0 supports up to five scheduled evaluations, including the first. The application starts each evaluation when all labels for that batch are available within its scheduled time window. The results determine whether CertHead can authorize a model, renew its authorization or select a replacement.
 
 The service checks authorization before every prediction. If authorization expires, the service withholds predictions until a model is authorized again. During a **shadow evaluation**, operators compare the predictions with observed outcomes while continuing to make decisions through the existing process.
 
-## Try a task
+<a id="try-a-task"></a>
+
+## Evaluation of classification and regression models
 
 <div class="ch-lessons ch-tracks" markdown="1">
 <div markdown="1">
 
 **Binary classification**
 
-### When should a case go to review?
+<a id="when-should-a-case-go-to-review"></a>
 
-A classifier uses synthetic temperature readings to flag bearings for inspection. The tutorial shows how the limit on expected reviews affects whether the model qualifies.
+### How does a workload limit affect model selection?
+
+A binary classifier must meet a limit on the expected fraction of cases flagged for review. The tutorial uses synthetic bearing temperatures to show how this limit affects model qualification.
 
 [Run the five-minute tutorial](tutorial.md)
 
@@ -151,9 +165,11 @@ A classifier uses synthetic temperature readings to flag bearings for inspection
 
 <a id="when-should-a-model-be-renewed"></a>
 
-### How is a power prediction evaluated?
+<a id="how-is-a-power-prediction-evaluated"></a>
 
-A regression model estimates power in kilowatts. The example shows how CertHead evaluates the model on one batch of synthetic observations with known power values.
+### How is prediction risk evaluated for a bounded target?
+
+CertHead evaluates a regression model on labeled records with targets in a specified range. The example compares power estimates with known values in a synthetic dataset.
 
 [Start with a synthetic task](quickstart.md) · [Open the notebooks](community.md)
 
@@ -167,14 +183,18 @@ python -m pip install certhead-ai==2.1.0
 python -m certhead verify
 ```
 
-## What can another team verify?
+<a id="what-can-another-team-verify"></a>
 
-The command `python -m certhead verify` reconstructs five decisions from a [simulation using historical wind turbine data](wind.md). In each period, the selected model met all nine requirements. During a nine-day interval between the expiry of one authorization and the next decision, the service withheld 36 predictions.
+## Which model decisions can an independent team reproduce?
+
+The command `python -m certhead verify` reconstructs model selection and authorization decisions from published statistics. The [worked example](wind.md) covers five evaluations in a simulation using historical wind turbine measurements. In each period, the selected model met all nine requirements. During a nine-day interval between the expiry of one authorization and the next decision, the service withheld 36 predictions.
 
 The output `"verified": true` confirms that the recorded decisions can be reproduced. The value `"deployable": false` indicates that the report cannot authorize predictions. Verification uses the statistics included in the package and consumes no additional privacy budget.
 
 A [separate retrospective analysis](assurance.md) examined five additional safeguards. One safeguard required a probability of at most 5% that demand would exceed 45 reviews in a batch of 100 inputs. This limit had to hold for every possible mix of inputs. In all five periods, the [available evidence](evidence.md) was insufficient to establish that the model met this requirement. The analysis estimated review demand from recorded statistics. It did not measure queue lengths.
 
-[Reproduce the five decisions](reproduce.md) · [Explore the case study](https://mohitkumarrostock.github.io/CertHead/explorer.html) · [Check the method independently](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/INDEPENDENT_REVIEW.md) · [Plan an application](participate.md)
+[Reproduce model selection decisions](reproduce.md) · [Inspect authorization decisions](https://mohitkumarrostock.github.io/CertHead/explorer.html) · [Check the method independently](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/INDEPENDENT_REVIEW.md) · [Plan an application](participate.md)
 
 [Evaluation kit](evaluation.md) · [Reported results](dashboard.md) · [Python API](api.md) · [Hugging Face](https://huggingface.co/spaces/MohitKumarRostock/CertHead) · [Source code](https://github.com/MohitKumarRostock/CertHead) · [Software DOI](https://doi.org/10.5281/zenodo.25585259) · [Cite CertHead](citation.md)
+
+[PDF manual](https://mohitkumarrostock.github.io/CertHead/downloads/CertHead_2.1.0_Manual.pdf) · [Single-page HTML manual](https://mohitkumarrostock.github.io/CertHead/downloads/CertHead_2.1.0_Manual.html)
