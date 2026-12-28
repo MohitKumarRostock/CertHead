@@ -10,7 +10,7 @@ hide: [toc]
 
 # <span class="ch-name">CertHead —</span> Risk and Privacy Certificates for Trustworthy AI
 
-Develop task-specific AI models with mathematically certified prediction risk, privacy-preserving training and inference, and continuous operational monitoring.
+CertHead trains a task-specific model on features from a fixed encoder. It bounds the model’s expected squared error on a labeled evaluation set.
 
 <div class="ch-links" markdown="1">
 
@@ -19,7 +19,9 @@ Develop task-specific AI models with mathematically certified prediction risk, p
 </div>
 </div>
 
-CertHead is a framework for developing task-specific AI models with a fixed encoder. It supports binary classification and bounded regression. CertHead bounds the prediction risk of each model on a labeled evaluation set. It uses central differential privacy to protect individual records during model development and evaluation. It uses local differential privacy to protect the input when the model makes a prediction.
+CertHead supports binary classification and bounded regression. Central differential privacy protects individual records during screening, training and evaluation. Local differential privacy protects the input to each authorized prediction under a fixed model.
+
+The service checks authorization on every prediction request. CertHead v2.1.0 supports up to five scheduled evaluations, including the first. Each evaluation uses a separate set of labeled records.
 
 <div class="ch-paths" markdown="1">
 
@@ -137,7 +139,7 @@ Mohit Kumar developed CertHead.
 
 ## When may a model issue a prediction?
 
-CertHead v2.1.0 supports up to five scheduled evaluations, including the first. The application starts each evaluation when all labels for that batch are available within its scheduled time window. The results determine whether CertHead can authorize a model, renew its authorization or select a replacement.
+The application starts a scheduled evaluation when all labels for that batch are available within the specified time window. The results determine whether CertHead can authorize a model, renew its authorization or select a replacement.
 
 The service checks authorization before every prediction. If authorization expires, the service withholds predictions until a model is authorized again. During a **shadow evaluation**, operators compare the predictions with observed outcomes while continuing to make decisions through the existing process.
 

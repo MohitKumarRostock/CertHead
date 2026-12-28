@@ -81,7 +81,7 @@ The second example evaluates how much training could reduce expected squared err
 
 Both examples use public inputs and require no additional random noise. See [the paper and source code for the experiments](citation.md).
 
-Reproducing the calculations in all six tables requires an authorized copy of `examples/paper_counts.json` from v2.0. Its SHA-256 checksum must be `a226ffd1658ec82a7e69646fc3574194b48de9bf6e10d3ae46f34180b6adc789`. The v2.1.0 package excludes the saved random draws from that simulation. With the file available, run `python -m certhead.paper_replay PATH_TO_COUNTS` and substitute the file path for `PATH_TO_COUNTS`.
+Reproducing the calculations in Tables 1–6 of [the scientific paper](https://arxiv.org/abs/2612.36569v1) requires an authorized copy of `examples/paper_counts.json` from CertHead v2.0. Its SHA-256 checksum must be `a226ffd1658ec82a7e69646fc3574194b48de9bf6e10d3ae46f34180b6adc789`. The v2.1.0 package excludes the saved random draws from that simulation. With the file available, run `python -m certhead.paper_replay PATH_TO_COUNTS` and substitute the file path for `PATH_TO_COUNTS`.
 
 ## Optional source check
 

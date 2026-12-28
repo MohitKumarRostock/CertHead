@@ -92,7 +92,7 @@ body:
       options:
         - label: I consent to a public dashboard summary and links to this issue and its review. Leave unchecked to keep this report off the dashboard.
           required: false
-        - label: For V8 only, if I also opted into the dashboard, I consent to public register numbers for the application and encoder, and a flag indicating whether a real industrial shadow trial occurred. Omit these details otherwise.
+        - label: This option applies only if I consent to dashboard listing. For the application trial (V8), I also allow publication of the registration numbers assigned to the application and the encoder. I allow the report to state whether the trial observed a real industrial process.
           required: false
   - type: checkboxes
     id: disclosure

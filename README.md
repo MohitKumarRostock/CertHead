@@ -1,12 +1,12 @@
 # CertHead — Risk and Privacy Certificates for Trustworthy AI
 
-**Develop task-specific AI models with mathematically certified prediction risk, privacy-preserving training and inference, and continuous operational monitoring.**
+CertHead trains a task-specific model on features from a fixed encoder. It bounds the model’s expected squared error on a labeled evaluation set.
 
-CertHead **v2.1.0** supports binary classification and bounded regression. In binary classification, the target has two possible values. In bounded regression, the target is a numerical value within a specified range. An encoder maps each input to features. CertHead keeps the encoder fixed and trains a task-specific model, called a *prediction head*, on those features.
+CertHead **v2.1.0** supports binary classification and bounded regression. In binary classification, the target has two possible values. In bounded regression, the target is a numerical value within a specified range. An encoder maps each input to features. The task-specific model fitted to these features is called a *prediction head*.
 
-CertHead bounds the model’s expected squared error on a labeled evaluation set. It provides central differential privacy for individual records used in screening, training and evaluation. At inference, the input and its features stay on the device. The device uses randomized response to send one message. This mechanism provides local differential privacy for that input.
+Central differential privacy protects individual records during screening, training and evaluation. At inference, the input and its features stay on the device. The device sends one message using randomized response. Under a fixed model, this mechanism provides local differential privacy for that input.
 
-The service checks authorization for every prediction request. The application initiates up to five scheduled evaluations on separate sets of labeled records. Each evaluation determines which models, if any, qualify to issue predictions.
+The service checks authorization on every prediction request. CertHead supports up to five scheduled evaluations, including the first. Each evaluation uses a separate set of labeled records to determine which models, if any, qualify to issue predictions.
 
 [Try the interactive demo](https://mohitkumarrostock.github.io/CertHead/demo/) · [Build a classifier](docs/tutorial.md) · [Documentation](https://mohitkumarrostock.github.io/CertHead/) · [PyPI v2.1.0](https://pypi.org/project/certhead-ai/2.1.0/) · [Scientific paper](https://arxiv.org/abs/2612.36569v1)
 
@@ -119,7 +119,7 @@ The installation package includes the recorded results. Successful verification 
 
 ## Independent evaluation
 
-- **Mathematics and privacy.** The [independent review worksheet](validation/INDEPENDENT_REVIEW.md) defines the problem. For a blind mathematical review (V3), record the derivation before consulting the source code, protocol or reference answers.
+- **Mathematics and privacy.** The [independent review worksheet](validation/INDEPENDENT_REVIEW.md) asks you to find the minimum prediction risk and compare the probabilities of each possible message across input indices. For an independent mathematical review (V3), record both calculations before consulting the source code, protocol or reference answers.
 - **Reproducibility.** [Download and verify the evaluation kit](https://mohitkumarrostock.github.io/CertHead/reproduce.html). Run `python -I reproduce.py` in the extracted folder. Report installation, verification of the original results and the test on an intentionally modified copy. Include any failures.
 - **Application studies.** [Specify the task and encoder](validation/APPLICATION_PLAN.md) before accessing protected records. The [supervised evaluation procedure](validation/SHADOW_TRIAL.md) describes a prospective study.
 

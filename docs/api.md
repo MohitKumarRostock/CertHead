@@ -148,4 +148,6 @@ The device sends a single randomized integer, `symbol`, which indexes the possib
 | `PermissionError` | Withhold the prediction. Check the expiry time, current history ID and evaluation status. |
 | `LedgerError`, file errors or an interrupted read | Preserve the database and run directory. Check the recorded charges and determine which operations completed before proceeding. |
 
-An operation can fail after CertHead records a privacy charge. If no response arrives, check the database before considering another request. The [monitoring and recovery guide](operations.md) explains delivery schedules, dashboard commands and when to continue human review.
+CertHead can record a privacy charge even if the application receives no response. If a prediction request times out, the application should follow the site’s alternative procedure and avoid an automatic retry. The operator should check whether the privacy ledger already records a charge for that input. Under the [single-message privacy budget](privacy.md), a charge for the authorized message exhausts the input’s allowance.
+
+The [monitoring and recovery guide](operations.md) explains delivery schedules, dashboard commands and when to continue human review.

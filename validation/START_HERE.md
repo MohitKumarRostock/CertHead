@@ -6,7 +6,7 @@ Choose an evaluation from the table. The worksheets are plain text. Save a separ
 
 | Evaluation | Procedure |
 |---|---|
-| V3 · Derive the minimum prediction risk independently | Open [INDEPENDENT_REVIEW.md](INDEPENDENT_REVIEW.md) first. Save your calculation before consulting the protocol, source code or dashboard. |
+| V3 · Check prediction risk and message probabilities independently | Open [INDEPENDENT_REVIEW.md](INDEPENDENT_REVIEW.md) first. Find the minimum prediction risk and compare the probabilities of each possible message across input indices. Save both results before consulting the protocol, source code or dashboard. |
 | V5 · Check privacy accounting | Use the second part of [INDEPENDENT_REVIEW.md](INDEPENDENT_REVIEW.md) with the source code tagged v2.1.0. |
 | V1, V2 and V4 · Reproduce model selection decisions | Follow the steps below. Record the installation, verification and altered evidence test outcomes in [SHORT_REPORT.md](SHORT_REPORT.md). |
 | V6 and V7 · Check when the service must withhold predictions | Follow the [validation protocol](https://mohitkumarrostock.github.io/CertHead/validation.html) and use [REPORT_TEMPLATE.md](REPORT_TEMPLATE.md). |

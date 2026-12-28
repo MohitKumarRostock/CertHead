@@ -4,7 +4,7 @@
 
 The validation kit checks installation, model selection and detection of altered evidence. It uses published statistics and an event log from a simulation with historical wind turbine measurements. Record the source commit for the kit and any [notebooks](../notebooks) you use. Identify the software you tested by package name, version and file hash. Reproducing the results grants no permission to deploy a model.
 
-For an independent derivation of the mathematical result in experiment V3, begin with the [method worksheet](INDEPENDENT_REVIEW.md). Save your solution before reading the reference results, source code or dashboard.
+The [independent review worksheet](INDEPENDENT_REVIEW.md) describes two calculations for experiment V3. Find the minimum prediction risk and compare the probabilities of each possible message across input indices. Save both results before reading the reference results, source code or dashboard.
 
 <a id="phase-4-independent-reproduction"></a>
 <a id="phase-4--independent-reproduction"></a>
@@ -15,7 +15,7 @@ For an independent derivation of the mathematical result in experiment V3, begin
 
 [Download and extract the evaluation kit](https://mohitkumarrostock.github.io/CertHead/reproduce.html). Run `python -I reproduce.py` in the extracted folder. To build the kit from the repository and test it outside the source tree, run `python -I validation/exercise_kit.py` from the repository root.
 
-The kit also runs a [separate Python program](inspect_wind.py). This program opens the Python package file, called a *wheel*, without importing CertHead. It checks the published bounds, model decisions and event log. The project supplies both programs. An independent mathematical derivation requires a separate calculation.
+The kit also runs a [separate Python program](inspect_wind.py). This program opens the Python package file, called a *wheel*, without importing CertHead. The program uses the published bounds to check each candidate against the nine requirements. It reconstructs the model selection decisions and checks them against the event log. It assumes that the published interval endpoints are correct. The project supplies both programs. An independent mathematical derivation requires a separate calculation.
 
 The [project test records](rehearsal.json) document two runs with the same kit identifier. One used a download from PyPI. The other used a saved wheel. Keep each record associated with the identifier of the kit that produced it.
 

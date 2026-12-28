@@ -62,7 +62,7 @@ The evaluation kit installs CertHead in a temporary Python environment and recon
 
 ### Review risk and privacy guarantees
 
-You can derive the minimum expected squared error for a small decision tree or examine how the software accounts for privacy loss. For the mathematical exercise, save your solution before consulting the reference results or the dashboard.
+The mathematical review (V3) has two parts. Find the minimum expected squared error for a small decision tree. Then compare the probabilities of each possible message across input indices. Save both results before consulting the protocol, source code or dashboard. A separate review (V5) examines how the software accounts for privacy loss.
 
 [Read the worksheet](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/INDEPENDENT_REVIEW.md)
 
@@ -99,7 +99,7 @@ For a trial on another task, complete `APPLICATION_PLAN.md` privately before acc
 
 ## Report a finding
 
-The [report form](https://certhead-evaluation.coyswordfish5.chatgpt.site/) accepts summaries for all eight experiments. A maintainer receives each submission. Keep the receipt and full report locally. Publication of a redacted summary on GitHub and the [dashboard](dashboard.md) requires separate consent. Publishing the trial registration details requires additional consent. The public counts exclude summaries without permission for publication.
+The [report form](https://certhead-evaluation.coyswordfish5.chatgpt.site/) accepts summaries for all eight experiments. A maintainer receives each submission. Keep the receipt and full report locally. Publication of a redacted summary on GitHub and the [dashboard](dashboard.md) requires separate consent. For an application trial (V8), an additional consent option covers the registration numbers assigned to the application and the encoder. It also covers whether the trial observed a real industrial process. The public counts exclude summaries without permission for publication.
 
 The [GitHub alternative](https://github.com/MohitKumarRostock/CertHead/issues/new?template=validation.yml) publishes your issue and username immediately. Choose one submission route. Both require a review before the result can count as verified.
 

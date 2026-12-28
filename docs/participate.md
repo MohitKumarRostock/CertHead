@@ -10,7 +10,7 @@ hide: [toc]
 
 Can a model meet a specified bound on prediction risk while protecting training records, evaluation records and each input at inference? Different tests address different parts of this question. Reproduction checks whether the software reconstructs a recorded decision. A mathematical review derives the result from the stated assumptions. A privacy review identifies the information released and the records or inputs covered by each guarantee.
 
-For an independent mathematical calculation (experiment V3), begin with the [V3 worksheet](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/INDEPENDENT_REVIEW.md). The protocol and dashboard contain reference results. Save your solution before reading either source.
+For the two independent calculations in experiment V3, begin with the [V3 worksheet](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/INDEPENDENT_REVIEW.md). The protocol and dashboard contain reference results. Save both results before reading either source.
 
 <div class="ch-lessons ch-tracks" markdown="1">
 <div markdown="1">
@@ -34,7 +34,7 @@ The kit reconstructs five model selection decisions from a simulation with histo
 
 ### Review risk and privacy guarantees
 
-Calculate the minimum expected squared error for a small decision tree, or examine how the software accounts for privacy loss. For the calculation, save your answer before opening the protocol or dashboard.
+The mathematical review (V3) has two parts. Find the minimum expected squared error for a small decision tree. Then compare the probabilities of each possible message across input indices. Save both results before consulting the protocol, source code or dashboard. A separate review (V5) examines how the software accounts for privacy loss.
 
 [Open the worksheet without answers](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/INDEPENDENT_REVIEW.md)
 
@@ -114,7 +114,7 @@ For a reproduction, select V2 as the primary experiment. Report the outcomes for
 
 For an application trial, state whether the software followed the registered procedure. Report separately whether any candidate model met all nine requirements.
 
-Listing a report on the dashboard requires separate consent. For an application trial, you can also decide whether to publish the two registration numbers and the site status. Exclude individual records, sensitive identifiers, logs, privacy accounting files and confidential designs. Use [private reporting](https://github.com/MohitKumarRostock/CertHead/security/policy) for suspected privacy violations, incorrect certificates or unauthorized predictions.
+Listing a report on the dashboard requires separate consent. For an application trial (V8), a separate choice covers publication of the registration numbers assigned to the application and the encoder. It also covers whether the trial observed a real industrial process. Exclude individual records, sensitive identifiers, logs, privacy accounting files and confidential designs. Use [private reporting](https://github.com/MohitKumarRostock/CertHead/security/policy) for suspected privacy violations, incorrect certificates or unauthorized predictions.
 
 A second person checks the evidence for each listed report. A verified report can document a failed experiment. The [dashboard](dashboard.md#phase-2-progress) tracks four goals.
 

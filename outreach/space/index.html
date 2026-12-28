@@ -394,7 +394,7 @@ input[type=range]{min-height:30px}
 <p>For fixed screening and evaluation records, all seven performance bounds hold simultaneously with probability at least 96%. This probability refers to the noise added to the screening and evaluation statistics. The guarantee covers every candidate model fixed before evaluation, across up to five scheduled evaluations. It gives no estimate of accuracy on future inputs.</p></details></div>
 </div>
 <noscript><p>This interactive display needs JavaScript. Read the <a href="https://mohitkumarrostock.github.io/CertHead/certificates.html">nine certificates</a> and <a href="https://mohitkumarrostock.github.io/CertHead/wind.html">wind case study</a> as text.</p></noscript>
-<aside class="start" aria-label="Independent mathematical evaluation"><span><b>Reviewing the mathematics independently?</b> The worksheet asks you to record both calculations before exploring the examples or reading the code.</span><a href="https://github.com/MohitKumarRostock/CertHead/blob/main/validation/INDEPENDENT_REVIEW.md" target="_blank" rel="noopener noreferrer">Open the worksheet ↗</a></aside>
+<aside class="start" aria-label="Independent mathematical evaluation"><span><b>Reviewing the mathematics independently?</b> Find the minimum prediction risk. Then compare the probabilities of each possible message across input indices. Record both results before exploring the examples or reading the code.</span><a href="https://github.com/MohitKumarRostock/CertHead/blob/main/validation/INDEPENDENT_REVIEW.md" target="_blank" rel="noopener noreferrer">Open the worksheet ↗</a></aside>
 <nav aria-label="Explore CertHead">
 <button aria-controls="experiments" aria-pressed="true">Experiments</button>
 <button aria-controls="framework" aria-pressed="false">Nine certificates</button>
@@ -837,7 +837,7 @@ input[type=range]{min-height:30px}
 <select aria-label="Inspect a prediction head" id="model"></select></div>
 <p id="about" class="sub"></p>
 <table aria-label="Certificate results"><thead><tr><th>Check</th><th>Rule</th><th>Bound or interval</th><th>Result</th></tr></thead><tbody id="checks"></tbody></table>
-<p class="sub">The model qualifies only if all nine requirements are met. The table rounds lower bounds down and upper bounds up. Decisions use the exact values. Each certificate name opens its definition and an example for head 0 in period 3. The Wind study button returns to the report you selected.</p>
+<p class="sub">The model qualifies only if all nine requirements are met. The table rounds lower bounds down and upper bounds up. Decisions use the exact values. Each certificate name opens its definition and an example for head 0 in period 3. To return to the report you selected, choose <strong>Model selection</strong>.</p>
 <details id="pairHelp"><summary>How does CertHead test for a reduction in prediction risk?</summary>
 <p>Let <i>B</i> be the public reference model’s prediction risk and <i>R</i> the candidate’s risk. The lower bound on <i>B</i> must be positive. The lower bound on the paired difference 0.95<i>B</i> − <i>R</i> must be at least zero.</p>
 <div id="pairedValues"></div><p id="pairStatus"></p>
@@ -908,7 +908,7 @@ input[type=range]{min-height:30px}
 <article class="sheet">
 <div class="label">Independent evaluation</div>
 <h2>How can an independent team verify a certificate or a decision?</h2>
-<p>The <a href="https://github.com/MohitKumarRostock/CertHead/blob/main/validation/INDEPENDENT_REVIEW.md" target="_blank" rel="noopener noreferrer">independent review worksheet</a> asks reviewers to record two calculations before consulting the examples, code or reference answers. Reviewers also indicate which results they have already seen.</p>
+<p>The <a href="https://github.com/MohitKumarRostock/CertHead/blob/main/validation/INDEPENDENT_REVIEW.md" target="_blank" rel="noopener noreferrer">independent review worksheet</a> contains two exercises. The first exercise asks you to find the minimum prediction risk. The second asks you to calculate the probabilities of the possible messages for each input index and compare them across indices. Record both results before consulting the examples, source code or reference answers. Indicate which results you have already seen.</p>
 <p>The software evaluation requires Python 3.10 or later. It checks the installation of CertHead v2.1.0, reconstructs five recorded decisions and tests whether the verifier detects a change in a copy of the evidence. A complete report gives the outcome of each check, including any failed or incomplete attempts.</p>
 <details><summary>What does the software evaluation establish?</summary><p>The study evaluated 12 models in each of five periods, producing 60 reports. The kit changes this count to 61 in a copy. The verifier should accept the original evidence and reject the altered copy. A successful replay shows that the software can reconstruct the recorded results. It cannot establish whether the original measurements were accurate or whether the privacy proofs are correct.</p></details><p class="sub">The examples on this page use published results and synthetic inputs. Your answers stay in this browser. The links below open separate websites.</p>
 <div class="links">

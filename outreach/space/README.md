@@ -25,7 +25,7 @@ CertHead trains a task-specific model on features from a fixed encoder. The enco
 
 For a fixed set of labeled records, CertHead computes an upper confidence bound on the model’s prediction risk. This risk is the average expected squared error over the labeled records. Central differential privacy protects individual records during model development and evaluation. For each authorized prediction, the device sends one randomized message. Local differential privacy limits what the recipient can learn about the input from that message.
 
-**For independent reviewers.** The [independent review worksheet](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/INDEPENDENT_REVIEW.md) contains two mathematical exercises and a separate privacy review. The protocol asks reviewers to record both calculations before exploring the examples or reading the source code.
+**For independent reviewers.** The [independent review worksheet](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/INDEPENDENT_REVIEW.md) contains two mathematical exercises and a separate privacy review. The first exercise asks you to find the minimum prediction risk. The second asks you to calculate the probabilities of the possible messages for each input index and compare them across indices. Record both results before consulting the examples, source code or reference answers.
 
 <a id="explore-the-six-examples"></a>
 

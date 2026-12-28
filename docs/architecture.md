@@ -16,7 +16,7 @@ The study assigns disjoint sets of protected records to screening, training and 
 
 | Stage | Inputs | Outputs | Reasons to stop or withhold a result |
 |---|---|---|---|
-| Study design | Public records, fixed encoder, target range, costs and review capacity | Evaluation plan, reference model and plan identifier | The input dimensions disagree, the target range is invalid or the public data lack a required class. |
+| Study design | Public records, fixed encoder, target range, costs and limit on expected review workload | Evaluation plan, reference model and plan identifier | The input dimensions disagree, the target range is invalid or the public data lack a required class. |
 | Screening | Records reserved for screening | Noisy statistics and a decision on whether training may proceed | The evidence cannot establish the required potential reduction in risk relative to the reference model. |
 | Training | Records reserved for training | Candidate heads fitted from public statistics and noisy training statistics | A record identifier has already been used or the data are incomplete. |
 | Evaluation | The labeled records for the scheduled period | Performance bounds for all candidates and a qualification decision for each | A failed or inconclusive check disqualifies the affected candidate. An interrupted evaluation can suspend predictions. |
@@ -47,7 +47,7 @@ In the wind simulation, the verifier also checks delivery times, the sequence of
 
 ![The device checks authorization and sends one randomized message to a decoder. The verifier uses the released statistics and a separately retained identifier.](flow.svg)
 
-During a nine-day gap in authorization in the wind simulation, the service withheld 36 predictions. A reviewer could still verify that the selected head had passed all nine checks on the preceding evaluation set. The report described performance during that period. The ledger determined whether the service could answer each subsequent request.
+In the wind power simulation, the selected model met all nine requirements on the evaluation set for December 2014 through February 2015. A reviewer could still verify those results after authorization expired on 6 June 2015. During the nine days before the next authorization decision, the service withheld predictions for all 36 requests.
 
 ## Package map
 

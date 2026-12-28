@@ -2,7 +2,7 @@
 
 **CertHead 2.1.0** · [Reproduce model selection decisions](reproduce.md) · [Other evaluations](participate.md) · [Independent calculation and privacy worksheet](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/INDEPENDENT_REVIEW.md)
 
-**This page contains reference results.** For an independent mathematical calculation (experiment V3), start with the [V3 worksheet](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/INDEPENDENT_REVIEW.md). Record your solution before reading further.
+**This page contains reference results.** For the two independent calculations in experiment V3, start with the [V3 worksheet](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/INDEPENDENT_REVIEW.md). Record both results before reading further.
 
 The protocol defines eight experiments. Each tests a different claim. Reproducing a model decision, for example, requires different evidence from deriving a risk bound independently. The [evaluation template](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/REPORT_TEMPLATE.md) accepts any subset of the experiments, including unsuccessful attempts.
 
@@ -130,7 +130,9 @@ The second part runs the accounting tests on synthetic data.
 python -m unittest discover -v -s tests -p "test_ledger.py"
 ```
 
-**Pass** requires a mathematical justification of the privacy accounting and successful tests. Central differential privacy protects replacement of one record at a fixed position in the disjoint datasets (ε ≤ 1, δ = 0). Local differential privacy protects one input for one authorized randomized response (ε ≤ 2, δ = 0).
+**Pass** requires a mathematical justification of the privacy accounting and successful tests.
+
+Central differential privacy protects an individual record. The comparison replaces one record at a fixed position in one of the disjoint screening, training or evaluation sets (ε ≤ 1, δ = 0). Local differential privacy compares two admissible inputs under the same fixed model. The guarantee applies to one authorized randomized message (ε ≤ 2, δ = 0).
 
 Report any assumptions about the site that remain unverified. Multiple records linked to one person or machine and reuse of records across datasets require separate analysis. Software tests and samples of randomized outputs cannot establish differential privacy on their own.
 

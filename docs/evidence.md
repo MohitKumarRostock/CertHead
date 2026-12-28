@@ -85,7 +85,7 @@ The five evaluation sets contained **258,392 records**. In every period, the ful
 
 The separate test for batches of 100 inputs remained inconclusive in all five periods. The analysis could not establish that the probability of more than 45 reviews was at most 5% for every possible mix of wind speeds. The study measured no actual queue lengths. These retrospective calculations had no effect on the decisions in the simulation.
 
-The prediction rule assigns a low probability of review to inputs in the lowest wind speed interval. Low recall in that interval alone cannot identify a defect type or establish a disparity between demographic groups.
+The prediction rule assigns a low probability of review to inputs in the lowest wind speed interval. The subgroup results apply to groups defined by wind speed. Assessing recall for groups defined by another variable would require separate evidence for those groups.
 
 ## How to contribute evidence
 

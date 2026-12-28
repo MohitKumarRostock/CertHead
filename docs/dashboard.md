@@ -23,7 +23,7 @@ The totals for independent evaluations exclude demo visits, downloads and submis
 
 The register lists reports approved for publication. A project reviewer checks each submission before adding it. If a contributor has no GitHub account, a maintainer can publish a summary after removing sensitive information and obtaining the contributor’s consent.
 
-The register uses eight experiment codes. **V1** checks installation, **V2** reconstructs the model selection decisions and **V4** tests whether the verifier detects an altered report count. **V3** checks an independent mathematical calculation. **V5** examines how the software accounts for privacy loss. **V6** tests whether insufficient evidence prevents prediction. **V7** tests expiry, suspension and recertification. **V8** evaluates the software on a task registered by an application team.
+The register uses eight experiment codes. **V1** checks installation, **V2** reconstructs the model selection decisions and **V4** tests whether the verifier detects an altered report count. **V3** asks evaluators to derive the minimum prediction risk and compare message probabilities across input indices. **V5** examines how the software accounts for privacy loss. **V6** tests whether insufficient evidence prevents prediction. **V7** tests expiry, suspension and recertification. **V8** evaluates the software on a task registered by an application team.
 
 <!-- begin community report register -->
 
@@ -94,7 +94,7 @@ A single report can contribute to more than one target. The totals can therefore
 - **External applications.** Both independent teams and collaborators can contribute. Each trial requires a verified Pass on the registered V8 integration test. To count distinct applications and encoders, the reviewer selects the largest subset of trials in which no application or fixed encoder occurs twice.
 - **Industrial shadow evaluations.** The count includes distinct applications evaluated alongside actual operations. Human operators retain control, and the predictions cannot influence operating decisions. Simulations and reconstructions of past operations are ineligible. A shadow evaluation can also count toward the external application target.
 
-An application can count toward a V8 target only if the contributor approved publication of its registration details. A V8 Pass means the system followed the registered procedure, including any requirement to withhold predictions. The report states separately whether a model met all nine requirements.
+For an application to count toward a V8 target, the contributor must allow publication of the registration numbers assigned to the application and the encoder. The contributor must also allow the report to state whether the trial observed a real industrial process. A V8 Pass means the system followed the registered procedure, including any requirement to withhold predictions. The report states separately whether a model met all nine requirements.
 
 <details markdown="1">
 <summary>How independence and review are assessed</summary>

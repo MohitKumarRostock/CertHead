@@ -32,7 +32,7 @@ A limit on expected review workload can affect whether a classifier qualifies fo
 
 ### Monitor and recertify
 
-Four evaluations illustrate how a change in review capacity can affect authorization. The regression model estimates power output from synthetic data. After each evaluation, the notebook checks whether the preceding inference client, if one existed, still has access to its decoder.
+The regression model estimates power output from synthetic data. The limit on the expected fraction of cases flagged for review is 45% in the first two evaluations, 10% in the third and 45% in the fourth. After each evaluation, the notebook checks that the software can no longer use the previous authorization to decode predictions. This restriction applies even if the same model qualifies again.
 
 [Open in Colab](https://colab.research.google.com/github/MohitKumarRostock/CertHead/blob/main/notebooks/03-monitor-renew.ipynb) · [View on GitHub](https://github.com/MohitKumarRostock/CertHead/blob/main/notebooks/03-monitor-renew.ipynb)
 
@@ -45,7 +45,7 @@ Four evaluations illustrate how a change in review capacity can affect authoriza
 
 ### Verify model selection decisions
 
-The verifier reconstructs five model selection decisions from a simulation with historical wind turbine measurements. The notebook expresses the error bound in kilowatts and tests whether the verifier detects a change to one count in a copy of the results.
+The verifier reconstructs five model selection decisions from a simulation with historical wind turbine measurements. For the model selected in the third evaluation, the notebook converts the upper bound on normalized mean squared error to an upper bound on root mean squared error in kilowatts. It takes the square root of the bound and multiplies the result by 1,600 kW, the width of the target range. The notebook also tests whether the verifier detects a change to one count in a copy of the results.
 
 [Open in Colab](https://colab.research.google.com/github/MohitKumarRostock/CertHead/blob/main/notebooks/01-verify-wind.ipynb) · [View on GitHub](https://github.com/MohitKumarRostock/CertHead/blob/main/notebooks/01-verify-wind.ipynb)
 
