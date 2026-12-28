@@ -12,6 +12,8 @@ The service checks authorization on every prediction request. CertHead supports 
 
 [PDF manual](https://mohitkumarrostock.github.io/CertHead/downloads/CertHead_2.1.0_Manual.pdf) · [Single-page HTML manual](https://mohitkumarrostock.github.io/CertHead/downloads/CertHead_2.1.0_Manual.html)
 
+**Language-model services.** The separate [Phase 12.0 research report and replay](https://github.com/MohitKumarRostock/CertHead/tree/main/research/language-services) examine when a service can limit disclosure, workload and failures without review. One restricted laboratory service received approval. Two assessments of a second service withheld approval. These experiments leave the v2.1.0 guarantees unchanged.
+
 <a id="how-certhead-works"></a>
 
 ## How does CertHead train, evaluate and authorize a model?

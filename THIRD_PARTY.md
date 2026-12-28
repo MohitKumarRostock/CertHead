@@ -11,6 +11,10 @@ The source distribution contains the original framework, synthetic tutorials, se
 | Wind study evidence and explorer | [ENGIE La Haute Borne through OpenOA](https://openoa.readthedocs.io/en/latest/examples/01_utils_examples.html) | CertHead generated released aggregate statistics, randomized symbols, receipts, intervals and model decisions using 2014–2015 data. No SCADA archive or original power labels are distributed. See the case study and verification guide for selection, source snapshot and modifications. |
 | Tooling and optional model runtimes | MkDocs, Material for MkDocs, WeasyPrint, and whichever optional runtimes a user installs | Installed separately. Their authors retain their respective licensing terms. No third-party fonts, runtimes, generated theme bundles or wheels are part of the source tree. |
 
+## Research on language-model services
+
+The [Phase 12.0 project notice](research/language-services/NOTICE) and [evidence inventory](research/language-services/replay/README.md) describe the public simulations, numerical outcomes and source metadata. The research directory is separate from the stable Python package. The [source study](research/language-services/source-study/README.md) lists the inputs needed for optional reconstruction. It excludes raw operator manuals, benchmark text, model weights, customer data and private study files. The upstream works retain their own terms.
+
 ## Historical studies omitted from this release
 
 The earlier research archive included material from industrial benchmarks and pretrained models. Its rights differ by asset. Examples include [MVTec AD](https://www.mvtec.com/research-teaching/datasets/mvtec-ad) and [KolektorSDD2](https://www.vicos.si/resources/kolektorsdd2/), both published under CC BY-NC-SA 4.0. Their images, derived features, dictionaries, probes and benchmark bundles are absent here. Other old study archives, the ResNet and OCR model files, and independently licensed third-party datasets are also absent. Some historical internal functions require external inputs and are outside the supported v2.1 workflows.

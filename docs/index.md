@@ -33,6 +33,8 @@ The service checks authorization on every prediction request. CertHead v2.1.0 su
 
 </div>
 
+**Research on language-model services.** [Explore the assessment of private review and residual failure](https://mohitkumarrostock.github.io/CertHead/language-services/). The study includes three recorded laboratory decisions and an interactive comparison of request distributions. This experimental work is separate from the v2.1.0 software.
+
 <a id="what-makes-a-prediction-eligible-for-use"></a>
 
 <a id="how-does-certhead-adapt-a-model-to-a-new-task"></a>

@@ -1,0 +1,23 @@
+CertHead · Phase 12.0
+Joint privacy and risk certificates for trustworthy language-model services
+Public research report and reproducibility materials, 28 December 2026
+
+CertHead project, maintained by Mohit Kumar
+https://github.com/MohitKumarRostock/CertHead
+
+The project distributes its original code under Apache-2.0 and its original
+documentation under CC BY 4.0. The two license texts are included. These
+terms apply only to the project's own contributions. Upstream publications,
+manuals, pretrained models and benchmarks retain their own terms.
+
+The underlying scientific framework is described by Mohit Kumar and
+Somayeh Kargaran (2026), https://arxiv.org/abs/2612.36569v1. This research
+report is a separate project publication. It does not assign authorship of
+the present report to the authors of that paper.
+
+The experimental records contain public simulations, numerical outcomes
+and source metadata. No private service records or raw source collections
+are distributed. The study used the RFC Editor index, The Toro Company
+operator manuals, the AskUbuntu benchmark, FLAN-T5-small and all-MiniLM-L6-v2.
+The report identifies the sources and the software used. No endorsement
+by any source provider is claimed.

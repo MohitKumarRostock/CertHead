@@ -1,0 +1,35 @@
+{
+  "A": {
+    "approval": 0,
+    "joint_probability": 5.2521950964951345e-08,
+    "reviews": 387,
+    "unreviewed_failures": 37,
+    "workload_risk_probability": 5.2521950964951345e-08
+  },
+  "B": {
+    "approval": 0,
+    "direct": {
+      "component": 1.281679297361786e-06,
+      "net": "-44903/230625",
+      "pairs": {
+        "GG": 1800,
+        "RG": 83,
+        "RR": 117
+      }
+    },
+    "joint_probability": 1.281679297361786e-06,
+    "lexical": {
+      "component": 0.00239855947599334,
+      "net": "-2164/46125",
+      "pairs": {
+        "GG": 1766,
+        "GR": 34,
+        "RG": 54,
+        "RR": 146
+      }
+    },
+    "reviews": 358,
+    "unreviewed_failures": 38,
+    "workload_risk_probability": 0.9999980959151681
+  }
+}
