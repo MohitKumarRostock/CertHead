@@ -1,0 +1,295 @@
+\input{style.tex}
+\hypersetup{pdfauthor={CertHead},pdfsubject={Phase 12.0. Public research report, 28 December 2026}}
+\newcommand{\go}[1]{\newpage\section{#1}}
+\newcommand{\tbl}[1]{\tabstart\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}#1@{}}\toprule}
+\newcommand{\etbl}{\bottomrule\end{tabular*}\tabend}
+\newcommand{\repo}{https://github.com/MohitKumarRostock/CertHead/tree/main/research/language-services}
+\pdfbookmark[1]{Abstract}{abstract}
+{\fontsize{22}{26}\selectfont\bfseries CertHead\par Joint privacy and risk certificates for\\trustworthy language-model services\par}
+\medskip
+\lead{When can a service protect a request, limit the need for review and provide sufficient evidence for an automatic answer?}
+\subsection{Abstract}
+A local language service can ask an outside coordinator to reserve human review. The request for review may itself reveal information. We study a randomized instruction that limits this disclosure and a separate private decision on service performance. We count a withheld answer that receives no review as a failure. We bound the performance attainable by referral alone and give a finite-sample procedure that can also require savings over specified alternatives.
+
+In a laboratory study of publication dates, a verified service required 16.37\% expected review and failed on 1.91\% of unreviewed requests. The assessment approved this restricted service. Direct extraction gave identical results. In a further study of 1,733 requests from 61 manuals, a language encoder required 18.58\% review and left 2.75\% of unreviewed requests unresolved. Both rates met the specified limits. A private assessment withheld approval. A second assessment that also required cost savings withheld approval. Direct lookup returned 81 more complete responses than the encoder.
+
+The results identify when changing the referral policy cannot resolve a service failure. They concern specified source checks and binary disclosures. Evaluation of the meaning of generated answers and the cost of operating a live service requires additional evidence.
+
+\medskip
+{\small\sffamily\color{muted}CertHead research series\quad / \quad
+\href{\repo}{Evidence, programs and interactive demonstration}\par}
+
+\go{What should a service certificate cover?}
+A user asks when a task is due. A service finds the correct interval in a table. A paragraph below the table gives an exception that changes the answer. A second service returns the entire procedure, including the exception, but the user has identified the wrong product. Each response can pass a check that omits a material part of the request.
+
+A certificate therefore needs a precise unit of evaluation. In this report the unit is one request to a fixed service. Its specification names the source revision, the evidence the answer must contain, the reference used for scoring, the distribution of requests and the information each observer receives.
+
+\subsection{Relation to private task adaptation}
+Kumar and Kargaran [1] study private task adaptation with a fixed representation. The public CertHead v2.1.0 software [2] fits prediction heads for classification and bounded regression. It bounds prediction risk on specified evaluation records. The research extension studied here evaluates a different outcome. A user receives a local response, and an outside coordinator receives a randomized instruction about review.
+
+Work on selective classification studies the risk of predictions retained at a specified coverage [3]. Here, withholding an answer does not ensure that review takes place. A request can remain unresolved. The service must account for that outcome in both the loss and the workload calculation.
+
+\subsection{Questions addressed}
+We ask how well a private referral rule could perform if it knew every error, how to test a service when assessment records also require protection, and when source verification already supplies the response that a language model is asked to find. We consolidate the recorded experiments of Phases 11.8--11.10. The present analysis introduces no further approval draw. Its numerical comparisons concern the respective study populations.
+
+\go{The response and the review instruction}
+The local service receives a request and proposes an answer. A verifier admits the proposal or withholds it. The variable $D$ equals one if the service requests review. A reviewer works inside the trusted service. The outside coordinator observes $D$ in one scheduled slot. When $D=1$, the user receives a pending notice. Otherwise the user receives the admitted answer locally or an unresolved result if the verifier withheld the answer.
+
+Let $F=1$ denote an incorrect, incomplete or withheld automatic response before any human intervention. For a fixed joint law of requests and service randomness, write
+\[
+  w=\Prob(D=1),\qquad r=\Prob(F=1\mid D=0),\qquad
+  y=\Prob(D=0,F=0).
+\]
+The target is $w\le .20$ and $r\le .05$. If $w=1$ the workload condition fails. Otherwise $y=(1-w)(1-r)$, so the two requirements imply $y\ge .76$. They give no assurance about the outcome of human review.
+
+\subsection{Privacy of one instruction}
+Let $x$ denote the complete local state before the referral draw, including the request, any realized proposal and the verifier's result. For each possible bit $d$ and all states $x,x'$ in the same slot, we require
+\[
+ \Prob(D=d\mid x)\le R\,\Prob(D=d\mid x'),\qquad R=369/50.
+\]
+This is pure local differential privacy with parameter $\log R$. The observer must have no additional access to the request, answer, retrieval traffic, score, identity, timing or subsequent handling. Repeated use requires analysis of the sequence of observations.
+
+\block{The role of the observer}{If all review can be assigned locally, no outside party needs an instruction. Deterministic local review of every rejection is then a relevant alternative. Sending that same instruction to an outside observer would disclose the rejection.}
+
+\go{How much review does privacy require?}
+The service requests review with probability $t=4/5$ after withholding and $f=40/369$ after admission. With a uniform integer in $\{0,\ldots,1844\}$, the respective events are a value below 1,476 or below 200. The largest probability ratios for review and no review are
+\[
+     t/f=7.38,\qquad (1-f)/(1-t)=1645/369<7.38 .
+\]
+The draw is independent of the state given the verifier's verdict. Let $z$ denote the probability of withholding and $b$ the probability of an incorrect admission, both over all requests. Then
+\[
+ w=f+(t-f)z,\qquad
+ r=\frac{(1-t)z+(1-f)b}{1-w}.
+\]
+
+\thm{Proposition 1.} Suppose $0<z<1$. Among all binary rules that satisfy the stated privacy bound and refer at least 80\% of withheld requests on average, the specified rule minimizes expected review for this fixed set of rejections.
+
+\proof Write $u$ and $v$ for the average referral probabilities conditional on withholding and admission. Averaging the privacy inequality over the two groups gives $u\le Rv$. Consequently
+\[
+ w=zu+(1-z)v\ \ge\ u\{z+(1-z)/R\}
+            \ \ge\ .8\{z+(1-z)/R\}.
+\]
+The specified rule attains equality and satisfies both privacy inequalities. \done
+
+\subsection{Two requirements on verification}
+For the specified rule a service must therefore satisfy
+\[
+ z\le\frac{.20-f}{t-f},\qquad
+ b\le\frac{.05\{1-f-(t-f)z\}-(1-t)z}{1-f}.
+\]
+The first limit permits about 13.24\% withholding. The second gives the remaining allowance for incorrect admissions. Thus a verifier that withholds too often can prevent certification even when every admitted answer is correct.
+
+\go{When can a referral policy succeed?}
+Before choosing a verifier, an operator can ask whether any assignment of reviews could rescue the proposed answers. We give the assignment rule perfect knowledge of which proposals fail and allow it to return every correct unreviewed proposal. It can refer an error but cannot repair the answer.
+
+\thm{Proposition 2.} Let $q\in(0,1)$ be the probability of an incorrect or missing proposal. Under the complete-state privacy bound $R>1$ and a workload cap $W\in(0,1)$, the minimum residual risk with perfect error information is
+\[
+ r_{\min}(q)=\frac{q(1-u_*)}{1-W},\qquad
+ u_*=\min\left\{\frac{WR}{1+(R-1)q},
+                 \frac{W+(1-q)(R-1)}{q+R(1-q)}\right\}.
+\]
+
+\proof If workload is below $W$, an independent draw can send a fraction of the remaining cases to review. This preserves privacy by postprocessing and leaves conditional risk unchanged. At workload $W$, let $u$ and $v$ be mean review probabilities on errors and correct proposals. Averaging the privacy constraints over the groups yields
+\[
+ qu+(1-q)v=W,\qquad u\le Rv,\qquad 1-v\le R(1-u).
+\]
+Substitution of $v=(W-qu)/(1-q)$ gives the two upper bounds on $u$. The constant policy $u=v=W$ is feasible. Thus $u_*\ge W$, and the first bound implies $qu_*\le W$. The resulting $v$ lies in $[0,u_*]$. The reverse privacy inequalities follow from this ordering. Constant review probabilities within the two groups attain the bound. \done
+
+When $q=0$ or $q=1$, the corresponding risks are zero and one. This calculation permits all binary policies satisfying the privacy and workload constraints. It drops the 80\% referral requirement of Proposition 1. If even this ideal service misses the risk limit, the operator must change the proposals or the requirements.
+
+\go{How to test a service privately}
+The assessor draws $n$ independent requests from one specified law and records the realized referral and reference mark for each. The service, size, loss and reference are fixed before sampling. Let $d$ count reviews and $u$ count failures without review. Only one approval bit leaves the assessor.
+
+We use private binomial tests related to Awan and Slavkovi\'c [4]. Write $\rho=8/3$ and $\alpha=.05$. Let $G$ be the linear interpolation of the cumulative probabilities at integer points for noise with mass proportional to $\rho^{-|k|}$ on the integers. For $m$ trials and boundary $p$ define $s_{m,p}$ by
+\[
+ \E G(s_{m,p}-X)=\alpha,\qquad X\sim{\rm Bin}(m,p).
+\]
+The continuous strictly increasing left side runs from zero to one. Conditional on the counts, the approval probability is
+\[
+       p_{\rm service}=\min\{G(s_{n,.20}-d),G(s_{n-d,.05}-u)\}.
+\]
+
+\thm{Proposition 3.} If either limit is violated, approval has probability at most $\alpha$. Replacement of one complete row gives pure $\log\rho$ differential privacy for the bit.
+
+\proof The review count is binomial. Given $n-d=m$, the unreviewed failure count has law $\operatorname{Bin}(m,r)$ whenever $w<1$. Each component decreases with its adverse count, so its expectation at or above its boundary is at most $\alpha$. For zero trials it equals $\alpha$. If $w=1$, the workload component suffices.
+
+Adding a Bernoulli trial gives $s_{m,p}\le s_{m+1,p}\le s_{m,p}+1$. An increase of one in the denominator adds either zero or one failure. Thus each argument changes by at most one on replacement. Summing adjacent masses and interpolating bounds both tail ratios by $\rho$. The minimum preserves the approval inequalities and the complementary maximum preserves the refusal inequalities. \done
+
+\go{A joint requirement on service cost}
+Let $H_{ij}$ denote the cost of alternative $j$ minus the candidate cost on the same request $i$, after subtracting any required saving and allowance for overstatement. The requirement $\E H_{ij}>0$ applies to every named alternative. Suppose the rows are independent and identically distributed and the public bounds satisfy $-a_j\le H_{ij}\le b_j$ with $a_j,b_j>0$.
+
+Following the use of positive products for bounded means [5], define
+\[
+ \lambda_j=\frac{\rho-1}{b_j+\rho a_j},\quad
+ X_j=\alpha\prod_{i=1}^n(1+\lambda_jH_{ij}),\quad
+ Q(x)=\min_{k=0,1,\ldots}\{1-\rho^{-k}+x\rho^{-2k}\}.
+\]
+The probability of approval is the minimum of $p_{\rm service}$ and all $Q(X_j)$, evaluated on the same sample.
+
+\thm{Proposition 4.} The bit has the privacy guarantee in Proposition 3. If any required condition fails, the probability of approval is at most $\alpha$.
+
+\proof For a nonpositive mean saving, independence and positivity give $\E X_j\le\alpha$. The term $k=0$ gives $Q(x)\le x$. A row replacement changes the product by a factor of at most $(1+\lambda_j b_j)/(1-\lambda_j a_j)=\rho$. As a minimum of affine functions with positive slopes, $Q$ is increasing and concave, and $Q(0)=0$. Thus $Q(\rho x)\le\rho Q(x)$. Taking the term $k+1$ at $\rho x$ for the minimizing $k$ at $x$ gives $1-Q(x)\le\rho\{1-Q(\rho x)\}$. The minimum argument of Proposition 3 completes the proof. \done
+
+No independence between comparisons within a row is needed. The test controls false approval for one fixed claim. Repeating the decision until approval or selecting a candidate after inspecting the assessment would require a different analysis.
+
+\go{What can an observer infer?}
+A certification claim combines an analysis of what leaves the device with a test of performance for that same procedure. A favorable test cannot establish that a real communication path exposes only the specified bit.
+
+\tbl{p{.25\linewidth}p{.46\linewidth}r}
+\headrow{Observation} & \headrow{What may change} & \headrow{Ratio bound}\\ \midrule
+Review bit & Complete state in one fixed slot & $7.38$\\
+Approval bit & One complete assessment row & $8/3$\\
+Both bits & One request affecting only its own slot and row & $19.68$\\
+\etbl
+\capn{Table 1.}{Each entry bounds the ratio of probabilities of an observation in either direction under the specified change. The logarithm gives the corresponding pure privacy parameter.}
+
+\subsection{The joint observation}
+Suppose the observer sees the referral for one assessed request and the final approval. All other records, the index and the protocol stay fixed. Conditional on either possible referral, the affected row must be valid. The assessor draws its bit with independent private randomness.
+
+For each pair of outcomes, factor the probability into the probability of the referral and the conditional probability of approval or refusal. The referral ratio is at most $7.38$. Conditional on the same referral, changing the request affects at most one row. The conditional ratio is at most $8/3$ by Proposition 3 or 4, including after averaging over remaining local randomness. The product is at most $19.68$.
+
+\subsection{Limits on this calculation}
+If a referral changes a queue, the delay and cost recorded for other customers may change. A shared index edit can also change several rows. Neither case satisfies the argument above. The public laboratory replay exposes intermediate counts and simulated draws for inspection. A confidential service must keep those quantities inside the trusted environment.
+
+\go{When did verification support approval?}
+In Phase 11.8, a request identified one of 7,880 issued RFC numbers in the range 1,000--8,999. The local service returned the publication month and year with a citation. A quantized FLAN-T5-small model [6] proposed a date. A verifier required the correct key and an unambiguous source entry. It could replace an incorrect or missing date with the value in the pinned text index. The publisher's XML index provided the reference [7]. The two renderings share a publisher.
+
+A request was uniform over eligible numbers. Independently, a simulated fault occurred with probability .08. A missing entry, an incorrect key, a conflicting duplicate and a damaged date were equally likely conditional on a fault. All 31,520 specified faulty returns led to rejection. Clean dates agreed with the reference.
+
+\tbl{lrrr}
+\headrow{Quantity} & \headrow{Limit} & \headrow{Specified law} & \headrow{Sample}\\ \midrule
+Expected or observed review & $\le20\%$ & 16.37\% & 16.00\%\\
+Failure among unreviewed & $\le5\%$ & 1.91\% & 2.02\%\\
+Correct automatic response & $\ge76\%$ & 82.03\% & 82.30\%\\
+\etbl
+\capn{Table 2.}{The observed sample contained 1,000 independent draws, 160 reviews and 17 unresolved cases among the 840 requests without review. The single assessment approved the specified service.}
+
+\subsection{What did generation contribute?}
+The model supplied 368 correctly bound proposals. Source verification and repair supplied the remaining 549 clean answers. Direct extraction returned the same 917 answers. This experiment therefore supports a certificate for the local procedure under its simulated law. It establishes no advantage for generation. If the fault probability rises to .16, expected review reaches 21.91\% even though residual failure remains at 4.10\%.
+
+\go{When was better referral insufficient?}
+Phase 11.9 studied two sets of fixed proposals. In the first, the original links between procedure headings and schedule entries were hidden. A proposal had to recover the entire set of required entries. A conventional supervised matcher used lexical features. A second matcher added MiniLM similarities [8]. The other study sought one relevant citation among twenty AskUbuntu questions [9].
+
+\tbl{lrrr}
+\headrow{Proposal method} & \headrow{Correct} & \headrow{Policy risk} & \headrow{Minimum risk}\\ \midrule
+Schedule, conventional & 467/577 & 16.84\% & 7.96\%\\
+Schedule, with MiniLM & 462/577 & 14.73\% & 8.73\%\\
+One citation, TF--IDF & 104/200 & 47.77\% & 38.20\%\\
+One citation, MiniLM & 137/200 & 28.57\% & 20.06\%\\
+\etbl
+\capn{Table 3.}{Correct proposals are counted before withholding. Policy risk uses the selected verifier and the two fixed referral probabilities. Minimum risk assumes perfect error information under the same workload cap and privacy bound.}
+
+\includegraphics[width=\linewidth]{floor.pdf}
+\capn{Figure 1.}{Minimum failure probability among unreviewed requests from Proposition 2 with $R=7.38$ and $W=.20$. The marked cases concern the conventional schedule matcher and MiniLM for one citation.}
+
+MiniLM found 33 more relevant first citations than TF--IDF. Even the ideal assignment of reviews left over one in five unreviewed cases without a relevant citation. Relevance alone also leaves open whether the cited material solves the user's problem. No approval decision was drawn on these comparisons.
+
+\go{What constitutes complete source evidence?}
+Phase 11.10 considered a different task. A request identified the manual revision, its product scope and the exact text of a task in its schedule. The response had to return every matching summary position and the complete supporting procedure sections. The task in Section 9 started from a heading and lacked the links. The two success counts therefore measure different abilities.
+
+Eight searches returned 95 results [10]. Removing one PDF and repeated HTML identifiers left 86 manuals. Seventeen belonged to the prior register and eight lacked the required structure. All 61 eligible additional manuals were retained. They contained 1,952 summary entries. Grouping identical task strings within each manual gave 1,733 requests. A task could occur more than once with different intervals.
+
+\subsection{Source rule}
+The reference preserves case and punctuation and collapses whitespace. The set of intervals attached to the task must agree between the summary and the detailed entries. At least one detailed match is required. Each procedure contains its heading, line bounds and full source span. The verifier also checks the document identifier, digest, product scope, task and ordered summary entries.
+
+The service builds a document tree. A separately developed program reconstructs the reference from the original sequence of HTML events. Both use the nearest enclosing procedure with a recognized heading to assign a detailed schedule entry. This shared definition can omit information outside the designated sections.
+
+\subsection{What the verifier detected}
+For 108 requests there was no matching detail. In five others the interval sets disagreed. The verifier withheld all 113. The two programs agreed on every admitted response. Ten deliberate changes per direct response tested the identifiers, scope, positions, intervals, membership and contents. The verifier rejected all 16,200 changes. The challenges measure response to specified alterations. Their frequency supplies no estimate of the error rate of the publisher or of human interpretation.
+
+\go{What did ranking contribute?}
+MiniLM ranks procedure headings by cosine similarity to the task. The fixed encoder processes each string separately with at most 256 tokens. A conventional TF--IDF method averages word and character similarities. Both use source order for ties. Each supplies at most five headings to the same verifier. Direct lookup retrieves the complete record already used to check the proposed response.
+
+\tbl{lrrrr}
+\headrow{Method} & \headrow{Complete} & \headrow{Review} & \headrow{Residual failure} & \headrow{Cost}\\ \midrule
+MiniLM & 1,539 & 18.58\% & 2.75\% & .6336\\
+TF--IDF & 1,556 & 17.90\% & 2.49\% & .5876\\
+Direct lookup & 1,620 & 15.35\% & 1.54\% & .4143\\
+\etbl
+\capn{Table 4.}{All 1,733 requests have equal weight. Complete responses are counted before referral. Review is averaged over all requests and residual failure is conditional on no review. The cost model is given in Section 13.}
+
+Both rankings recovered complete evidence for 1,504 requests. MiniLM alone recovered 35 and TF--IDF alone recovered 52. Both withheld the remaining 142. Restricting retrieval to one heading would favor MiniLM by three responses. Five was the prespecified limit.
+
+\subsection{Why direct lookup has an advantage}
+An admitted ranked response must equal the unrestricted record in the index. Consequently every ranked success is also a direct success. Restricting the list of headings can only remove a required section. The comparison quantifies the loss from ranking when the exact key is supplied. It leaves open the value of a model that first interprets an unfamiliar user request.
+
+\block{The importance of a revision}{In a separate comparison of manuals sharing a model number, 441 of 594 matches on the task and intervals had different procedure text. Some changes may be editorial. Identical task descriptions alone cannot establish which source applies.}
+
+\go{How sensitive is the workload to demand?}
+The primary law gives equal probability to each request. A manual with twice as many distinct tasks receives twice as much total probability. A second law selects a manual uniformly and then one of its tasks uniformly. Let $\lambda$ be the probability of using the second law, with the first law used otherwise.
+
+\includegraphics[width=\linewidth]{mixture.pdf}
+\capn{Figure 2.}{Expected review under a mixture of the two request laws. The lines are linear because each method is fixed and review is averaged over every request. The conditional failure rate is a ratio and need not vary linearly.}
+
+With equal manual weights, MiniLM withholds 13.66\% of requests. Workload reaches 20.29\%, with residual failure of 3.43\%. The review limit is crossed at approximately $\lambda=.831$. TF--IDF requires 19.98\% review under the second law and direct lookup requires 17.62\%.
+
+By Proposition 1, a different allocation of reviews across those same MiniLM rejections cannot meet the cap under the second law while retaining the specified privacy bound and the requirement to review at least 80\% of rejections on average. An operator could instead reduce rejection by improving retrieval or reconsider the referral requirement.
+
+The \href{\repo}{interactive study} computes the three methods under both laws and their mixtures. Moving the control changes the scenario. The recorded assessment decisions remain fixed.
+
+\go{What did the two assessments decide?}
+Before scoring the additional manuals, we fixed the candidate, comparator rules, reference, tests and two sets of random draws. We recorded file digests locally. No independent registration or timestamp was obtained. Both samples used the primary law and independent draws with replacement. They shared 827 distinct request keys. Neither sample provides additional expert judgments.
+
+\tbl{lrr}
+\headrow{Observation}&\headrow{A. Service}&\headrow{B. Service and cost}\\ \midrule
+Requests & 2,000 & 2,000\\
+Reviews & 387 & 358\\
+Failures without review & 37 of 1,613 & 38 of 1,642\\
+Observed review & 19.35\% & 17.90\%\\
+Observed residual failure & 2.29\% & 2.31\%\\
+\midrule
+\textbf{Recorded decision} & \textbf{No approval} & \textbf{No approval}\\
+\etbl
+\capn{Table 5.}{Assessment A tested workload and risk for MiniLM. Assessment B also required positive expected savings over each alternative. Neither draw can replace the other. The 5\% bound applies separately to each fixed assessment.}
+
+In A the sample rate of review lay only 0.65 percentage points below the boundary. Given these counts, the private procedure assigned approval probability $5.25\times10^{-8}$. This number describes its randomization conditional on the observations. It does not estimate the probability that the requirements hold.
+
+In B the cost was one unit per review and twenty per unreviewed failure. The costs integrated over the referral draw are $f$ for a correct admission, $t+20(1-t)$ for withholding and $f+20(1-f)$ for an incorrect admission. The comparison used the full range of these losses with zero offsets. The observed mean savings were $-.0469$ units against TF--IDF and $-.1947$ against direct lookup. The full register also gave negative savings against both alternatives.
+
+\go{What further evidence would matter?}
+For a service with correct admissions and an unreviewed failure price $c\ge0$, expected cost in units of one review is
+\[
+                C(z)=f+\{t-f+c(1-t)\}z.
+\]
+On the primary register MiniLM adds about 32.33 reviews and 9.35 unresolved cases per 1,000 requests relative to direct lookup. At $c=20$, a benefit elsewhere must exceed 219.28 review units per 1,000 requests to offset this difference. The comparison excludes preparation, operation, correction, delay and the user's effort. No buyer supplied these measurements.
+
+\subsection{What if the reference misses an error?}
+Suppose unreviewed rejections remain failures. Among unreviewed responses that pass the structural reference, let $h$ be the probability of a substantive defect. Conditioning on structural success gives
+\[
+                  r_{\rm true}=r+(1-r)h.
+\]
+For MiniLM the maximum $h$ consistent with 5\% risk under the primary law is about 2.31\%. The experiment gives no estimate of $h$. The reference checks the contents of specified sections, without interpreting figures, resolving external references or assessing applicability to a customer's equipment.
+
+\subsection{A prospective comparison in service}
+A buyer could specify a population of requests in the users' own words and compare the incumbent, direct lookup, conventional checking and model assistance. Independent specialists unaware of the method would assess intent, conditions, missing evidence and unsupported claims. Measured costs would include source preparation per revision and labor per request.
+
+The plan would fix prices, volume, margins, post-review loss and cost bounds. Shared work and congestion may require a different sampling unit. A communication audit would check whether the observer receives any additional information.
+
+\go{Interpretation and reproducibility}
+The results separate the quality of an answer, the ability to assign reviews and the evidence required for approval. In the publication-date study a source check could repair the answer. In the missing-link and support studies even perfect error detection could not meet the two limits. In the complete-section study all three methods met the numerical limits under one request law, yet neither assessment of MiniLM approved the corresponding claim.
+
+The strongest reason to investigate a language model further is the possibility that it can resolve a request whose wording does not identify a source key. A future study would need to count incorrect task identification as a service failure. The present results give no general guarantee for generated answers or for private model training.
+
+\subsection{Public research record}
+The \href{\repo}{release archive} contains the report source, a local interactive demonstration, numerical records, a deterministic replay and a separate source reconstruction. The replay uses only the Python standard library. It computes the three original decisions from the recorded observations and draws. Intermediate probabilities are available solely for these public simulations.
+
+The optional reconstruction uses the recorded file digests for the manuals and the encoder. It recomputes the request outcomes, procedure locations and related-document comparisons. The original text and model weights remain with their providers. A changed source requires a separate evaluation. The earlier studies are reproducible from recorded outcomes at the level specified in the archive.
+
+\block{Status of the research}{This report consolidates internal, AI-assisted research. The code and calculations have been checked within the project. Independent replication, external peer review, a live communication audit and an industrial assessment remain open. The public software at version 2.1.0 retains its documented scope.}
+
+\newpage
+\section*{References}
+\pdfbookmark[1]{References}{refs}
+\begingroup\small
+\refitem{1}{Kumar, M., and Kargaran, S. (2026).}{\href{https://arxiv.org/abs/2612.36569}{Certified private task adaptation for trustworthy AI: A model-agnostic framework}. arXiv:2612.36569.}
+\refitem{2}{Kumar, M. (2026).}{\href{https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.1.0}{CertHead. Private prediction and risk certificates for fixed encoders}. Software, version 2.1.0. \href{https://doi.org/10.5281/zenodo.25585259}{Zenodo record}.}
+\refitem{3}{Geifman, Y., and El-Yaniv, R. (2017).}{\href{https://proceedings.neurips.cc/paper_files/paper/2017/hash/4a8423d5e91fda00bb7e46540e2b0cf1-Abstract.html}{Selective classification for deep neural networks}. Advances in Neural Information Processing Systems 30.}
+\refitem{4}{Awan, J., and Slavkovi\'c, A. (2018).}{\href{https://arxiv.org/abs/1805.09236}{Differentially private uniformly most powerful tests for binomial data}. Advances in Neural Information Processing Systems 31.}
+\refitem{5}{Waudby-Smith, I., and Ramdas, A. (2024).}{\href{https://doi.org/10.1093/jrsssb/qkad009}{Estimating means of bounded random variables by betting}. Journal of the Royal Statistical Society, Series B, 86(1), 1--27.}
+\refitem{6}{Google and Xenova.}{\href{https://huggingface.co/google/flan-t5-small}{FLAN-T5-small} and the \href{https://huggingface.co/Xenova/flan-t5-small/tree/311454e83bc784267fd7eef5940ee854144abbec}{quantized ONNX conversion}. The date experiment used a local model and greedy decoding.}
+\refitem{7}{RFC Editor.}{\href{https://www.rfc-editor.org/rfc-index.txt}{RFC Index}, text and XML editions. The study uses the December 2026 register of issued numbers in the specified range.}
+\refitem{8}{Sentence Transformers.}{\href{https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/1110a243fdf4706b3f48f1d95db1a4f5529b4d41}{all-MiniLM-L6-v2}, pinned model revision and tokenizer. Prior training exposure to public material remains possible.}
+\refitem{9}{Lei, T., Joshi, H., Barzilay, R., Jaakkola, T., Tymoshenko, K., Moschitti, A., and M\`arquez, L. (2016).}{\href{https://aclanthology.org/N16-1153/}{Semi-supervised question retrieval with gated convolutions}. NAACL-HLT, 1279--1289. \href{https://github.com/taolei87/askubuntu/tree/4d0a9169ef0bfa4c93ff1aa9f25bc426a7fa559e}{AskUbuntu data}.}
+\refitem{10}{The Toro Company.}{Public operator manuals. Examples include \href{https://manuals.toro.com/122820/index.html}{document 122820} and \href{https://manuals.toro.com/232092/index.html}{document 232092}. The accompanying inventory lists all 61 additional documents and their content digests.}
+\endgroup
+\end{document}
