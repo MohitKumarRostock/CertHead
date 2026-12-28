@@ -13,7 +13,7 @@ The source distribution contains the original framework, synthetic tutorials, se
 
 ## Research on language-model services
 
-The [Phase 12.0 project notice](research/language-services/NOTICE) and [evidence inventory](research/language-services/replay/README.md) describe the public simulations, numerical outcomes and source metadata. The research directory is separate from the stable Python package. The [source study](research/language-services/source-study/README.md) lists the inputs needed for optional reconstruction. It excludes raw operator manuals, benchmark text, model weights, customer data and private study files. The upstream works retain their own terms.
+The [Phase 12.0 project notice](https://github.com/MohitKumarRostock/CertHead/blob/main/research/language-services/NOTICE) and [evidence inventory](https://github.com/MohitKumarRostock/CertHead/blob/main/research/language-services/replay/README.md) describe the public simulations, numerical outcomes and source metadata. The research directory is separate from the stable Python package. The [source study](https://github.com/MohitKumarRostock/CertHead/blob/main/research/language-services/source-study/README.md) lists the inputs needed for optional reconstruction. It excludes raw operator manuals, benchmark text, model weights, customer data and private study files. The upstream works retain their own terms.
 
 ## Historical studies omitted from this release
 

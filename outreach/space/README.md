@@ -33,7 +33,7 @@ For a fixed set of labeled records, CertHead computes an upper confidence bound 
 
 ## When can a language service rely on private review?
 
-The [Phase 12.0 research report and replay](https://github.com/MohitKumarRostock/CertHead/tree/main/research/language-services) examine three laboratory decisions. A verified publication-date service received approval under simulated retrieval faults. Two assessments of a procedure retrieval service withheld approval. The [interactive study](https://mohitkumarrostock.github.io/CertHead/language-services/demo/) shows how the mix of requests changes review demand. The package also contains an offline copy. These experiments are separate from the nine requirements in v2.1.0.
+The [Phase 12.0 research report and replay](https://github.com/MohitKumarRostock/CertHead/tree/main/research/language-services) examine three laboratory decisions. A verified publication-date service received approval under simulated retrieval faults. Two assessments of a procedure retrieval service withheld approval. The [interactive study](https://mohitkumarrostock.github.io/CertHead/language-services/demo/) shows how the mix of requests changes review demand. The [standalone demonstration](https://huggingface.co/spaces/MohitKumarRostock/CertHead/resolve/main/language-services.html?download=true) also runs offline. These experiments are separate from the nine requirements in v2.1.0.
 
 ## Prediction error, review capacity and delayed labels
 
