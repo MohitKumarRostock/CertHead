@@ -25,6 +25,14 @@ CertHead is a framework for assessing prediction risk and privacy in AI services
 
 CertHead v2.1.0 evaluates a task-specific model, called a prediction head, on features from a fixed encoder. It supports binary classification and bounded regression.
 
+## Joint privacy and risk certification for trustworthy AI
+
+Research Release 12.5 studies whether any rule can meet a service's privacy, error and review limits, and when the same rule works across all populations compatible with imperfect evidence. The interactive study varies those limits on a fixed set of 200 hypothetical cases. The report examines a separate statistical decision for a fixed service and asks when further training is justified.
+
+[Research report](https://mohitkumarrostock.github.io/CertHead/research/12.5/CertHead-Research-12.5.pdf) · [Interactive study](https://mohitkumarrostock.github.io/CertHead/research/12.5/) · [Reproducibility kit](https://mohitkumarrostock.github.io/CertHead/research/12.5/CertHead-Research-12.5-Kit.zip) · [Proposed pilot](https://mohitkumarrostock.github.io/CertHead/research/12.5/CertHead-Research-12.5-Pilot.pdf)
+
+The language-model and industrial examples are illustrative. They establish no deployment approval or demonstrated savings. The nine certificates and the stable software remain at v2.1.0.
+
 ## What does CertHead certify?
 
 A prediction head qualifies only if it meets all nine requirements in a single evaluation. Seven certificates give confidence bounds on expected performance on the same labeled records. Two establish differential privacy under the assumptions below. An inconclusive result prevents qualification.

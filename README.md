@@ -6,7 +6,9 @@ CertHead is a framework for assessing prediction risk and privacy in AI services
 
 A prediction head qualifies only if it meets seven performance requirements and two privacy requirements in the same evaluation. Central differential privacy protects individual records during screening, training and evaluation. Local differential privacy limits what a recipient can infer about an input from one authorized randomized message under a fixed model.
 
-**Phase 12.0** studies [joint privacy and risk certification for language-model services](https://mohitkumarrostock.github.io/CertHead/language-services/). This experimental extension considers a randomized request for human review and a separate statistical decision on service performance. It leaves the v2.1.0 software and its guarantees unchanged.
+**Research Release 12.5** examines [joint privacy and risk certification for trustworthy AI](https://mohitkumarrostock.github.io/CertHead/research/12.5/). Can any permitted rule meet the error and review limits? Does the evidence support a single rule when reference judgments may be wrong? The report distinguishes these questions from authorization of a fixed service. Language models and semiconductor test records illustrate the framework.
+
+[Report, research kit and proposed pilot](research/12.5/README.md) · [Original Phase 12.0 study](https://mohitkumarrostock.github.io/CertHead/language-services/)
 
 [Scientific foundations](docs/foundations.md) · [Nine certificates](docs/certificates.md) · [Scope and limitations](docs/limitations.md) · [Documentation](https://mohitkumarrostock.github.io/CertHead/) · [PyPI v2.1.0](https://pypi.org/project/certhead-ai/2.1.0/) · [Scientific paper](https://arxiv.org/abs/2612.36569v1)
 
@@ -148,6 +150,8 @@ Share only an approved, non-sensitive summary through the [submission form that 
 **Scientific framework** · Mohit Kumar and Somayeh Kargaran (2026). [*Certified Private Task Adaptation for Trustworthy AI: A Model-Agnostic Framework*](https://arxiv.org/abs/2612.36569v1). [DOI](https://doi.org/10.48550/arXiv.2612.36569) · [Reference experiments](https://github.com/MohitKumarRostock/certified-private-task-adaptation/tree/fe20e938ebb77215d01a4341c9e207f865d810cc)
 
 CertHead extends this research with scheduled evaluations on fixed datasets and controls on when a model can issue predictions. See [how to cite a result](docs/citation.md).
+
+**CertHead project (2026).** [*Joint Privacy and Risk Certification for Trustworthy AI*](https://mohitkumarrostock.github.io/CertHead/research/12.5/). CertHead Research Edition 12.5, 29 December 2026. [Report, research kit and BibTeX](https://github.com/MohitKumarRostock/CertHead/tree/main/research/12.5)
 
 **Language-service research** · CertHead (2026). [*Joint Privacy and Risk Certificates for Trustworthy Language-Model Services*](https://mohitkumarrostock.github.io/CertHead/language-services/). CertHead research series, Phase 12.0. [Research materials and citation](https://github.com/MohitKumarRostock/CertHead/tree/main/research/language-services)
 

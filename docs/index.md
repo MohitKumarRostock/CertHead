@@ -14,14 +14,18 @@ CertHead is a framework for assessing prediction risk and privacy in AI services
 
 <div class="ch-links" markdown="1">
 
-[The nine certificates](certificates.md) [Scientific foundations](foundations.md)
+[The nine certificates](certificates.md) [Scientific foundations](foundations.md) [Research Release 12.5](https://mohitkumarrostock.github.io/CertHead/research/12.5/)
 
 </div>
 </div>
 
 **Prediction models.** CertHead v2.1.0 supports binary classification and bounded regression. For a fixed set of labeled records, it bounds the expected squared prediction error. Central differential privacy protects individual records during screening, training and evaluation. Local differential privacy limits what a recipient can infer about an input from one authorized randomized message under a fixed model.
 
-**Language-model services.** The [Phase 12.0 research report](https://mohitkumarrostock.github.io/CertHead/language-services/) studies a different decision. A service keeps its request and answer local. An external coordinator observes a randomized instruction about human review. The study asks how much that instruction can disclose and how often the service can fail on requests that receive no review. The research is separate from the v2.1.0 software.
+**Research Release 12.5** examines [joint privacy and risk certification for trustworthy AI](https://mohitkumarrostock.github.io/CertHead/research/12.5/). Can any permitted rule meet the error and review limits? Does the evidence support a single rule when reference judgments may be wrong? The report distinguishes these questions from authorization of a fixed service. Language models and semiconductor test records illustrate the framework.
+
+[Research report](https://mohitkumarrostock.github.io/CertHead/research/12.5/CertHead-Research-12.5.pdf) · [Interactive study](https://mohitkumarrostock.github.io/CertHead/research/12.5/) · [Reproducibility kit](https://mohitkumarrostock.github.io/CertHead/research/12.5/CertHead-Research-12.5-Kit.zip) · [Proposed pilot](https://mohitkumarrostock.github.io/CertHead/research/12.5/CertHead-Research-12.5-Pilot.pdf)
+
+**Language-model illustration.** The [original Phase 12.0 study](https://mohitkumarrostock.github.io/CertHead/language-services/) examines what a review instruction discloses when responses remain local. Its three simulated decisions are unchanged. Neither research report alters the nine software requirements.
 
 <div class="ch-paths" markdown="1">
 
