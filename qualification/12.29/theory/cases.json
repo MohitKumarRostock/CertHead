@@ -1,0 +1,260 @@
+{
+  "C01": {
+    "data": {
+      "counts": [
+        [
+          40,
+          39,
+          0
+        ],
+        [
+          39,
+          38,
+          0
+        ]
+      ],
+      "decoder": {
+        "ticks": [
+          0,
+          2
+        ]
+      },
+      "delay": "1/40",
+      "form": "sample",
+      "parameters": {
+        "common_max": "1/50",
+        "miss": "1/10"
+      },
+      "public": true,
+      "schedule": "blocks",
+      "source": "public_aggregate"
+    },
+    "format": "certhead.unified.request/1",
+    "kind": "service"
+  },
+  "C02": {
+    "data": {
+      "counts": [
+        [
+          25,
+          2
+        ],
+        [
+          50,
+          4
+        ]
+      ],
+      "decoder": {
+        "ticks": [
+          0,
+          2
+        ]
+      },
+      "delay": "1501703420690834/23883621568838575",
+      "form": "census",
+      "parameters": {
+        "common_max": "1/100",
+        "miss": "7/50"
+      },
+      "public": true,
+      "schedule": "expected",
+      "source": "public_aggregate"
+    },
+    "format": "certhead.unified.request/1",
+    "kind": "service"
+  },
+  "C03": {
+    "data": {
+      "counts": [
+        [
+          20,
+          19,
+          1
+        ],
+        [
+          20,
+          19,
+          1
+        ]
+      ],
+      "decoder": {
+        "ticks": [
+          0,
+          2
+        ]
+      },
+      "delay": "1/100",
+      "form": "sample",
+      "parameters": {
+        "common_max": "1/100",
+        "miss": "7/50"
+      },
+      "public": true,
+      "schedule": "blocks",
+      "source": "public_aggregate"
+    },
+    "format": "certhead.unified.request/1",
+    "kind": "service"
+  },
+  "C04": {
+    "data": {
+      "counts": [
+        [
+          26,
+          1,
+          0
+        ],
+        [
+          31,
+          1,
+          0
+        ]
+      ],
+      "decoder": {
+        "ticks": [
+          2,
+          3
+        ]
+      },
+      "delay": "0",
+      "form": "sample",
+      "parameters": {
+        "common_max": "1/100",
+        "miss": "19/100"
+      },
+      "public": true,
+      "schedule": "blocks",
+      "source": "public_aggregate"
+    },
+    "format": "certhead.unified.request/1",
+    "kind": "service"
+  },
+  "C05": {
+    "data": {
+      "counts": [
+        [
+          25,
+          2
+        ],
+        [
+          50,
+          4
+        ]
+      ],
+      "decoder": {
+        "ticks": [
+          0,
+          2
+        ]
+      },
+      "delay": "60068136826678015137246457/955344862753543000000000000",
+      "form": "census",
+      "parameters": {
+        "common_max": "1/100",
+        "miss": "7/50"
+      },
+      "public": true,
+      "schedule": "expected",
+      "source": "public_aggregate"
+    },
+    "format": "certhead.unified.request/1",
+    "kind": "service"
+  },
+  "C06": {
+    "data": {
+      "counts": [
+        [
+          36,
+          35,
+          4
+        ],
+        [
+          42,
+          41,
+          4
+        ]
+      ],
+      "decoder": {
+        "ticks": [
+          0,
+          2
+        ]
+      },
+      "delay": "1/100",
+      "form": "sample",
+      "parameters": {
+        "common_max": "1/100",
+        "miss": "7/50"
+      },
+      "public": true,
+      "schedule": "expected",
+      "source": "public_aggregate"
+    },
+    "format": "certhead.unified.request/1",
+    "kind": "service"
+  },
+  "C07": {
+    "data": {
+      "counts": [
+        [
+          31,
+          30,
+          1
+        ],
+        [
+          33,
+          32,
+          1
+        ]
+      ],
+      "decoder": {
+        "ticks": [
+          0,
+          2
+        ]
+      },
+      "delay": "2/25",
+      "form": "sample",
+      "parameters": {
+        "common_max": "1/100",
+        "miss": "7/50"
+      },
+      "public": true,
+      "schedule": "expected",
+      "source": "public_aggregate"
+    },
+    "format": "certhead.unified.request/1",
+    "kind": "service"
+  },
+  "C08": {
+    "data": {
+      "counts": [
+        [
+          25,
+          2
+        ],
+        [
+          50,
+          4
+        ]
+      ],
+      "decoder": {
+        "ticks": [
+          0,
+          2
+        ]
+      },
+      "delay": "60068136828588704862753543/955344862753543000000000000",
+      "form": "census",
+      "parameters": {
+        "common_max": "1/100",
+        "miss": "7/50"
+      },
+      "public": true,
+      "schedule": "expected",
+      "source": "public_aggregate"
+    },
+    "format": "certhead.unified.request/1",
+    "kind": "service"
+  }
+}
