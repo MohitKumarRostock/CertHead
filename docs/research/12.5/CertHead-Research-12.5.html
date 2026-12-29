@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="CertHead research on private prediction, the feasibility of a service and the evidence needed to support one decision rule. Includes an interactive finite-population example.">
+<meta name="description" content="CertHead Research Release 12.5 · Revision 1. Exact risk bounds for private decisions with imperfect labels and an interactive study of 200 cases.">
 <title>CertHead · Joint privacy and risk certification for trustworthy AI</title>
 <style>
 :root{
@@ -68,7 +68,7 @@ header{border-bottom:1px solid var(--line)}
 .cols{display:grid;grid-template-columns: .82fr 1.18fr;gap:clamp(24px,4.7vw,72px);margin-top:32px}
 .controls{display:flex;flex-direction:column;justify-content:space-around;gap:12px}
 .knob{font-size:.9rem;font-weight:560}
-.knob output{font:640 1rem/1.4 var(--mono);color:var(--teal)}
+.knob output{font:640 1rem/1.4 var(--mono);color:var(--teal);white-space:nowrap}
 input[type=range]{
   display:block;background:transparent;width:100%;height:34px;margin:0;
   cursor:pointer;--fill:50%;appearance:none;-webkit-appearance:none;
@@ -88,11 +88,15 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;background:var(--teal
 .result .eyebrow{color:var(--accent)}
 .result h3{font-size:clamp(2rem,3.2vw,2.8rem);margin:.16em 0;color:var(--accent)}
 .reason{font-size:.94rem;line-height:1.48;min-height:4.5em}
-.numbers{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding-top:18px;margin:18px 0 24px;border-top:1px solid var(--line)}
+.numbers{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding-top:15px;margin:15px 0 20px;border-top:1px solid var(--line)}
 .numbers dt{font-size:.83rem;line-height:1.3}
 .numbers dd{font:400 clamp(1.55rem,2.8vw,2.15rem)/1.3 var(--serif);letter-spacing:-.02em;white-space:nowrap}
 .numbers div:first-child{color:var(--teal)}.numbers div:nth-child(2){text-align:center}
 .numbers div:last-child{color:var(--copper);text-align:right}
+.numbers dd.exact{font:.8rem/1.4 var(--mono);letter-spacing:0}
+.numbers.precise dd:not(.exact){font-size:clamp(1.16rem,2vw,1.7rem)}
+.explanation{font-size:.79rem;color:var(--secondary);line-height:1.48;margin-top:.68em}
+.controls div{min-width:0}
 .gauge{margin:0 7px 20px;position:relative;--lo:34%;--hi:55.5%;--limit:40%}
 .g-track{position:relative;height:9px;border-radius:3px;background:#e2ebe9}
 .range{position:absolute;left:var(--lo);right:calc(100% - var(--hi));top:0;bottom:0;background:#76bcaa}
@@ -161,6 +165,14 @@ footer strong{color:#fff}
  .meta{gap:16px}
  .button{padding:11px 14px}
 }
+@media(max-width:490px){
+ .numbers{display:block}
+ .numbers div{display:grid;grid-template-columns:1fr 1.5fr;align-items:baseline}
+ .numbers div+div{margin-top:8px}
+ .numbers dt{text-align:left}
+ .numbers dd,.numbers.precise dd:not(.exact){grid-column:2;text-align:right;font-size:1.25rem}
+ .numbers dd.exact{font-size:.76rem}
+}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media print{
  :root{font-size:11pt;background:white}.wrap{width:100%;max-width:none}
@@ -194,9 +206,9 @@ footer strong{color:#fff}
 <main id="main">
 <section class="wrap hero" aria-labelledby="title">
 <div>
-<p class="eyebrow">Research edition 12.5 &nbsp;<b>/</b>&nbsp; 29 December 2026</p>
+<p class="eyebrow">Research Release 12.5 · Revision 1 &nbsp;<b>/</b>&nbsp; 29 December 2026</p>
 <h1 id="title">Joint privacy and risk certification for trustworthy AI</h1>
-<p class="summary">Before further training, can any rule protect an input and keep errors within the agreed limit? CertHead asks when the evidence supports one rule despite imperfect reference judgments.</p>
+<p class="summary">CertHead studies whether an AI service can limit what a message reveals about an input, handle enough cases automatically and control errors among those cases. With imperfect reference judgments, two exact risk bounds distinguish exclusion of a family from support for a single rule.</p>
 <div class="links">
 <a class="button" href="#study">Test the decision
 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M3 13 13 3M3 3h10v10"/></svg></a>
@@ -225,21 +237,21 @@ footer strong{color:#fff}
 <circle id="marker-low" cx="273" cy="128.16" r="5.1" stroke="#fff" stroke-width="2" fill="#006858"/>
 <circle id="marker-high" cx="273" cy="90.32" r="5.1" stroke="#fff" stroke-width="2" fill="#102e3f"/>
 </svg>
-<figcaption class="chart-note" id="figure-note">Illustration with 200 cases, a privacy ratio of 4 and at most 4 incorrect reference labels. At 80% automatic action, the favorable and robust risks are 6.8% and 11.1%.</figcaption>
+<figcaption class="chart-note" id="figure-note">Illustration with 200 cases, a privacy ratio of 4 and at most 4 incorrect reference labels. At an expected automatic share of 80%, the favorable and robust risks are 6.8% and 11.1%. Percentages may be rounded.</figcaption>
 </figure>
 </section>
 <section class="panel" id="study" aria-labelledby="study-title">
 <div class="wrap">
 <div class="row">
 <div><p class="eyebrow">Interactive study &nbsp;/&nbsp; Specified population</p>
-<h2 id="study-title">Which rules could qualify?</h2></div>
+<h2 id="study-title">Feasibility under imperfect judgments</h2></div>
 <button class="reset" id="reset" type="button" hidden><span aria-hidden="true">↺</span> Reset inputs</button>
 </div>
-<p class="intro">A service can act automatically or request review. Its local signal separates 200 proposals into two equally sized groups. A fallible reference flags 2 in group A and 18 in group B. Only the automatic or review instruction leaves the device.</p>
+<p class="intro">A service uses a local signal and fresh randomness to decide whether to act automatically or request review. The coordinator sees only this instruction. Of 200 hypothetical cases, a reference flags 2 of 100 in group A and 18 of 100 in group B. Risk is the probability of a defect conditional on automatic handling for a case drawn uniformly from this pool.</p>
 <noscript><p>The example shows its initial settings. Enable JavaScript for interactive calculations.</p></noscript>
 <div class="cols">
 <form class="controls" id="settings" autocomplete="off" aria-label="Study assumptions">
-<div><div class="knob"><label for="coverage">Minimum automatic share</label><output id="c-out" for="coverage">80%</output></div>
+<div><div class="knob"><label for="coverage">Minimum expected automatic share</label><output id="c-out" for="coverage">80%</output></div>
 <input type="range" min="50" max="100" step="1" value="80" id="coverage" disabled>
 <div class="railnotes" aria-hidden="true"><span>50%</span><span>100%</span></div></div>
 <div><div class="knob"><label for="ratio">Privacy ratio per instruction</label><output id="r-out" for="ratio">4</output></div>
@@ -255,17 +267,18 @@ footer strong{color:#fff}
 <div class="result" id="result" data-status="unresolved" role="status" aria-live="polite" aria-atomic="true">
 <p class="eyebrow">Finding for this pool</p>
 <h3 id="decision">Unresolved</h3>
-<p class="reason" id="reason">Some compatible labels allow a qualifying rule, but no single rule meets the limit for every compatible assignment.</p>
-<dl class="numbers">
-<div><dt>Favorable</dt><dd id="v-low">6.8%</dd></div>
-<div><dt>Robust</dt><dd id="v-high">11.1%</dd></div>
-<div><dt>Risk limit</dt><dd id="v-limit">8%</dd></div>
+<p class="reason" id="reason">At least one assignment of true labels admits a qualifying rule. No single rule qualifies under every compatible assignment.</p>
+<dl class="numbers" id="numbers">
+<div><dt>Favorable risk</dt><dd id="v-low">6.8%</dd><dd class="exact" id="q-low">17/250</dd></div>
+<div><dt>Robust risk</dt><dd id="v-high">11.1%</dd><dd class="exact" id="q-high">111/1000</dd></div>
+<div><dt>Risk limit</dt><dd id="v-limit">8%</dd><dd class="exact" id="q-limit">2/25</dd></div>
 </dl>
 <div class="gauge" id="gauge" aria-hidden="true">
 <div class="g-track"><span class="range"></span><span class="diamond"></span><span class="dot"></span><span class="limit"></span></div>
 <div class="g-axis"><span>0%</span><span>5%</span><span>10%</span><span>15%</span><span>20%</span></div>
 </div>
-<p class="optional"><strong>Best robust rule.</strong> <span id="rule">Act automatically on 92% of group A and 68% of group B, for an expected review share of 20%.</span></p>
+<p class="optional"><strong>Rule minimizing worst-case risk.</strong> <span id="rule">The probability of automatic action for each case is 23/25 (92%) in group A and 17/25 (68%) in group B. The expected review share is 20%. This rule exceeds the risk limit in at least one compatible assignment.</span></p>
+<p class="explanation">The comparison uses exact fractions. Percentages may be rounded. The two risks reflect uncertainty about the true labels, with no assigned confidence level. The expected review share gives no guarantee that available review slots will suffice. This finding grants no operating permission.</p>
 </div>
 </div>
 <details>
@@ -285,8 +298,8 @@ footer strong{color:#fff}
 <div class="records">
 <article>
 <p class="folio">01 &nbsp; Language-model illustration</p>
-<h3>When does retrieval help?</h3>
-<p>Across 1,733 requests about technical manuals, the verifier already had a structural index. Direct lookup recovered 81 more complete responses than ranking the candidate sections with a sentence encoder.</p>
+<h3>Direct lookup and ranking with a known source key</h3>
+<p>On 1,733 equally weighted manual–task pairs, unrestricted lookup by exact task key returned 81 more structurally complete responses than MiniLM ranking. Each ranking procedure supplied at most five headings. The verifier already had the index used for direct lookup.</p>
 <table>
 <thead><tr><th scope="col">Procedure</th><th scope="col">Complete responses</th></tr></thead>
 <tbody><tr><th scope="row">MiniLM sentence encoder</th><td>1,539</td></tr>
@@ -298,31 +311,31 @@ footer strong{color:#fff}
 </article>
 <article>
 <p class="folio">02 &nbsp; Cost of evidence</p>
-<h3>Which judgments are worth buying?</h3>
-<p>In a specified 150-case experiment, 120 accurate judgments could be used to validate a proxy or assess outcomes directly. Direct assessment was more likely to establish that no eligible rule could meet the limits.</p>
+<h3>Direct assessment and proxy validation</h3>
+<p>In a separate 150-case design, all proxy judgments were correct, but the assessor did not know this. Each design used 120 accurate judgments. Direct assessment by group gave the highest probability of ruling out every permitted rule.</p>
 <table>
-<thead><tr><th scope="col">Study design</th><th scope="col">Exclusion probability</th></tr></thead>
+<thead><tr><th scope="col">Study design</th><th scope="col">Calculated probability of exclusion</th></tr></thead>
 <tbody><tr><th scope="row">Proxy validation, then assessment</th><td>41.69%</td></tr>
 <tr><th scope="row">Direct count of failures</th><td>53.00%</td></tr>
 <tr><th scope="row">Direct counts by group</th><td>98.82%</td></tr></tbody>
 </table>
-<p class="small">The two-stage design also used 120 proxy judgments. Sampling plans and privacy costs differ. A site would need to measure the actual costs of reliable labels, review and avoidable training.</p>
+<p class="small">The two-stage design also used 120 proxy judgments. Its combined privacy ratio for a record in both samples was bounded by 16. Each direct design used a ratio of 4. The calculation in Section 10 concerns these sampling plans. The value to a site depends on local costs and the spending still avoidable.</p>
 <a class="action" href="#pilot">Consider a worked investment decision <span aria-hidden="true">↗</span></a>
 </article>
 </div>
 </section>
 <section class="wrap evidence" id="pilot" aria-labelledby="pilot-title">
 <p class="eyebrow">Commercial illustration &nbsp;/&nbsp; Hypothetical inputs</p>
-<h2 id="pilot-title">When would a study pay for itself?</h2>
-<p>A team can still cancel a €50,000 training run. Its current study costs €3,000 and has a 10% chance of a justified cancellation. A proposed analysis costs €9,000 including adverse outcomes. To recover the €6,000 difference, the probability must increase by 12 percentage points.</p>
+<h2 id="pilot-title">Expected value of a study before training</h2>
+<p>A team can still cancel a €50,000 training run that would change only the review rule. Its current study costs €3,000 and has a 10% chance of a justified cancellation. A proposed analysis costs €9,000 including an allowance for adverse outcomes. The two designs have equal expected value at a 22% chance of justified cancellation for the proposed analysis. The proposed analysis has greater expected value above that threshold.</p>
 <p style="margin-top:1em">At 27%, expected incremental value is €2,500. At 16%, it is negative €3,000. The conservative case favors pausing. The risk bounds above cannot estimate a buyer's probability of acting.</p>
-<p class="small" style="margin-top:1em">The full report, evidence replay and proposed partner brief accompany this illustration in the CertHead Research Edition 12.5 kit. The calculations on this page run locally.</p>
+<p class="small" style="margin-top:1em">The kit for CertHead Research Release 12.5 · Revision 1 includes the report, evidence replay and proposed pilot. The calculations on this page run locally.</p>
 </section>
 </main>
 <footer>
 <div class="wrap">
 <div class="meta">
-<p><strong>CertHead &nbsp;·&nbsp; Research edition 12.5</strong> &nbsp; / &nbsp; 29 December 2026<br>This illustration assumes a fixed population and one private binary instruction per case. It does not certify a transmitted response, future performance, industrial readiness or financial savings. All operating decisions require separate authorization.</p>
+<p><strong>CertHead &nbsp;·&nbsp; Research Release 12.5 · Revision 1</strong> &nbsp; / &nbsp; 29 December 2026<br>This illustration assumes a fixed population and one private binary instruction per case. It does not certify a transmitted response, future performance, industrial readiness or financial savings. All operating decisions require separate authorization.</p>
 <div class="links"><a href="https://github.com/MohitKumarRostock/CertHead">Project repository</a><a href="#main">Back to top ↑</a></div>
 </div>
 </div>
@@ -330,7 +343,7 @@ footer strong{color:#fff}
 <script>
 "use strict";
 // Scores are integer ratios. C is the chosen automatic share in percent.
-// The exact flag counts are (2,18), either sign of discrepancy is allowed.
+// The exact flag counts are (2,18). Either sign of discrepancy is allowed.
 function bounds(C,R,m) {
   const mid=C*(R+1);
   const span=(100-C)*(R-1);
@@ -345,16 +358,42 @@ function conclusion(q,tenth) {
   if(q.rob*1000<=tenth*q.den) return 'supported';
   return 'unresolved';
 }
+function fraction(n,d) {
+  let a=n,b=d;
+  while(b) [a,b]=[b,a%b];
+  return d===a ? String(n/a) : n/a+'/'+d/a;
+}
+function probability(n,d) {
+  // A percentage accompanies the exact rule only if it is exact to two decimals.
+  return fraction(n,d)+(10000*n%d===0 ? ' ('+(10000*n/d/100)+'%)' : '');
+}
+function riskPercent(n,d) {
+  // A nonzero gap from a selectable threshold is at least 1/220000
+  // percentage points on this grid. Six places resolve every apparent tie.
+  const short=Math.round(100000*n/d);
+  if(short%100===0 && short*d!==100000*n)
+    return Math.round(100000000*n/d)/1000000+'%';
+  return short/1000+'%';
+}
+function candidate(q,C,state) {
+  const verdict={
+    excluded:'This rule exceeds the risk limit under every compatible assignment.',
+    unresolved:'This rule exceeds the risk limit in at least one compatible assignment.',
+    supported:'This rule meets the risk limit under every compatible assignment.'
+  };
+  return 'The probability of automatic action for each case is '+probability(q.a,q.scale)+
+    ' in group A and '+probability(q.b,q.scale)+' in group B. The expected review share is '+
+    (100-C)+'%. '+verdict[state];
+}
 const $=id=>document.getElementById(id);
 const settings=['coverage','ratio','errors','target'].map($);
-const pct=value=>Math.round(value*100000+1e-8)/1000+'%';
 const text=(id,s)=>$(id).textContent=s;
 const states={
- excluded:['Family excluded','Even the most favorable compatible labels leave the best permitted rule above the risk limit.'],
- supported:['Rule supported','A single private rule meets both requirements for every compatible assignment of true labels.'],
- unresolved:['Unresolved','Some compatible labels allow a qualifying rule, but no single rule meets the limit for every compatible assignment.']
+ excluded:['Family excluded','Even under the most favorable assignment of true labels, every permitted rule exceeds the risk limit.'],
+ supported:['Rule supported','One rule satisfies the privacy, frequency and risk requirements under every compatible assignment of true labels.'],
+ unresolved:['Unresolved','At least one assignment of true labels admits a qualifying rule. No single rule qualifies under every compatible assignment.']
 };
-function plot(C,R,m,limit,v) {
+function plot(C,R,m,tenth,v) {
  const lower=[],upper=[];
  const x=c=>42+(c-50)*7.7;
  const y=v=>188-880*v;
@@ -366,21 +405,21 @@ function plot(C,R,m,limit,v) {
  $('curve-low').setAttribute('d','M'+lower.join('L'));
  $('curve-high').setAttribute('d','M'+upper.join('L'));
  $('band').setAttribute('d','M'+lower.concat(upper.reverse()).join('L')+'Z');
- $('threshold').setAttribute('d','M42 '+y(limit)+'H427');
+ $('threshold').setAttribute('d','M42 '+y(tenth/1000)+'H427');
  $('selected').setAttribute('d','M'+x(C)+' 12V188');
  for (const [name,q] of [['low',v.fav],['high',v.rob]]) {
     $('marker-'+name).setAttribute('cx',x(C));
     $('marker-'+name).setAttribute('cy',y(q/v.den));
  }
- const desc='At '+C+'% automatic action, the favorable and robust risks are '+pct(v.fav/v.den)+' and '+pct(v.rob/v.den)+'.';
- text('graph-text',desc+' The risk limit is '+pct(limit)+'.');
+ const desc='At an expected automatic share of '+C+'%, the favorable and robust risks are '+riskPercent(v.fav,v.den)+' and '+riskPercent(v.rob,v.den)+'. Percentages may be rounded.';
+ text('graph-text',desc+' The risk limit is '+riskPercent(tenth,1000)+'.');
  text('figure-note','Illustration with 200 cases, a privacy ratio of '+R+' and at most '+m+' incorrect reference '+(m===1?'label. ':'labels. ')+desc);
 }
 function update() {
  const [C,R,m,t]=settings.map(el=>el.valueAsNumber);
  const tenth=Math.round(t*10);
  const v=bounds(C,R,m);
- const labels=[C+'%',String(R),m+' of 200',pct(tenth/1000)];
+ const labels=[C+'%',String(R),m+' of 200',riskPercent(tenth,1000)];
  for(const [i,el] of settings.entries()) {
    text(['c-out','r-out','m-out','t-out'][i],labels[i]);
    el.setAttribute('aria-valuetext',labels[i]);
@@ -389,12 +428,17 @@ function update() {
  const state=conclusion(v,tenth);
  $('result').dataset.status=state;
  text('decision',states[state][0]);text('reason',states[state][1]);
- for(const [name,value] of [['low',v.fav/v.den],['high',v.rob/v.den],['limit',tenth/1000]]) {
-   text('v-'+name,pct(value));
-   $('gauge').style.setProperty('--'+({low:'lo',high:'hi',limit:'limit'}[name]),(500*value)+'%');
+ let precise=false;
+ for(const [name,n,d] of [['low',v.fav,v.den],['high',v.rob,v.den],['limit',tenth,1000]]) {
+   const label=riskPercent(n,d);
+   precise=precise || label.length>7;
+   text('v-'+name,label);
+   text('q-'+name,fraction(n,d));
+   $('gauge').style.setProperty('--'+({low:'lo',high:'hi',limit:'limit'}[name]),(500*n/d)+'%');
  }
- text('rule','Act automatically on '+pct(v.a/v.scale)+' of group A and '+pct(v.b/v.scale)+' of group B, for an expected review share of '+(100-C)+'%.');
- plot(C,R,m,tenth/1000,v);
+ $('numbers').classList.toggle('precise',precise);
+ text('rule',candidate(v,C,state));
+ plot(C,R,m,tenth,v);
 }
 settings.forEach(el=>{el.disabled=false;el.addEventListener('input',update)});
 $('reset').hidden=false;

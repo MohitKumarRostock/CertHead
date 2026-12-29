@@ -1,12 +1,12 @@
 # CertHead — Risk and Privacy Certificates for Trustworthy AI
 
-CertHead is a framework for assessing prediction risk and privacy in AI services. Each assessment specifies the task, the records or requests it covers, the information disclosed and the conditions a model or service must meet. The resulting guarantees apply under those conditions.
+CertHead studies whether an AI service can limit what a message reveals about an input, handle a required share of cases automatically and control the error rate among those cases. A certificate identifies the service, the population, the observations available to each recipient and the assumptions on which the guarantee depends.
 
 **CertHead v2.1.0** evaluates prediction models for binary classification and bounded regression. A fixed encoder converts each input into numerical features. A task-specific model, called a *prediction head*, uses these features to predict a target. The software bounds the model’s expected squared error on a fixed set of labeled records.
 
 A prediction head qualifies only if it meets seven performance requirements and two privacy requirements in the same evaluation. Central differential privacy protects individual records during screening, training and evaluation. Local differential privacy limits what a recipient can infer about an input from one authorized randomized message under a fixed model.
 
-**Research Release 12.5** examines [joint privacy and risk certification for trustworthy AI](https://mohitkumarrostock.github.io/CertHead/research/12.5/). Can any permitted rule meet the error and review limits? Does the evidence support a single rule when reference judgments may be wrong? The report distinguishes these questions from authorization of a fixed service. Language models and semiconductor test records illustrate the framework.
+**[Research Release 12.5, Revision 1](https://mohitkumarrostock.github.io/CertHead/research/12.5/)** derives two exact risk bounds for a fixed population with known groups, a randomized review instruction and imperfect reference judgments. The first determines when the evidence excludes every permitted rule. The second determines when one rule meets the requirements under every compatible assignment of true labels. Assessing a fixed service for future use requires separate evidence.
 
 [Report, research kit and proposed pilot](research/12.5/README.md) · [Original Phase 12.0 study](https://mohitkumarrostock.github.io/CertHead/language-services/)
 
@@ -37,6 +37,8 @@ The [architecture](docs/architecture.md) shows where each computation runs. The 
 
 A certificate states a mathematical guarantee under specified assumptions. For regression, CertHead clips the target to the specified range and rescales it to [0, 1]. A normalized score of at least 0.5 triggers review. To compute recall and the false positive rate, CertHead treats a regression target at or above the midpoint of its range as a positive case.
 
+The privacy parameter ε limits the change in output probabilities. The additive allowance δ is zero for both mechanisms. For each permitted comparison of records or inputs, the probability of any output event can increase by at most a factor of exp(ε).
+
 | Certificate | What CertHead checks |
 |---|---|
 | 1. Prediction risk | The upper bound on mean squared error, averaged over randomized predictions on the evaluation set, is at most 0.10. |
@@ -63,7 +65,9 @@ CertHead supports research and supervised *shadow evaluation*, in which the mode
 
 <a id="get-started"></a>
 
-## How does the framework apply to language-model services?
+<a id="how-does-the-framework-apply-to-language-model-services"></a>
+
+## Illustration with language-model services
 
 A service can retain the request and its answer locally while sending a randomized review instruction to a coordinator. The [research assessment](https://github.com/MohitKumarRostock/CertHead/tree/main/research/language-services) limits the information disclosed by that instruction and by the assessment decision. It examines the expected fraction of requests sent for review and the probability of failure among those left without review.
 
@@ -151,7 +155,7 @@ Share only an approved, non-sensitive summary through the [submission form that 
 
 CertHead extends this research with scheduled evaluations on fixed datasets and controls on when a model can issue predictions. See [how to cite a result](docs/citation.md).
 
-**CertHead project (2026).** [*Joint Privacy and Risk Certification for Trustworthy AI*](https://mohitkumarrostock.github.io/CertHead/research/12.5/). CertHead Research Edition 12.5, 29 December 2026. [Report, research kit and BibTeX](https://github.com/MohitKumarRostock/CertHead/tree/main/research/12.5)
+**CertHead project (2026).** [*Joint Privacy and Risk Certification for Trustworthy AI*](https://mohitkumarrostock.github.io/CertHead/research/12.5/). Research Release 12.5, Revision 1, 29 December 2026. [Research kit](https://github.com/MohitKumarRostock/CertHead/tree/main/research/12.5) · [BibTeX](https://github.com/MohitKumarRostock/CertHead/blob/main/research/12.5/CITATION.bib) · [Original 12.5 release](https://github.com/MohitKumarRostock/CertHead/releases/tag/research-12.5)
 
 **Language-service research** · CertHead (2026). [*Joint Privacy and Risk Certificates for Trustworthy Language-Model Services*](https://mohitkumarrostock.github.io/CertHead/language-services/). CertHead research series, Phase 12.0. [Research materials and citation](https://github.com/MohitKumarRostock/CertHead/tree/main/research/language-services)
 

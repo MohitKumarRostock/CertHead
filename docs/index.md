@@ -1,6 +1,6 @@
 ---
 title: Risk and Privacy Certificates for Trustworthy AI
-description: CertHead v2.1.0 provides risk bounds and differential privacy guarantees for binary classification and bounded regression with a fixed encoder.
+description: CertHead studies joint privacy and risk certification for AI services. Research Release 12.5 examines imperfect judgments. Software v2.1.0 evaluates prediction heads.
 hide: [toc]
 ---
 
@@ -10,7 +10,7 @@ hide: [toc]
 
 # <span class="ch-name">CertHead —</span> Risk and Privacy Certificates for Trustworthy AI
 
-CertHead is a framework for assessing prediction risk and privacy in AI services. Each assessment specifies the task, the records or requests it covers, the information disclosed and the conditions a model or service must meet. The resulting guarantees apply under those conditions.
+CertHead studies whether an AI service can limit what a message reveals about an input, handle a required share of cases automatically and control the error rate among those cases. A certificate identifies the service, the population, the observations available to each recipient and the assumptions on which the guarantee depends.
 
 <div class="ch-links" markdown="1">
 
@@ -21,9 +21,9 @@ CertHead is a framework for assessing prediction risk and privacy in AI services
 
 **Prediction models.** CertHead v2.1.0 supports binary classification and bounded regression. For a fixed set of labeled records, it bounds the expected squared prediction error. Central differential privacy protects individual records during screening, training and evaluation. Local differential privacy limits what a recipient can infer about an input from one authorized randomized message under a fixed model.
 
-**Research Release 12.5** examines [joint privacy and risk certification for trustworthy AI](https://mohitkumarrostock.github.io/CertHead/research/12.5/). Can any permitted rule meet the error and review limits? Does the evidence support a single rule when reference judgments may be wrong? The report distinguishes these questions from authorization of a fixed service. Language models and semiconductor test records illustrate the framework.
+**[Research Release 12.5, Revision 1](https://mohitkumarrostock.github.io/CertHead/research/12.5/)** derives two exact risk bounds for a fixed population with known groups, a randomized review instruction and imperfect reference judgments. The first determines when the evidence excludes every permitted rule. The second determines when one rule meets the requirements under every compatible assignment of true labels. Assessing a fixed service for future use requires separate evidence.
 
-[Research report](https://mohitkumarrostock.github.io/CertHead/research/12.5/CertHead-Research-12.5.pdf) · [Interactive study](https://mohitkumarrostock.github.io/CertHead/research/12.5/) · [Reproducibility kit](https://mohitkumarrostock.github.io/CertHead/research/12.5/CertHead-Research-12.5-Kit.zip) · [Proposed pilot](https://mohitkumarrostock.github.io/CertHead/research/12.5/CertHead-Research-12.5-Pilot.pdf)
+[Research guide](research-12.5.md) · [Research report](https://mohitkumarrostock.github.io/CertHead/research/12.5/CertHead-Research-12.5.pdf) · [Interactive study](https://mohitkumarrostock.github.io/CertHead/research/12.5/) · [Reproducibility kit](https://mohitkumarrostock.github.io/CertHead/research/12.5/CertHead-Research-12.5-Kit.zip) · [Proposed pilot](https://mohitkumarrostock.github.io/CertHead/research/12.5/CertHead-Research-12.5-Pilot.pdf)
 
 **Language-model illustration.** The [original Phase 12.0 study](https://mohitkumarrostock.github.io/CertHead/language-services/) examines what a review instruction discloses when responses remain local. Its three simulated decisions are unchanged. Neither research report alters the nine software requirements.
 

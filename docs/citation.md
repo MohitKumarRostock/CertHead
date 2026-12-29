@@ -20,7 +20,7 @@ The [research repository](https://github.com/MohitKumarRostock/certified-private
 
 ## Joint privacy and risk certification
 
-**CertHead project (2026).** [*Joint Privacy and Risk Certification for Trustworthy AI*](https://mohitkumarrostock.github.io/CertHead/research/12.5/). CertHead Research Edition 12.5, 29 December 2026. [Report, research kit and BibTeX](https://github.com/MohitKumarRostock/CertHead/tree/main/research/12.5)
+**CertHead project (2026).** [*Joint Privacy and Risk Certification for Trustworthy AI*](https://mohitkumarrostock.github.io/CertHead/research/12.5/). Research Release 12.5, Revision 1, 29 December 2026. [Research kit](https://github.com/MohitKumarRostock/CertHead/tree/main/research/12.5) · [BibTeX](https://github.com/MohitKumarRostock/CertHead/blob/main/research/12.5/CITATION.bib) · [Original 12.5 release](https://github.com/MohitKumarRostock/CertHead/releases/tag/research-12.5)
 
 This research report extends the Phase 12.0 study. Cite the report for the mathematical and statistical extensions. Cite the software separately for its nine implemented requirements.
 
