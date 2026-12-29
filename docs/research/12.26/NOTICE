@@ -1,0 +1,40 @@
+CertHead · Phase 12.25 · Integrated research software · 29 December 2026
+Project maintained by Mohit Kumar. Prepared with AI assistance.
+https://github.com/MohitKumarRostock/CertHead
+
+The project code follows the Apache License 2.0 (LICENSE). Original
+documentation and teaching materials follow Creative Commons Attribution
+4.0 (CC-BY-4.0.txt). The licenses in the metadata refer to distinct
+components. Upstream rights remain with their holders.
+
+The mathematical checker, scoring routines, study design and prompts
+derive from CertHead Phase 12.16 (ORIGIN.txt). We adapted the scorer
+to local package resources, included the artificial paired score registers
+and added a complete instruction check. The stable history reader adapts
+the Phase 12.14 verification procedure. The synthetic task uses the
+original CertHead 2.1.0 interface. This package is a separate research
+candidate. Its dependencies retain their own versions and notices.
+
+The paired scores use FLAN-T5-small and FLAN-T5-base with Xenova ONNX
+conversions identified in data/prompts.json. Neither weights nor tokenizer
+files are included. The stable wind example uses derived ENGIE La Haute
+Borne evidence via OpenOA and simulated decisions. Its original notice
+is in the unmodified stable wheel. No operational use is authorized.
+
+The prior revision adapts the Phase 12.17 unified interface and the
+Phase 12.18 finite bounds and evidence checks. It adds a one-sided
+screen, full receipt verification, release replay and comparison with
+earlier records. The data/evidence folder contains seven project records
+for an artificial experiment. These are research materials under the
+same attribution terms as the accompanying documentation.
+
+Phase 12.25 integrates mathematical and software contributions from
+Phases 12.21 through 12.24. THIRD_PARTY.md records the model revisions,
+benchmarks and transformations. Adapted SNLI records retain CC BY-SA 4.0
+https://creativecommons.org/licenses/by-sa/4.0/ . S. R. Bowman, G. Angeli,
+C. Potts and C. D. Manning (2015), https://aclanthology.org/D15-1075/ .
+Changes include selection, identifiers, binary coding, grouping and addition
+of scores. SciTail is attributed to T. Khot, A. Sabharwal and P. Clark
+(2018), https://doi.org/10.1609/aaai.v32i1.12022 . Other materials retain
+their upstream terms. Raw text, weights and third-party numerical libraries
+are excluded. No third-party commercial rights are granted by this notice.

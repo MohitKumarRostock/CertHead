@@ -1,5 +1,7 @@
 # Independent evaluation of joint privacy and risk certification
 
+**Archived RC2 record.** The [integrated research candidate and current review materials](https://mohitkumarrostock.github.io/CertHead/research/12.26/) are available separately.
+
 **CertHead · Phase 12.20**  
 Research software under review — `certhead-unified 0.1.0rc2` from Phase 12.19. Stable software remains `certhead-ai 2.1.0`.
 

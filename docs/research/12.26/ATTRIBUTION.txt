@@ -1,0 +1,70 @@
+# Evidence from two language models
+
+## Scope of the illustration
+
+Each case consists of a premise and a hypothesis. The reference is 1 if the corpus assigns entailment and 0 for neutral or contradiction. An unsupported hypothesis may still be true. The assessment concerns binary support judgments. Unrestricted generation, service privacy and production latency require separate evidence.
+
+The software preserves two earlier assessments. The first compares rules for choosing which cases to refer. The second evaluates delegation when access to supporting evidence can differ. The alternative answers were computed on the same text as the primary answers. The access assumptions enter the subsequent risk calculation.
+
+| Register | SciTail | SNLI | Role |
+|---|---:|---:|---|
+| Historical development | 960 | 960 | Fit eligibility and compare decision thresholds |
+| Phase 12.23 | 1,000 | 1,000 | Compare eligibility rules |
+| Phase 12.24 | 1,000 | 2,147 | Evaluate access assumptions and transfer |
+
+The assessment cases come from SciTail training and SNLI validation. The two registers have distinct row identifiers. The earlier studies excluded repeated normalized premises within each source and investigated overlap with previous project registers. The present software takes the registered cases as given. It neither repeats selection nor excludes possible exposure during model training. An exact rerun on these cases is a computational check. It supplies no independent sample or new reference judgments.
+
+## Scores and decisions
+
+Let \(z_e,z_c,z_n\) denote the entailment, contradiction and neutral logits of the quantized DeBERTa-v3-small cross-encoder. Let \(v_y,v_n\) denote the first-step logits for the tokens “yes” and “no” from the quantized FLAN-T5-base model. The two scores are
+
+\[
+s=z_e-\log(\exp(z_c)+\exp(z_n)),\qquad b=v_y-v_n.
+\]
+
+The rules N0, N2 and B1 predict entailment when \(s\geq0\), \(s\geq2\) and \(b\geq1\), respectively. Comparisons use the decimal scores recorded to twelve significant digits. The historical SNLI losses were 58, 64 and 110 errors, respectively. Phase 12.24 used N0 as the primary rule.
+
+For Phase 12.23, N2 is the primary rule and B1 supplies the alternative. Define \(h=1\) when at least half of the distinct words of the hypothesis occur in the premise, and \(h=0\) otherwise. Words are maximal matches of `[a-z0-9]+` after case folding. Let \(j\) count the cut points \((-5,-3,-2,-1,0,1,2,3,4,5,6)\) at or below \(s\). Within each source, group historical cases by \(2j+h\). For a group of size \(m\), let \(c\) count primary errors corrected by the alternative and \(d\) count new errors. The fitted eligibility indicator is 1 when \(m\geq10\) and \(25(c-d)>m+25\). The comparison rule selects cases with \(|s-2|<2\). A positive fitted indicator alone gives no guarantee of future benefit.
+
+## Numerical reproduction
+
+The installed package can reconstruct the counts with the Python standard library.
+
+```python
+from certhead_unified import _benchmarks
+
+result = _benchmarks.tables()
+print(result["access"], result["audit"], result["provenance"])
+```
+
+For optional local inference, obtain the eight files identified by URL and SHA-256 in `certhead_unified/data/benchmark_sources.json`. Each key gives its path relative to the cache directory. The cache contains two Parquet files and two subdirectories, `nli` and `base`. The software performs no downloads. The reference environment uses CPython 3.12.16, NumPy 2.3.5, ONNX Runtime 1.23.2, tokenizers 0.22.1 and PyArrow 25.0.1. In a saved script with the package installed, run
+
+```python
+import sys
+from certhead_unified import _benchmarks
+
+if __name__ == "__main__":
+    result = _benchmarks.tables(cache=sys.argv[1], workers=3)
+    print(result["provenance"])
+```
+
+Pass the cache directory as the first argument. A single worker reduces memory use. Local inference checks source digests, ordered text identities, group membership and labels. Only the premise and hypothesis enter the models. The program recomputes both scores for all 5,147 assessment cases and checks formatted scores, input lengths and absence of truncation before using the recorded values. A mismatch stops the evaluation. The historical scores remain fixed. Execution times and endpoint behavior are outside this comparison.
+
+The expected `counts_sha256` is `26badf8ff9ef3065cefc5439f02db502559c5d1bf64ce0542dcce6aaabf2f61a`. The digest covers the sorted compact JSON of the tables before adding provenance. The modes `score_replay` and `local_inference` distinguish the evidence used. The digest checks reproducibility of a calculation and cannot establish priority or independence.
+
+## Data conventions
+
+In `certhead_unified/data/benchmark_scores.json`, `history` records source, the two scores, overlap indicator and binary reference. The `earlier` and `later` records contain a zero-based source row identifier, the two scores, their respective token lengths, overlap indicator, binary reference and audit code. The earlier code adds 1 for proportional sampling and 2 for targeted sampling. The later code marks the 1,611 SNLI cases in the recorded partial audit. The full public judgments remain available for comparison. The audit calculation uses its designated subset. The two `text_digests` retain the original register encodings.
+
+In the paired tables the four columns count both answers correct, both wrong, only the primary wrong and only the alternative wrong, in that order. The `benefit` and `uncertainty` tables use SciTail then SNLI, with rows for indicator 0 and 1. The `unrestricted` table compares N2 with B1 on the later register in the same source order. The nine ordered `pairs` tables use SNLI with low then high overlap. In `access` and `science` each entry contains the number evaluated and the number of N0 errors. The `audit` rows contain the group size, sample size and sampled N0 errors, in low then high overlap order.
+
+## Attribution
+
+The implementation adapts the CertHead Phase 12.11 inference code and the Phase 12.23 and 12.24 data transformations. The project has repackaged the derived records for computational review.
+
+- Tushar Khot, Ashish Sabharwal and Peter Clark (2018), [SciTail](https://doi.org/10.1609/aaai.v32i1.12022). [Assessment partition](https://huggingface.co/datasets/allenai/scitail/tree/0cc4353235b289165dfde1c7c5d1be983f99ce44/tsv_format).
+- Samuel R. Bowman, Gabor Angeli, Christopher Potts and Christopher D. Manning (2015), [Stanford Natural Language Inference Corpus](https://aclanthology.org/D15-1075/). [Assessment partition](https://huggingface.co/datasets/stanfordnlp/snli/tree/cdb5c3d5eed6ead6e5a341c8e56e669bb666725b/plain_text). Adapted SNLI records retain [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Changes include selection, identifiers, binary coding, grouping and addition of model results.
+- [DeBERTa-v3-small cross-encoder](https://huggingface.co/cross-encoder/nli-deberta-v3-small) and [Xenova conversion](https://huggingface.co/Xenova/nli-deberta-v3-small/tree/6bc2a55c7c0f7e2bc68de60bb248e523e2612abb).
+- [FLAN-T5-base](https://huggingface.co/google/flan-t5-base), [Chung et al.](https://arxiv.org/abs/2210.11416) and [Xenova conversion](https://huggingface.co/Xenova/flan-t5-base/tree/c6a1b98a4a35e1063d88edaceef4dc52cf3b2784).
+
+The distribution omits corpus text, weights and numerical libraries. Upstream terms apply to the respective materials. The research assessment grants no commercial or operating permission.
