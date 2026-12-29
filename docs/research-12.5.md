@@ -1,29 +1,39 @@
 # Joint privacy and risk certification for trustworthy AI
 
-**CertHead Research Release 12.5 · 29 December 2026**
+**CertHead Research Release 12.5, Revision 1 · 29 December 2026**
 
 [Research report](https://mohitkumarrostock.github.io/CertHead/research/12.5/CertHead-Research-12.5.pdf) · [Interactive study](https://mohitkumarrostock.github.io/CertHead/research/12.5/) · [Reproducibility kit](https://mohitkumarrostock.github.io/CertHead/research/12.5/CertHead-Research-12.5-Kit.zip) · [Proposed pilot](https://mohitkumarrostock.github.io/CertHead/research/12.5/CertHead-Research-12.5-Pilot.pdf)
 
-## What can be decided before training?
+CertHead studies whether an AI service can limit what a message reveals about an input, handle a required share of cases automatically and control the error rate among those cases. A certificate identifies the service, the population, the observations available to each recipient and the assumptions on which the guarantee depends.
 
-A service must protect an input, handle enough cases automatically and control errors on those cases. The report distinguishes three questions.
+## Feasibility before training
 
-| Decision | Required evidence |
+Consider a fixed population partitioned into known groups. For each case the service uses its group and fresh randomness to decide whether to act automatically or request review. The recipient sees only this instruction. Each permitted rule must limit disclosure and meet the minimum expected share of automatic actions. Risk is the probability of a defect conditional on automatic handling.
+
+Reference judgments may disagree with the true labels. Theorems 2 and 3 give exact risk bounds under the stated intervals for reference counts and a limit on disagreements. The favorable bound is the smallest risk attainable for any compatible assignment of true labels. The robust bound is the smallest worst-case risk attainable by a single rule.
+
+| Finding | Evidence |
 |---|---|
-| Exclude a family | No permitted rule can meet the requirements even under the most favorable interpretation of the evidence. |
-| Support a rule | A single implementable rule meets the requirements across all compatible assignments. |
-| Authorize a service | A separate assessment of a fixed service satisfies its statistical and operational conditions. |
+| Family excluded | Even the favorable bound exceeds the risk limit. |
+| One rule supported | The robust bound is at or below the limit. One rule meets the requirements for every compatible assignment. |
+| Unresolved | At least one assignment admits a qualifying rule, but no single rule qualifies across all assignments. |
 
-The [interactive study](https://mohitkumarrostock.github.io/CertHead/research/12.5/) uses 200 hypothetical cases. Changing the disagreement allowance can make a previously supported rule inconclusive. The [research kit](https://github.com/MohitKumarRostock/CertHead/tree/main/research/12.5) includes the proof, exact verification programs and a worked decision before training.
+Every assignment can admit a different rule while the evidence remains unresolved. Section 6 gives a two-case example. The [interactive study](https://mohitkumarrostock.github.io/CertHead/research/12.5/#study) starts unresolved for 200 hypothetical cases with known reference counts. The [reproduction guide](https://github.com/MohitKumarRostock/CertHead/tree/main/research/12.5) also describes a separate example with noisy counts for three groups of 50 cases.
 
-## What do the illustrations establish?
+## Independent assessment of a fixed service
 
-A private response and a private instruction to arrange review expose different information. In the earlier language-service study, direct lookup returned 81 more complete responses than a sentence encoder on 1,733 requests with an exact source key. This comparison measures structural completeness. It does not establish the quality of free-form advice.
+A claim about future cases requires a specified population and a service fixed before independent assessment. Under the sampling, audit and reference assumptions of Section 8, a finite-sample test limits the probability of false approval. Its published binary decision satisfies pure differential privacy under replacement of one complete assessment record. Operational authorization also requires verification of the privacy mechanism and the conditions of use. The research calculators grant no operating permission.
 
-A second illustration studies a rule restricted to the recorded month of a historical semiconductor test. It cannot establish how a current service using sensor measurements would perform.
+## Illustrations with language models and industrial records
 
-## How could a buyer test the value?
+A recipient who obtains a generated answer observes different information from a coordinator who receives only a randomized review instruction while the answer remains local. A privacy result for the instruction alone does not cover a disclosed answer.
 
-The [proposed pilot](https://mohitkumarrostock.github.io/CertHead/research/12.5/CertHead-Research-12.5-Pilot.pdf) asks whether better evidence would change a pending investment. The comparison includes direct assessment, the cost of reliable judgments and the expenditure still avoidable. Its economic assumptions are illustrative. Independent review and prospective industrial validation remain open.
+With a known task key, direct lookup returned 1,620 structurally complete responses on 1,733 manual–task pairs. MiniLM ranking with at most five headings returned 1,539. The comparison concerns coverage of required source sections. It leaves the correctness of free-form advice open.
 
-The [Phase 12.0 archive](https://mohitkumarrostock.github.io/CertHead/language-services/) retains the original simulations. The stable v2.1.0 software continues to evaluate [nine requirements](certificates.md). The research calculators cannot grant operating permission.
+A second illustration uses only the recorded month of a historical semiconductor test. A service with access to sensor measurements would belong to a different family. The study supplies no prospective evidence about its performance.
+
+## Prospective evaluation of decision value
+
+If planned training would change only the review rule, a valid exclusion could affect a pending investment. The [proposed pilot](https://mohitkumarrostock.github.io/CertHead/research/12.5/CertHead-Research-12.5-Pilot.pdf) compares alternatives, including the direct use of expert judgments, and accounts for expenditure still avoidable. Costs are hypothetical. Independent review, industrial validation and evidence of realized savings remain open.
+
+[Original 12.5 release](https://github.com/MohitKumarRostock/CertHead/releases/tag/research-12.5) · [Phase 12.0 archive](https://mohitkumarrostock.github.io/CertHead/language-services/) · [Nine requirements of stable software v2.1.0](certificates.md)

@@ -6,7 +6,7 @@ colorTo: blue
 sdk: static
 app_file: index.html
 pinned: false
-short_description: Explore prediction risk, differential privacy and workload
+short_description: Joint privacy and risk certification for AI services
 tags:
   - arxiv:2612.36569
   - trustworthy-ai
@@ -21,13 +21,15 @@ tags:
 
 # CertHead — Risk and Privacy Certificates for Trustworthy AI
 
-CertHead is a framework for assessing prediction risk and privacy in AI services. Each assessment specifies the task, the records or requests it covers, the information disclosed and the conditions a model or service must meet. The resulting guarantees apply under those conditions.
+CertHead studies whether an AI service can limit what a message reveals about an input, handle a required share of cases automatically and control the error rate among those cases. A certificate identifies the service, the population, the observations available to each recipient and the assumptions on which the guarantee depends.
 
 CertHead v2.1.0 evaluates a task-specific model, called a prediction head, on features from a fixed encoder. It supports binary classification and bounded regression.
 
 ## Joint privacy and risk certification for trustworthy AI
 
-Research Release 12.5 studies whether any rule can meet a service's privacy, error and review limits, and when the same rule works across all populations compatible with imperfect evidence. The interactive study varies those limits on a fixed set of 200 hypothetical cases. The report examines a separate statistical decision for a fixed service and asks when further training is justified.
+**[Research Release 12.5, Revision 1](https://mohitkumarrostock.github.io/CertHead/research/12.5/)** derives two exact risk bounds for a fixed population with known groups, a randomized review instruction and imperfect reference judgments. The first determines when the evidence excludes every permitted rule. The second determines when one rule meets the requirements under every compatible assignment of true labels. Assessing a fixed service for future use requires separate evidence.
+
+The [interactive study](https://mohitkumarrostock.github.io/CertHead/research/12.5/#study) uses 200 hypothetical cases. Its workload limit concerns the expected review share. Actual demand can exceed that share. Staffing decisions require separate evidence.
 
 [Research report](https://mohitkumarrostock.github.io/CertHead/research/12.5/CertHead-Research-12.5.pdf) · [Interactive study](https://mohitkumarrostock.github.io/CertHead/research/12.5/) · [Reproducibility kit](https://mohitkumarrostock.github.io/CertHead/research/12.5/CertHead-Research-12.5-Kit.zip) · [Proposed pilot](https://mohitkumarrostock.github.io/CertHead/research/12.5/CertHead-Research-12.5-Pilot.pdf)
 
@@ -38,6 +40,8 @@ The language-model and industrial examples are illustrative. They establish no d
 A prediction head qualifies only if it meets all nine requirements in a single evaluation. Seven certificates give confidence bounds on expected performance on the same labeled records. Two establish differential privacy under the assumptions below. An inconclusive result prevents qualification.
 
 The **Nine certificates** view opens with prediction risk. The **Assumptions and limits** view explains what the guarantees cover. The service checks authorization separately for each prediction request. Reproducing a decision cannot authorize a prediction.
+
+The privacy parameter ε limits the change in output probabilities. The additive allowance δ is zero for both mechanisms. For each permitted comparison of records or inputs, the probability of any output event can increase by at most a factor of exp(ε).
 
 | Certificate | Qualification requirement |
 |---|---|
@@ -160,6 +164,7 @@ The [Space discussion](https://huggingface.co/spaces/MohitKumarRostock/CertHead/
 
 ## Attribution
 
-- **Research** by Mohit Kumar and Somayeh Kargaran (2026). [Certified Private Task Adaptation for Trustworthy AI: A Model-Agnostic Framework](https://arxiv.org/abs/2612.36569). [Version 1](https://arxiv.org/abs/2612.36569v1).
+- **CertHead project (2026).** [*Joint Privacy and Risk Certification for Trustworthy AI*](https://mohitkumarrostock.github.io/CertHead/research/12.5/). Research Release 12.5, Revision 1, 29 December 2026. [Research kit](https://github.com/MohitKumarRostock/CertHead/tree/main/research/12.5) · [BibTeX](https://github.com/MohitKumarRostock/CertHead/blob/main/research/12.5/CITATION.bib) · [Original 12.5 release](https://github.com/MohitKumarRostock/CertHead/releases/tag/research-12.5)
+- **Original research** by Mohit Kumar and Somayeh Kargaran (2026). [Certified Private Task Adaptation for Trustworthy AI: A Model-Agnostic Framework](https://arxiv.org/abs/2612.36569). [Version 1](https://arxiv.org/abs/2612.36569v1).
 - **Software** by Mohit Kumar (2026). [CertHead 2.1.0](https://doi.org/10.5281/zenodo.25585259).
 - Copyright 2026 Mohit Kumar. Original code [Apache 2.0](https://github.com/MohitKumarRostock/CertHead/blob/main/LICENSE), original documentation [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Third-party material](https://github.com/MohitKumarRostock/CertHead/blob/main/THIRD_PARTY.md).
