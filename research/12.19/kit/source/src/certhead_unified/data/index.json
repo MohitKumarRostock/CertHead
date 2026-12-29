@@ -1,0 +1,22 @@
+{
+  "examples": {
+    "adjustment": "c866f0b38efb96b35beef4abc16c8a6eb1ee86debbc1b32bfa4d392f11eb2c87",
+    "delayed": "7e512b6d2f3073a3e93338f063ffd3d66c9495da9f22eca8ef770a712c458e1d",
+    "head": "994500fab9922bafedede64c966bc49b788db4219ab0631afe36b06b593b646d",
+    "head_high": "a7aafba405a58fe14ebf26f5723c599c840262cc75073c25389a26c771d94c77",
+    "head_low": "35c6cb37e23f44df5f814b3ffe954b6ca8032211aba5995e23d009269fae004f",
+    "hidden": "b05b59dc26c4c46809cfb8b00b2b1d9c87e4f5284908a636db59378c0df87bcf",
+    "history": "d3cf2303a63db1f705200a552c77daa46cfd8a99a546d451072440e1d1c98da2",
+    "inspection": "e5eef0e9384afc1abf3c5bffe60fca0feb44f329c478ca0b2b07352a766a2878",
+    "joint": "2f77e5bdf11bcca32c3c945d003925607153d44e2423dff2b8d6fe465ef9f885",
+    "joint_relaxed": "34a2e63d3f3e2f22e13ae3138d56d0fd9b16e77e20cfd884920f5b9eecda4f97",
+    "main": "5853cbcb50086cc0b62092ef97637e5bba4418284edcdb48839de1aa530dd228",
+    "orders": "4a1585f0bc4b2d1ec33c10788f53e7a2a4aed26e8ca416847eec09d36212b56c",
+    "orders_swap": "38f95dd4442602198452fb5092ff9db36a1a98c62a02e7e27f0cada84528d929",
+    "sdk": "bdce11c57452c3456daef452e27c1c1eff9f3b8409cb879032f1ca46ace76d94",
+    "stress": "8095d48bcdb02a73ce45ec9343dab192a67aa241b88c3414d4d88ba38bddcd7e",
+    "tie": "889d6199a9eca7b38a0074a7cda8b23b32f876b787e3a3bf977a07e0c4addb28"
+  },
+  "phase": "12.17",
+  "pipeline": "b084c16ead2497990ca9be399d84a158c7c072778c1cd2ae0667eb8c4e1c1503"
+}

@@ -1,0 +1,326 @@
+{
+  "candidate": "b8d4678942f9282bfb1726713ccdcc1a3d0d55f2ebba28eb29f5187eb1c170bc",
+  "cases": {
+    "beyond": {
+      "decision": "family_excluded",
+      "first_failure": [
+        0,
+        0,
+        0
+      ],
+      "input": {
+        "allowance": 0,
+        "counts": [
+          [
+            1369,
+            328,
+            0,
+            60,
+            0
+          ],
+          [
+            0,
+            15,
+            29,
+            0,
+            0
+          ]
+        ],
+        "format": "certhead.counts.review/1",
+        "name": "beyond",
+        "responses": 2
+      },
+      "margins": [
+        "-9589/17406665",
+        "-9589/17406665",
+        "-9589/17406665"
+      ],
+      "report_sha256": "a4dd2c340f1c81c6343949d75d04d90131903d6602d26608af11a173a887c11c"
+    },
+    "changed": {
+      "decision": "family_excluded",
+      "first_failure": [
+        1,
+        1,
+        1
+      ],
+      "input": {
+        "allowance": 1,
+        "counts": [
+          [
+            1370,
+            327,
+            0,
+            60,
+            0
+          ],
+          [
+            0,
+            15,
+            29,
+            0,
+            0
+          ]
+        ],
+        "format": "certhead.counts.review/1",
+        "name": "changed",
+        "responses": 2
+      },
+      "margins": [
+        "-9589/17406665",
+        "-9589/17406665",
+        "-9589/17406665"
+      ],
+      "report_sha256": "0fe5579ade983f3e466c4e193bb46da4e10f592911e3d9dee841c5fdefacfef0"
+    },
+    "doubled": {
+      "decision": "all_original_optima",
+      "first_failure": [
+        1,
+        1,
+        1
+      ],
+      "input": {
+        "allowance": 0,
+        "counts": [
+          [
+            2740,
+            654,
+            0,
+            120,
+            0
+          ],
+          [
+            0,
+            30,
+            58,
+            0,
+            0
+          ]
+        ],
+        "format": "certhead.counts.review/1",
+        "name": "doubled",
+        "responses": 2
+      },
+      "margins": [
+        "1/966500",
+        "1/966500",
+        "1/966500"
+      ],
+      "report_sha256": "4350639f6d9d358254b4a0408c817bdcc9e18e272939514b6a636e7d6e238ed8"
+    },
+    "frontier": {
+      "decision": "all_original_optima",
+      "first_failure": [
+        1,
+        1,
+        1
+      ],
+      "input": {
+        "allowance": 0,
+        "counts": [
+          [
+            1370,
+            327,
+            0,
+            60,
+            0
+          ],
+          [
+            0,
+            15,
+            29,
+            0,
+            0
+          ]
+        ],
+        "format": "certhead.counts.review/1",
+        "name": "frontier",
+        "responses": 2
+      },
+      "margins": [
+        "1/966500",
+        "1/966500",
+        "1/966500"
+      ],
+      "report_sha256": "23808d35dcfeb38bae62a0d20609c9028a73a1efd2c0c49f042065d972fe676e"
+    },
+    "no_saving": {
+      "decision": "family_excluded",
+      "first_failure": [
+        0,
+        0,
+        0
+      ],
+      "input": {
+        "allowance": 0,
+        "counts": [
+          [
+            1430,
+            327,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            15,
+            29,
+            0,
+            0
+          ]
+        ],
+        "format": "certhead.counts.review/1",
+        "name": "no_saving",
+        "responses": 2
+      },
+      "margins": [
+        "-12272683/870333250",
+        "-12272683/870333250",
+        "-12272683/870333250"
+      ],
+      "report_sha256": "f43c81d723b205d1f64ad62bdfb94e042932a573b356de84a29db6abe6008625"
+    },
+    "size_949": {
+      "decision": "all_original_optima",
+      "first_failure": [
+        1,
+        1,
+        1
+      ],
+      "input": {
+        "allowance": 0,
+        "counts": [
+          [
+            3810,
+            908,
+            0,
+            160,
+            0
+          ],
+          [
+            0,
+            41,
+            81,
+            0,
+            0
+          ]
+        ],
+        "format": "certhead.counts.review/1",
+        "name": "size_949",
+        "responses": 2
+      },
+      "margins": [
+        "21/1341500",
+        "21/1341500",
+        "21/1341500"
+      ],
+      "report_sha256": "741cad7d4ac3db8b681d92109127bf309973de3f6cf567ba7a975e0f5e9a10a4"
+    },
+    "size_950": {
+      "decision": "family_excluded",
+      "first_failure": [
+        0,
+        0,
+        0
+      ],
+      "input": {
+        "allowance": 0,
+        "counts": [
+          [
+            3809,
+            909,
+            0,
+            160,
+            0
+          ],
+          [
+            0,
+            41,
+            81,
+            0,
+            0
+          ]
+        ],
+        "format": "certhead.counts.review/1",
+        "name": "size_950",
+        "responses": 2
+      },
+      "margins": [
+        "-2223/13415000",
+        "-2223/13415000",
+        "-2223/13415000"
+      ],
+      "report_sha256": "df7b33c88b8690b4f2f643ea504b85c2d82b21c9815b735140e8d2d3a7c3669a"
+    },
+    "swapped_signals": {
+      "decision": "all_original_optima",
+      "first_failure": [
+        1,
+        1,
+        1
+      ],
+      "input": {
+        "allowance": 0,
+        "counts": [
+          [
+            0,
+            15,
+            29,
+            0,
+            0
+          ],
+          [
+            1370,
+            327,
+            0,
+            60,
+            0
+          ]
+        ],
+        "format": "certhead.counts.review/1",
+        "name": "swapped_signals",
+        "responses": 2
+      },
+      "margins": [
+        "1/966500",
+        "1/966500",
+        "1/966500"
+      ],
+      "report_sha256": "479b39d5e7b789113ae099f46c0645d21761d2bd16501a31f23c2df089aea7fd"
+    }
+  },
+  "continuous_supremum": "14053/74000",
+  "external_replication": false,
+  "finite": {
+    "attaining_upper_bounds": [
+      {
+        "D": 342,
+        "h": 29,
+        "j": 44,
+        "n": 1801
+      },
+      {
+        "D": 684,
+        "h": 58,
+        "j": 88,
+        "n": 3602
+      }
+    ],
+    "maximum": "342/1801",
+    "pairs_scanned": 12507500
+  },
+  "operating_permission": false,
+  "witness": {
+    "a": "3602/9665",
+    "b": "1801/19330",
+    "c": "1/10",
+    "optimum": "1/966500",
+    "slacks": [
+      "76/17406665",
+      "2181/87033325",
+      "1/966500",
+      "16722317/870333250"
+    ]
+  }
+}

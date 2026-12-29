@@ -1,0 +1,15 @@
+\go{References and reproduction}
+\begingroup\small\setlength{\parskip}{6pt}
+\refitem{1}{Kumar, M., and Kargaran, S. (2026).}{\src{https://arxiv.org/abs/2612.36569v1}{Certified private task adaptation for trustworthy AI. A model-agnostic framework.} arXiv:2612.36569v1.}
+\refitem{2}{Kumar, M. (2026).}{\src{https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.1.0}{CertHead. Private prediction and risk certificates for fixed encoders.} Version 2.1.0. \src{https://doi.org/10.5281/zenodo.25585259}{doi:10.5281/zenodo.25585259}.}
+\refitem{3}{CertHead project (2026).}{\src{https://github.com/MohitKumarRostock/CertHead/releases/tag/research-12.5-r1}{Joint privacy and risk certification for trustworthy AI}. Research Release 12.5, Revision 1.}
+\refitem{4}{CertHead project (2026).}{Internal research reports and supporting software. Phases 12.15--12.16 on finite decision review, Phase 12.17 on the joint observation of predictions and interventions, and Phase 12.18 on sharp limits on shared errors and integrated release qualification. The present archive includes the comparison data and the short arithmetic proof.}
+\refitem{5}{Dwork, C., and Roth, A. (2014).}{\src{https://www.cis.upenn.edu/~aaroth/Papers/privacybook.pdf}{The algorithmic foundations of differential privacy}. Foundations and Trends in Theoretical Computer Science, 9(3--4), 211--407.}
+\refitem{6}{Chung, H. W., et al. (2022).}{\src{https://arxiv.org/abs/2210.11416}{Scaling instruction-finetuned language models}. arXiv:2210.11416. Quantized conversions by Xenova of \src{https://huggingface.co/Xenova/flan-t5-small/tree/311454e83bc784267fd7eef5940ee854144abbec}{FLAN-T5-small} and \src{https://huggingface.co/Xenova/flan-t5-base/tree/c6a1b98a4a35e1063d88edaceef4dc52cf3b2784}{FLAN-T5-base}.}
+\endgroup
+\subsection{Reproduction from the research archive}
+From the extracted directory, \textsf{python -ISB check.py} repeats the offline comparisons with Python 3.12 or 3.13. The command \textsf{python -ISB run.py pipeline} prints the linked result from stored scores. The standalone explorer presents the same evidence for inspection. It does not run the models.
+
+The directory \textsf{proof} contains the arithmetic checks. The directory \textsf{qualification} contains the comparison design, all 120 tables and the individual times. Instructions in \textsf{language}, \textsf{compat} and \textsf{evaluation} distinguish fresh inference, installation trials and external review. A reviewer planning a new case should record it before consulting the worked solutions.
+
+{\small\color{muted}Prepared with AI assistance for scientific review by the CertHead project.}

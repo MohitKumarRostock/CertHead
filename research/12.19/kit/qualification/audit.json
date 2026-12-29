@@ -1,0 +1,23 @@
+{
+  "external_replication": false,
+  "field_validation": false,
+  "format": "certhead.evidence.receipt/1",
+  "local_report_sha256": "77540653af87d45b7bb7a99dd7abcf5d6c571bb66041ae223ee7447276d435d2",
+  "operating_permission": false,
+  "pipeline_sha256": "01b4fec0a56982db938d4b15e14aa560f4f21f135994f62ac15ba4d7b8d90f9f",
+  "ran_models": false,
+  "records_checked": 7,
+  "records_sha256": {
+    "pipeline": "ce9755c80f5f717c7e78ffbcaff5dc2fb57546db56926dec31a5aa4f71af5a62",
+    "pipeline-local": "5f35a96a9af835da609cf73280ec922cfe2b70c0c20c606c223febc30a07b37b",
+    "receipt": "8b22c8d961691d953f5c0a623e1be487a7e8de5168e48d4a6f77ac4ac4618934",
+    "report": "7dcef7d95a26cb158045c72bd0398ab6864a60c3191f5c122add4918375d9b2b",
+    "request": "ffaac5e0e8898ef65c29415525cc994c2e55814c6c2cdf48bc4756bdc61f0632",
+    "summary": "772d7c2014c5e08e33f041d5751d05c6e73f411d8d8ddda79c3eb7ab84fbd78d",
+    "verified-local": "55dbba64e68d1a6564940b72c99acd67a088d587ff50ee6d9628da7ab6e725c0"
+  },
+  "scope": "Archived consistency against score replay and the stated host. No fresh inference.",
+  "verified": true,
+  "verified_by": "0.1.0rc2",
+  "version": "0.1.0rc2"
+}

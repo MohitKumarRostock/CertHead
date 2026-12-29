@@ -1,0 +1,177 @@
+{
+  "decision": {
+    "explanation": "The same head was certified and subsequently suspended when the capacity check failed.",
+    "status": "history_verified"
+  },
+  "external_replication": false,
+  "field_validation": false,
+  "format": "certhead.unified.assessment/1",
+  "input_sha256": "f1b94a9b9f0db3b5428283674f12141f713d77fd3297ed696c698c4ecbce7a98",
+  "kind": "history",
+  "mode": "artificial_replay",
+  "operating_permission": false,
+  "report_sha256": "6d20da78374a63139964265ce1178d991958d5b291b71a2c46e365aa3481eea9",
+  "result": {
+    "artificial": true,
+    "deployable": false,
+    "evidence_sha256": "4c24103588296ebfe58e1ea0d05e674969c119c98a7fa7ea5b050b433b19ce5e",
+    "field_validation": false,
+    "format": "certhead.artificial.history/1",
+    "history_id": "aedb0b7c0546987d2086332ba49f40c1a87089b4a241fa54ec4c504e268368ed",
+    "operating_permission": false,
+    "periods": [
+      {
+        "action": "CERTIFY",
+        "candidates": 2,
+        "certificates": {
+          "capacity": {
+            "limit": "9/20",
+            "lower": "9093906228734011/33707712000000000",
+            "status": "CERTIFIED",
+            "upper": "36824404231845913/134830848000000000"
+          },
+          "central": {
+            "delta": "0",
+            "limit": "1",
+            "lower": "0",
+            "status": "CERTIFIED",
+            "upper": "1"
+          },
+          "cost_saving": {
+            "limit": "0",
+            "lower": "2139402016060589507/5393233920000000000",
+            "status": "CERTIFIED",
+            "upper": "554322495336985477/1348308480000000000"
+          },
+          "excess": {
+            "limit": "1/100",
+            "lower": "0",
+            "status": "CERTIFIED",
+            "upper": "1/16000"
+          },
+          "false_alarm": {
+            "limit": "1/5",
+            "lower": "50/419",
+            "status": "CERTIFIED",
+            "upper": "52891193610402577/432124770401585175"
+          },
+          "improvement": {
+            "limit": "1/20",
+            "lower": "15740416355443881061/35590299855763883200",
+            "status": "CERTIFIED",
+            "upper": "4326318594439275157/8586602748296260500"
+          },
+          "local": {
+            "delta": "0",
+            "limit": "2",
+            "lower": "0",
+            "ratio": "369/50",
+            "status": "CERTIFIED",
+            "upper": "2"
+          },
+          "recall": {
+            "limit": "7/10",
+            "lower": "94145498540914926/108951722624210885",
+            "status": "CERTIFIED",
+            "upper": "369/419"
+          },
+          "risk": {
+            "limit": "1/10",
+            "lower": "4479384281856985343/53932339200000000000",
+            "status": "CERTIFIED",
+            "upper": "6324494329440000713/71909785600000000000"
+          }
+        },
+        "head": 0,
+        "n": 12000,
+        "name": "ordinary",
+        "passed": 9
+      },
+      {
+        "action": "SUSPEND",
+        "candidates": 2,
+        "certificates": {
+          "capacity": {
+            "limit": "1/20",
+            "lower": "9085929978100891/33707712000000000",
+            "status": "REJECTED",
+            "upper": "147410337019609129/539323392000000000"
+          },
+          "central": {
+            "delta": "0",
+            "limit": "1",
+            "lower": "0",
+            "status": "CERTIFIED",
+            "upper": "1"
+          },
+          "cost_saving": {
+            "limit": "0",
+            "lower": "2134046189338904309/5393233920000000000",
+            "status": "CERTIFIED",
+            "upper": "2221265573064646741/5393233920000000000"
+          },
+          "excess": {
+            "limit": "1/100",
+            "lower": "0",
+            "status": "CERTIFIED",
+            "upper": "1/16000"
+          },
+          "false_alarm": {
+            "limit": "1/5",
+            "lower": "50/419",
+            "status": "CERTIFIED",
+            "upper": "52963406773169665/432078774728297736"
+          },
+          "improvement": {
+            "limit": "1/20",
+            "lower": "3904310243413883263/8869711750756401100",
+            "status": "CERTIFIED",
+            "upper": "3435964848446177837/6845062331392298320"
+          },
+          "local": {
+            "delta": "0",
+            "limit": "2",
+            "lower": "0",
+            "ratio": "369/50",
+            "status": "CERTIFIED",
+            "upper": "2"
+          },
+          "recall": {
+            "limit": "7/10",
+            "lower": "23495301488058214/27161101603985967",
+            "status": "CERTIFIED",
+            "upper": "369/419"
+          },
+          "risk": {
+            "limit": "1/10",
+            "lower": "3584377585346120483/43145871360000000000",
+            "status": "CERTIFIED",
+            "upper": "1582100459780839279/17977446400000000000"
+          }
+        },
+        "head": 0,
+        "n": 12000,
+        "name": "restricted",
+        "passed": 8
+      }
+    ],
+    "plan_id": "8c4c775df0c825b7be5307eb424efac91bf9769b3e2122b0a9b4a871aa6dbb07",
+    "replay_privacy_spend": 0,
+    "scope": "Two fixed artificial cohorts with separate noisy assessments.",
+    "screen": "PROCEED",
+    "stable": "2.1.0",
+    "verified": true,
+    "version": "2.1.0"
+  },
+  "scope": {
+    "evidence": "One frozen artificial SDK history.",
+    "limits": "A valid replay records earlier actions. It grants no new authorization.",
+    "privacy": "Original central releases and a fixed local channel. Replay adds no privacy spend.",
+    "risk": "The nine original checks apply only to the recorded assessment cohorts."
+  },
+  "versions": {
+    "certhead-ai": "2.1.0",
+    "certhead-review": "0.1.0rc1",
+    "certhead-unified": "0.1.0rc2"
+  }
+}

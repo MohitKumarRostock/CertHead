@@ -1,0 +1,946 @@
+{
+  "base": {
+    "contract": {
+      "Q": 16000,
+      "ambient": 1,
+      "calibration": {
+        "coverage": "24/25",
+        "family_size": 12831,
+        "max_coordinates": 70,
+        "max_periods": 5,
+        "radius": 2574336000000,
+        "screen_coordinates": 10,
+        "screen_sensitivity": 321792000000,
+        "test_coordinates": 12,
+        "test_sensitivity": 321792000000,
+        "train_coordinates": 8,
+        "train_sensitivity": 214528000000
+      },
+      "cuts": [
+        12.0
+      ],
+      "dimension": 2,
+      "encoder_id": "certhead-artificial-two-bins17",
+      "format": "certhead-locked-family-1.9",
+      "gamma": "1/20",
+      "grid": 20,
+      "incumbent": {
+        "ticks": [
+          5,
+          5
+        ],
+        "tree": {
+          "dimension": 1,
+          "splits": [
+            [
+              0,
+              0.5
+            ]
+          ]
+        },
+        "width": 1
+      },
+      "leaves": 2,
+      "lower": "0",
+      "mechanism": "floor_laplace",
+      "n_reference": 1000,
+      "n_screen": 12000,
+      "n_test": 12000,
+      "n_train": 12000,
+      "name": "Artificial binary score",
+      "plan_id": "f83655cbaef987b5ee20d52c7949578f811df95f695a97caa02b50711ce7c538",
+      "policy": {
+        "capacity": "9/20",
+        "false_alarm": "1",
+        "miss": "3",
+        "review": "1/10"
+      },
+      "public": {
+        "C": null,
+        "I": null,
+        "n": 1000,
+        "pairs": [
+          [
+            85811200000000,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            21452800000000
+          ]
+        ]
+      },
+      "ratio": "369/50",
+      "reference_id": "62bea45335654bcc7799a531b58be6136683b7b2a599cb0b35e80eb579ab2501",
+      "reference_values_id": "e6fbf355d3bd120197e516978140ac096b9666b7ec0b718512aeaa4002e957d7",
+      "requirements": {
+        "capacity": "9/20",
+        "central": "1",
+        "cost_saving": "0",
+        "excess": "1/100",
+        "false_alarm": "1/5",
+        "improvement": "1/20",
+        "local": "2",
+        "recall": "7/10",
+        "risk": "1/10"
+      },
+      "schedule_id": "8c4c775df0c825b7be5307eb424efac91bf9769b3e2122b0a9b4a871aa6dbb07",
+      "scope": "fixed cohort",
+      "score_index": 1,
+      "task_kind": "binary",
+      "threshold": "1/2",
+      "unit": "probability",
+      "upper": "1"
+    },
+    "gate": {
+      "action": "PROCEED",
+      "baseline": {
+        "lower": "67775237441999/429056000000000",
+        "upper": "14103887213869/85811200000000"
+      },
+      "family_size": 12831,
+      "gain": {
+        "lower": "649785376311770471/8988723200000000000",
+        "upper": "5721951546549565843/71909785600000000000"
+      },
+      "margin": {
+        "lower": "1155428023338263167/17977446400000000000",
+        "upper": "5139613099665614223/71909785600000000000"
+      }
+    },
+    "lock": {
+      "contract_id": "02cef8c26f263c05adf98103800188881ac754b0deefec69f670f938f2fccc8b",
+      "gate_id": "1ef0f1f8e5d839df1e388a92b037c3aabd93bfb9d6cbb82a0b6097a91b90ba90",
+      "lock_id": "28c010971e08d07517d0a4b5e48ee356e41315ed2325718567827192e3b465f1",
+      "model_id": "893fb415eb951e863ced316c4a959cd4bbe59a15f78b66fb6c63581a3483cff8",
+      "screen_id": "ec9b512935f21a84c43c5e92a549080c9d26ed305d8fa421a176b8fe46de5d09",
+      "training_id": "2df87eb56ca853284368c361cd96894abef56c415141e61dd43d8bda0d9d83d8"
+    },
+    "models": [
+      {
+        "assignment": [
+          0,
+          1
+        ],
+        "k": 2,
+        "ticks": [
+          1,
+          13
+        ]
+      },
+      {
+        "assignment": [
+          1,
+          0
+        ],
+        "k": 2,
+        "ticks": [
+          9,
+          10
+        ]
+      }
+    ],
+    "screen": {
+      "C": 321443305603962,
+      "I": -112888474534965,
+      "n": 12000,
+      "pairs": [
+        [
+          1029477570952008,
+          228293054629,
+          268891351277,
+          -186271404114
+        ],
+        [
+          -401661233713,
+          -478681693745,
+          938500548505,
+          257386149253849
+        ]
+      ]
+    },
+    "training": {
+      "C": null,
+      "I": null,
+      "n": 12000,
+      "pairs": [
+        [
+          1029884377084107,
+          -215382029718,
+          -97014821564,
+          1270881424452
+        ],
+        [
+          179490158863,
+          -417122183821,
+          -16085581740,
+          257304647428779
+        ]
+      ]
+    }
+  },
+  "complete": true,
+  "deployable": false,
+  "events": [
+    {
+      "action": "CERTIFY",
+      "assessment": {
+        "C": 322254130229563,
+        "I": -112094158305268,
+        "J": [
+          -127884636019175,
+          -31722775533682
+        ],
+        "n": 12000,
+        "pairs": [
+          [
+            1029744790773092,
+            -502872930439,
+            530144626196,
+            -21057371885
+          ],
+          [
+            -92781007705,
+            -902311394062,
+            -498763646604,
+            256944554369104
+          ]
+        ]
+      },
+      "change": {
+        "cost": {
+          "lower": "-495673707391569/44943616000000000",
+          "status": "UNRESOLVED",
+          "upper": "495673707391569/44943616000000000"
+        },
+        "excess": {
+          "lower": "-1/16000",
+          "status": "UNRESOLVED",
+          "upper": "1/16000"
+        },
+        "false_alarm": {
+          "lower": "-1324991891836327/432124770401585175",
+          "status": "UNRESOLVED",
+          "upper": "1324991891836327/432124770401585175"
+        },
+        "recall": {
+          "lower": "-1804825202125209/108951722624210885",
+          "status": "UNRESOLVED",
+          "upper": "1804825202125209/108951722624210885"
+        },
+        "risk": {
+          "lower": "-1055945860892060767/215729356800000000000",
+          "status": "UNRESOLVED",
+          "upper": "1055945860892060767/215729356800000000000"
+        },
+        "saving": {
+          "lower": "-77887965287352401/5393233920000000000",
+          "status": "UNRESOLVED",
+          "upper": "77887965287352401/5393233920000000000"
+        },
+        "workload": {
+          "lower": "-149593105636623/44943616000000000",
+          "status": "UNRESOLVED",
+          "upper": "149593105636623/44943616000000000"
+        }
+      },
+      "choice": {
+        "action": "SHADOW_REVIEW",
+        "eligible": [
+          0
+        ],
+        "index": 0
+      },
+      "comparisons": [],
+      "deployable": false,
+      "diagnosis": {
+        "alternatives": [],
+        "family_risk": {
+          "lower": "4476013510656985343/53932339200000000000",
+          "upper": "6324494329440000713/71909785600000000000"
+        },
+        "family_risk_unattainable": false,
+        "rejected": [],
+        "summary": "ALL_CERTIFIED",
+        "unresolved": []
+      },
+      "event_id": "c4f32e5e3064cca23b451548b0e83205f0ff804fdfa8ecbf81759786a795e55b",
+      "focus": 0,
+      "lock_id": "28c010971e08d07517d0a4b5e48ee356e41315ed2325718567827192e3b465f1",
+      "n": 12000,
+      "name": "ordinary",
+      "passed": 9,
+      "pending": null,
+      "policy": {
+        "capacity": "9/20",
+        "false_alarm": "1",
+        "miss": "3",
+        "review": "1/10"
+      },
+      "previous": "c611730593f79ae34b822eb0d842876d28f8aa5d4a0cddc9847ad59c12edc617",
+      "previous_focus": null,
+      "reports": [
+        {
+          "action": "SHADOW_REVIEW",
+          "all_nine": true,
+          "all_seven": true,
+          "baseline": {
+            "lower": "13662056878753/85811200000000",
+            "upper": "53088156109433/321792000000000"
+          },
+          "certificates": {
+            "capacity": {
+              "limit": "9/20",
+              "lower": "9093906228734011/33707712000000000",
+              "status": "CERTIFIED",
+              "upper": "36824404231845913/134830848000000000"
+            },
+            "central": {
+              "delta": "0",
+              "limit": "1",
+              "lower": "0",
+              "status": "CERTIFIED",
+              "upper": "1"
+            },
+            "cost_saving": {
+              "limit": "0",
+              "lower": "2139402016060589507/5393233920000000000",
+              "status": "CERTIFIED",
+              "upper": "554322495336985477/1348308480000000000"
+            },
+            "excess": {
+              "limit": "1/100",
+              "lower": "0",
+              "status": "CERTIFIED",
+              "upper": "1/16000"
+            },
+            "false_alarm": {
+              "limit": "1/5",
+              "lower": "50/419",
+              "status": "CERTIFIED",
+              "upper": "52891193610402577/432124770401585175"
+            },
+            "improvement": {
+              "limit": "1/20",
+              "lower": "15740416355443881061/35590299855763883200",
+              "status": "CERTIFIED",
+              "upper": "4326318594439275157/8586602748296260500"
+            },
+            "local": {
+              "delta": "0",
+              "limit": "2",
+              "lower": "0",
+              "ratio": "369/50",
+              "status": "CERTIFIED",
+              "upper": "2"
+            },
+            "recall": {
+              "limit": "7/10",
+              "lower": "94145498540914926/108951722624210885",
+              "status": "CERTIFIED",
+              "upper": "369/419"
+            },
+            "risk": {
+              "limit": "1/10",
+              "lower": "4479384281856985343/53932339200000000000",
+              "status": "CERTIFIED",
+              "upper": "6324494329440000713/71909785600000000000"
+            }
+          },
+          "coverage": "24/25",
+          "deployable": false,
+          "gain": {
+            "lower": "15740416355443881061/215729356800000000000",
+            "upper": "4326318594439275157/53932339200000000000"
+          },
+          "margin": {
+            "lower": "14004047234015686901/215729356800000000000",
+            "upper": "971550497296115533/13483084800000000000"
+          },
+          "operating": {
+            "cost": {
+              "lower": "65216044876803011/337077120000000000",
+              "upper": "137867195364479557/674154240000000000"
+            },
+            "fn": {
+              "lower": "15898138648069/674154240000000",
+              "upper": "3698748632246219/134830848000000000"
+            },
+            "fp": {
+              "lower": "256792613693273/2696616960000000",
+              "upper": "52964880973381127/539323392000000000"
+            },
+            "incumbent": {
+              "lower": "15898138648069/26816000000000",
+              "upper": "64999386306727/107264000000000"
+            },
+            "saving": {
+              "lower": "2139402016060589507/5393233920000000000",
+              "upper": "554322495336985477/1348308480000000000"
+            },
+            "workload": {
+              "lower": "9093906228734011/33707712000000000",
+              "upper": "36824404231845913/134830848000000000"
+            }
+          },
+          "passed": 9
+        },
+        {
+          "action": "RETAIN",
+          "all_nine": false,
+          "all_seven": false,
+          "baseline": {
+            "lower": "13662056878753/85811200000000",
+            "upper": "53088156109433/321792000000000"
+          },
+          "certificates": {
+            "capacity": {
+              "limit": "9/20",
+              "lower": "98006443768154087/134830848000000000",
+              "status": "REJECTED",
+              "upper": "24613805771265989/33707712000000000"
+            },
+            "central": {
+              "delta": "0",
+              "limit": "1",
+              "lower": "0",
+              "status": "CERTIFIED",
+              "upper": "1"
+            },
+            "cost_saving": {
+              "limit": "0",
+              "lower": "-238955586187787879/337077120000000000",
+              "status": "REJECTED",
+              "upper": "-233764377161463689/337077120000000000"
+            },
+            "excess": {
+              "limit": "1/100",
+              "lower": "17970541656042934979/107864678400000000000",
+              "status": "REJECTED",
+              "upper": "9172776326788941731/53932339200000000000"
+            },
+            "false_alarm": {
+              "limit": "1/5",
+              "lower": "379233576791182598/432124770401585175",
+              "status": "REJECTED",
+              "upper": "369/419"
+            },
+            "improvement": {
+              "limit": "1/20",
+              "lower": "-3378574213803494857/5724401832197507000",
+              "status": "REJECTED",
+              "upper": "-19315052603219686051/35590299855763883200"
+            },
+            "local": {
+              "delta": "0",
+              "limit": "2",
+              "lower": "0",
+              "ratio": "369/50",
+              "status": "CERTIFIED",
+              "upper": "2"
+            },
+            "recall": {
+              "limit": "7/10",
+              "lower": "50/419",
+              "status": "REJECTED",
+              "upper": "14806224083295959/108951722624210885"
+            },
+            "risk": {
+              "limit": "1/10",
+              "lower": "54537864108404728051/215729356800000000000",
+              "status": "REJECTED",
+              "upper": "27492672313292426171/107864678400000000000"
+            }
+          },
+          "coverage": "24/25",
+          "deployable": false,
+          "gain": {
+            "lower": "-3378574213803494857/35954892800000000000",
+            "upper": "-19315052603219686051/215729356800000000000"
+          },
+          "margin": {
+            "lower": "-11003907202124581651/107864678400000000000",
+            "upper": "-21075519024238938151/215729356800000000000"
+          },
+          "operating": {
+            "cost": {
+              "lower": "2334306868865194419/1797744640000000000",
+              "upper": "1765114394711799347/1348308480000000000"
+            },
+            "fn": {
+              "lower": "1955471053712487/11235904000000000",
+              "upper": "7994924515727421/44943616000000000"
+            },
+            "fp": {
+              "lower": "31585491484272579/44943616000000000",
+              "upper": "7939632946287513/11235904000000000"
+            },
+            "incumbent": {
+              "lower": "15898138648069/26816000000000",
+              "upper": "64999386306727/107264000000000"
+            },
+            "saving": {
+              "lower": "-238955586187787879/337077120000000000",
+              "upper": "-233764377161463689/337077120000000000"
+            },
+            "workload": {
+              "lower": "98006443768154087/134830848000000000",
+              "upper": "24613805771265989/33707712000000000"
+            }
+          },
+          "passed": 2
+        }
+      ],
+      "sequence": 1,
+      "state": "ACTIVE"
+    },
+    {
+      "action": "SUSPEND",
+      "assessment": {
+        "C": 322196573645522,
+        "I": -112759151460031,
+        "J": [
+          -129725665923517,
+          -32174046307191
+        ],
+        "n": 12000,
+        "pairs": [
+          [
+            1029391436252009,
+            -404647990647,
+            88097392509,
+            87601018439
+          ],
+          [
+            -617823631426,
+            -133689125839,
+            -81940510761,
+            256544491641424
+          ]
+        ]
+      },
+      "change": {
+        "cost": {
+          "lower": "-100014212707997/8988723200000000",
+          "status": "UNRESOLVED",
+          "upper": "59457727803837511/5393233920000000000"
+        },
+        "excess": {
+          "lower": "-1/16000",
+          "status": "UNRESOLVED",
+          "upper": "1/16000"
+        },
+        "false_alarm": {
+          "lower": "-1324991891836327/432124770401585175",
+          "status": "UNRESOLVED",
+          "upper": "1402693798432465/432078774728297736"
+        },
+        "recall": {
+          "lower": "-424618540273103/27161101603985967",
+          "status": "UNRESOLVED",
+          "upper": "1804825202125209/108951722624210885"
+        },
+        "risk": {
+          "lower": "-262898765397349931/53932339200000000000",
+          "status": "UNRESOLVED",
+          "upper": "133458548742766247/26966169600000000000"
+        },
+        "saving": {
+          "lower": "-83243792009037599/5393233920000000000",
+          "status": "UNRESOLVED",
+          "upper": "40931778502028617/2696616960000000000"
+        },
+        "workload": {
+          "lower": "-160228106480783/44943616000000000",
+          "status": "UNRESOLVED",
+          "upper": "635945786621651/179774464000000000"
+        }
+      },
+      "choice": {
+        "action": "RETAIN",
+        "eligible": [],
+        "index": null
+      },
+      "comparisons": [],
+      "deployable": false,
+      "diagnosis": {
+        "alternatives": [],
+        "family_risk": {
+          "lower": "3581680968386120483/43145871360000000000",
+          "upper": "1582100459780839279/17977446400000000000"
+        },
+        "family_risk_unattainable": false,
+        "rejected": [
+          "capacity"
+        ],
+        "summary": "CAPACITY_ONLY",
+        "unresolved": []
+      },
+      "event_id": "aedb0b7c0546987d2086332ba49f40c1a87089b4a241fa54ec4c504e268368ed",
+      "focus": 0,
+      "lock_id": "28c010971e08d07517d0a4b5e48ee356e41315ed2325718567827192e3b465f1",
+      "n": 12000,
+      "name": "restricted",
+      "passed": 8,
+      "pending": null,
+      "policy": {
+        "capacity": "1/20",
+        "false_alarm": "1",
+        "miss": "3",
+        "review": "1/10"
+      },
+      "previous": "c4f32e5e3064cca23b451548b0e83205f0ff804fdfa8ecbf81759786a795e55b",
+      "previous_focus": 0,
+      "reports": [
+        {
+          "action": "RETAIN",
+          "all_nine": false,
+          "all_seven": true,
+          "baseline": {
+            "lower": "204208303442491/1287168000000000",
+            "upper": "211687631282969/1287168000000000"
+          },
+          "certificates": {
+            "capacity": {
+              "limit": "1/20",
+              "lower": "9085929978100891/33707712000000000",
+              "status": "REJECTED",
+              "upper": "147410337019609129/539323392000000000"
+            },
+            "central": {
+              "delta": "0",
+              "limit": "1",
+              "lower": "0",
+              "status": "CERTIFIED",
+              "upper": "1"
+            },
+            "cost_saving": {
+              "limit": "0",
+              "lower": "2134046189338904309/5393233920000000000",
+              "status": "CERTIFIED",
+              "upper": "2221265573064646741/5393233920000000000"
+            },
+            "excess": {
+              "limit": "1/100",
+              "lower": "0",
+              "status": "CERTIFIED",
+              "upper": "1/16000"
+            },
+            "false_alarm": {
+              "limit": "1/5",
+              "lower": "50/419",
+              "status": "CERTIFIED",
+              "upper": "52963406773169665/432078774728297736"
+            },
+            "improvement": {
+              "limit": "1/20",
+              "lower": "3904310243413883263/8869711750756401100",
+              "status": "CERTIFIED",
+              "upper": "3435964848446177837/6845062331392298320"
+            },
+            "local": {
+              "delta": "0",
+              "limit": "2",
+              "lower": "0",
+              "ratio": "369/50",
+              "status": "CERTIFIED",
+              "upper": "2"
+            },
+            "recall": {
+              "limit": "7/10",
+              "lower": "23495301488058214/27161101603985967",
+              "status": "CERTIFIED",
+              "upper": "369/419"
+            },
+            "risk": {
+              "limit": "1/10",
+              "lower": "3584377585346120483/43145871360000000000",
+              "status": "CERTIFIED",
+              "upper": "1582100459780839279/17977446400000000000"
+            }
+          },
+          "coverage": "24/25",
+          "deployable": false,
+          "gain": {
+            "lower": "3904310243413883263/53932339200000000000",
+            "upper": "3435964848446177837/43145871360000000000"
+          },
+          "margin": {
+            "lower": "433951390464507901/6741542400000000000",
+            "upper": "1028360852534854307/14381957120000000000"
+          },
+          "operating": {
+            "cost": {
+              "lower": "65183064705689891/337077120000000000",
+              "upper": "367638148610895229/1797744640000000000"
+            },
+            "fn": {
+              "lower": "15873134727589/674154240000000",
+              "upper": "7358009574245981/269661696000000000"
+            },
+            "fp": {
+              "lower": "1026817100252009/10786467840000000",
+              "upper": "10612517203272253/107864678400000000"
+            },
+            "incumbent": {
+              "lower": "15873134727589/26816000000000",
+              "upper": "260350899747991/429056000000000"
+            },
+            "saving": {
+              "lower": "2134046189338904309/5393233920000000000",
+              "upper": "2221265573064646741/5393233920000000000"
+            },
+            "workload": {
+              "lower": "9085929978100891/33707712000000000",
+              "upper": "147410337019609129/539323392000000000"
+            }
+          },
+          "passed": 8
+        },
+        {
+          "action": "RETAIN",
+          "all_nine": false,
+          "all_seven": false,
+          "baseline": {
+            "lower": "204208303442491/1287168000000000",
+            "upper": "211687631282969/1287168000000000"
+          },
+          "certificates": {
+            "capacity": {
+              "limit": "1/20",
+              "lower": "391913054980390871/539323392000000000",
+              "status": "REJECTED",
+              "upper": "24621782021899109/33707712000000000"
+            },
+            "central": {
+              "delta": "0",
+              "limit": "1",
+              "lower": "0",
+              "status": "CERTIFIED",
+              "upper": "1"
+            },
+            "cost_saving": {
+              "limit": "0",
+              "lower": "-239093332785712199/337077120000000000",
+              "status": "REJECTED",
+              "upper": "-3741086054616637633/5393233920000000000"
+            },
+            "excess": {
+              "limit": "1/100",
+              "lower": "17965405893569095507/107864678400000000000",
+              "status": "REJECTED",
+              "upper": "36674343625086070811/215729356800000000000"
+            },
+            "false_alarm": {
+              "limit": "1/5",
+              "lower": "379115367955128071/432078774728297736",
+              "status": "REJECTED",
+              "upper": "369/419"
+            },
+            "improvement": {
+              "limit": "1/20",
+              "lower": "-5095167016456682569/8556327914240372900",
+              "status": "REJECTED",
+              "upper": "-1214213883156944332/2217427937689100275"
+            },
+            "local": {
+              "delta": "0",
+              "limit": "2",
+              "lower": "0",
+              "ratio": "369/50",
+              "status": "CERTIFIED",
+              "upper": "2"
+            },
+            "recall": {
+              "limit": "7/10",
+              "lower": "50/419",
+              "status": "REJECTED",
+              "upper": "3665800115927753/27161101603985967"
+            },
+            "risk": {
+              "limit": "1/10",
+              "lower": "1136023631239012519/4494361600000000000",
+              "status": "REJECTED",
+              "upper": "13745778639213083669/53932339200000000000"
+            }
+          },
+          "coverage": "24/25",
+          "deployable": false,
+          "gain": {
+            "lower": "-5095167016456682569/53932339200000000000",
+            "upper": "-303553470789236083/3370771200000000000"
+          },
+          "margin": {
+            "lower": "-57581938918276069/561795200000000000",
+            "upper": "-5295458396179795973/53932339200000000000"
+          },
+          "operating": {
+            "cost": {
+              "lower": "2332708166116515223/1797744640000000000",
+              "upper": "7062952615120564451/5393233920000000000"
+            },
+            "fn": {
+              "lower": "1952395571493447/11235904000000000",
+              "upper": "32023160669002893/179774464000000000"
+            },
+            "fp": {
+              "lower": "126298503330997107/179774464000000000",
+              "upper": "7942708428506553/11235904000000000"
+            },
+            "incumbent": {
+              "lower": "15873134727589/26816000000000",
+              "upper": "260350899747991/429056000000000"
+            },
+            "saving": {
+              "lower": "-239093332785712199/337077120000000000",
+              "upper": "-3741086054616637633/5393233920000000000"
+            },
+            "workload": {
+              "lower": "391913054980390871/539323392000000000",
+              "upper": "24621782021899109/33707712000000000"
+            }
+          },
+          "passed": 2
+        }
+      ],
+      "sequence": 2,
+      "state": "SUSPENDED"
+    }
+  ],
+  "plan": {
+    "calibration": {
+      "coverage": "24/25",
+      "family_size": 12831,
+      "max_coordinates": 70,
+      "max_periods": 5,
+      "radius": 2574336000000,
+      "screen_coordinates": 10,
+      "screen_sensitivity": 321792000000,
+      "test_coordinates": 12,
+      "test_sensitivity": 321792000000,
+      "train_coordinates": 8,
+      "train_sensitivity": 214528000000
+    },
+    "deployment": false,
+    "design": {
+      "Q": 16000,
+      "ambient": 1,
+      "calibration": {
+        "coverage": "489/500",
+        "family_size": 12831,
+        "radius": 2252544000000,
+        "screen_coordinates": 10,
+        "screen_sensitivity": 321792000000,
+        "test_coordinates": 12,
+        "test_sensitivity": 321792000000,
+        "train_coordinates": 8,
+        "train_sensitivity": 214528000000
+      },
+      "cuts": [
+        12.0
+      ],
+      "dimension": 2,
+      "encoder_id": "certhead-artificial-two-bins17",
+      "format": "certhead-operational-regression-1.8",
+      "gamma": "1/20",
+      "grid": 20,
+      "incumbent": {
+        "ticks": [
+          5,
+          5
+        ],
+        "tree": {
+          "dimension": 1,
+          "splits": [
+            [
+              0,
+              0.5
+            ]
+          ]
+        },
+        "width": 1
+      },
+      "leaves": 2,
+      "lower": "0",
+      "n_reference": 1000,
+      "n_screen": 12000,
+      "n_test": 12000,
+      "n_train": 12000,
+      "name": "Artificial binary score",
+      "policy": {
+        "capacity": "9/20",
+        "false_alarm": "1",
+        "miss": "3",
+        "review": "1/10"
+      },
+      "public": {
+        "C": null,
+        "I": null,
+        "n": 1000,
+        "pairs": [
+          [
+            85811200000000,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            21452800000000
+          ]
+        ]
+      },
+      "ratio": "369/50",
+      "reference_id": "62bea45335654bcc7799a531b58be6136683b7b2a599cb0b35e80eb579ab2501",
+      "reference_values_id": "e6fbf355d3bd120197e516978140ac096b9666b7ec0b718512aeaa4002e957d7",
+      "requirements": {
+        "capacity": "9/20",
+        "central": "1",
+        "cost_saving": "0",
+        "excess": "1/100",
+        "false_alarm": "1/5",
+        "improvement": "1/20",
+        "local": "2",
+        "recall": "7/10",
+        "risk": "1/10"
+      },
+      "score_index": 1,
+      "task_kind": "binary",
+      "threshold": "1/2",
+      "unit": "probability",
+      "upper": "1"
+    },
+    "format": "certhead-renewal-1.9",
+    "minimum_gain": "1/1000",
+    "periods": [
+      {
+        "n": 12000,
+        "name": "ordinary",
+        "policy": {
+          "capacity": "9/20",
+          "false_alarm": "1",
+          "miss": "3",
+          "review": "1/10"
+        }
+      },
+      {
+        "n": 12000,
+        "name": "restricted",
+        "policy": {
+          "capacity": "1/20",
+          "false_alarm": "1",
+          "miss": "3",
+          "review": "1/10"
+        }
+      }
+    ],
+    "ttl_seconds": 86400
+  },
+  "tip": "aedb0b7c0546987d2086332ba49f40c1a87089b4a241fa54ec4c504e268368ed"
+}

@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>CertHead · Joint privacy and risk certification · Phase 12.19</title>
+<style>
+:root{--ink:#142f41;--muted:#476171;--teal:#00685c;--rust:#963d20;--pos:#e3f4ed;--neg:#fbece5;--rule:#d2dfe0;--bg:#f4f7f6;--blue:#376982}
+*{box-sizing:border-box}
+html{color:var(--ink);font:16px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;background:var(--bg)}
+body,h1,h2,h3,p,dl,dd,figure,button,pre{margin:0}
+body{border-top:4px solid var(--teal)}
+header,footer,main{padding-inline:30px;max-width:1210px;margin:auto}
+header,footer,.flex{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+header{height:70px;border-bottom:1px solid var(--rule)}
+.brand{font-size:23px;letter-spacing:-.045em;font-weight:740;display:flex;align-items:center;gap:10px}
+.brand span{color:var(--teal);font-size:13px;font-weight:650;letter-spacing:0}
+footer,.caption,.muted,figcaption{font-size:14px;color:var(--muted)}
+footer{padding-block:20px 28px;font-size:13px}
+.intro{margin:24px 0}
+h1{font:normal clamp(28px,3.3vw,42px)/1.13 Georgia,serif;letter-spacing:-.02em}
+.intro p{margin-top:8px;max-width:88ch}
+button,select{font:inherit;font-size:14px;font-weight:600;cursor:pointer;color:var(--ink);border:1px solid #90a5ad;border-radius:7px;padding:9px 14px;min-height:42px;background:white}
+button:hover,select:hover{border-color:var(--teal);background:#f3faf7}
+:focus-visible{outline:3px solid #1974ab;outline-offset:3px}
+#groups{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+#groups button{display:flex;align-items:center;gap:11px;text-align:left;line-height:1.35;border-color:var(--rule);border-radius:10px;padding:13px 12px;min-height:71px}
+#groups button:hover{border-color:var(--teal)}
+#groups button span{display:grid;gap:2px;font-size:16px}
+#groups small{font-weight:450;letter-spacing:.005em;font-size:13px;color:var(--muted)}
+#groups button.active,.primary{background:var(--teal);color:white;border-color:var(--teal)}
+#groups button.active:hover,.primary:hover{background:#00584e}
+#groups .active small{color:#e1f5ef}
+#groups svg{width:27px;height:27px;flex-shrink:0;color:var(--teal);fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.6}
+#groups .active svg{color:#f4fffb}
+.layout{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.panel{background:white;border:1px solid var(--rule);border-radius:13px;padding:23px 24px;min-width:0}
+h2{font:normal 25px/1.24 Georgia,serif;letter-spacing:-.01em}
+h3{font-size:16px;font-weight:650;line-height:1.25}
+.kicker,dt{font-size:12px;color:var(--teal);font-weight:700;letter-spacing:.075em;text-transform:uppercase}
+.heading{align-items:flex-end;gap:8px;margin-bottom:13px}
+.heading .kicker{margin-bottom:4px}
+.pick{min-width:0;max-width:100%}
+select{max-width:100%;width:100%;padding-inline:8px 21px}
+label{display:block;font-weight:600;font-size:13px;color:var(--muted);margin-bottom:5px}
+#context,#explanation{font-size:15px}
+#context{margin-bottom:18px}
+#explanation{position:relative}
+#detail{margin-top:14px}
+figure{padding-top:14px;border-block:1px solid var(--rule);margin-top:10px}
+figcaption{margin-block:8px 14px;line-height:1.45;font-size:13px}
+.strong{font-weight:700}
+.positive{color:var(--teal)}
+.negative{color:var(--rust)}
+.status{border-left:3px solid var(--teal);background:var(--pos);padding:14px 16px 15px;border-radius:0 8px 8px 0;line-height:1.45;margin-top:16px}
+.status.negative{border-color:var(--rust);background:var(--neg)}
+.status.neutral{border-color:var(--blue);background:#ebf3f6;color:var(--blue)}
+#verdict{font-size:17px;line-height:1.3;font-weight:700;letter-spacing:-.015em}
+#explanation{margin-top:5px;color:var(--ink)}
+aside dl{margin-top:12px}
+aside dl>div{padding-top:13px;line-height:1.46;border-top:1px solid var(--rule)}
+aside dl>div+div{margin-top:13px}
+aside dt{font-size:13px;letter-spacing:.02em;text-transform:none}
+aside dd{font-size:14px;margin-top:3px}
+aside .caveat{margin-top:18px;color:var(--rust);font-size:14px;font-weight:620}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:right;margin-top:8px}
+td,th{border-bottom:1px solid var(--rule);padding:7px 4px;overflow-wrap:anywhere}
+th{font-weight:520}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+thead th{font-size:13px;font-weight:600;color:var(--muted);vertical-align:bottom}
+tr.chosen{background:var(--pos)}
+tr.chosen th:first-child{padding-left:6px;color:var(--teal);font-weight:650}
+.details{padding-top:16px}
+details{margin-top:12px}
+summary{font-size:15px;font-weight:600;color:var(--teal);cursor:pointer;padding:5px 0}
+details .caption,.details .caption{margin-top:8px}
+.exact{font-size:15px;font-weight:650;overflow-wrap:anywhere}
+.trace{display:grid;grid-template-columns:1.15fr 1.35fr .9fr;gap:10px;align-items:center;margin:12px 0;font-size:14px}
+.trace .exact{text-align:right}
+.risk-axis{justify-content:space-between;display:flex;font-size:12px;color:var(--muted)}
+.zero{position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:#778892}
+.track{background:#edf2f3;height:18px;border-radius:4px;position:relative}
+.track.dual{background:linear-gradient(90deg,var(--neg) 50%,var(--pos) 50%)}
+.fill{height:100%;border-radius:3px;background:currentColor}
+.track.dual .fill{height:4px;position:absolute;top:7px}
+.point{width:12px;height:12px;border-radius:50%;background:currentColor;border:2px solid white;box-shadow:0 0 0 1px currentColor;position:absolute;transform:translateX(-50%);top:3px}
+.point.hollow{border:2px solid currentColor;background:white;box-shadow:none}
+.tick{position:absolute;top:-4px;bottom:-3px;border-left:2px solid var(--ink);width:1px}
+.barlabel{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:14px;margin-bottom:8px}
+.bartitle{font-size:13px;margin-left:3px;color:var(--muted)}
+.headtrack{margin:0 0 16px}
+.headtrack .track{height:13px}
+.axis{position:relative;display:flex;justify-content:space-between;font-size:12px;color:var(--muted);padding-top:4px}
+.op{color:var(--muted);font-size:13px}
+.inline{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+section.actions{margin-top:16px}
+.hint{margin:8px 0 10px}
+#cmd{border-radius:7px;padding:7px 7px 7px 15px;background:var(--ink);display:flex;gap:10px;align-items:center;color:white;justify-content:space-between}
+code{font:14px/1.5 ui-monospace,"Liberation Mono",Consolas,monospace;overflow-wrap:anywhere;white-space:pre-wrap}
+#command{user-select:all}
+#copy{color:white;background:transparent;border-color:#94b9c4;min-height:31px;font-size:13px;padding:7px 11px;flex-shrink:0}
+#copy:hover{background:#284758}
+#feedback{font-size:13px;margin-top:4px;color:var(--teal)}
+.refs code{font-size:12px;display:block;color:var(--muted)}
+.refs dt{margin:6px 0 0;font-size:12px;text-transform:none;letter-spacing:normal}
+#identity{margin-top:10px}
+#identity summary{font-size:14px}
+#files h2{font-size:22px}
+.metricline{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px}
+.metric{font:normal 30px/1.2 Georgia,serif}
+.stack{display:flex;align-items:stretch;height:19px;gap:2px;margin:11px 0 9px}
+.stack span{border-radius:3px}
+.legend{display:flex;gap:8px 19px;flex-wrap:wrap;font-size:13px}
+.swatch{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+[hidden]{display:none!important}
+.period-buttons{display:flex;gap:6px;flex-wrap:wrap}
+.period-buttons button{padding:7px 12px;min-height:35px}
+.period-buttons button[aria-pressed=true]{background:var(--teal);color:white}
+#pipeline{border-top:3px solid var(--blue)}
+#pipeline .kicker{color:var(--blue);margin-bottom:4px}
+#pipeline p{font-size:14px;line-height:1.5}
+#pipeline .design{margin:10px 0 14px;max-width:100ch}
+#pipeline .variant-buttons{display:flex;gap:6px;flex-wrap:wrap}
+#pipeline .variant-buttons button{padding:8px 13px;min-height:39px}
+#pipeline .variant-buttons button[aria-pressed=true]{background:var(--blue);color:white;border-color:var(--blue)}
+#pipeline .numbers{display:grid;grid-template-columns:repeat(4,1fr);background:#f2f6f7;border-radius:8px;gap:14px;padding:14px 16px}
+#pipeline .numbers dt{letter-spacing:normal;font-size:14px;text-transform:none;color:var(--ink);font-weight:600}
+#pipeline .numbers dd{display:grid;gap:3px}
+#pipeline .numbers span{font-size:13px;color:var(--muted)}
+#pipeline .numbers strong{font:normal 27px/1.32 Georgia,serif}
+#pipeline .notes{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:15px 0}
+#pipeline .repeat{border-top:1px solid var(--rule);padding-top:13px;justify-content:flex-start;gap:10px}
+#pipeline code{user-select:all;color:white;background:var(--ink);border-radius:5px;padding:5px 9px}
+#pipeline-link{display:block;margin-top:16px;color:var(--blue);font-size:14px;font-weight:600;text-underline-offset:.2em}
+@media(max-width:820px){#pipeline .numbers{grid-template-columns:1fr 1fr}#pipeline .notes{grid-template-columns:1fr;gap:8px}}
+@media(max-width:560px){#pipeline .numbers{gap:14px 10px;padding:13px}#pipeline .numbers dt,#pipeline .numbers span{font-size:12px}#pipeline .numbers strong{font-size:24px}#pipeline .repeat code{font-size:12px}#pipeline .variant-buttons button{font-size:13px;padding:8px 10px}}
+@media(max-width:1090px){#groups{grid-template-columns:repeat(6,1fr)}#groups button{grid-column:span 2}#groups button:nth-child(n+4){grid-column:span 3}header,main,footer{padding-inline:20px}.layout{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:12px}.panel{padding:19px}#groups button{gap:9px;padding:12px 10px}#groups button span{font-size:15px}#groups small{font-size:12px}#groups svg{width:24px;height:24px}.heading{align-items:flex-start}.heading .pick{width:100%}}
+@media(max-width:820px){.layout{grid-template-columns:1fr;gap:12px}#groups button{gap:12px;padding-inline:14px}#groups small{font-size:13px}#groups button span{font-size:16px}.heading .pick{width:auto}.heading{align-items:flex-end}aside dl{display:grid;grid-template-columns:1fr 1fr;gap:14px}aside dl>div+div{margin-top:0}.intro{margin-block:19px}}
+@media(max-width:700px){#groups{grid-template-columns:repeat(2,1fr)}#groups button,#groups button:nth-child(n+4){grid-column:span 1}#groups button:last-child{grid-column:1/-1;justify-content:center}}
+@media(max-width:560px){header,main,footer{padding-inline:14px}.panel{padding:16px 15px}.brand{font-size:21px}header{height:59px}.banner{font-size:12px}.intro p{font-size:14px}h2{font-size:23px}.heading .pick{width:100%}#groups button span{font-size:14px;line-height:1.25}#groups button{gap:6px;padding:10px;min-height:49px}#groups small{display:none}#groups svg{width:20px;height:20px}#groups{gap:6px}.trace{grid-template-columns:1.2fr .9fr;gap:4px 8px;margin-bottom:17px}.trace .track{grid-column:1/-1;grid-row:2;margin-block:5px}.trace .exact{grid-row:1;grid-column:2}.trace .exact,.trace{font-size:14px}.risk-axis{display:none}.trace.axes{display:none}.barlabel{gap:6px}.barlabel .exact{font-size:14px}.layout,section.actions{margin-top:11px}aside dl{grid-template-columns:1fr}.inline{width:100%}.inline button{flex:1;padding-inline:5px}#command{font-size:12px}#cmd{align-items:flex-start;padding-left:11px}.status{padding:12px 13px}#explanation,#context{font-size:14px}table{font-size:13px}thead th{font-size:12px}th,td{padding:7px 3px}#verdict{font-size:16px}#copy{font-size:12px}.period-buttons button{padding:7px 10px}.legend{gap:6px 10px}}
+.mobile-prefix{display:none}
+@media(max-width:450px){
+ .mobile-prefix{display:inline}
+ .wide,.wide tbody,.wide tbody tr,.wide tbody th{display:block}
+ .wide thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .wide tbody tr{padding:6px 8px 8px;border-bottom:1px solid var(--rule)}
+ .wide tbody th,.wide tr.chosen th:first-child{font-weight:650;font-size:14px;padding:2px 0 4px;border:none}
+ .wide td{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border:none;padding:2px 0}
+ .wide td:before{content:attr(data-label);color:var(--muted);text-align:left;font-size:13px}
+ .wide .exact,.compact .exact{font-size:14px}
+ .compact td{overflow-wrap:normal}
+}
+@media(max-width:385px){.banner{display:none}#groups button{padding-inline:8px}#groups button span{font-size:13px}#groups svg{display:none}.caption{font-size:13px}#copy{padding:6px}th,td{padding-inline:2px}.panel{padding-inline:12px}.inline button{font-size:13px}}
+@media print{body,html{background:white}.panel{border:none;padding:10px 0}.layout{grid-template-columns:1fr}.inline,#copy,#groups button:not(.active),.period-buttons button[aria-pressed=false]{display:none}header,main,footer{padding-inline:0}#groups{grid-template-columns:1fr}.status,figure,table,#files{break-inside:avoid}*{print-color-adjust:exact}}
+/* Research candidate */
+html{scroll-padding-top:16px}
+header{height:63px}
+.brand svg{width:29px;height:29px;color:var(--teal)}
+.intro{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;margin:22px 0}
+.intro p{max-width:78ch;margin-top:7px;color:var(--muted);font-size:15px}
+#groups{grid-template-columns:repeat(6,minmax(0,1fr))}
+#groups button{gap:9px;padding:13px 10px;min-height:72px}
+#groups svg{width:24px;height:24px}
+#groups button span{font-size:15px}
+#groups small{font-size:12px}
+#start{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#start button{color:var(--teal);border-color:#a5c6c0;background:#fafdfe}
+#start button:hover{background:var(--pos)}
+#start a,.navlink{color:var(--teal);font-weight:600;font-size:14px;text-underline-offset:.22em}
+#files h2{font-size:23px}
+#anchor{display:grid;grid-template-columns:1fr auto;gap:12px;margin-top:5px}
+#anchor .metric{font:normal 28px/1.13 Georgia,serif;letter-spacing:-.01em;overflow-wrap:anywhere}
+#anchor .right{text-align:right}
+#anchor small{display:block;color:var(--muted);font-size:13px;margin:0 0 3px}
+#controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:18px}
+#controls button{font-size:14px;min-height:57px;text-align:left;line-height:1.22;padding:9px 10px}
+#controls button[aria-pressed=true]{background:#e9f4f0;color:#005e53;border-color:var(--teal);box-shadow:inset 0 0 0 .4px var(--teal)}
+#controls button span{display:block;font-weight:400;color:var(--muted);font-size:12px;margin-top:5px}
+#small-tally{display:grid;grid-template-columns:repeat(9,1fr);margin:16px 0 6px;position:relative;gap:3px;text-align:center}
+#small-tally span{font-size:13px;padding:6px 0;border-radius:5px;background:#e3f2ed;color:var(--teal)}
+#small-tally span.over{background:#f6e9e1;color:var(--rust)}
+#small-tally span.active{background:var(--ink);color:white;font-weight:700;box-shadow:0 0 0 1px white,0 0 0 3px var(--ink)}
+#small-tally span.critical{border-right:2px solid var(--teal)}
+#tally figure{margin-top:15px;padding-top:14px}
+#tally figcaption{margin-top:10px}
+#rulebox{padding:12px 16px 14px;background:#f1f5f6;border-radius:8px;margin-top:15px}
+#rulebox p{font-size:14px;margin-top:6px}
+#rulebox a{display:block;margin-top:12px}
+#boundary-evidence{border-top:1px solid var(--rule);padding-top:12px}
+#small-tally span small{display:none}
+#pipeline .info{color:var(--muted);margin-bottom:8px}
+#pipeline .repeat{gap:12px}
+#pipeline .repeat div{display:grid;gap:4px}
+#pipeline .repeat button{margin-left:auto}
+#pipeline .repeat code{padding:8px 11px}
+#guide{margin-top:16px;border-top:3px solid var(--teal)}
+#guide .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:16px 0}
+#guide p{font-size:14px;color:var(--muted);margin-top:5px}
+#guide code{display:block;color:var(--ink);font-size:13px;padding:9px 11px;margin-top:10px;background:#f0f5f4;border-radius:5px;user-select:all}
+#guide .steps h3{font-size:16px}
+#guide .steps p{font-size:14px}
+#guide .steps section{display:flex;flex-direction:column}
+#guide .steps p{margin-bottom:9px;flex:1}
+#guide .steps code{margin-top:auto}
+#guide .steps h3 span{color:var(--teal);font-size:14px;margin-right:7px}
+#guide .caption{margin-top:14px;padding-top:13px;border-top:1px solid var(--rule)}
+#front-file p{font-size:14px}
+#front-file code{user-select:all;font-size:13px;display:block;padding:.55em .8em;background:#f0f5f4;border-radius:6px;margin-top:8px}
+@media(max-width:1160px){
+ #groups{grid-template-columns:repeat(3,1fr)}#groups button,#groups button:nth-child(n+4){grid-column:span 1}
+ #groups button{min-height:55px;padding:10px 13px}#groups small{font-size:13px}
+ #controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #controls button{padding:9px 12px;min-height:43px}
+ #controls button span{display:inline;margin:0 0 0 7px}
+}
+@media(max-width:900px){#guide .steps{grid-template-columns:1fr;gap:14px}#guide .steps section p{margin-bottom:6px}
+ #guide code{margin-top:5px}#groups button{padding-inline:10px}}
+@media(max-width:700px){#groups{grid-template-columns:repeat(2,1fr)}#groups button:last-child{grid-column:span 1;justify-content:flex-start}
+ #controls button span{display:block;margin:3px 0 0}
+ .intro{margin-block:16px}.intro p{font-size:14px}#start{gap:14px}#start button{min-height:38px;padding:7px 11px}
+ #guide{margin-top:12px}
+ #pipeline .repeat button{margin:0}
+ #groups button{min-height:44px}
+ #groups small{display:none}
+ #groups button span{font-size:14px}
+}
+@media(max-width:470px){
+ #anchor{grid-template-columns:1fr;gap:10px}
+ #anchor .right{text-align:left}
+ #anchor>div{display:flex;align-items:baseline;justify-content:space-between;gap:9px}
+ #anchor .metric{font-size:21px}
+ #anchor small{font-size:12px;margin:0}
+ #small-tally{margin-top:14px;gap:2px}
+ #small-tally span{font-size:12px;padding-block:7px}
+ #rulebox{padding:10px 12px}
+ #controls button{padding:9px;font-size:13px}
+ #controls button span{font-size:12px}
+ #groups button{padding-inline:8px;gap:7px}
+ #groups svg{width:19px;height:19px}
+ .brand svg{width:23px}
+ #start{gap:11px}#start button,#start a{font-size:13px}
+}
+@media(max-width:365px){
+ #groups button span{font-size:13px}#groups button{min-height:42px}
+ #anchor .metric{font-size:18px}#small-tally span{font-size:11px}
+ .brand{gap:7px}.brand span{font-size:12px}
+}
+@media print{
+ #guide,#start,#front-file,#controls button[aria-pressed=false],#save-linked,#pipeline .variant-buttons button[aria-pressed=false]{display:none}
+ #groups,#controls{grid-template-columns:1fr}
+ #groups button,#groups button:last-child{grid-column:span 1}
+}
+</style>
+</head>
+<body>
+<header id="top"><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M31 11A15 15 0 1 0 31 21H23A8 8 0 1 1 23 11Z"/><path d="m13 16 3 3 6-7" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>CertHead<span>Phase 12.19</span></div><span class="caption banner">Research candidate &nbsp; / &nbsp; Offline</span></header>
+<main>
+<div class="intro">
+<div><h1>Joint privacy and risk certification</h1>
+<p>Compare decisions under different assumptions. Each result applies to the stated observation, evidence and requirements.</p></div>
+<div id="start"><button id="show-linked">Linked model study &nbsp;↓</button><a href="#guide">How to verify</a></div>
+</div>
+<noscript>The offline reader requires JavaScript. The Python interface can verify the original files without a browser.</noscript>
+<div id="groups" role="group" aria-label="Assessment type">
+<button data-kind="frontier" aria-pressed="true" class="active"><svg aria-hidden="true" viewBox="0 0 28 28"><path d="M3 5v18h22M5 8l19 10M5 21l9-15M10 12v11"/><circle cx="10" cy="11" r="2.5" fill="currentColor"/></svg><span>Shared errors<small>Feasibility limit</small></span></button>
+<button data-kind="head" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 28 28"><path d="M4 6h8l5 8h7M4 22h8l5-8"/><circle cx="4" cy="6" r="2"/><circle cx="4" cy="22" r="2"/><circle cx="24" cy="14" r="2"/></svg><span>Prediction<small>Head assessment</small></span></button>
+<button data-kind="history" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 28 28"><circle cx="14" cy="14" r="10.5"/><path d="M14 7v7l5 3"/></svg><span>Replay<small>Stable v2.1.0</small></span></button>
+<button data-kind="finite" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 28 28"><path d="M5 24V12Q5 6 10 6h12m-4-4 4 4-4 4M5 19Q5 15 10 15h12m-4-4 4 4-4 4"/></svg><span>Intervention<small>Reference uncertainty</small></span></button>
+<button data-kind="joint" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 28 28"><path d="M3 6h18M3 14h18M3 22h18M22 5q6 9 0 18M8 4v4M12 12v4M16 20v4"/></svg><span>Joint observation<small>Bits and instruction</small></span></button>
+<button data-kind="language" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 28 28"><path d="M4 4h20v15H12l-7 5V19H4Z M9 9h10M9 14h7"/></svg><span>Language models<small>Two illustrations</small></span></button>
+</div>
+<div class="layout">
+<section class="panel" aria-labelledby="question">
+<div class="flex heading"><div><div id="mode" class="kicker"></div><h2 id="question"></h2></div>
+<div class="pick" id="pick"><label for="study">Example</label><select id="study"></select></div></div>
+<p id="context"></p>
+<div id="boundary" hidden>
+<div id="controls" role="group" aria-label="Changes to the original register"></div>
+<div id="anchor" aria-live="polite">
+<div><small>Shared errors</small><div id="double-count" class="metric"></div></div>
+<div class="right"><small>Best margin</small><div id="score" class="metric"></div></div>
+</div>
+<div id="tally">
+<figure><h3>Shared errors near the upper bound</h3><div id="small-tally" aria-hidden="true"></div><figcaption id="ceiling"></figcaption></figure>
+</div>
+</div>
+<div id="graphic"></div>
+<div class="status" id="finding" role="status"><div id="verdict"></div><p id="explanation"></p></div>
+<div id="detail"></div>
+</section>
+<aside class="panel" aria-labelledby="scope"><h2 id="scope">Scope of the assessment</h2>
+<dl id="claims">
+<div><dt>Evidence</dt><dd id="evidence"></dd></div>
+<div><dt>Privacy</dt><dd id="privacy"></dd></div>
+<div><dt>Risk</dt><dd id="risk"></dd></div>
+<div><dt>Limitations</dt><dd id="limits"></dd></div>
+</dl>
+<p class="caveat">This assessment grants no operating permission.</p>
+<div id="rulebox" hidden><h3>Why a margin matters</h3>
+<p>Each requirement has a slack, the distance to its limit measured in the favorable direction. Its margin is the smallest slack under all permitted reference changes. The best margin must be <strong>strictly positive</strong>.</p></div>
+<a href="#pipeline" hidden id="pipeline-link">See the separate 15-request assessment</a>
+</aside>
+</div>
+<section tabindex="-1" class="panel actions" id="pipeline" aria-labelledby="linked-title" hidden>
+<div class="flex">
+<div><div class="kicker">Linked study · Retrospective assessment</div><h2 id="linked-title">Prediction and intervention on 15 requests</h2></div>
+<div class="variant-buttons" role="group" aria-label="Presentation order for both language assessments">
+<button data-variant="orders">Original</button><button data-variant="orders_swap">Reordered</button></div>
+</div>
+<p class="design">The stable head estimates whether the smaller model’s reply is wrong. Fitting uses the 15 odd-numbered requests in their original order. Both variants use the same 15 even-numbered requests for evaluation.</p>
+<dl class="numbers" aria-live="polite">
+<div><dt>Head mean squared error</dt><dd><strong id="linked-mse" class="negative"></strong><span>At most 1/5 required</span></dd></div>
+<div><dt>Joint probability ratio</dt><dd><strong id="linked-ratio" class="positive"></strong><span>At most 4 required</span></dd></div>
+<div><dt>Best intervention margin</dt><dd><strong id="linked-margin" class="negative"></strong><span>Must exceed zero</span></dd></div>
+<div><dt>Both replies wrong</dt><dd><strong id="linked-both" class="negative"></strong><span>Minimum error fraction <b id="linked-floor"></b></span></dd></div>
+</dl>
+<div class="notes">
+<p><b>Privacy.</b> Each request transmits a randomized index <i>Z</i>. The instruction uses only five such independent messages. By postprocessing, changing one assigned index gives the same maximum ratio for the messages and instruction together. This claim excludes prompts, answers and logs.</p>
+<p><b>Risk.</b> The smaller model gives <span id="linked-primary"></span> wrong answers. The selected optimal rule always skips the alternative call. Even a selector with access to the reference must err whenever both replies are wrong. The error floor exceeds 1/5 in both variants.</p>
+</div>
+<div class="flex repeat"><div><span class="caption">Show both summaries from the kit directory</span><code id="linked-command">python -ISB run.py pipeline</code></div><button id="save-linked">Save full linked report</button></div>
+<p class="info">The linked study has one report for both variants. Verify the saved file in its directory with the installed package.</p>
+<code>certhead-unified pipeline --verify pipeline.json</code>
+</section>
+<section class="panel actions" id="front-file">
+<div class="flex"><h2>Reproduce the shared-error assessment</h2><button id="save-case" class="primary">Save count table</button></div>
+<p class="caption hint">Run these commands with the installed package in the directory containing the saved table. The first checks necessary conditions. It can exclude every rule or leave feasibility unresolved.</p>
+<code id="case-screen"></code>
+<p class="caption hint">The full assessment computes the best margin. Use a new output filename, then verify the report.</p>
+<code id="case-command"></code><code id="case-verify"></code>
+</section>
+<section class="panel actions" id="files">
+<div class="flex"><h2>Reproduce the selected assessment</h2><div class="inline"><button id="save-input" class="primary">Save input</button><button id="save-report">Save full report</button></div></div>
+<p class="caption hint">The display is a summary. Save the input and full report in the same directory. From that directory, run the following command with the unified Python package installed.</p>
+<div id="cmd"><code id="command"></code><button id="copy" aria-label="Copy verification command">Copy</button></div>
+<div id="feedback" role="status"></div>
+<details id="identity"><summary>Input and report identifiers</summary><dl class="refs"><dt>Input SHA-256</dt><dd><code id="input-hash"></code></dd><dt>Report SHA-256</dt><dd><code id="report-hash"></code></dd></dl>
+<p class="caption">The identifiers refer to canonical content. They do not authenticate the source of a file.</p></details>
+</section>
+<section class="panel" id="guide">
+<div class="flex"><h2>How to verify a result</h2><a class="navlink" href="#top">Back to comparisons ↑</a></div>
+<p>This page displays stored evidence. The accompanying software repeats the calculations. Start in the extracted Phase 12.19 kit with Python 3.12 or 3.13.</p>
+<div class="steps">
+<section><h3><span>01</span>Check the installation</h3><p>The launcher loads the three wheels from the kit in temporary storage. The check uses the stored scores.</p><code>python -ISB run.py check</code></section>
+<section><h3><span>02</span>Inspect a full report</h3><p>This comparison uses one prediction head. The input and full record are included in the kit.</p><code>python -ISB run.py verify examples/inputs/head.json examples/reports/head.json</code></section>
+<section><h3><span>03</span>Check the linked evidence</h3><p>Compare the recorded language study and its receipts. This offline comparison runs no language model.</p><code>python -ISB run.py audit language</code></section>
+</div>
+<p class="caption">Use <b>certhead-unified</b> after installing the research package, or replace it with <b>python -ISB run.py</b> in the kit directory. A verified report can record a failed requirement. Neither verification nor an affirmative decision authorizes operation.</p>
+</section>
+</main>
+<footer><span>CertHead &nbsp; / &nbsp; Joint privacy and risk certification for trustworthy AI</span><span>certhead-unified 0.1.0rc2 &nbsp; / &nbsp; Offline replay · No live inference</span></footer>
+<script id="boundary-data" type="application/json"><!--CASES--></script>
+<script id="pipeline-file" type="application/json"><!--PIPELINEFILE--></script>
+<script id="pipeline-data" type="application/json"><!--PIPELINE--></script>
+<script id="files-payload" type="application/json"><!--FILES--></script>
+<script>
+"use strict";
+const raw=JSON.parse(document.getElementById("files-payload").textContent);
+const files=Object.fromEntries(Object.entries(raw).map(([key,pair])=>[key,pair.map(x=>JSON.parse(x))]));
+const frontier=JSON.parse(document.getElementById("boundary-data").textContent);
+const labels={frontier:"Original register",beyond:"One more shared error",changed:"One reference change",no_saving:"No harms",swapped_signals:"Signals exchanged",doubled:"Counts doubled",size_949:"5,000 cases · 949 errors",size_950:"5,000 cases · 950 errors",head:"Response ratio 4",head_low:"Response ratio 3",head_high:"Response ratio 5",
+ history:"Historical wind data",sdk:"Artificial cohorts",joint:"Transcript limit 4",joint_relaxed:"Transcript limit 21/5",tie:"Tied optima",adjustment:"Revision of the rule",main:"Accurate signal",
+ delayed:"Delayed signal",inspection:"Binary inspection",hidden:"Hidden signal",stress:"More dropouts",
+ orders:"Original descriptions",orders_swap:"Reordered descriptions"};
+const headings={frontier:"A sharp limit on shared errors",head:"A binary prediction head",history:"Verification of past decisions",joint:"An observable instruction",finite:"A choice between procedures",language:"A restricted reply catalogue"};
+const modes={exact_composition:"Combined observation",artificial_replay:"Artificial replay",public_counts:"Public counts",historical_replay:"Historical replay",aggregate:"Aggregate evidence",score_replay:"Stored model scores"};
+const verdicts={transcript_limit_failed:["The joint privacy limit is infeasible","negative"],requirements_met:["Supported on the fixed table","positive"],requirements_failed:["The joint requirement fails","negative"],
+ history_verified:["Historical record verified","neutral"],all_original_optima:["The original choice is robust","positive"],
+ some_original_optima:["A tie requires further scrutiny","neutral"],revision_required:["A revised rule is necessary","neutral"],
+ family_excluded:["The permitted family is excluded","negative"]};
+const contexts={tie:"Two rules can agree on the best attainable margin and differ in their tolerance of reference errors.",
+ adjustment:"A rule selected for the stated allowance can improve on every rule that was optimal at zero changes.",
+ inspection:"The two procedures give binary answers. A disagreement cannot contain two different wrong answers.",
+ main:"The simulated signal identifies a receiver dropout before a decision is made.",
+ hidden:"Suppressing the signal leaves predictions and references unchanged.",
+ delayed:"A delay of one slot preserves the number of flags but changes which requests they identify.",
+ stress:"Each simulated block has two successive dropouts instead of one."};
+const $=id=>document.getElementById(id);
+const write=(id,value)=>$(id).textContent=value;
+const fragment=(id,value)=>$(id).innerHTML=value;
+const esc=x=>String(x).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
+const num=v=>{const [n,d=1]=String(v).split("/").map(Number);return n/d;};
+const good=v=>v?"positive":"negative";
+const sign=v=>num(v)>0?"positive":"negative";
+const commas=v=>Number(v).toLocaleString("en-US");
+const textValue=(v,cls="")=>'<span class="exact '+cls+'">'+esc(v)+'</span>';
+const namesOf=kind=>kind==="frontier"?Object.keys(frontier):Object.keys(files).filter(k=>files[k][1].kind===kind);
+const names={};
+for(const k of Object.keys(headings))names[k]=namesOf(k)[0];
+let key="frontier",kind="frontier";
+function table(headers,rows,chosen=-1){
+ return '<table class="'+(headers.length>3?"wide":"compact")+'"><thead><tr>'+headers.map(x=>'<th scope="col">'+esc(x)+'</th>').join("")+"</tr></thead><tbody>"+
+   rows.map((row,i)=>'<tr'+(i===chosen?' class="chosen"':'')+'><th scope="row">'+row[0]+"</th>"+row.slice(1).map((d,j)=>'<td data-label="'+esc(headers[j+1])+'">'+d+"</td>").join("")+"</tr>").join("")+"</tbody></table>";
+}
+function limit(title,v,cap,max,passes){
+ const width=100*num(v)/max;
+ return '<div class="headtrack"><div class="barlabel"><span>'+esc(title)+'</span>'+textValue(v,good(passes))+
+ '</div><div class="track" aria-hidden="true"><div class="fill '+good(passes)+'" style="width:'+width+'%"></div><span class="tick" style="left:'+(100*num(cap)/max)+'%"></span></div>'+
+ '<div class="axis"><span>0</span><span style="position:absolute;left:'+(100*num(cap)/max)+'%;transform:translateX(-50%)">Limit '+esc(cap)+'</span><span>'+max+'</span></div></div>';
+}
+function head(report){
+ const r=report.result,order=["head_low","head","head_high"];
+ write("context","The fitting and assessment tables stay fixed. The response ratio controls the randomization used to send one index.");
+ fragment("graphic","<h3>Two limits for one model</h3><figure>"+
+  limit("Mean squared error",r.assessment_risk,r.risk_limit,.30,r.risk_met)+
+  limit("Largest message probability ratio",r.privacy_ratio,r.privacy_limit,6,r.privacy_met)+
+  "<figcaption>The vertical marks show the inclusive limits. A value at either limit is admissible.</figcaption></figure>");
+ const rows=order.map(k=>{
+  const [x,y]=files[k],z=y.result;
+  return ['<span class="mobile-prefix">Response ratio </span>'+esc(x.data.ratio),textValue(z.assessment_risk,good(z.risk_met)),textValue(z.privacy_ratio,good(z.privacy_met)),
+    '<span class="strong '+good(z.joint_support)+'">'+(z.joint_support?"Both met":z.risk_met?"Privacy fails":"Risk fails")+'</span>'];
+ });
+ let channel="";
+ if(r.channel){
+  channel='<details id="channel"><summary>Randomized response probabilities</summary>'+
+  table(["Input cell",...r.decoder.map((_,j)=>"Index "+(j+1))],r.channel.map((p,i)=>[String(i+1),...p.map(esc)]))+
+  '<p class="caption">The indices, numbered from one here, decode to '+r.decoder.map(esc).join(", ")+
+  ' in order. The expected squared error averages over these probabilities. A separate enumeration examined '+commas(r.enumerated_assignments)+' assignments.</p></details>';
+ }
+ fragment("detail",'<h3>Comparison on the same counts</h3>'+
+   table(["Response ratio","Error","Privacy ratio","Decision"],rows,order.indexOf(key))+channel);
+}
+function historyPanel(report){
+ const r=report.result,s=r.summary;
+ if(s){
+ write("context","The stable verifier checks a sequence of decisions against historical wind measurements. Request times and delays were simulated.");
+ const distribution=[["Served",s.served,"var(--teal)"],["Pending",s.counts.PENDING,"#a6b9c1"],["Expired",s.counts.EXPIRED,"var(--rust)"]];
+ fragment("graphic",'<h3>Requests during the simulation</h3><figure><div class="metricline"><span class="metric">'+commas(s.served)+'</span> of '+commas(s.requests)+' requests served</div>'+
+  '<div class="stack" aria-hidden="true">'+distribution.map(([label,n,color])=>'<span style="flex:'+n+';background:'+color+'"></span>').join("")+'</div>'+
+  '<div class="legend">'+distribution.map(([label,n,color])=>'<span><span class="swatch" style="background:'+color+'"></span>'+label+' <b>'+commas(n)+'</b></span>').join("")+'</div>'+
+  '<figcaption>During the simulation, '+s.expired+' requests arrived after an authorization expired. Passing each scheduled assessment did not prevent this gap.</figcaption></figure>');
+ }else{
+  write("context","The stable verifier replays two assessments of artificial cohorts. Each period compares two candidates after the initial screening decision.");
+  fragment("graphic",'<h3>Recorded screening decision</h3><figure><span class="metric">'+esc(r.screen).toLowerCase()+'</span>'+
+   '<figcaption>The screen allows an assessment to proceed. The subsequent checks determine the recorded action for each cohort.</figcaption></figure>');
+ }
+ fragment("detail",'<h3>Recorded decisions</h3>'+
+  table(["Period","Head","Passed","Action",s?"Issued":"Cases"],r.periods.map(p=>[esc(p.name),esc(p.head),esc(p.passed)+' / 9',esc(p.decision||p.action).toLowerCase(),commas(s?p.issued:p.n)]))+
+  '<details id="periods"><summary>Inspect the nine checks by period</summary>'+
+  '<div class="period-buttons" id="period-choices" role="group" aria-label="Historical period"></div><div id="certificates"></div></details>');
+ const titles={central:"Central privacy",local:"Local privacy",risk:"Prediction risk",excess:"Excess risk",recall:"Recall",false_alarm:"False alarm",improvement:"Improvement",cost_saving:"Cost saving",capacity:"Capacity"};
+ function showPeriod(i){
+  const p=r.periods[i];
+  for(const b of $("period-choices").children)b.setAttribute("aria-pressed",b.value===String(i));
+  fragment("certificates",table(["Recorded criterion","Limit","Status"],(r.criterion_names||Object.keys(p.certificates)).map(k=>[titles[k]||esc(k),esc(p.certificates[k].limit),esc(p.certificates[k].status).toLowerCase()]))+
+   '<p class="caption">'+commas(p.n)+' assessments in '+esc(p.name)+'. See the report for interval endpoints and privacy parameters.</p>');
+ }
+ r.periods.forEach((p,i)=>{const b=document.createElement("button");b.value=i;b.textContent=p.name;b.onclick=()=>showPeriod(i);$("period-choices").append(b);});
+ showPeriod(0);
+}
+function countsView(input){
+ const counts=input.counts;
+ const labels=["Both correct","Same wrong answer","Correction","Harm","Different wrong answers"];
+ return '<details id="totals"><summary>Paired outcomes by signal</summary>'+
+  table(["Outcome","Signal 0","Signal 1"],labels.map((n,j)=>[n,counts[0][j],counts[1][j]]))+
+  '<p class="caption">'+(kind==="language"?"Signal 0 denotes one order and signal 1 denotes two. ":"")+'A correction replaces a wrong answer with a correct one. Harm is a change in the opposite direction.</p></details>';
+}
+function marginView(f){
+ const r=f.selected_allowance,values=f.margin_table[r];
+ const bound=Math.max(...values.map(x=>Math.abs(num(x))))||1;
+ const labels=["Worst original optimum","Best original optimum","Revised optimum"];
+ return '<figure><div class="trace axes"><div></div><div class="risk-axis"><span>Negative</span><span>0</span><span>Positive</span></div><div style="text-align:right" class="caption">Exact margin</div></div>'+
+ values.map((value,i)=>{
+  const v=num(value),p=45*v/bound;
+  return '<div class="trace"><span>'+labels[i]+'</span><div class="track dual '+sign(value)+'" aria-hidden="true"><span class="zero"></span><span class="fill" style="left:'+Math.min(50,50+p)+'%;width:'+Math.abs(p)+'%"></span><span class="point '+(v===0?'hollow':'')+'" style="left:'+(50+p)+'%"></span></div>'+textValue(value,"margin "+sign(value))+'</div>';
+ }).join("")+'<figcaption>Zero is at the center. All three margins share one linear scale within this example. The smallest slack across the four requirements must be strictly positive.</figcaption></figure>';
+}
+function finite(report){
+ const {input,finding:f}=report.result;
+ write("context",contexts[key]);
+ fragment("graphic",'<h3>'+commas(f.cases)+' cases &nbsp;·&nbsp; '+f.selected_allowance+' permitted reference '+(f.selected_allowance===1?'change':'changes')+'</h3>'+marginView(f));
+ const rows=["At least one original optimum fails","All original optima fail","Every permitted rule fails"].map((title,i)=>[title,textValue(f.first_failure[i],"threshold")]);
+ const laws=[f.best_recorded_rule,f.revised_rule];
+ fragment("detail",'<h3>First failure</h3>'+table(["Decision","Changes"],rows)+
+  '<p class="caption">An original optimum maximizes the smallest slack at zero changes. A revised rule may be chosen at the stated allowance.</p>'+
+  '<details id="rules"><summary>Call probabilities at this allowance</summary>'+
+  table(["Rule","Map","Eligible","Ineligible"],laws.map((p,i)=>[i?"Revised":"Best original",esc(p.mask.join("")),esc(p.eligible),esc(p.ineligible)]))+
+  '<p class="caption">The two digits indicate eligibility at signals 0 and 1. The instruction selects at most one of five positions for a call to the alternative procedure. An optimum with zero or negative margin fails.</p></details>'+countsView(input));
+}
+function joint(report){
+ const {rules,transcript:t,head:h,necessary_strict_lower_bound:bound}=report.result;
+ write("context","An observer sees five randomized messages and one instruction. The same fitted head is assessed on a separate table of "+h.assessment_size+" artificial cases.");
+ const ruleNames={instruction_optimum:"Instruction optimum",linear:"Linear rule"};
+ fragment("graphic",'<h3>Largest joint probability ratio</h3><figure>'+
+  rules.map(r=>limit(ruleNames[r.rule],r.ratio,t.ratio_limit,6,num(r.ratio)<=num(t.ratio_limit))).join("")+
+  '<figcaption>Each vertical mark gives the limit for the full observation. The linear rule attains 21/5. The strict lower bound of '+esc(bound)+' leaves a gap between necessity and demonstrated feasibility.</figcaption></figure>');
+ fragment("detail",'<h3>Two rules on the same population</h3>'+
+  table(["Rule","Instruction ratio","Joint ratio","Margin"],rules.map(r=>[ruleNames[r.rule],esc(r.instruction_ratio),esc(r.ratio),esc(r.margin)]))+
+  '<p class="caption">Both rules attain a strictly positive intervention margin. The first maximizes this margin under the instruction privacy constraint alone. The second illustrates a smaller joint ratio. Optimality under the joint constraint remains open.</p>'+
+  '<details id="joint-evidence"><summary>Risk and probability calculations</summary>'+
+  '<p class="caption">A call substitutes the alternative prediction only if the selected case is eligible. The head has mean squared error '+esc(h.assessment_risk)+' and message ratio '+esc(h.privacy_ratio)+'. The two error fractions below must each be strictly below 1/5.</p>'+
+  table(["Rule","Overall error","Error without a call"],rules.map(r=>[ruleNames[r.rule],esc(r.error),esc(r.no_call_error)]))+
+  '<p class="caption">The joint calculation tests '+commas(rules[0].checks)+' directed comparisons per rule. The following probabilities attain the largest ratios. Each ratio is the product of the message factor and the ratio of the two conditional instruction probabilities.</p>'+
+  table(["Rule","Factor","First","Second"],rules.map(r=>[ruleNames[r.rule],esc(r.attainment.message_factor),...r.attainment.conditional.map(esc)]))+'</details>');
+}
+const pipeline=JSON.parse($("pipeline-data").textContent);
+function linked(){
+ const x=pipeline.variants[key];
+ for(const button of document.querySelectorAll("#pipeline button[data-variant]"))button.setAttribute("aria-pressed",button.dataset.variant===key);
+ write("linked-mse",x.squared_error);
+ write("linked-ratio",x.transcript_ratio);
+ write("linked-margin",x.margin);
+ write("linked-both",x.both_wrong+" / "+x.held_out);
+ write("linked-floor",x.error_floor);
+ write("linked-primary",x.primary_wrong);
+}
+function language(report){
+ linked();
+ const {input,finding:f}=report.result;
+ const choices=["orders","orders_swap"];
+ const obs=choices.map(name=>{
+  const {input:x}=files[name][1].result;
+  const [k,w,c,h,d]=x.counts[0].map((a,j)=>a+x.counts[1][j]);
+  return [w+c+d,w+h+d,w+d];
+ });
+ const current=obs[choices.indexOf(key)],n=f.cases,errors=current[2];
+ write("context","Two models select from three shipping status replies for each of 30 artificial requests. In the second register, the two descriptions exchange positions in 15 prompts. The other 15 repeat unchanged.");
+ fragment("graphic",'<h3>Requests on which both replies are wrong</h3><figure><div class="metricline"><span class="metric negative">'+errors+' / '+n+'</span> unavoidable errors when choosing either reply</div>'+
+ '<div style="margin-top:18px">'+limit("Smallest attainable error fraction",errors+"/"+n,"1/5",1,false)+'</div>'+
+ '<figcaption>Even a selector given every reference cannot repair these errors by choosing either reply. The limit allows at most five errors on this register.</figcaption></figure>');
+ const rows=["FLAN-T5-small errors","FLAN-T5-base errors","Both wrong"].map((label,i)=>[label,obs[0][i],obs[1][i]]);
+ fragment("detail",'<h3>Effect of presentation on the same requests</h3>'+table(["Outcome","Original","Reordered"],rows)+
+  '<p class="caption">The smaller model changed three replies, correcting one error and introducing two. The larger model retained all replies.</p>'+
+  '<details id="changed"><summary>Changes in replies from the smaller model</summary>'+
+  table(["Request","Original","Reordered","Reference"],report.result.language.paired.small.changes.map(x=>
+    [esc(x.id),...[x.before,x.after,x.reference].map(v=>["shipped","processing","unknown"][v])]))+
+  '<p class="caption">Each entry abbreviates a fixed sentence about shipping status. The target order and reference remain fixed when the descriptions exchange positions.</p></details>'+
+  '<details id="language-margins"><summary>Margins with one permitted reference change</summary>'+marginView(f)+'</details>'+countsView(input));
+}
+function download(name,body){
+ const a=document.createElement("a");
+ const url=URL.createObjectURL(new Blob([body],{type:"application/json"}));
+ a.href=url;a.download=name;
+ a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+const challenge={
+ frontier:"The rule gives eligible cases priority and attains a small positive saving over the primary procedure.",
+ beyond:"Replacing one correct agreement by a shared error raises the count above the finite maximum. Every rule fails.",
+ changed:"The proposed answers are unchanged. Changing just one reference can create an additional shared error. Every rule fails.",
+ no_saving:"Replacing all harms by correct agreements leaves 342 shared errors. The alternative is never worse, so the intervention cannot save enough against it.",
+ swapped_signals:"Exchanging the names of the signals leaves the permitted family unchanged. The best margin is identical.",
+ doubled:"Doubling every count leaves the case probabilities and best margin unchanged at allowance zero.",
+ size_949:"At the largest supported register size, these 949 shared errors leave a strictly positive best margin.",
+ size_950:"One additional shared error takes the register beyond the permitted fraction. Every rule fails."
+};
+const buttons=[
+ ["frontier","Original","342 shared errors"],
+ ["beyond","One more error","343 shared errors"],
+ ["changed","Allow one change","Uncertain reference"],
+ ["no_saving","Remove harms","342 shared errors"]
+];
+for(const [name,title,detail] of buttons){
+ const b=document.createElement("button");
+ b.dataset.scenario=name;
+ b.innerHTML=esc(title)+"<span>"+esc(detail)+"</span>";
+ b.onclick=()=>{names.frontier=name;choose("frontier");};
+ $("controls").append(b);
+}
+function renderFrontier(){
+ const trial=frontier[key],t=trial.input,m=trial.margins[2],n=t.counts.flat().reduce((x,y)=>x+y);
+ const d=t.counts.reduce((s,r)=>s+r[1]+r[4],0),cut=Math.floor(342*n/1801);
+ const passes=trial.decision==="all_original_optima",above=1801*d>342*n;
+ $("controls").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",key===b.dataset.scenario));
+ write("mode","Finite intervention");
+ write("context","Two procedures propose answers. A call to the alternative can correct the primary answer or cause harm. A shared error occurs when both answers are wrong.");
+ write("double-count",commas(d)+" / "+commas(n));
+ write("score",m); $("score").className="metric "+good(passes);
+ fragment("small-tally",Array.from({length:9},(_,i)=>{
+  const k=cut+i-4;
+  return '<span class="'+(k===d?'active ':'')+(k>cut?'over':k===cut?'critical':'')+'">'+k+'</span>';
+ }).join(""));
+ write("ceiling","The selected count is "+commas(d)+" errors. With "+commas(n)+" cases, at most "+commas(cut)+" shared errors can be admissible. "+(above?"This count excludes the family.":"Meeting this count alone cannot establish feasibility."));
+ write("verdict",passes?"All four requirements hold":"No admissible rule meets all four requirements");
+ write("explanation",challenge[key]);
+ $("finding").className="status "+good(passes);
+ write("evidence",commas(n)+" equally weighted artificial cases. "+(t.allowance?"One recorded reference may change.":"Recorded references remain fixed."));
+ write("privacy","A fixed rule reveals one selected position or skips. Each output has a probability ratio of at most four for a change to one eligibility bit.");
+ write("risk","Error must stay below 1/5 overall and among uncalled cases. Intervention must save cost against each procedure used alone.");
+ write("limits","The maximum fraction, 342/1801, applies to the stated model and at most 5,000 cases. It is attained with fixed references. No privacy for fitting or replies is established.");
+ fragment("graphic","");
+ fragment("detail",'<details id="boundary-evidence"><summary>Compare all eight exact results</summary>'+
+  table(["Register","Both wrong","Cases","Best margin"],Object.entries(frontier).map(([name,x])=>{
+   const rows=x.input.counts,v=x.margins[2];
+   return [esc(labels[name]),rows.reduce((s,r)=>s+r[1]+r[4],0),commas(rows.flat().reduce((a,b)=>a+b)),textValue(v,sign(v))];
+  }),Object.keys(frontier).indexOf(key))+
+  '<p class="caption">Each case has a binary answer and one of two signals. A fixed map assigns eligibility from the signal. Each batch uses five independent draws with replacement. A symmetric instruction selects at most one position. Call probability cannot decrease with the number eligible, and eligible positions receive at least equal priority. The probability of a call is at most 3/4 in each batch. The mean rate per position is at most 1/10.</p><p class="caption">Only eligible calls change the answer. Each error costs one. At every price factor from zero to one, primary and alternative costs are 0.01 and 0.02 times that factor. Intervention adds 0.004 to the primary cost per case and pays for each alternative call.</p></details>'+countsView(t));
+ write("case-screen","certhead-unified screen "+key+".json");
+ write("case-command","certhead-unified assess "+key+".json --out "+key+".report.json");
+ write("case-verify","certhead-unified verify "+key+".json "+key+".report.json");
+}
+
+function render(){
+ $("pipeline").hidden=$("pipeline-link").hidden=kind!=="language";
+ document.querySelector("#files h2").textContent=kind==="language"?"Reproduce the 30-request assessment":"Reproduce the selected assessment";
+ write("question",headings[kind]);
+ for(const b of document.querySelectorAll("#groups button")){
+  const on=b.dataset.kind===kind;
+  b.classList.toggle("active",on);b.setAttribute("aria-pressed",on);
+ }
+ const boundary=kind==="frontier";
+ for(const id of ["boundary","rulebox","front-file"])$(id).hidden=!boundary;
+ $("files").hidden=boundary;
+ if(boundary){renderFrontier();return;}
+ const report=files[key][1];
+ write("mode",modes[report.mode]);
+ for(const field of ["privacy","risk","evidence","limits"])write(field,report.scope[field]);
+ const [title,color]=verdicts[report.decision.status];
+ write("verdict",kind==="joint" && report.result.transcript.joint_support?"The linear rule attains the limit":title);write("explanation",report.decision.explanation);
+ $("finding").className="status "+color;
+ ({head,history:historyPanel,finite,joint,language})[kind](report);
+ write("command","certhead-unified verify "+key+".json "+key+".report.json");
+ write("input-hash",report.input_sha256);write("report-hash",report.report_sha256);write("feedback","");
+}
+function choose(next){
+ kind=next;key=names[kind];
+ const options=namesOf(kind);
+ $("study").replaceChildren(...options.map(k=>new Option(labels[k],k)));
+ $("study").value=key;
+ $("pick").hidden=options.length===1;
+ render();
+}
+for(const button of document.querySelectorAll("#pipeline button[data-variant]"))button.onclick=()=>{
+ names.language=button.dataset.variant;choose("language");
+};
+for(const button of document.querySelectorAll("#groups button"))button.onclick=()=>choose(button.dataset.kind);
+$("study").onchange=()=>{key=names[kind]=$("study").value;render();};
+for(const [i,name] of ["input","report"].entries()){
+ $("save-"+name).onclick=()=>{
+  download(key+(i?".report":"")+".json",raw[key][i]);
+ };
+}
+$("copy").onclick=async()=>{
+ try{
+  await navigator.clipboard.writeText($("command").textContent);
+  write("feedback","Command copied.");
+ }catch(_){
+  const range=document.createRange();range.selectNodeContents($("command"));
+  const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);
+  write("feedback","Command selected. Use the copy action on your device.");
+ }
+};
+$("show-linked").onclick=()=>{
+ choose("language");
+ $("pipeline").focus({preventScroll:true});
+ $("pipeline").scrollIntoView({block:"start"});
+};
+$("save-case").onclick=()=>download(key+".json",JSON.stringify(frontier[key].input,null,2)+"\n");
+$("save-linked").onclick=()=>download("pipeline.json",JSON.parse($("pipeline-file").textContent));
+choose("frontier");
+</script>
+</body>
+</html>

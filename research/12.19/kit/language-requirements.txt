@@ -1,0 +1,5 @@
+# Optional direct dependencies for the tested CPU reproduction.
+# The core review calculation requires none of them.
+numpy==2.3.5
+onnxruntime==1.23.2
+tokenizers==0.22.1

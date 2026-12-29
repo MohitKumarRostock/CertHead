@@ -1,0 +1,83 @@
+{
+  "decision": {
+    "explanation": "Both fixed requirements are met.",
+    "status": "requirements_met"
+  },
+  "external_replication": false,
+  "field_validation": false,
+  "format": "certhead.unified.assessment/1",
+  "input_sha256": "5d998e5c7c2265fda6319aeb9466c431f0c1ad52ed189b13788733d9395692ef",
+  "kind": "head",
+  "mode": "public_counts",
+  "operating_permission": false,
+  "report_sha256": "55e479d10ce7925186af8c10e1c1ec5c82db599ed609d93479ad7829564d6591",
+  "result": {
+    "assessment_risk": "361/2000",
+    "assessment_size": 200,
+    "central_privacy_claim": false,
+    "channel": [
+      [
+        "4/5",
+        "1/5"
+      ],
+      [
+        "4/5",
+        "1/5"
+      ],
+      [
+        "1/5",
+        "4/5"
+      ],
+      [
+        "1/5",
+        "4/5"
+      ]
+    ],
+    "decoder": [
+      "1/4",
+      "3/4"
+    ],
+    "directed_message_checks": 32,
+    "enumerated_assignments": 5740,
+    "external_replication": false,
+    "field_validation": false,
+    "format": "certhead.head.finding/1",
+    "input_sha256": "f20940ed09d70d15f70c116356966a9042dd363ba3ae02d43b493dce94c993be",
+    "joint_support": true,
+    "observation": "One randomized index from the fixed prediction head.",
+    "operating_permission": false,
+    "privacy_limit": 4,
+    "privacy_met": true,
+    "privacy_ratio": 4,
+    "response_ratio": 4,
+    "risk_limit": "1/5",
+    "risk_met": true,
+    "scope": "Exact mean squared score error on a fixed artificial assessment table.",
+    "segments": [
+      [
+        0,
+        2,
+        0
+      ],
+      [
+        2,
+        4,
+        1
+      ]
+    ],
+    "training_risk": "71/400",
+    "training_size": 400,
+    "version": "2.1.0"
+  },
+  "scope": {
+    "evidence": "Separate artificial fit and assessment counts for four input cells.",
+    "limits": "No central privacy claim for fitting and no inference to future cases.",
+    "privacy": "One randomized index from a fixed head. The probability ratio must be at most four.",
+    "risk": "Exact expected squared score error at most 1/5 on the assessment table."
+  },
+  "versions": {
+    "certhead-ai": "2.1.0",
+    "certhead-review": "0.1.0rc1",
+    "certhead-unified": "0.1.0rc2"
+  }
+}

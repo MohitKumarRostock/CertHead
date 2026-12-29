@@ -1,0 +1,44 @@
+{
+  "continuous_upper_limit": "14053/74000",
+  "crossing": "9/370",
+  "external_replication": false,
+  "field_validation": false,
+  "maximum": "342/1801",
+  "maximum_cases": 5000,
+  "open_eligible_fraction_interval": [
+    "480273/19792990",
+    "1991/81045"
+  ],
+  "operating_permission": false,
+  "size_and_shared_error_pairs": 138,
+  "tangent_slope": "1099/6000",
+  "triples_checked": 138,
+  "witnesses_at_allowance_zero": [
+    {
+      "D": 342,
+      "H": 60,
+      "h": 29,
+      "j": 44,
+      "n": 1801,
+      "slacks": [
+        "76/17406665",
+        "2181/87033325",
+        "1/966500",
+        "16722317/870333250"
+      ]
+    },
+    {
+      "D": 684,
+      "H": 120,
+      "h": 58,
+      "j": 88,
+      "n": 3602,
+      "slacks": [
+        "76/17406665",
+        "2181/87033325",
+        "1/966500",
+        "16722317/870333250"
+      ]
+    }
+  ]
+}

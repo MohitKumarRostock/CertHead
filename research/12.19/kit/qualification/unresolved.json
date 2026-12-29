@@ -1,0 +1,22 @@
+{
+  "allowance": 5,
+  "counts": [
+    [
+      193,
+      14,
+      1,
+      23,
+      0
+    ],
+    [
+      5,
+      0,
+      28,
+      2,
+      0
+    ]
+  ],
+  "format": "certhead.counts.review/1",
+  "name": "trial",
+  "responses": 4
+}

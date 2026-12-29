@@ -1,0 +1,115 @@
+{
+  "candidate_zip_sha256": "e2ce81c558c554b2b5b131a80701a4af279a2cc73c72cdb7b345a9b8a05023fc",
+  "external_replication": false,
+  "scope": "Project rehearsal",
+  "tests": {
+    "accept": {
+      "agreement": true,
+      "compare_exit": 0,
+      "freeze_exit": 0,
+      "input": {
+        "candidate_sha256": "c6bf5396f611565c5de82237e1cab99556222d7d84091a8266053b4f8b42dd57",
+        "digest_source": "Project copy only",
+        "predicted_margin": "223/29500",
+        "prediction": "all_original_optima",
+        "prior_access": "Internal software test with prior access.",
+        "reasoning": "Priority corner has sufficient gain.",
+        "role": "project_rehearsal",
+        "table": {
+          "allowance": 1,
+          "counts": [
+            [
+              84,
+              0,
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              0,
+              6,
+              0,
+              0
+            ]
+          ],
+          "responses": 2
+        }
+      },
+      "recalculation_matched": true,
+      "run_exit": 0
+    },
+    "disagree": {
+      "agreement": false,
+      "compare_exit": 1,
+      "freeze_exit": 0,
+      "input": {
+        "candidate_sha256": "c6bf5396f611565c5de82237e1cab99556222d7d84091a8266053b4f8b42dd57",
+        "digest_source": "Project copy only",
+        "predicted_margin": null,
+        "prediction": "family_excluded",
+        "prior_access": "Internal software test with prior access.",
+        "reasoning": "Deliberate disagreement.",
+        "role": "project_rehearsal",
+        "table": {
+          "allowance": 1,
+          "counts": [
+            [
+              84,
+              0,
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              0,
+              6,
+              0,
+              0
+            ]
+          ],
+          "responses": 2
+        }
+      },
+      "recalculation_matched": true,
+      "run_exit": 1
+    },
+    "excluded": {
+      "agreement": true,
+      "compare_exit": 0,
+      "freeze_exit": 0,
+      "input": {
+        "candidate_sha256": "c6bf5396f611565c5de82237e1cab99556222d7d84091a8266053b4f8b42dd57",
+        "digest_source": "Project copy only",
+        "predicted_margin": "0",
+        "prediction": "family_excluded",
+        "prior_access": "Internal software test with prior access.",
+        "reasoning": "Maximum saving equals zero under adverse changes.",
+        "role": "project_rehearsal",
+        "table": {
+          "allowance": 3,
+          "counts": [
+            [
+              144,
+              0,
+              0,
+              20,
+              0
+            ],
+            [
+              0,
+              0,
+              9,
+              0,
+              0
+            ]
+          ],
+          "responses": 2
+        }
+      },
+      "recalculation_matched": true,
+      "run_exit": 0
+    }
+  }
+}

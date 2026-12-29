@@ -1,0 +1,133 @@
+\input{head.tex}
+\hypersetup{pdfauthor={CertHead project},pdfkeywords={trustworthy AI, risk, privacy, private decisions, research software}}
+\newcommand{\src}[2]{\href{#1}{\textcolor{sea}{#2}}}
+\newcommand{\hdr}[1]{\textbf{\color{sea}#1}}
+\pdfbookmark[1]{Abstract}{start}
+{\sffamily\bfseries\color{sea}\large CertHead\par}
+{\fontsize{23.5}{27}\selectfont\bfseries Joint privacy and risk certification\\for trustworthy AI\par}
+\medskip
+{\large\color{muted}Necessary conditions for private intervention and verification of a consolidated research implementation\par}
+\smallskip
+{\sffamily CertHead project\quad / \quad Phase 12.19\quad / \quad 29 December 2026\par}
+\medskip
+\subsection{Abstract}
+A proposed intervention may be unable to meet its risk limit even when the two procedures on which it relies rarely fail together. A private instruction may reach too few correctable cases. It may also reduce error without justifying its cost relative to both procedures used separately.
+
+We derive necessary conditions for a symmetric instruction that selects at most one of five positions. The conditions account for uncertainty in the reference answers. They can exclude every admissible rule before optimization. Where the conditions leave feasibility open, the full calculation remains necessary.
+
+On 120 artificial tables the preliminary calculation excluded 79. Exact optimization confirmed all 79 exclusions and excluded six additional tables. In a separate illustration, two language models both gave a wrong answer on five of fifteen assessment cases in one presentation and four in the other. Neither presentation allowed the required error rate.
+
+The research software combines prediction, intervention and verification in one interface. It checks earlier reports and the complete evidence for the language illustration. The tests establish internal reproducibility under the stated conditions. They give no population risk bound or evidence of industrial performance.
+
+\block{Candidate for technical review}{The research interface is \textsf{certhead-unified 0.1.0rc2}. The stable distribution remains \textsf{certhead-ai 2.1.0}. Independent evaluation and a study on an operating service remain open.}
+
+\go{The object of certification}
+A joint assessment must specify the information available to an observer and the loss experienced by the affected party. These two quantities need not concern the same output. A private instruction can determine an action whose consequences are visible to the recipient. A privacy statement about the instruction alone cannot then describe everything the recipient learns.
+
+\subsection{Relation to the prediction problem}
+The original framework studies private prediction from a fixed representation [1]. A fitted head encodes the representation, randomizes an index and decodes it into a prediction. Stable software implements that task [2]. The extended framework also considers the decision to intervene [3, 4]. The decision problem below takes two answers as given. Its inequalities do not require optimality of a fitted head.
+
+\subsection{Cases and admissible actions}
+A register consists of \(n\) equally weighted cases, where \(1\le n\le 5{,}000\). Each case has a binary signal, a primary answer and an alternative answer in a common catalogue of \(K\) entries, \(2\le K\le32\). Exactly one entry is correct. A reference assignment specifies that entry for every case. Up to \(r\) entries of the recorded assignment may change independently, with \(0\le r\le n\). Signals and proposed answers stay fixed.
+
+An eligibility map assigns a bit to each signal value. There are four maps. Five independent uniform draws with replacement form a batch. A randomized instruction names one position or skips. At an eligible position a call replaces the primary answer in time. At an ineligible position it consumes resources and leaves the primary answer unchanged.
+
+\subsection{Observation}
+For a fixed rule, let \(P_e(o)\) be the probability of instruction \(o\) on eligibility vector \(e\). For every ordered pair \(e,e'\) differing at one position, the requirement is \(P_e(o)\le4P_{e'}(o)\) for each of the six instructions. Summing gives the same inequality for any event. In the terminology of [5] this corresponds to privacy parameter \(\log 4\) for this observation and adjacency. Fitting, reference files, released answers, repeated use and timing require separate treatment.
+
+\go{Rates and strict requirements}
+For \(k\) eligible positions, symmetry gives per-position call probabilities \(p_k\) for eligible and \(q_k\) for ineligible positions when present. Total use \(C_k=kp_k+(5-k)q_k\) is nondecreasing and at most \(3/4\). Priority requires \(p_k\ge q_k\) in mixed batches. If \(j\) cases are eligible, write \(u=j/n\). Let \(a,b\) be focal call probabilities for the two eligibility states averaged over the same four companions. These rates are defined hypothetically for an absent group. Mean use per position is \(c=ua+(1-u)b\le1/10\).
+
+Priority, monotonicity and the privacy inequality for the changed position give
+\[
+ q_k\le C_k/5\le C_{k+1}/5\le p_{k+1}\le4q_k,\qquad 0\le k\le4.
+\]
+Averaging gives \(b\le a\le4b\). These constraints and the mean limit describe a triangle with vertices \((0,0),(1/10,1/10),(4v,v)\), where \(v=1/[10(1+3u)]\).
+
+Skipping and uniform selection with call probability \(1/2\) realize the first two vertices. For the third, mark positions independently with probabilities \(4/5\) and \(1/5\) in the eligible and ineligible groups. Select uniformly among marks if any and retain the call with probability
+\[
+ \rho=\frac{1/2}{1-[(4-3u)/5]^5}\le\frac{1/2}{1-(4/5)^5}<3/4 .
+\]
+At fixed \(u\), processing the marks preserves their privacy bound. Total use increases with \(k\). Marking gives the focal ratio four, since a marked position faces the same companions in either state. Mean use is \(1/10\). In a mixed batch, the events in which just one of a given eligible and ineligible pair is marked have probabilities \(16/25\) and \(1/25\), favoring the eligible position. When both are marked their selection probabilities agree. This proves priority. Mixtures realize the triangle.
+
+\subsection{Loss and cost}
+For group \(i\in\{0,1\}\), let \(X_i\) count primary errors and \(G_i\) count primary minus alternative errors. Group 1 is eligible. Write \(X=X_0+X_1\) and \(G=G_0+G_1\). An error costs one. The primary and alternative cost \(0.01\lambda\) and \(0.02\lambda\) per use for \(0\le\lambda\le1\). Intervention incurs the primary cost, a fixed \(1/250\) per case and the charge for every call.
+
+\stem{Four margins for a single rule}
+Overall error and error conditional on no call must each lie strictly below \(1/5\). Expected loss including charges must be strictly smaller than for either procedure alone at every price. Define the four slacks
+\[
+\begin{aligned}
+ S_1&=1/5-(X-aG_1)/n,\\
+ S_2&=(1-c)/5-\{(1-b)X_0+(1-a)X_1\}/n,\\
+ S_3&=aG_1/n-1/250-c/50,\\
+ S_4&=(aG_1-G)/n-1/250 .
+\end{aligned}
+\]
+The second slack multiplies the conditional margin by \(1-c>0\). Relative to the primary, the greatest additional charge occurs at \(\lambda=1\). Relative to the alternative, saving has slope \(0.01-0.02c>0\), so its least value occurs at zero. This accounts for both price endpoints.
+
+Let \(\mathcal R_r\) contain the allowed reference assignments. A rule \(t\) specifies one map and rates in its triangle. The best robust margin is
+\[
+ L_r=\max_t\ \min_{y\in\mathcal R_r}\ \min_{1\le i\le4} S_i(t,y).
+\]
+The order of optimization requires the same rule to work for every allowed assignment. A positive value establishes finite feasibility. At zero at least one strict requirement fails. The numerical margin reflects the chosen scaling of the four slacks.
+
+\subsection{Exact assessment}
+For each signal, the counts distinguish correct agreements, identical wrong answers, corrections, harms and distinct wrong answers. A correction changes a wrong primary answer to a correct one. A harm does the converse. A pair of unequal answers can both be wrong only when \(K\ge3\). These categories determine the attainable error pairs and the minimum number of reference changes needed to reach them.
+
+Each assignment gives affine slacks in the two rates. There are finitely many assignments, and the triangles are compact. The maximum is attained. The full calculation minimizes each slack over allowed changes and optimizes a common lower bound. It also checks which optima for the recorded references survive at allowance \(r\). The accompanying specification gives the ordered count calculation and a separate check.
+
+\go{Necessary conditions for intervention}
+Let \(D\) count cases with two wrong answers, including distinct wrong answers. For a given map put \(w=n+3j\), \(A=2n/(5w)\) and \(m=\lfloor3w/200\rfloor+1\).
+
+\thm{Proposition 1.} For every reference assignment under which all four slacks are positive, \(G_1\ge m\), \(m\le j\), and
+\begin{align}
+ 5wD &< nw-(3n+15j)m, \label{eq:all}\\
+ 5(3n+10j)(D+m)&<(3n+14j)n . \label{eq:uncalled}
+\end{align}
+
+\proof The rate inequalities imply \(b\ge c/(1+3u)\) and \(a\le4c/(1+3u)\le A\). Since \(S_3>0\), mean use is positive. Hence
+\[
+ \frac{G_1}{n}>
+ \left(\frac{1}{250c}+\frac1{50}\right)\frac{1+3u}{4}
+ \ge\frac{3(1+3u)}{200}.
+\]
+The integer gain is at least \(m\). At least \(m\) eligible cases must be corrections, so \(j\ge m\). Every shared error persists. At least \(1-A\) of the correction mass remains in expectation. Thus \(D+(1-A)m<n/5\), which gives (\ref{eq:all}).
+
+At least \(D+m\) primary answers are wrong, and at most \(j\) of the wrong answers are eligible. The uncalled error mass is therefore at least \((1-b)(D+m)/n-(a-b)u\). Since \((a-b)u=c-b\), positivity of \(S_2\) requires
+\[
+ \frac{D+m}{n}<\frac15+\frac45\frac{c-b}{1-b}
+ \le \frac15+\frac45\frac{u}{3+10u}.
+\]
+For fixed \(c\) the ratio decreases with \(b\). At \(b=c/(1+3u)\) it is \(3uc/(1+3u-c)\), nondecreasing in \(c\). Substitution of \(c=1/10\) gives (\ref{eq:uncalled}).\done
+
+\subsection{Strict inequalities in software}
+For integers \(P,Q\) with \(Q>0\), the largest integer satisfying \(QD<P\) is \(\lfloor(P-1)/Q\rfloor\). Applying this identity to both inequalities preserves the decision at equality. The smaller limit is an upper bound on \(D\) for this map.
+
+\go{Uncertainty in the reference answers}
+Let \(B\) count correct agreements on the recorded references. For one map let \(h,H,\ell\) count eligible corrections, harms and distinct wrong pairs, respectively. Write \(s=\min(h,r)\). Each case can change its correct entry without changing the answers or signal.
+
+\thm{Proposition 2.} The largest shared count \(D^+\) and the smallest eligible gain \(G_1^-\) over \(\mathcal R_r\) are
+\[
+ D^+= D+\begin{cases}\min(r,B),&K=2,\\
+ \min(r,n-D),&K\ge3,\end{cases}\qquad
+ G_1^-=h-H-2s-\min(r-s,\ell).
+\]
+\proof A correct agreement becomes a shared error by changing its reference. A pair with just one correct answer can become a shared error precisely when a third answer exists. Each change adds at most one shared error. This proves the first equality. For gain, changing a correction to a harm decreases the count difference by two. Each distinct wrong pair can then contribute a decrease of one. No other change can further decrease gain. Selecting decreases in this order attains the minimum.\done
+
+\subsection{A sound exclusion rule}
+For each map the software tests (\ref{eq:all}) and (\ref{eq:uncalled}) at \(D^+\), and requires \(j\ge m\) and \(G_1^-\ge m\). The recorded assignment also belongs to \(\mathcal R_r\). If the gain there is positive, \(S_1\) and \(S_4\) increase with \(a\). Consequently
+\[
+ n/5-X+AG_1>0,\qquad AG_1-G-n/250>0
+\]
+are necessary on the recorded assignment.
+
+\thm{Corollary.} If every map fails at least one test, \(L_r\le0\). Indeed a feasible rule would have a map passing every necessary test. The worst assignments may differ because each test must hold universally. Passing all tests need not imply feasibility.\done
+
+\subsection{An unresolved case}
+In one example with 266 cases, only the map making the 35-case group eligible passes all tests. That group has 28 corrections and two harms. The other has one correction and 23 harms. The allowance is five. Changing five of those harms to corrections is allowed. This gives \(G=14\) and \(G_1=26\). Since \(a\le2/5\), we have \(aG_1<G\) and \(S_4<0\). The preliminary check of \(S_4\) uses the recorded references.
+
+\block{Interpretation}{The result \textsf{family\_excluded} establishes infeasibility in this family. The result \textsf{unresolved} requires full assessment. Neither supplies an optimal margin.}
+
+\input{results.tex}
+\input{references.tex}
+\end{document}

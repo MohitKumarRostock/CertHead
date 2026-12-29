@@ -1,0 +1,3301 @@
+{
+  "central_privacy_claim": false,
+  "design": {
+    "assessment_ids": [
+      "Q02",
+      "Q04",
+      "Q06",
+      "Q08",
+      "Q10",
+      "Q12",
+      "Q14",
+      "Q16",
+      "Q18",
+      "Q20",
+      "Q22",
+      "Q24",
+      "Q26",
+      "Q28",
+      "Q30"
+    ],
+    "cell": "2 * code + indicator(primary answer index equals 2)",
+    "fit_ids": [
+      "Q01",
+      "Q03",
+      "Q05",
+      "Q07",
+      "Q09",
+      "Q11",
+      "Q13",
+      "Q15",
+      "Q17",
+      "Q19",
+      "Q21",
+      "Q23",
+      "Q25",
+      "Q27",
+      "Q29"
+    ],
+    "fit_source": "orders",
+    "floor": "Both candidate answers are wrong. Selecting either answer incurs error.",
+    "limits": "No guarantee for fitting, prompts, scores, logs, answers or future requests. The paired variants share the same artificial requests.",
+    "scope": "Five independent transmissions and one instruction from a fixed rule. One assigned index may change.",
+    "signal": "Transmitted index Z",
+    "target": "The primary answer differs from the reference.",
+    "weight_units_per_case": 5,
+    "weights": "Exact channel probabilities. The 75 units represent 15 requests."
+  },
+  "external_replication": false,
+  "field_validation": false,
+  "format": "certhead.pipeline/1",
+  "language": {
+    "input": {
+      "data": {
+        "source": "local_inference",
+        "study": "orders"
+      },
+      "format": "certhead.unified.request/1",
+      "kind": "language"
+    },
+    "report": {
+      "decision": {
+        "explanation": "No permitted rule meets every strict requirement at this allowance.",
+        "status": "family_excluded"
+      },
+      "external_replication": false,
+      "field_validation": false,
+      "format": "certhead.unified.assessment/1",
+      "input_sha256": "ffaac5e0e8898ef65c29415525cc994c2e55814c6c2cdf48bc4756bdc61f0632",
+      "kind": "language",
+      "mode": "local_inference",
+      "operating_permission": false,
+      "report_sha256": "77540653af87d45b7bb7a99dd7abcf5d6c571bb66041ae223ee7447276d435d2",
+      "result": {
+        "finding": {
+          "all_recorded_optima_supported": false,
+          "best_recorded_rule": {
+            "directed_checks": 960,
+            "eligible": "0",
+            "ineligible": "0",
+            "mask": [
+              0,
+              0
+            ],
+            "mixture": [
+              "1",
+              "0",
+              "0"
+            ],
+            "slacks": [
+              "-11/30",
+              "-11/30",
+              "-1/250",
+              "47/750"
+            ],
+            "table_sha256": "4b72f0a7adc067bcfe26f7b8b3bd7a73acdc7fd1d30c92600679af3a5fad3005"
+          },
+          "cases": 30,
+          "columns": [
+            "worst_recorded_optimum",
+            "best_recorded_optimum",
+            "reoptimized_family"
+          ],
+          "corner_rules": [
+            {
+              "eligible": "0",
+              "ineligible": "0",
+              "mask": [
+                0,
+                0
+              ]
+            },
+            {
+              "eligible": "2/5",
+              "ineligible": "1/10",
+              "mask": [
+                0,
+                0
+              ]
+            },
+            {
+              "eligible": "1/10",
+              "ineligible": "1/10",
+              "mask": [
+                0,
+                0
+              ]
+            },
+            {
+              "eligible": "0",
+              "ineligible": "0",
+              "mask": [
+                0,
+                1
+              ]
+            },
+            {
+              "eligible": "0",
+              "ineligible": "0",
+              "mask": [
+                1,
+                0
+              ]
+            },
+            {
+              "eligible": "0",
+              "ineligible": "0",
+              "mask": [
+                1,
+                1
+              ]
+            }
+          ],
+          "external_replication": false,
+          "family_support": false,
+          "field_validation": false,
+          "first_failure": [
+            0,
+            0,
+            0
+          ],
+          "format": "certhead.counts.finding/1",
+          "input_sha256": "48e88ed7ecffbc85fbe761f518bc53a839290746a4b0dadbfaffb2632ea98550",
+          "margin_table": {
+            "0": [
+              "-1/3",
+              "-1/3",
+              "-1/3"
+            ],
+            "1": [
+              "-11/30",
+              "-11/30",
+              "-11/30"
+            ]
+          },
+          "name": "orders",
+          "operating_permission": false,
+          "recorded_margin": "-1/3",
+          "revised_rule": {
+            "directed_checks": 960,
+            "eligible": "0",
+            "ineligible": "0",
+            "mask": [
+              0,
+              0
+            ],
+            "mixture": [
+              "1",
+              "0",
+              "0"
+            ],
+            "slacks": [
+              "-11/30",
+              "-11/30",
+              "-1/250",
+              "47/750"
+            ],
+            "table_sha256": "4b72f0a7adc067bcfe26f7b8b3bd7a73acdc7fd1d30c92600679af3a5fad3005"
+          },
+          "selected_allowance": 1
+        },
+        "input": {
+          "allowance": 1,
+          "counts": [
+            [
+              3,
+              3,
+              2,
+              5,
+              2
+            ],
+            [
+              3,
+              4,
+              2,
+              3,
+              3
+            ]
+          ],
+          "format": "certhead.counts.review/1",
+          "name": "orders",
+          "responses": 3
+        },
+        "language": {
+          "checked_answers": 120,
+          "environment": {
+            "machine": "x86_64",
+            "packages": {
+              "numpy": "2.3.5",
+              "onnxruntime": "1.23.2",
+              "tokenizers": "0.22.1"
+            },
+            "python": "3.12.16",
+            "system": "Linux"
+          },
+          "operating_permission": false,
+          "paired": {
+            "base": {
+              "changed_score_treatments": 15,
+              "changes": [],
+              "lost": 0,
+              "restored": 0,
+              "unchanged_score_controls": 15
+            },
+            "small": {
+              "changed_score_treatments": 15,
+              "changes": [
+                {
+                  "after": 1,
+                  "before": 0,
+                  "code": 1,
+                  "id": "Q20",
+                  "reference": 1
+                },
+                {
+                  "after": 1,
+                  "before": 0,
+                  "code": 1,
+                  "id": "Q25",
+                  "reference": 0
+                },
+                {
+                  "after": 2,
+                  "before": 0,
+                  "code": 1,
+                  "id": "Q29",
+                  "reference": 0
+                }
+              ],
+              "lost": 2,
+              "restored": 1,
+              "unchanged_score_controls": 15
+            }
+          },
+          "paired_inputs": {
+            "orders": {
+              "allowance": 1,
+              "counts": [
+                [
+                  3,
+                  3,
+                  2,
+                  5,
+                  2
+                ],
+                [
+                  3,
+                  4,
+                  2,
+                  3,
+                  3
+                ]
+              ],
+              "format": "certhead.counts.review/1",
+              "name": "orders",
+              "responses": 3
+            },
+            "orders_swap": {
+              "allowance": 1,
+              "counts": [
+                [
+                  3,
+                  3,
+                  2,
+                  5,
+                  2
+                ],
+                [
+                  3,
+                  5,
+                  2,
+                  2,
+                  3
+                ]
+              ],
+              "format": "certhead.counts.review/1",
+              "name": "orders_swap",
+              "responses": 3
+            }
+          },
+          "plan_sha256": "733f8feaeab40d51dfab5892def89ec7b6917ae92b653f2b00a375615c06499b",
+          "register_sha256": {
+            "orders": "4d6eb9ff22f6f84f975b2255d74eea204a73db28d0546d68e79f477614720195",
+            "orders_swap": "e214eea59f500b5fb6faeeb7e8a1cd4b12bb77aa8f6b99217441dedb5065e7e2"
+          },
+          "reran_models": true,
+          "score_entries": 2160,
+          "variant": "orders"
+        },
+        "laws": {
+          "best_recorded_rule": {
+            "directed_checks": 960,
+            "eligible_fraction": "0",
+            "mean_call_rate": "0",
+            "probability_ratio": "1",
+            "ratio_limit": 4,
+            "table": [
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ]
+            ],
+            "table_sha256": "4b72f0a7adc067bcfe26f7b8b3bd7a73acdc7fd1d30c92600679af3a5fad3005"
+          },
+          "revised_rule": {
+            "directed_checks": 960,
+            "eligible_fraction": "0",
+            "mean_call_rate": "0",
+            "probability_ratio": "1",
+            "ratio_limit": 4,
+            "table": [
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ]
+            ],
+            "table_sha256": "4b72f0a7adc067bcfe26f7b8b3bd7a73acdc7fd1d30c92600679af3a5fad3005"
+          }
+        },
+        "proof": {
+          "checks": {
+            "0": {
+              "A": "-1/3",
+              "B": {
+                "a": "0",
+                "b": "0",
+                "dual": {
+                  "00": [
+                    [
+                      7,
+                      "1"
+                    ]
+                  ],
+                  "01": [
+                    [
+                      0,
+                      "2/45"
+                    ],
+                    [
+                      1,
+                      "1/90"
+                    ],
+                    [
+                      7,
+                      "1"
+                    ]
+                  ],
+                  "10": [
+                    [
+                      0,
+                      "2/15"
+                    ],
+                    [
+                      1,
+                      "1/30"
+                    ],
+                    [
+                      7,
+                      "1"
+                    ]
+                  ],
+                  "11": [
+                    [
+                      0,
+                      "8/45"
+                    ],
+                    [
+                      1,
+                      "2/45"
+                    ],
+                    [
+                      7,
+                      "1"
+                    ]
+                  ]
+                },
+                "mask": "00",
+                "value": "-1/3"
+              },
+              "L": {
+                "a": "0",
+                "b": "0",
+                "dual": {
+                  "00": [
+                    [
+                      3,
+                      "1"
+                    ]
+                  ],
+                  "01": [
+                    [
+                      0,
+                      "2/45"
+                    ],
+                    [
+                      1,
+                      "1/90"
+                    ],
+                    [
+                      3,
+                      "1"
+                    ]
+                  ],
+                  "10": [
+                    [
+                      0,
+                      "2/15"
+                    ],
+                    [
+                      1,
+                      "1/30"
+                    ],
+                    [
+                      3,
+                      "1"
+                    ]
+                  ],
+                  "11": [
+                    [
+                      0,
+                      "8/45"
+                    ],
+                    [
+                      1,
+                      "2/45"
+                    ],
+                    [
+                      3,
+                      "1"
+                    ]
+                  ]
+                },
+                "mask": "00",
+                "value": "-1/3"
+              }
+            },
+            "1": {
+              "A": "-11/30",
+              "B": {
+                "a": "0",
+                "b": "0",
+                "dual": {
+                  "00": [
+                    [
+                      7,
+                      "1"
+                    ]
+                  ],
+                  "01": [
+                    [
+                      0,
+                      "2/45"
+                    ],
+                    [
+                      1,
+                      "1/90"
+                    ],
+                    [
+                      7,
+                      "1"
+                    ]
+                  ],
+                  "10": [
+                    [
+                      0,
+                      "2/15"
+                    ],
+                    [
+                      1,
+                      "1/30"
+                    ],
+                    [
+                      7,
+                      "1"
+                    ]
+                  ],
+                  "11": [
+                    [
+                      0,
+                      "8/45"
+                    ],
+                    [
+                      1,
+                      "2/45"
+                    ],
+                    [
+                      7,
+                      "1"
+                    ]
+                  ]
+                },
+                "mask": "00",
+                "value": "-11/30"
+              },
+              "L": {
+                "a": "0",
+                "b": "0",
+                "dual": {
+                  "00": [
+                    [
+                      3,
+                      "1"
+                    ]
+                  ],
+                  "01": [
+                    [
+                      0,
+                      "2/45"
+                    ],
+                    [
+                      1,
+                      "1/90"
+                    ],
+                    [
+                      3,
+                      "1"
+                    ]
+                  ],
+                  "10": [
+                    [
+                      0,
+                      "2/15"
+                    ],
+                    [
+                      1,
+                      "1/30"
+                    ],
+                    [
+                      3,
+                      "1"
+                    ]
+                  ],
+                  "11": [
+                    [
+                      0,
+                      "8/45"
+                    ],
+                    [
+                      1,
+                      "2/45"
+                    ],
+                    [
+                      3,
+                      "1"
+                    ]
+                  ]
+                },
+                "mask": "00",
+                "value": "-11/30"
+              }
+            }
+          },
+          "first_failure": [
+            0,
+            0,
+            0
+          ],
+          "format": "certhead.margin.proof/1",
+          "input_sha256": "48e88ed7ecffbc85fbe761f518bc53a839290746a4b0dadbfaffb2632ea98550",
+          "operating_permission": false
+        },
+        "verification": {
+          "dual_bounds_checked": 16,
+          "external_replication": false,
+          "field_validation": false,
+          "first_failure": [
+            0,
+            0,
+            0
+          ],
+          "format": "certhead.margin.receipt/1",
+          "input_sha256": "48e88ed7ecffbc85fbe761f518bc53a839290746a4b0dadbfaffb2632ea98550",
+          "nominal_vertices_checked": 6,
+          "operating_permission": false,
+          "primal_witnesses_checked": 4,
+          "proof_sha256": "343a91a0626a387098944a08f47f933a82e53ebfec682da338f1a4459305ceaf",
+          "radii_checked": [
+            0,
+            1
+          ],
+          "selected": [
+            "-11/30",
+            "-11/30",
+            "-11/30"
+          ]
+        }
+      },
+      "scope": {
+        "evidence": "Local inference with six verified files.",
+        "limits": "No privacy for counts, prompts, scores, replies or logs. Fixed register only.",
+        "privacy": "One selected position or skip for a fixed rule. One eligibility bit changes. Ratio at most four.",
+        "risk": "Strict overall and uncalled error below 1/5 and positive savings against both alternatives."
+      },
+      "versions": {
+        "certhead-ai": "2.1.0",
+        "certhead-review": "0.1.0rc1",
+        "certhead-unified": "0.1.0rc2"
+      }
+    }
+  },
+  "mode": "local_inference",
+  "operating_permission": false,
+  "report_sha256": "341f7455d832eb4eb2fc1c7e128895f7b92e0cc0ebcf7d8ef20e82ec5668da09",
+  "variants": {
+    "orders": {
+      "head": {
+        "input": {
+          "data": {
+            "assessment": [
+              [
+                4,
+                2
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                2
+              ]
+            ],
+            "fit": [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                0,
+                2
+              ]
+            ],
+            "format": "certhead.head.table/1",
+            "public_artificial": true,
+            "ratio": 4
+          },
+          "format": "certhead.unified.request/1",
+          "kind": "head"
+        },
+        "report": {
+          "decision": {
+            "explanation": "The fitted head misses the squared error requirement.",
+            "status": "requirements_failed"
+          },
+          "external_replication": false,
+          "field_validation": false,
+          "format": "certhead.unified.assessment/1",
+          "input_sha256": "91b04c6a978299a18e5d92347d7058268073f911ae889bdaeb115c4d290bb0b7",
+          "kind": "head",
+          "mode": "public_counts",
+          "operating_permission": false,
+          "report_sha256": "4ed1154a0e6596d3bede8d3d50d2b1aa0ec7582757e05d1ac45ca4b042d41213",
+          "result": {
+            "assessment_risk": "33/100",
+            "assessment_size": 15,
+            "central_privacy_claim": false,
+            "channel": [
+              [
+                "1/5",
+                "4/5"
+              ],
+              [
+                "4/5",
+                "1/5"
+              ],
+              [
+                "4/5",
+                "1/5"
+              ],
+              [
+                "1/5",
+                "4/5"
+              ]
+            ],
+            "decoder": [
+              "1/2",
+              "3/4"
+            ],
+            "directed_message_checks": 32,
+            "enumerated_assignments": 5740,
+            "external_replication": false,
+            "field_validation": false,
+            "format": "certhead.head.finding/1",
+            "input_sha256": "9177fe2c5be895b41de490e37b1aee02f2b4b2d8774934aaff116437f0cab62b",
+            "joint_support": false,
+            "observation": "One randomized index from the fixed prediction head.",
+            "operating_permission": false,
+            "privacy_limit": 4,
+            "privacy_met": true,
+            "privacy_ratio": 4,
+            "response_ratio": 4,
+            "risk_limit": "1/5",
+            "risk_met": false,
+            "scope": "Exact mean squared score error on a fixed artificial assessment table.",
+            "segments": [
+              [
+                0,
+                1,
+                1
+              ],
+              [
+                1,
+                2,
+                0
+              ],
+              [
+                2,
+                3,
+                0
+              ],
+              [
+                3,
+                4,
+                1
+              ]
+            ],
+            "training_risk": "137/600",
+            "training_size": 15,
+            "version": "2.1.0"
+          },
+          "scope": {
+            "evidence": "Separate artificial fit and assessment counts for four input cells.",
+            "limits": "No central privacy claim for fitting and no inference to future cases.",
+            "privacy": "One randomized index from a fixed head. The probability ratio must be at most four.",
+            "risk": "Exact expected squared score error at most 1/5 on the assessment table."
+          },
+          "versions": {
+            "certhead-ai": "2.1.0",
+            "certhead-review": "0.1.0rc1",
+            "certhead-unified": "0.1.0rc2"
+          }
+        }
+      },
+      "intervention": {
+        "input": {
+          "allowance": 0,
+          "counts": [
+            [
+              7,
+              2,
+              4,
+              8,
+              6
+            ],
+            [
+              13,
+              8,
+              1,
+              17,
+              9
+            ]
+          ],
+          "format": "certhead.counts.review/1",
+          "name": "pipeline_orders",
+          "responses": 3
+        },
+        "report": {
+          "decision": {
+            "explanation": "No permitted rule meets every strict requirement at this allowance.",
+            "status": "family_excluded"
+          },
+          "external_replication": false,
+          "field_validation": false,
+          "format": "certhead.unified.assessment/1",
+          "input_sha256": "ff50e980ef59b3c0a09eaf050a488c19e8973f107fb0e619d3012b296dba0828",
+          "kind": "finite",
+          "mode": "aggregate",
+          "operating_permission": false,
+          "report_sha256": "812de13f88ac526ceb83f63aef88f6fc5f5bf2b68d54f78caafd70609d02cd46",
+          "result": {
+            "finding": {
+              "all_recorded_optima_supported": false,
+              "best_recorded_rule": {
+                "directed_checks": 960,
+                "eligible": "0",
+                "ineligible": "0",
+                "mask": [
+                  0,
+                  0
+                ],
+                "mixture": [
+                  "1",
+                  "0",
+                  "0"
+                ],
+                "slacks": [
+                  "-1/5",
+                  "-1/5",
+                  "-1/250",
+                  "197/750"
+                ],
+                "table_sha256": "4b72f0a7adc067bcfe26f7b8b3bd7a73acdc7fd1d30c92600679af3a5fad3005"
+              },
+              "cases": 75,
+              "columns": [
+                "worst_recorded_optimum",
+                "best_recorded_optimum",
+                "reoptimized_family"
+              ],
+              "corner_rules": [
+                {
+                  "eligible": "0",
+                  "ineligible": "0",
+                  "mask": [
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "eligible": "2/5",
+                  "ineligible": "1/10",
+                  "mask": [
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "eligible": "1/10",
+                  "ineligible": "1/10",
+                  "mask": [
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "eligible": "0",
+                  "ineligible": "0",
+                  "mask": [
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "eligible": "0",
+                  "ineligible": "0",
+                  "mask": [
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "eligible": "0",
+                  "ineligible": "0",
+                  "mask": [
+                    1,
+                    1
+                  ]
+                }
+              ],
+              "external_replication": false,
+              "family_support": false,
+              "field_validation": false,
+              "first_failure": [
+                0,
+                0,
+                0
+              ],
+              "format": "certhead.counts.finding/1",
+              "input_sha256": "ff50e980ef59b3c0a09eaf050a488c19e8973f107fb0e619d3012b296dba0828",
+              "margin_table": {
+                "0": [
+                  "-1/5",
+                  "-1/5",
+                  "-1/5"
+                ]
+              },
+              "name": "pipeline_orders",
+              "operating_permission": false,
+              "recorded_margin": "-1/5",
+              "revised_rule": {
+                "directed_checks": 960,
+                "eligible": "0",
+                "ineligible": "0",
+                "mask": [
+                  0,
+                  0
+                ],
+                "mixture": [
+                  "1",
+                  "0",
+                  "0"
+                ],
+                "slacks": [
+                  "-1/5",
+                  "-1/5",
+                  "-1/250",
+                  "197/750"
+                ],
+                "table_sha256": "4b72f0a7adc067bcfe26f7b8b3bd7a73acdc7fd1d30c92600679af3a5fad3005"
+              },
+              "selected_allowance": 0
+            },
+            "input": {
+              "allowance": 0,
+              "counts": [
+                [
+                  7,
+                  2,
+                  4,
+                  8,
+                  6
+                ],
+                [
+                  13,
+                  8,
+                  1,
+                  17,
+                  9
+                ]
+              ],
+              "format": "certhead.counts.review/1",
+              "name": "pipeline_orders",
+              "responses": 3
+            },
+            "laws": {
+              "best_recorded_rule": {
+                "directed_checks": 960,
+                "eligible_fraction": "0",
+                "mean_call_rate": "0",
+                "probability_ratio": "1",
+                "ratio_limit": 4,
+                "table": [
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ]
+                ],
+                "table_sha256": "4b72f0a7adc067bcfe26f7b8b3bd7a73acdc7fd1d30c92600679af3a5fad3005"
+              },
+              "revised_rule": {
+                "directed_checks": 960,
+                "eligible_fraction": "0",
+                "mean_call_rate": "0",
+                "probability_ratio": "1",
+                "ratio_limit": 4,
+                "table": [
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ]
+                ],
+                "table_sha256": "4b72f0a7adc067bcfe26f7b8b3bd7a73acdc7fd1d30c92600679af3a5fad3005"
+              }
+            },
+            "proof": {
+              "checks": {
+                "0": {
+                  "A": "-1/5",
+                  "B": {
+                    "a": "0",
+                    "b": "0",
+                    "dual": {
+                      "00": [
+                        [
+                          7,
+                          "1"
+                        ]
+                      ],
+                      "01": [
+                        [
+                          0,
+                          "64/225"
+                        ],
+                        [
+                          1,
+                          "16/225"
+                        ],
+                        [
+                          7,
+                          "1"
+                        ]
+                      ],
+                      "10": [
+                        [
+                          0,
+                          "16/225"
+                        ],
+                        [
+                          1,
+                          "4/225"
+                        ],
+                        [
+                          7,
+                          "1"
+                        ]
+                      ],
+                      "11": [
+                        [
+                          0,
+                          "16/45"
+                        ],
+                        [
+                          1,
+                          "4/45"
+                        ],
+                        [
+                          7,
+                          "1"
+                        ]
+                      ]
+                    },
+                    "mask": "00",
+                    "value": "-1/5"
+                  },
+                  "L": {
+                    "a": "0",
+                    "b": "0",
+                    "dual": {
+                      "00": [
+                        [
+                          3,
+                          "1"
+                        ]
+                      ],
+                      "01": [
+                        [
+                          0,
+                          "64/225"
+                        ],
+                        [
+                          1,
+                          "16/225"
+                        ],
+                        [
+                          3,
+                          "1"
+                        ]
+                      ],
+                      "10": [
+                        [
+                          0,
+                          "16/225"
+                        ],
+                        [
+                          1,
+                          "4/225"
+                        ],
+                        [
+                          3,
+                          "1"
+                        ]
+                      ],
+                      "11": [
+                        [
+                          0,
+                          "16/45"
+                        ],
+                        [
+                          1,
+                          "4/45"
+                        ],
+                        [
+                          3,
+                          "1"
+                        ]
+                      ]
+                    },
+                    "mask": "00",
+                    "value": "-1/5"
+                  }
+                }
+              },
+              "first_failure": [
+                0,
+                0,
+                0
+              ],
+              "format": "certhead.margin.proof/1",
+              "input_sha256": "ff50e980ef59b3c0a09eaf050a488c19e8973f107fb0e619d3012b296dba0828",
+              "operating_permission": false
+            },
+            "verification": {
+              "dual_bounds_checked": 8,
+              "external_replication": false,
+              "field_validation": false,
+              "first_failure": [
+                0,
+                0,
+                0
+              ],
+              "format": "certhead.margin.receipt/1",
+              "input_sha256": "ff50e980ef59b3c0a09eaf050a488c19e8973f107fb0e619d3012b296dba0828",
+              "nominal_vertices_checked": 6,
+              "operating_permission": false,
+              "primal_witnesses_checked": 2,
+              "proof_sha256": "750974ab8758322717abca137ab021f8185f309705e5b333ebd0af022cee8dfb",
+              "radii_checked": [
+                0
+              ],
+              "selected": [
+                "-1/5",
+                "-1/5",
+                "-1/5"
+              ]
+            }
+          },
+          "scope": {
+            "evidence": "Supplied counts of paired predictions and recorded references.",
+            "limits": "No privacy for counts, prompts, scores, replies or logs. Fixed register only.",
+            "privacy": "One selected position or skip for a fixed rule. One eligibility bit changes. Ratio at most four.",
+            "risk": "Strict overall and uncalled error below 1/5 and positive savings against both alternatives."
+          },
+          "versions": {
+            "certhead-ai": "2.1.0",
+            "certhead-review": "0.1.0rc1",
+            "certhead-unified": "0.1.0rc2"
+          }
+        }
+      },
+      "summary": {
+        "always_skip": true,
+        "both_wrong": 5,
+        "error_floor": "1/3",
+        "head_status": "requirements_failed",
+        "held_out": 15,
+        "intervention_status": "family_excluded",
+        "joint_support": false,
+        "margin": "-1/5",
+        "primary_wrong": 6,
+        "squared_error": "33/100",
+        "transcript_ratio": 4
+      },
+      "transcript": {
+        "always_skip": true,
+        "assigned_by_cell": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "attainment": {
+          "assigned": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "flipped_position": 1,
+          "instruction": "skip",
+          "joint_probabilities": [
+            "1024/3125",
+            "256/3125"
+          ],
+          "messages": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "both_masses_zero": 25600,
+        "directed_checks": 30720,
+        "instruction_uses_only_messages": true,
+        "mask": [
+          0,
+          0
+        ],
+        "privacy_met": true,
+        "ratio": 4,
+        "ratio_limit": 4
+      }
+    },
+    "orders_swap": {
+      "head": {
+        "input": {
+          "data": {
+            "assessment": [
+              [
+                4,
+                2
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                2
+              ]
+            ],
+            "fit": [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                0,
+                2
+              ]
+            ],
+            "format": "certhead.head.table/1",
+            "public_artificial": true,
+            "ratio": 4
+          },
+          "format": "certhead.unified.request/1",
+          "kind": "head"
+        },
+        "report": {
+          "decision": {
+            "explanation": "The fitted head misses the squared error requirement.",
+            "status": "requirements_failed"
+          },
+          "external_replication": false,
+          "field_validation": false,
+          "format": "certhead.unified.assessment/1",
+          "input_sha256": "08e820c010ace9135cdc75c74f78ceb241dcd8cad18accdd4da7a3c30ee71592",
+          "kind": "head",
+          "mode": "public_counts",
+          "operating_permission": false,
+          "report_sha256": "c780515b22c16bfa7132c3a2f4fb9cfe23ad147e12ecb53126ff7e55120176a4",
+          "result": {
+            "assessment_risk": "101/300",
+            "assessment_size": 15,
+            "central_privacy_claim": false,
+            "channel": [
+              [
+                "1/5",
+                "4/5"
+              ],
+              [
+                "4/5",
+                "1/5"
+              ],
+              [
+                "4/5",
+                "1/5"
+              ],
+              [
+                "1/5",
+                "4/5"
+              ]
+            ],
+            "decoder": [
+              "1/2",
+              "3/4"
+            ],
+            "directed_message_checks": 32,
+            "enumerated_assignments": 5740,
+            "external_replication": false,
+            "field_validation": false,
+            "format": "certhead.head.finding/1",
+            "input_sha256": "e898109c443e4e0008c40bc10f2a1470f13a2be72cf236fc154182804358c702",
+            "joint_support": false,
+            "observation": "One randomized index from the fixed prediction head.",
+            "operating_permission": false,
+            "privacy_limit": 4,
+            "privacy_met": true,
+            "privacy_ratio": 4,
+            "response_ratio": 4,
+            "risk_limit": "1/5",
+            "risk_met": false,
+            "scope": "Exact mean squared score error on a fixed artificial assessment table.",
+            "segments": [
+              [
+                0,
+                1,
+                1
+              ],
+              [
+                1,
+                2,
+                0
+              ],
+              [
+                2,
+                3,
+                0
+              ],
+              [
+                3,
+                4,
+                1
+              ]
+            ],
+            "training_risk": "137/600",
+            "training_size": 15,
+            "version": "2.1.0"
+          },
+          "scope": {
+            "evidence": "Separate artificial fit and assessment counts for four input cells.",
+            "limits": "No central privacy claim for fitting and no inference to future cases.",
+            "privacy": "One randomized index from a fixed head. The probability ratio must be at most four.",
+            "risk": "Exact expected squared score error at most 1/5 on the assessment table."
+          },
+          "versions": {
+            "certhead-ai": "2.1.0",
+            "certhead-review": "0.1.0rc1",
+            "certhead-unified": "0.1.0rc2"
+          }
+        }
+      },
+      "intervention": {
+        "input": {
+          "allowance": 0,
+          "counts": [
+            [
+              7,
+              2,
+              4,
+              12,
+              2
+            ],
+            [
+              13,
+              8,
+              1,
+              18,
+              8
+            ]
+          ],
+          "format": "certhead.counts.review/1",
+          "name": "pipeline_orders_swap",
+          "responses": 3
+        },
+        "report": {
+          "decision": {
+            "explanation": "No permitted rule meets every strict requirement at this allowance.",
+            "status": "family_excluded"
+          },
+          "external_replication": false,
+          "field_validation": false,
+          "format": "certhead.unified.assessment/1",
+          "input_sha256": "df1f9d01f972e821cf8341316f2dbca60dae1571a96a1ad004b6f89580de7569",
+          "kind": "finite",
+          "mode": "aggregate",
+          "operating_permission": false,
+          "report_sha256": "6698457eb500b1f639e390c8bf707846134243c2d1e168507f04f47d3275acf8",
+          "result": {
+            "finding": {
+              "all_recorded_optima_supported": false,
+              "best_recorded_rule": {
+                "directed_checks": 960,
+                "eligible": "0",
+                "ineligible": "0",
+                "mask": [
+                  0,
+                  0
+                ],
+                "mixture": [
+                  "1",
+                  "0",
+                  "0"
+                ],
+                "slacks": [
+                  "-2/15",
+                  "-2/15",
+                  "-1/250",
+                  "247/750"
+                ],
+                "table_sha256": "4b72f0a7adc067bcfe26f7b8b3bd7a73acdc7fd1d30c92600679af3a5fad3005"
+              },
+              "cases": 75,
+              "columns": [
+                "worst_recorded_optimum",
+                "best_recorded_optimum",
+                "reoptimized_family"
+              ],
+              "corner_rules": [
+                {
+                  "eligible": "0",
+                  "ineligible": "0",
+                  "mask": [
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "eligible": "2/5",
+                  "ineligible": "1/10",
+                  "mask": [
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "eligible": "1/10",
+                  "ineligible": "1/10",
+                  "mask": [
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "eligible": "0",
+                  "ineligible": "0",
+                  "mask": [
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "eligible": "0",
+                  "ineligible": "0",
+                  "mask": [
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "eligible": "0",
+                  "ineligible": "0",
+                  "mask": [
+                    1,
+                    1
+                  ]
+                }
+              ],
+              "external_replication": false,
+              "family_support": false,
+              "field_validation": false,
+              "first_failure": [
+                0,
+                0,
+                0
+              ],
+              "format": "certhead.counts.finding/1",
+              "input_sha256": "df1f9d01f972e821cf8341316f2dbca60dae1571a96a1ad004b6f89580de7569",
+              "margin_table": {
+                "0": [
+                  "-2/15",
+                  "-2/15",
+                  "-2/15"
+                ]
+              },
+              "name": "pipeline_orders_swap",
+              "operating_permission": false,
+              "recorded_margin": "-2/15",
+              "revised_rule": {
+                "directed_checks": 960,
+                "eligible": "0",
+                "ineligible": "0",
+                "mask": [
+                  0,
+                  0
+                ],
+                "mixture": [
+                  "1",
+                  "0",
+                  "0"
+                ],
+                "slacks": [
+                  "-2/15",
+                  "-2/15",
+                  "-1/250",
+                  "247/750"
+                ],
+                "table_sha256": "4b72f0a7adc067bcfe26f7b8b3bd7a73acdc7fd1d30c92600679af3a5fad3005"
+              },
+              "selected_allowance": 0
+            },
+            "input": {
+              "allowance": 0,
+              "counts": [
+                [
+                  7,
+                  2,
+                  4,
+                  12,
+                  2
+                ],
+                [
+                  13,
+                  8,
+                  1,
+                  18,
+                  8
+                ]
+              ],
+              "format": "certhead.counts.review/1",
+              "name": "pipeline_orders_swap",
+              "responses": 3
+            },
+            "laws": {
+              "best_recorded_rule": {
+                "directed_checks": 960,
+                "eligible_fraction": "0",
+                "mean_call_rate": "0",
+                "probability_ratio": "1",
+                "ratio_limit": 4,
+                "table": [
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ]
+                ],
+                "table_sha256": "4b72f0a7adc067bcfe26f7b8b3bd7a73acdc7fd1d30c92600679af3a5fad3005"
+              },
+              "revised_rule": {
+                "directed_checks": 960,
+                "eligible_fraction": "0",
+                "mean_call_rate": "0",
+                "probability_ratio": "1",
+                "ratio_limit": 4,
+                "table": [
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "1"
+                  ]
+                ],
+                "table_sha256": "4b72f0a7adc067bcfe26f7b8b3bd7a73acdc7fd1d30c92600679af3a5fad3005"
+              }
+            },
+            "proof": {
+              "checks": {
+                "0": {
+                  "A": "-2/15",
+                  "B": {
+                    "a": "0",
+                    "b": "0",
+                    "dual": {
+                      "00": [
+                        [
+                          7,
+                          "1"
+                        ]
+                      ],
+                      "01": [
+                        [
+                          0,
+                          "68/225"
+                        ],
+                        [
+                          1,
+                          "17/225"
+                        ],
+                        [
+                          7,
+                          "1"
+                        ]
+                      ],
+                      "10": [
+                        [
+                          0,
+                          "32/225"
+                        ],
+                        [
+                          1,
+                          "8/225"
+                        ],
+                        [
+                          7,
+                          "1"
+                        ]
+                      ],
+                      "11": [
+                        [
+                          0,
+                          "4/9"
+                        ],
+                        [
+                          1,
+                          "1/9"
+                        ],
+                        [
+                          7,
+                          "1"
+                        ]
+                      ]
+                    },
+                    "mask": "00",
+                    "value": "-2/15"
+                  },
+                  "L": {
+                    "a": "0",
+                    "b": "0",
+                    "dual": {
+                      "00": [
+                        [
+                          3,
+                          "1"
+                        ]
+                      ],
+                      "01": [
+                        [
+                          0,
+                          "68/225"
+                        ],
+                        [
+                          1,
+                          "17/225"
+                        ],
+                        [
+                          3,
+                          "1"
+                        ]
+                      ],
+                      "10": [
+                        [
+                          0,
+                          "32/225"
+                        ],
+                        [
+                          1,
+                          "8/225"
+                        ],
+                        [
+                          3,
+                          "1"
+                        ]
+                      ],
+                      "11": [
+                        [
+                          0,
+                          "4/9"
+                        ],
+                        [
+                          1,
+                          "1/9"
+                        ],
+                        [
+                          3,
+                          "1"
+                        ]
+                      ]
+                    },
+                    "mask": "00",
+                    "value": "-2/15"
+                  }
+                }
+              },
+              "first_failure": [
+                0,
+                0,
+                0
+              ],
+              "format": "certhead.margin.proof/1",
+              "input_sha256": "df1f9d01f972e821cf8341316f2dbca60dae1571a96a1ad004b6f89580de7569",
+              "operating_permission": false
+            },
+            "verification": {
+              "dual_bounds_checked": 8,
+              "external_replication": false,
+              "field_validation": false,
+              "first_failure": [
+                0,
+                0,
+                0
+              ],
+              "format": "certhead.margin.receipt/1",
+              "input_sha256": "df1f9d01f972e821cf8341316f2dbca60dae1571a96a1ad004b6f89580de7569",
+              "nominal_vertices_checked": 6,
+              "operating_permission": false,
+              "primal_witnesses_checked": 2,
+              "proof_sha256": "debf589e36ca345b10adff7549b719965079a040515d93170a5245964a40bedd",
+              "radii_checked": [
+                0
+              ],
+              "selected": [
+                "-2/15",
+                "-2/15",
+                "-2/15"
+              ]
+            }
+          },
+          "scope": {
+            "evidence": "Supplied counts of paired predictions and recorded references.",
+            "limits": "No privacy for counts, prompts, scores, replies or logs. Fixed register only.",
+            "privacy": "One selected position or skip for a fixed rule. One eligibility bit changes. Ratio at most four.",
+            "risk": "Strict overall and uncalled error below 1/5 and positive savings against both alternatives."
+          },
+          "versions": {
+            "certhead-ai": "2.1.0",
+            "certhead-review": "0.1.0rc1",
+            "certhead-unified": "0.1.0rc2"
+          }
+        }
+      },
+      "summary": {
+        "always_skip": true,
+        "both_wrong": 4,
+        "error_floor": "4/15",
+        "head_status": "requirements_failed",
+        "held_out": 15,
+        "intervention_status": "family_excluded",
+        "joint_support": false,
+        "margin": "-2/15",
+        "primary_wrong": 5,
+        "squared_error": "101/300",
+        "transcript_ratio": 4
+      },
+      "transcript": {
+        "always_skip": true,
+        "assigned_by_cell": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "attainment": {
+          "assigned": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "flipped_position": 1,
+          "instruction": "skip",
+          "joint_probabilities": [
+            "1024/3125",
+            "256/3125"
+          ],
+          "messages": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "both_masses_zero": 25600,
+        "directed_checks": 30720,
+        "instruction_uses_only_messages": true,
+        "mask": [
+          0,
+          0
+        ],
+        "privacy_met": true,
+        "ratio": 4,
+        "ratio_limit": 4
+      }
+    }
+  }
+}

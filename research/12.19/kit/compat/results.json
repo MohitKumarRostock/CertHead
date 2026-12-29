@@ -1,0 +1,504 @@
+{
+  "additional_replay_privacy_spend": 0,
+  "external_replication": false,
+  "field_validation": false,
+  "format": "certhead.unified.compatibility/2",
+  "historical_evidence_id": "3f91a281078ae67ec1ed8dbdd86ab96762f103fd59e68bf92f80bbf6d630eb29",
+  "host_pip": "26.3",
+  "lock_sha256": "99034393166678db95cd0e211ae6ee4c1409ab141cc80b1969429c191b90fc97",
+  "machine": "x86_64",
+  "operating_permission": false,
+  "original_suites": {
+    "certhead-ai": {
+      "dependencies": {
+        "numpy": "2.3.5",
+        "scikit-learn": "1.8.0",
+        "scipy": "1.17.0",
+        "torch": "2.9.1+cpu"
+      },
+      "discovered": 219,
+      "input_sha256": {
+        "examples": "00c725285edae04b52a7b81a6338668284e2029373371c3e6b94dc32f18f1443",
+        "tests": "d90fb2c783c0201c527d2a800be2956216d5ee3ddc8d8267b93eadbfe5084246"
+      },
+      "passed": 219,
+      "python": "3.12.16",
+      "runtime_unchanged": true,
+      "skipped": []
+    },
+    "certhead-review": {
+      "dependencies": {},
+      "discovered": 9,
+      "input_sha256": {
+        "source": "1fc7e426c16a629fb56b98e9a6ad1221bac97bce2a5dfe3ceba3124b1a9e9c20"
+      },
+      "passed": 9,
+      "python": "3.12.16",
+      "runtime_unchanged": true,
+      "skipped": []
+    }
+  },
+  "ran_models": false,
+  "review_examples_sha256": {
+    "demo tie": "98812c8741d3e2eebc187dd2a94585c361632badc1dbaa76b798a7d536063930",
+    "example orders": "48e88ed7ecffbc85fbe761f518bc53a839290746a4b0dadbfaffb2632ea98550"
+  },
+  "stable_deployable": false,
+  "stable_verified": true,
+  "system": "Linux",
+  "trials": [
+    {
+      "installation": "clean",
+      "migration": null,
+      "python": "3.12.16",
+      "refusal_controls": [
+        "missing_certhead-ai",
+        "missing_certhead-review",
+        "incorrect_stable_hash",
+        "receipt_with_false_flag",
+        "rehashed_positive_outcome"
+      ],
+      "removal_verified": true,
+      "stages": [
+        {
+          "api_cli_archived_pipeline_equal": true,
+          "examples_checked": 16,
+          "import_orders": 6,
+          "installed": {
+            "certhead-ai": "2.1.0",
+            "certhead-review": "0.1.0rc1",
+            "certhead-unified": "0.1.0rc2"
+          },
+          "language_records_checked": 7,
+          "matched_review_examples": [
+            "demo tie",
+            "example orders"
+          ],
+          "pip_check": true,
+          "pipeline_report_sha256": "01b4fec0a56982db938d4b15e14aa560f4f21f135994f62ac15ba4d7b8d90f9f",
+          "rc1_language_records_checked": 7,
+          "runtime_files": {
+            "certhead-ai": 109,
+            "certhead-review": 13,
+            "certhead-unified": 24
+          },
+          "screen_states": [
+            "unresolved",
+            "family_excluded"
+          ],
+          "stable_verify_sha256": "2d8265b0f453c67c4959a39dbf6c879de091fd79d86b46c00728de0ee43d9e0a",
+          "stage": "rc2",
+          "tie_report_sha256": "aba73d81fcab7e1d0fbe277f33230103e38de9e7d469268a696002046a05e70e"
+        },
+        {
+          "import_orders": 2,
+          "installed": {
+            "certhead-ai": "2.1.0",
+            "certhead-review": "0.1.0rc1"
+          },
+          "matched_review_examples": [
+            "demo tie",
+            "example orders"
+          ],
+          "pip_check": true,
+          "runtime_files": {
+            "certhead-ai": 109,
+            "certhead-review": 13
+          },
+          "stable_verify_sha256": "2d8265b0f453c67c4959a39dbf6c879de091fd79d86b46c00728de0ee43d9e0a",
+          "stage": "after_removal"
+        }
+      ]
+    },
+    {
+      "installation": "migration",
+      "migration": {
+        "earlier_pipeline_verified": "b084c16ead2497990ca9be399d84a158c7c072778c1cd2ae0667eb8c4e1c1503",
+        "earlier_reports_verified": {
+          "adjustment": "c866f0b38efb96b35beef4abc16c8a6eb1ee86debbc1b32bfa4d392f11eb2c87",
+          "delayed": "7e512b6d2f3073a3e93338f063ffd3d66c9495da9f22eca8ef770a712c458e1d",
+          "head": "994500fab9922bafedede64c966bc49b788db4219ab0631afe36b06b593b646d",
+          "head_high": "a7aafba405a58fe14ebf26f5723c599c840262cc75073c25389a26c771d94c77",
+          "head_low": "35c6cb37e23f44df5f814b3ffe954b6ca8032211aba5995e23d009269fae004f",
+          "hidden": "b05b59dc26c4c46809cfb8b00b2b1d9c87e4f5284908a636db59378c0df87bcf",
+          "history": "d3cf2303a63db1f705200a552c77daa46cfd8a99a546d451072440e1d1c98da2",
+          "inspection": "e5eef0e9384afc1abf3c5bffe60fca0feb44f329c478ca0b2b07352a766a2878",
+          "joint": "2f77e5bdf11bcca32c3c945d003925607153d44e2423dff2b8d6fe465ef9f885",
+          "joint_relaxed": "34a2e63d3f3e2f22e13ae3138d56d0fd9b16e77e20cfd884920f5b9eecda4f97",
+          "main": "5853cbcb50086cc0b62092ef97637e5bba4418284edcdb48839de1aa530dd228",
+          "orders": "4a1585f0bc4b2d1ec33c10788f53e7a2a4aed26e8ca416847eec09d36212b56c",
+          "orders_swap": "38f95dd4442602198452fb5092ff9db36a1a98c62a02e7e27f0cada84528d929",
+          "sdk": "bdce11c57452c3456daef452e27c1c1eff9f3b8409cb879032f1ca46ace76d94",
+          "stress": "8095d48bcdb02a73ce45ec9343dab192a67aa241b88c3414d4d88ba38bddcd7e",
+          "tie": "889d6199a9eca7b38a0074a7cda8b23b32f876b787e3a3bf977a07e0c4addb28"
+        },
+        "original_evidence_unchanged": true,
+        "prerequisite_file_count": 154,
+        "rc1_file_count": 180,
+        "rc1_file_inventory_restored": true,
+        "rc1_wheel_sha256": "7679cade8ad947793cebe6eb208f9525ada2e35c1d94ce46d87a2a35f69cc911"
+      },
+      "python": "3.12.16",
+      "refusal_controls": [
+        "incorrect_candidate_hash_before_upgrade",
+        "receipt_with_false_flag",
+        "rehashed_positive_outcome",
+        "rc1_receipt_with_false_flag"
+      ],
+      "removal_verified": true,
+      "stages": [
+        {
+          "import_orders": 2,
+          "installed": {
+            "certhead-ai": "2.1.0",
+            "certhead-review": "0.1.0rc1"
+          },
+          "matched_review_examples": [
+            "demo tie",
+            "example orders"
+          ],
+          "pip_check": true,
+          "runtime_files": {
+            "certhead-ai": 109,
+            "certhead-review": 13
+          },
+          "stable_verify_sha256": "2d8265b0f453c67c4959a39dbf6c879de091fd79d86b46c00728de0ee43d9e0a",
+          "stage": "prerequisites"
+        },
+        {
+          "import_orders": 6,
+          "installed": {
+            "certhead-ai": "2.1.0",
+            "certhead-review": "0.1.0rc1",
+            "certhead-unified": "0.1.0rc1"
+          },
+          "matched_review_examples": [
+            "demo tie",
+            "example orders"
+          ],
+          "pip_check": true,
+          "runtime_files": {
+            "certhead-ai": 109,
+            "certhead-review": 13,
+            "certhead-unified": 14
+          },
+          "stable_verify_sha256": "2d8265b0f453c67c4959a39dbf6c879de091fd79d86b46c00728de0ee43d9e0a",
+          "stage": "rc1",
+          "tie_report_sha256": "889d6199a9eca7b38a0074a7cda8b23b32f876b787e3a3bf977a07e0c4addb28"
+        },
+        {
+          "api_cli_archived_pipeline_equal": true,
+          "examples_checked": 16,
+          "import_orders": 6,
+          "installed": {
+            "certhead-ai": "2.1.0",
+            "certhead-review": "0.1.0rc1",
+            "certhead-unified": "0.1.0rc2"
+          },
+          "language_records_checked": 7,
+          "matched_review_examples": [
+            "demo tie",
+            "example orders"
+          ],
+          "pip_check": true,
+          "pipeline_report_sha256": "01b4fec0a56982db938d4b15e14aa560f4f21f135994f62ac15ba4d7b8d90f9f",
+          "rc1_language_records_checked": 7,
+          "runtime_files": {
+            "certhead-ai": 109,
+            "certhead-review": 13,
+            "certhead-unified": 24
+          },
+          "screen_states": [
+            "unresolved",
+            "family_excluded"
+          ],
+          "stable_verify_sha256": "2d8265b0f453c67c4959a39dbf6c879de091fd79d86b46c00728de0ee43d9e0a",
+          "stage": "rc2",
+          "tie_report_sha256": "aba73d81fcab7e1d0fbe277f33230103e38de9e7d469268a696002046a05e70e"
+        },
+        {
+          "import_orders": 6,
+          "installed": {
+            "certhead-ai": "2.1.0",
+            "certhead-review": "0.1.0rc1",
+            "certhead-unified": "0.1.0rc1"
+          },
+          "matched_review_examples": [
+            "demo tie",
+            "example orders"
+          ],
+          "pip_check": true,
+          "runtime_files": {
+            "certhead-ai": 109,
+            "certhead-review": 13,
+            "certhead-unified": 14
+          },
+          "stable_verify_sha256": "2d8265b0f453c67c4959a39dbf6c879de091fd79d86b46c00728de0ee43d9e0a",
+          "stage": "rc1_restored",
+          "tie_report_sha256": "889d6199a9eca7b38a0074a7cda8b23b32f876b787e3a3bf977a07e0c4addb28"
+        },
+        {
+          "import_orders": 2,
+          "installed": {
+            "certhead-ai": "2.1.0",
+            "certhead-review": "0.1.0rc1"
+          },
+          "matched_review_examples": [
+            "demo tie",
+            "example orders"
+          ],
+          "pip_check": true,
+          "runtime_files": {
+            "certhead-ai": 109,
+            "certhead-review": 13
+          },
+          "stable_verify_sha256": "2d8265b0f453c67c4959a39dbf6c879de091fd79d86b46c00728de0ee43d9e0a",
+          "stage": "after_removal"
+        }
+      ]
+    },
+    {
+      "installation": "clean",
+      "migration": null,
+      "python": "3.13.5",
+      "refusal_controls": [
+        "missing_certhead-ai",
+        "missing_certhead-review",
+        "incorrect_stable_hash",
+        "receipt_with_false_flag",
+        "rehashed_positive_outcome"
+      ],
+      "removal_verified": true,
+      "stages": [
+        {
+          "api_cli_archived_pipeline_equal": true,
+          "examples_checked": 16,
+          "import_orders": 6,
+          "installed": {
+            "certhead-ai": "2.1.0",
+            "certhead-review": "0.1.0rc1",
+            "certhead-unified": "0.1.0rc2"
+          },
+          "language_records_checked": 7,
+          "matched_review_examples": [
+            "demo tie",
+            "example orders"
+          ],
+          "pip_check": true,
+          "pipeline_report_sha256": "01b4fec0a56982db938d4b15e14aa560f4f21f135994f62ac15ba4d7b8d90f9f",
+          "rc1_language_records_checked": 7,
+          "runtime_files": {
+            "certhead-ai": 109,
+            "certhead-review": 13,
+            "certhead-unified": 24
+          },
+          "screen_states": [
+            "unresolved",
+            "family_excluded"
+          ],
+          "stable_verify_sha256": "2d8265b0f453c67c4959a39dbf6c879de091fd79d86b46c00728de0ee43d9e0a",
+          "stage": "rc2",
+          "tie_report_sha256": "aba73d81fcab7e1d0fbe277f33230103e38de9e7d469268a696002046a05e70e"
+        },
+        {
+          "import_orders": 2,
+          "installed": {
+            "certhead-ai": "2.1.0",
+            "certhead-review": "0.1.0rc1"
+          },
+          "matched_review_examples": [
+            "demo tie",
+            "example orders"
+          ],
+          "pip_check": true,
+          "runtime_files": {
+            "certhead-ai": 109,
+            "certhead-review": 13
+          },
+          "stable_verify_sha256": "2d8265b0f453c67c4959a39dbf6c879de091fd79d86b46c00728de0ee43d9e0a",
+          "stage": "after_removal"
+        }
+      ]
+    },
+    {
+      "installation": "migration",
+      "migration": {
+        "earlier_pipeline_verified": "b084c16ead2497990ca9be399d84a158c7c072778c1cd2ae0667eb8c4e1c1503",
+        "earlier_reports_verified": {
+          "adjustment": "c866f0b38efb96b35beef4abc16c8a6eb1ee86debbc1b32bfa4d392f11eb2c87",
+          "delayed": "7e512b6d2f3073a3e93338f063ffd3d66c9495da9f22eca8ef770a712c458e1d",
+          "head": "994500fab9922bafedede64c966bc49b788db4219ab0631afe36b06b593b646d",
+          "head_high": "a7aafba405a58fe14ebf26f5723c599c840262cc75073c25389a26c771d94c77",
+          "head_low": "35c6cb37e23f44df5f814b3ffe954b6ca8032211aba5995e23d009269fae004f",
+          "hidden": "b05b59dc26c4c46809cfb8b00b2b1d9c87e4f5284908a636db59378c0df87bcf",
+          "history": "d3cf2303a63db1f705200a552c77daa46cfd8a99a546d451072440e1d1c98da2",
+          "inspection": "e5eef0e9384afc1abf3c5bffe60fca0feb44f329c478ca0b2b07352a766a2878",
+          "joint": "2f77e5bdf11bcca32c3c945d003925607153d44e2423dff2b8d6fe465ef9f885",
+          "joint_relaxed": "34a2e63d3f3e2f22e13ae3138d56d0fd9b16e77e20cfd884920f5b9eecda4f97",
+          "main": "5853cbcb50086cc0b62092ef97637e5bba4418284edcdb48839de1aa530dd228",
+          "orders": "4a1585f0bc4b2d1ec33c10788f53e7a2a4aed26e8ca416847eec09d36212b56c",
+          "orders_swap": "38f95dd4442602198452fb5092ff9db36a1a98c62a02e7e27f0cada84528d929",
+          "sdk": "bdce11c57452c3456daef452e27c1c1eff9f3b8409cb879032f1ca46ace76d94",
+          "stress": "8095d48bcdb02a73ce45ec9343dab192a67aa241b88c3414d4d88ba38bddcd7e",
+          "tie": "889d6199a9eca7b38a0074a7cda8b23b32f876b787e3a3bf977a07e0c4addb28"
+        },
+        "original_evidence_unchanged": true,
+        "prerequisite_file_count": 155,
+        "rc1_file_count": 181,
+        "rc1_file_inventory_restored": true,
+        "rc1_wheel_sha256": "7679cade8ad947793cebe6eb208f9525ada2e35c1d94ce46d87a2a35f69cc911"
+      },
+      "python": "3.13.5",
+      "refusal_controls": [
+        "incorrect_candidate_hash_before_upgrade",
+        "receipt_with_false_flag",
+        "rehashed_positive_outcome",
+        "rc1_receipt_with_false_flag"
+      ],
+      "removal_verified": true,
+      "stages": [
+        {
+          "import_orders": 2,
+          "installed": {
+            "certhead-ai": "2.1.0",
+            "certhead-review": "0.1.0rc1"
+          },
+          "matched_review_examples": [
+            "demo tie",
+            "example orders"
+          ],
+          "pip_check": true,
+          "runtime_files": {
+            "certhead-ai": 109,
+            "certhead-review": 13
+          },
+          "stable_verify_sha256": "2d8265b0f453c67c4959a39dbf6c879de091fd79d86b46c00728de0ee43d9e0a",
+          "stage": "prerequisites"
+        },
+        {
+          "import_orders": 6,
+          "installed": {
+            "certhead-ai": "2.1.0",
+            "certhead-review": "0.1.0rc1",
+            "certhead-unified": "0.1.0rc1"
+          },
+          "matched_review_examples": [
+            "demo tie",
+            "example orders"
+          ],
+          "pip_check": true,
+          "runtime_files": {
+            "certhead-ai": 109,
+            "certhead-review": 13,
+            "certhead-unified": 14
+          },
+          "stable_verify_sha256": "2d8265b0f453c67c4959a39dbf6c879de091fd79d86b46c00728de0ee43d9e0a",
+          "stage": "rc1",
+          "tie_report_sha256": "889d6199a9eca7b38a0074a7cda8b23b32f876b787e3a3bf977a07e0c4addb28"
+        },
+        {
+          "api_cli_archived_pipeline_equal": true,
+          "examples_checked": 16,
+          "import_orders": 6,
+          "installed": {
+            "certhead-ai": "2.1.0",
+            "certhead-review": "0.1.0rc1",
+            "certhead-unified": "0.1.0rc2"
+          },
+          "language_records_checked": 7,
+          "matched_review_examples": [
+            "demo tie",
+            "example orders"
+          ],
+          "pip_check": true,
+          "pipeline_report_sha256": "01b4fec0a56982db938d4b15e14aa560f4f21f135994f62ac15ba4d7b8d90f9f",
+          "rc1_language_records_checked": 7,
+          "runtime_files": {
+            "certhead-ai": 109,
+            "certhead-review": 13,
+            "certhead-unified": 24
+          },
+          "screen_states": [
+            "unresolved",
+            "family_excluded"
+          ],
+          "stable_verify_sha256": "2d8265b0f453c67c4959a39dbf6c879de091fd79d86b46c00728de0ee43d9e0a",
+          "stage": "rc2",
+          "tie_report_sha256": "aba73d81fcab7e1d0fbe277f33230103e38de9e7d469268a696002046a05e70e"
+        },
+        {
+          "import_orders": 6,
+          "installed": {
+            "certhead-ai": "2.1.0",
+            "certhead-review": "0.1.0rc1",
+            "certhead-unified": "0.1.0rc1"
+          },
+          "matched_review_examples": [
+            "demo tie",
+            "example orders"
+          ],
+          "pip_check": true,
+          "runtime_files": {
+            "certhead-ai": 109,
+            "certhead-review": 13,
+            "certhead-unified": 14
+          },
+          "stable_verify_sha256": "2d8265b0f453c67c4959a39dbf6c879de091fd79d86b46c00728de0ee43d9e0a",
+          "stage": "rc1_restored",
+          "tie_report_sha256": "889d6199a9eca7b38a0074a7cda8b23b32f876b787e3a3bf977a07e0c4addb28"
+        },
+        {
+          "import_orders": 2,
+          "installed": {
+            "certhead-ai": "2.1.0",
+            "certhead-review": "0.1.0rc1"
+          },
+          "matched_review_examples": [
+            "demo tie",
+            "example orders"
+          ],
+          "pip_check": true,
+          "runtime_files": {
+            "certhead-ai": 109,
+            "certhead-review": 13
+          },
+          "stable_verify_sha256": "2d8265b0f453c67c4959a39dbf6c879de091fd79d86b46c00728de0ee43d9e0a",
+          "stage": "after_removal"
+        }
+      ]
+    }
+  ],
+  "wheels": {
+    "certhead-ai": {
+      "optional_requirements": [],
+      "runtime": {
+        "files": 109,
+        "sha256": "6fa7b6d4d96ba400ad5092b2553570838bc06db9ed3e9da7d0640f22eea0aac7"
+      },
+      "version": "2.1.0",
+      "wheel_sha256": "f6603785354450a4e7bf313f1a5f2f3f836e662ce86c1ccfa8549db9f7b86d90"
+    },
+    "certhead-review": {
+      "optional_requirements": [],
+      "runtime": {
+        "files": 13,
+        "sha256": "0965d36cc98a1d960d89988424a24eab25ee308041ce0c0d9481e9e0f074642b"
+      },
+      "version": "0.1.0rc1",
+      "wheel_sha256": "ca9cf9b0d5eadaecb81ac5aa9d8b7c86a8177e20b7a1763f628e5815c6f15db1"
+    },
+    "certhead-unified": {
+      "optional_requirements": [
+        "numpy==2.3.5; extra == \"language\"",
+        "onnxruntime==1.23.2; extra == \"language\"",
+        "tokenizers==0.22.1; extra == \"language\""
+      ],
+      "runtime": {
+        "files": 24,
+        "sha256": "05a7a7d09895235ca0d470d5ddde9ea968206d901aa4d7928b1be07bcc24d738"
+      },
+      "version": "0.1.0rc2",
+      "wheel_sha256": "c6bf5396f611565c5de82237e1cab99556222d7d84091a8266053b4f8b42dd57"
+    }
+  }
+}

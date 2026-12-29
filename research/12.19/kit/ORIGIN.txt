@@ -1,0 +1,19 @@
+CertHead · Phase 12.16 · Finite decision review · 29 December 2026
+CertHead project, maintained by Mohit Kumar. Prepared with AI assistance.
+https://github.com/MohitKumarRostock/CertHead
+
+The Python code is covered by the Apache License 2.0 (LICENSE).
+The accompanying project text and illustrative tables follow Creative
+Commons Attribution 4.0 (CC-BY-4.0.txt). The expression in package metadata
+describes these distinct components together. Upstream rights remain with
+their holders. The marks and distribution names identify the project.
+
+The aggregate examples, linear projection, optimal face and instruction
+calculations adapt CertHead Phase 12.15. The present implementation replaces
+row expansion and budget convolution by a calculation on ordered counts
+and adds a portable proof of margins, command interface and tests.
+
+The orders counts summarize thirty artificial requests with a restricted
+catalogue of responses scored by FLAN-T5-small and FLAN-T5-base using
+Xenova ONNX conversions. No pretrained files, prompts, benchmark rows,
+timing logs or previous CertHead distributions are part of the wheel.

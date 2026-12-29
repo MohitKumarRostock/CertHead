@@ -6,6 +6,8 @@ hide: [toc]
 
 # Which CertHead claim would you test?
 
+**[Independent evaluation of the research candidate](research-evaluation.md)** examines joint privacy and risk decisions on a new artificial case. This protocol is separate from the stable software studies below.
+
 **Open call · CertHead 2.1.0** · [Demo on Hugging Face](https://huggingface.co/spaces/MohitKumarRostock/CertHead) · [Evaluation kit](evaluation.md) · [Report without GitHub](https://certhead-evaluation.coyswordfish5.chatgpt.site/)
 
 Can a model meet a specified bound on prediction risk while protecting training records, evaluation records and each input at inference? Different tests address different parts of this question. Reproduction checks whether the software reconstructs a recorded decision. A mathematical review derives the result from the stated assumptions. A privacy review identifies the information released and the records or inputs covered by each guarantee.

@@ -1,0 +1,21 @@
+{
+  "direct_wheels": 1,
+  "epoch": 1798502400,
+  "host": [
+    "Linux",
+    "x86_64"
+  ],
+  "python": "3.12.16",
+  "python_implementation": "CPython",
+  "sdist_builds": 2,
+  "sha256": {
+    "certhead_unified-0.1.0rc2-py3-none-any.whl": "c6bf5396f611565c5de82237e1cab99556222d7d84091a8266053b4f8b42dd57",
+    "certhead_unified-0.1.0rc2.tar.gz": "cfbf1af5d7838de618dd89410c6232b7c5178046432b5faf48d557c4ebf673a1"
+  },
+  "tools": {
+    "packaging": "26.4",
+    "setuptools": "84.2.1",
+    "wheel": "0.48.0"
+  },
+  "wheels_from_sdist": 2
+}

@@ -1,0 +1,537 @@
+{
+  "decision": {
+    "explanation": "Five historical decisions reproduced. Authorization intervals limited service.",
+    "status": "history_verified"
+  },
+  "external_replication": false,
+  "field_validation": false,
+  "format": "certhead.unified.assessment/1",
+  "input_sha256": "c82de2cd6dfd49a481174de30bfb62ec9ade59b65e4d3494162923677a8569ac",
+  "kind": "history",
+  "mode": "historical_replay",
+  "operating_permission": false,
+  "report_sha256": "7a2416f230bc3fbfa0bdc64ca03778f7a707ffd87ac5a17a412039682a5b31fc",
+  "result": {
+    "criterion_names": [
+      "risk",
+      "excess",
+      "central",
+      "local",
+      "recall",
+      "false_alarm",
+      "improvement",
+      "cost_saving",
+      "capacity"
+    ],
+    "deployable": false,
+    "evidence_id": "3f91a281078ae67ec1ed8dbdd86ab96762f103fd59e68bf92f80bbf6d630eb29",
+    "field_validation": false,
+    "format": "certhead.stable.result/1",
+    "history_id": "54996231e71e52abab32ab364d37292c22348378757c44684e913e7c8f993100",
+    "journal_id": "1273a9b45044c8e3769bae547cb44f079aa83d34122b9463c17def5dffec2710",
+    "label_delay_seconds": 172800,
+    "limitations": [
+      "Historical wind measurements with simulated service timing and charges.",
+      "The performance bounds concern fixed assessment cohorts and release noise.",
+      "The privacy bounds require the original mechanisms and trust assumptions.",
+      "Historical actions confer no present authority and no guarantee for other tasks."
+    ],
+    "operating_permission": false,
+    "periods": [
+      {
+        "baseline": {
+          "lower": "616555475385767/11102682112000000",
+          "upper": "638537976964841/11102682112000000"
+        },
+        "certificates": {
+          "capacity": {
+            "limit": "9/20",
+            "lower": "18698707740960267/130178947763200000",
+            "status": "CERTIFIED",
+            "upper": "19027193014560267/130178947763200000"
+          },
+          "central": {
+            "delta": "0",
+            "limit": "1",
+            "lower": "0",
+            "status": "CERTIFIED",
+            "upper": "1"
+          },
+          "cost_saving": {
+            "limit": "0",
+            "lower": "92849933880880923/1301789477632000000",
+            "status": "CERTIFIED",
+            "upper": "106122329481540273/1301789477632000000"
+          },
+          "excess": {
+            "limit": "1/100",
+            "lower": "1588176134686833710217/218179916451123200000000",
+            "status": "CERTIFIED",
+            "upper": "3476715285673803921021/436359832902246400000000"
+          },
+          "false_alarm": {
+            "limit": "1/5",
+            "lower": "7821442306940122/70604947025013069",
+            "status": "CERTIFIED",
+            "upper": "55304093255780854/493268738307891483"
+          },
+          "improvement": {
+            "limit": "1/20",
+            "lower": "12071330960770211289/29947431119651042900",
+            "status": "CERTIFIED",
+            "upper": "26784652609972184491/57832903591184944600"
+          },
+          "local": {
+            "delta": "0",
+            "limit": "2",
+            "lower": "0",
+            "ratio": "369/50",
+            "status": "CERTIFIED",
+            "upper": "2"
+          },
+          "recall": {
+            "limit": "7/10",
+            "lower": "25196303812411055/34418266398625333",
+            "status": "CERTIFIED",
+            "upper": "1237069634302555/1621520644628901"
+          },
+          "risk": {
+            "limit": "1/10",
+            "lower": "32079231322294360109/1041431582105600000000",
+            "status": "CERTIFIED",
+            "upper": "17360609988340031611/520715791052800000000"
+          }
+        },
+        "decision": "CERTIFY",
+        "decoded_levels": [
+          "80",
+          "320",
+          "800"
+        ],
+        "eligible": [
+          6
+        ],
+        "event_id": "d8dd405533ac521c70b88fb56cb56f342b489dd064e52a8e2a9200abe70a0468",
+        "expires": 1425772800,
+        "flags": 116,
+        "head": 6,
+        "improvement_margin": {
+          "lower": "1324763334558457393/65089473881600000000",
+          "upper": "23844712887052937261/1041431582105600000000"
+        },
+        "issued": 355,
+        "n": 51754,
+        "name": "P1",
+        "opened": 1417564800,
+        "passed": 9,
+        "prior": null,
+        "prior_passed": null
+      },
+      {
+        "baseline": {
+          "lower": "593867532559387/5466173440000000",
+          "upper": "46526779812559/420474880000000"
+        },
+        "certificates": {
+          "capacity": {
+            "limit": "9/20",
+            "lower": "182717916147250663/640908835840000000",
+            "status": "CERTIFIED",
+            "upper": "184360342515250663/640908835840000000"
+          },
+          "central": {
+            "delta": "0",
+            "limit": "1",
+            "lower": "0",
+            "status": "CERTIFIED",
+            "upper": "1"
+          },
+          "cost_saving": {
+            "limit": "0",
+            "lower": "5605917574064592217/6409088358400000000",
+            "status": "CERTIFIED",
+            "upper": "5674060961733557467/6409088358400000000"
+          },
+          "excess": {
+            "limit": "1/100",
+            "lower": "425357734232676225091/53708160443392000000000",
+            "status": "CERTIFIED",
+            "upper": "366958994047137502817/42966528354713600000000"
+          },
+          "false_alarm": {
+            "limit": "1/5",
+            "lower": "74106719811060556/630096330466591583",
+            "status": "CERTIFIED",
+            "upper": "6820913483914596/57135137486781053"
+          },
+          "improvement": {
+            "limit": "1/20",
+            "lower": "16211177030288790213/56734755303434444600",
+            "status": "CERTIFIED",
+            "upper": "200974785824462411/636625994903662864"
+          },
+          "local": {
+            "delta": "0",
+            "limit": "2",
+            "lower": "0",
+            "ratio": "369/50",
+            "status": "CERTIFIED",
+            "upper": "2"
+          },
+          "recall": {
+            "limit": "7/10",
+            "lower": "72727232816958312/96914762908586741",
+            "status": "CERTIFIED",
+            "upper": "256061459858278317/338017150938122824"
+          },
+          "risk": {
+            "limit": "1/10",
+            "lower": "63076688440525779/837105418240000000",
+            "status": "CERTIFIED",
+            "upper": "40008587397753654387/512727068672000000000"
+          }
+        },
+        "decision": "RENEW",
+        "decoded_levels": [
+          "80",
+          "320",
+          "800"
+        ],
+        "eligible": [
+          0,
+          6
+        ],
+        "event_id": "d5ba2da115c21e76ea4c5f8e0207643c358685e48fccd406a22b29d95af553d6",
+        "expires": 1433548800,
+        "flags": 80,
+        "head": 6,
+        "improvement_margin": {
+          "lower": "1030660502830543691/39440543744000000000",
+          "upper": "844337586300396339/29298689638400000000"
+        },
+        "issued": 376,
+        "n": 50960,
+        "name": "P2",
+        "opened": 1425340800,
+        "passed": 9,
+        "prior": 6,
+        "prior_passed": 9
+      },
+      {
+        "baseline": {
+          "lower": "1586100875782883/22252989440000000",
+          "upper": "1630071832000013/22252989440000000"
+        },
+        "certificates": {
+          "capacity": {
+            "limit": "9/20",
+            "lower": "415725132507339/1842688256000000",
+            "status": "CERTIFIED",
+            "upper": "9681127238068797/42381829888000000"
+          },
+          "central": {
+            "delta": "0",
+            "limit": "1",
+            "lower": "0",
+            "status": "CERTIFIED",
+            "upper": "1"
+          },
+          "cost_saving": {
+            "limit": "0",
+            "lower": "2023112928459908007/4662001287680000000",
+            "status": "CERTIFIED",
+            "upper": "2078323059122355807/4662001287680000000"
+          },
+          "excess": {
+            "limit": "1/100",
+            "lower": "204489942012133564649/109323930196096000000000",
+            "status": "CERTIFIED",
+            "upper": "96047989809203704121/39754156434944000000000"
+          },
+          "false_alarm": {
+            "limit": "1/5",
+            "lower": "259977392043342198/2010960364575930569",
+            "status": "CERTIFIED",
+            "upper": "9060254399287662/69194681980687261"
+          },
+          "improvement": {
+            "limit": "1/20",
+            "lower": "9864355675844635857/34150004880400272350",
+            "status": "CERTIFIED",
+            "upper": "22048434044208234587/66457626695302797700"
+          },
+          "local": {
+            "delta": "0",
+            "limit": "2",
+            "lower": "0",
+            "ratio": "369/50",
+            "status": "CERTIFIED",
+            "upper": "2"
+          },
+          "recall": {
+            "limit": "7/10",
+            "lower": "266409678306456687/324186516624835550",
+            "status": "CERTIFIED",
+            "upper": "269408273956586037/321787682245239503"
+          },
+          "risk": {
+            "limit": "1/10",
+            "lower": "45330385094390563113/932400257536000000000",
+            "status": "CERTIFIED",
+            "upper": "2165913907537057863/42381829888000000000"
+          }
+        },
+        "decision": "REPLACE",
+        "decoded_levels": [
+          "240",
+          "800"
+        ],
+        "eligible": [
+          0,
+          6,
+          8
+        ],
+        "event_id": "1e12538a580f624a0d908b396e40928a89d1dfc47aaa3af76798f429e03f5f64",
+        "expires": 1442534400,
+        "flags": 57,
+        "head": 0,
+        "improvement_margin": {
+          "lower": "16356856735009244479/932400257536000000000",
+          "upper": "9341203419041547351/466200128768000000000"
+        },
+        "issued": 315,
+        "n": 51865,
+        "name": "P3",
+        "opened": 1434326400,
+        "passed": 9,
+        "prior": 6,
+        "prior_passed": 9
+      },
+      {
+        "baseline": {
+          "lower": "1265485342440601/22221239296000000",
+          "upper": "1309452329951743/22221239296000000"
+        },
+        "certificates": {
+          "capacity": {
+            "limit": "9/20",
+            "lower": "231493700700663967/1163837408128000000",
+            "status": "CERTIFIED",
+            "upper": "234778553436663967/1163837408128000000"
+          },
+          "central": {
+            "delta": "0",
+            "limit": "1",
+            "lower": "0",
+            "status": "CERTIFIED",
+            "upper": "1"
+          },
+          "cost_saving": {
+            "limit": "0",
+            "lower": "2870462816779736893/11638374081280000000",
+            "status": "CERTIFIED",
+            "upper": "3004704760241444893/11638374081280000000"
+          },
+          "excess": {
+            "limit": "1/100",
+            "lower": "2539464542265905187347/436671795529625600000000",
+            "status": "CERTIFIED",
+            "upper": "569952762741089706399/87334359105925120000000"
+          },
+          "false_alarm": {
+            "limit": "1/5",
+            "lower": "21666301277238691/162945243204377582",
+            "status": "CERTIFIED",
+            "upper": "284431902140102983/2113973574520908566"
+          },
+          "improvement": {
+            "limit": "1/20",
+            "lower": "7822172706437770241/27433026312489015850",
+            "status": "CERTIFIED",
+            "upper": "8888293550025274969/26511917924130590950"
+          },
+          "local": {
+            "delta": "0",
+            "limit": "2",
+            "lower": "0",
+            "ratio": "369/50",
+            "status": "CERTIFIED",
+            "upper": "2"
+          },
+          "recall": {
+            "limit": "7/10",
+            "lower": "181840414007002151/213701761377024370",
+            "status": "CERTIFIED",
+            "upper": "184965060420501351/212359232394467666"
+          },
+          "risk": {
+            "limit": "1/10",
+            "lower": "18084179022908515981/465534963251200000000",
+            "status": "CERTIFIED",
+            "upper": "19150298957248045609/465534963251200000000"
+          }
+        },
+        "decision": "RENEW",
+        "decoded_levels": [
+          "240",
+          "800"
+        ],
+        "eligible": [
+          0,
+          6,
+          8
+        ],
+        "event_id": "692a790205aae1fe6f0086a411a29c3e54be08a5ed2ea1ec63041554009c7cc5",
+        "expires": 1449446400,
+        "flags": 98,
+        "head": 0,
+        "improvement_margin": {
+          "lower": "12944188652986638897/931069926502400000000",
+          "upper": "15082249436277490843/931069926502400000000"
+        },
+        "issued": 363,
+        "n": 51791,
+        "name": "P4",
+        "opened": 1441238400,
+        "passed": 9,
+        "prior": 0,
+        "prior_passed": 9
+      },
+      {
+        "baseline": {
+          "lower": "939714658119133/11160175616000000",
+          "upper": "192340869254783/2232035123200000"
+        },
+        "certificates": {
+          "capacity": {
+            "limit": "9/20",
+            "lower": "37913005694392193/146128549472000000",
+            "status": "CERTIFIED",
+            "upper": "38323612286392193/146128549472000000"
+          },
+          "central": {
+            "delta": "0",
+            "limit": "1",
+            "lower": "0",
+            "status": "CERTIFIED",
+            "upper": "1"
+          },
+          "cost_saving": {
+            "limit": "0",
+            "lower": "1871300280832695349/2922570989440000000",
+            "status": "CERTIFIED",
+            "upper": "59508497968747757/91330343420000000"
+          },
+          "excess": {
+            "limit": "1/100",
+            "lower": "30721252830136601/149546353254400000000",
+            "status": "CERTIFIED",
+            "upper": "39142038605014732003/62659922013593600000000"
+          },
+          "false_alarm": {
+            "limit": "1/5",
+            "lower": "245206047207800892/1915480594226289527",
+            "status": "CERTIFIED",
+            "upper": "247976032743800892/1911166007090289527"
+          },
+          "improvement": {
+            "limit": "1/20",
+            "lower": "6571668047658110159/20147706054438519250",
+            "status": "CERTIFIED",
+            "upper": "28503319401319262973/78748088350383345400"
+          },
+          "local": {
+            "delta": "0",
+            "limit": "2",
+            "lower": "0",
+            "ratio": "369/50",
+            "status": "CERTIFIED",
+            "upper": "2"
+          },
+          "recall": {
+            "limit": "7/10",
+            "lower": "362041450183965996/427934421964611757",
+            "status": "CERTIFIED",
+            "upper": "182560065209421573/213103348202601137"
+          },
+          "risk": {
+            "limit": "1/10",
+            "lower": "51166137796052882427/935222716620800000000",
+            "status": "CERTIFIED",
+            "upper": "13345695795033209091/233805679155200000000"
+          }
+        },
+        "decision": "RENEW",
+        "decoded_levels": [
+          "240",
+          "800"
+        ],
+        "eligible": [
+          0,
+          6,
+          8
+        ],
+        "event_id": "54996231e71e52abab32ab364d37292c22348378757c44684e913e7c8f993100",
+        "expires": 1457308800,
+        "flags": 26,
+        "head": 0,
+        "improvement_margin": {
+          "lower": "11150138425552368393/467611358310400000000",
+          "upper": "24522769112440095703/935222716620800000000"
+        },
+        "issued": 116,
+        "n": 52022,
+        "name": "P5",
+        "opened": 1449100800,
+        "passed": 9,
+        "prior": 0,
+        "prior_passed": 9
+      }
+    ],
+    "plan_id": "65f98cebc17619d466ebee2a7b9c1975249dfc712028784397bf389cac88d630",
+    "protocol_id": "7501dd91c405c9aedc139172f579d6683875c0048eb5144be1cff6e2f9cd5e1c",
+    "replay_privacy_spend": 0,
+    "scope": "Controlled retrospective simulation. Fixed cohorts and expected performance only.",
+    "summary": {
+      "assessed": 258392,
+      "blocked": 406,
+      "counts": {
+        "ACTIVE": 1525,
+        "EXPIRED": 36,
+        "PENDING": 370
+      },
+      "expired": 36,
+      "flags": 377,
+      "held_over_passes": 4,
+      "joined": 1525,
+      "journal_entries": 3461,
+      "models": 12,
+      "passed": [
+        9,
+        9,
+        9,
+        9,
+        9
+      ],
+      "post_initial": 1561,
+      "profile": "24/25",
+      "reports": 60,
+      "requests": 1931,
+      "served": 1525
+    },
+    "ttl_seconds": 8208000,
+    "verified": true,
+    "version": "2.1.0"
+  },
+  "scope": {
+    "evidence": "Historical wind measurements with simulated service timing.",
+    "limits": "A valid replay records earlier actions. It grants no new authorization.",
+    "privacy": "Original central releases and a fixed local channel. Replay adds no privacy spend.",
+    "risk": "The nine original checks apply only to the recorded assessment cohorts."
+  },
+  "versions": {
+    "certhead-ai": "2.1.0",
+    "certhead-review": "0.1.0rc1",
+    "certhead-unified": "0.1.0rc2"
+  }
+}

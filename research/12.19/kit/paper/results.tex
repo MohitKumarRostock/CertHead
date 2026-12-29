@@ -1,0 +1,137 @@
+\go{A finite limit and its attainment}
+The sharp shared-error limit from Phase 12.18 [4] supplies a test at which rounding matters. Here we give a shorter arithmetic verification. Let \(d=D/n\). Substitution of \(m/n>3(1+3u)/200\) into the two risk bounds in Proposition 1 gives
+\[
+ d<f(u)=0.191-0.045u,\qquad
+ d<g(u)=0.185+\frac{0.8u}{3+10u}-0.045u .
+\]
+The curves cross at \(U=9/370\) with value \(M=14053/74000\). The line \(f\) decreases and \(g\) is concave with derivative \(s_*=1099/6000>0\) at \(U\). To the left of \(U\), \(g\) is bounded above by its tangent there. To the right, \(f\le M\). Thus \(d<M\).
+
+\subsection{A finite arithmetic check}
+Let \(t_*=342/1801\). A triple \((n,D,j)\) with \(d\ge t_*\) must satisfy
+\[
+ \lceil nt_*\rceil\le D<\lceil nM\rceil,\qquad
+ U-(M-t_*)/s_*<j/n<(0.191-t_*)/0.045.
+\]
+The accompanying program \textsf{proof/short.py} enumerates this set with rational arithmetic for \(1\le n\le5{,}000\). It checks 138 triples. Applying \(j\ge m\) and inequalities (\ref{eq:all}) and (\ref{eq:uncalled}) leaves \((1801,342,44)\) and twice that triple. Neither exceeds \(t_*\).
+
+\subsection{Attainment and sensitivity}
+With two possible answers, assign eligibility to the second row of Table 1. At the priority vertex \((4v,v)\) all four slacks are positive and the smallest is \(1/966500\). Thus \(t_*\) is attained for \(r=0\). The bound remains necessary at every allowance by nesting.
+
+\tbl{lrrrr}
+\hdr{Group}&\hdr{Both correct}&\hdr{Both wrong}&\hdr{Correction}&\hdr{Harm}\\\midrule
+Ineligible &1,370&327&0&60\\
+Eligible &0&15&29&0\\
+\etbl
+\capn{Table 1.}{An attaining register. Any one of three separate changes excludes the family. One can move a correct agreement to a shared error in the first row, allow one reference change, or replace the 60 harms by correct agreements. The last change preserves the shared count and removes the advantage over the alternative.}
+
+\go{Comparison with exact optimization}
+The computational question is whether \(L_r>0\). One procedure optimizes on every register. The other applies the necessary conditions first and optimizes only where the result is unresolved. They return the same existence decision by the corollary. Only the first computes an optimal margin on every register.
+
+The seeded group reuses previously examined artificial cases. The boundary group varies the shared count from 339 to 345, the number of harms between 0 and 60, and the allowance between 0 and 1 in Table 1. The favorable group contains 100-case registers with 10 harms and 5 through 12 corrections. These choices test specific decisions. They do not sample a service population.
+
+\tbl{lrrrr}
+\hdr{Group}&\hdr{Tables}&\hdr{Excluded early}&\hdr{Later excluded}&\hdr{Feasible}\\\midrule
+Seeded&84&55&6&23\\
+Boundary&28&24&0&4\\
+Favorable&8&0&0&8\\\midrule
+Total&120&79&6&35\\
+\etbl
+\capn{Table 2.}{Exact optimization confirmed all 79 preliminary exclusions. Of the 41 other tables, six were infeasible. No unresolved table was counted as feasible without optimization.}
+
+\smallskip
+\includegraphics[width=\linewidth]{timing.pdf}
+\capn{Figure 1.}{Four elapsed times per group for direct optimization (upper circles) and preliminary testing followed by optimization when needed (lower diamonds). Labels show medians. Symbols can coincide.}
+
+A single process on Linux x86-64 with CPython 3.12.16 alternated procedure order over four pairs after an untimed pass. Timing excluded installation, input preparation and model inference. The favorable group shows little difference. These measurements depend on the mix of inputs and implementation. They give no estimate of service latency or financial return.
+
+\go{Privacy of a joint observation}
+A downstream instruction can depend entirely on an earlier private message. It can also consult information that the message omits. The distinction determines which probability law has to be checked.
+
+\subsection{An instruction derived from messages}
+Let \(g=(g_1,\ldots,g_5)\) contain five assigned bits. Independently for each position, a message \(Z_i\) equals \(g_i\) with probability \(4/5\) and its complement otherwise. Let \(Z\) be the message vector and \(O\) the instruction. Suppose the conditional law \(Q(o\mid z)\) is fixed, even if an assigned bit changes. For neighbors \(g,g'\),
+\[
+ \Prob_g(Z=z,O=o)=\Prob_g(Z=z)Q(o\mid z)
+ \le4\Prob_{g'}(Z=z)Q(o\mid z).
+\]
+The factor four is attained because the observation includes the messages. This argument applies to the illustration that follows. It assumes fixed parameters and fresh independent message draws.
+
+\subsection{An instruction with additional information}
+In a separate 200-case study the instruction uses whether each message differs from its assigned bit [4]. The conditional law now depends on \(g\). Let \(a,b\) be call probabilities on disagreement and agreement. For primary loss \(X^\circ\in\{0,1\}\), the mean contributions of \(X^\circ-1/5\) on disagreement and agreement are \(158/1000\) and \(-152/1000\), respectively, including their group probabilities. The uncalled requirement implies
+\[
+ 152(1-b)>158(1-a).
+\]
+Consider the event that a focal message equals a specified bit and the position is uncalled. For that assignment versus the opposite bit its probability ratio is \(4(1-b)/(1-a)>79/19\). Here \(c=(a+4b)/5\le1/10\) ensures \(a<1\).
+
+The supplied second calculation checks \(32\cdot5\cdot32\cdot6=30{,}720\) directed comparisons for each of two specified rules. One feasible rule attains \(21/5\). The least achievable factor is unresolved between the strict lower bound and this witness. The result depends on the disagreement model and its register.
+
+\go{Illustration with language models}
+\subsection{Choice among complete responses}
+Two quantized FLAN-T5 models [6] ranked three fixed status replies for each of 30 artificial requests. FLAN-T5-small was primary and FLAN-T5-base supplied the alternative. Each score summed six conditional token log probabilities, including the end token, after rounding each scaled value to the nearest integer. The scale was \(10^9\), with ties to even. Candidate order resolved equal sums.
+
+Exchanging the two order descriptions affected 15 prompts. The remaining 15 were unchanged controls. A new local execution reproduced 2,160 token entries and 120 choices. Both answers were wrong on 12 of 30 original requests and 13 of 30 in the second presentation. This is a constrained response experiment. It cannot establish performance for unconstrained generation.
+
+\subsection{A prediction followed by an intervention}
+The stable optimizer used the 15 original odd-numbered requests to predict primary error. The cell index was twice the two-order indicator plus the indicator of an unknown-status primary reply. The four fitted assignments were \((1,0,0,1)\). Messages zero and one yielded predictions \(1/2\) and \(3/4\). The intervention used the transmitted bit as its signal.
+
+The same 15 even-numbered requests were assessed in both presentations. Each contributes weight \(4/5\) to the assigned message and \(1/5\) to the other. The 75 integer units used by the calculation represent 15 requests. Only \(r=0\) is interpreted because a change of one reference would affect both message outcomes.
+
+\tbl{lrr}
+\hdr{Quantity}&\hdr{Original}&\hdr{Exchanged}\\\midrule
+Primary errors&\(6/15\)&\(5/15\)\\
+Mean squared prediction error&\(33/100\)&\(101/300\)\\
+Shared errors&\(5/15\)&\(4/15\)\\
+Best minimum slack&\(-1/5\)&\(-2/15\)\\
+Joint probability factor&4&4\\
+\etbl
+\capn{Table 3.}{The reported optimum skips every call in each presentation. Shared errors alone exceed the risk limit. The privacy observation covers messages and the instruction. It excludes prompts, answer text, fitting records and logs.}
+
+The split was retrospective. Paired presentations are dependent. The comparison supplies neither a confidence interval for future requests nor an estimate of the causal effect of reordering.
+
+\go{Verification of the evidence}
+A report gives the calculated decision and its supporting quantities. A receipt states the result of comparison with a recomputation. An accurate report can be paired with an inaccurate receipt. The distinction matters when a recipient reads the receipt without repeating the calculation.
+
+\subsection{A reproducible inconsistency}
+In Phase 12.18, a test on a modified copy showed that the previous archive check could accept a different verification flag after the file manifest was updated. The original records were consistent. The present check reconstructs every expected field of the seven language records. It compares the request, report, receipt, two linked reports, summary and local verification. The same check is available after installation.
+
+For the controlled repetition, the unmodified subset first passed. The test changed the receipt's verification flag from true to false, retained the report and refreshed the manifest. Both the quick archive check and the language audit stopped with status 2 and identified the receipt. Further tests cover changed claims, field types, mixed releases and missing evidence.
+
+\subsection{What comparison establishes}
+Expected records come from the stored scores, the declared design, the known release format and the stated environment. Comparison uses a canonical encoding of the entire parsed record. A Boolean value and the integer one differ. Equality establishes consistency relative to these inputs. It cannot establish who ran the experiment, when it was performed or whether a purportedly independent reviewer is independent.
+
+Local inference is a separate operation. It requires six identified files and the optional runtime. The project repeated the linked calculation and verified the individual receipt with the packaged software under CPython 3.12.16, NumPy 2.3.5, ONNX Runtime 1.23.2 and tokenizers 0.22.1 on Linux x86-64. Other numerical environments may differ.
+
+\block{Limits of an integrity check}{A digest identifies content relative to a trusted reference. A manifest supplied in the same archive cannot authenticate the source of that archive. Evaluators should obtain the candidate identity separately and record how they established it.}
+
+\go{Distribution and continuity}
+The candidate changes the unified research interface. The stable prediction and finite review wheels are preserved byte for byte. Both earlier commands and the new interface remain available in a common installation.
+
+\tbl{lll}
+\hdr{Python distribution}&\hdr{Version}&\hdr{Function}\\\midrule
+certhead-ai&2.1.0&Stable prediction and assessment\\
+certhead-review&0.1.0rc1&Finite intervention review\\
+certhead-unified&0.1.0rc2&Linked assessment and evidence\\
+\etbl
+\capn{Table 4.}{The research distribution has its own version. Stable software retains its original identity. The lock file identifies all three wheels.}
+
+\subsection{Earlier calculations}
+The verifier recomputes a result before expressing it in the earlier release format. Only the unified version and the digests that depend on it change. For a linked result the transformation covers all five constituent reports. The resulting records must agree with the earlier evidence. An unsupported version stops the comparison.
+
+On one Linux x86-64 host we performed a clean installation and an upgrade on each of CPython 3.12.16 and 3.13.5. Each installation matched all 146 runtime files. After each upgrade the candidate verified the 16 earlier individual reports, a saved receipt and the linked result. Rollback restored all 180 and 181 ordinary files, respectively, in the two earlier installations. Comparisons excluded bytecode caches, file modes and times. On 3.12.16 the earlier suites passed 219 stable and nine finite review tests without skips.
+
+\subsection{Additional checks}
+The small-table study enumerated 449 binary and ternary tables with one to three cases. Explicit reassignment over 1,669 table and allowance pairs agreed on the largest shared count and smallest gain for each map. Earlier comparisons also covered 161 findings, nine sets of inputs, findings and proofs, and 22 controls. These checks overlap in purpose. Their counts are not independent statistical observations.
+
+Two normalized source builds and the wheels rebuilt from them agreed byte for byte under the recorded tools. A direct wheel build gave the same result. These tests establish repeatability in the recorded environment. Other operating systems and independently managed installations remain untested.
+
+\go{Interpretation and release decision}
+\subsection{Scientific contribution}
+The shared-error ceiling is an earlier result [4]. The present contribution is a computable exclusion test that combines the map-specific integer restrictions with exact adverse counts under a change budget. The calculation preserves strict inequalities and gives a failed condition for each excluded map. For the fixed table format, testing the four maps takes a fixed number of arithmetic operations. The additional size-specific bound scans \(n+1\) eligibility counts.
+
+The test can reduce computation when many proposals are infeasible. It also explains a negative result before more costly analysis. The underlying postprocessing argument, integer rounding and finite optimization are established tools. We make no priority claim for these techniques. The software changes improve the verification of the calculations. They introduce no new statistical coverage guarantee.
+
+\subsection{Conditions for further evaluation}
+An external reviewer can choose an artificial register, state an expected decision with reasons and retain this record before execution. Repeating the assessment should reproduce the full report and receipt and retain any disagreement. The reviewer should also identify the observable, reproduce a privacy comparison and report which optional tests were omitted. No independent return was available for this study.
+
+A prospective service study would require a participating organization, a specified decision procedure, defined units of observation, an appropriate reference process and an authorized data boundary. Its protocol would have to fix the comparison, monitoring period, sampling assumptions and uncertainty calculation before outcomes were inspected. Shared failures, missed interventions, review capacity, delay and cost should be measured under that protocol. No participating service has supplied such evidence.
+
+\block{Release decision}{The candidate is prepared for external technical review. Public distribution is a separate project decision. Stable promotion would require resolution of material discrepancies and evidence for any broader claims. The current results support a reproducible research demonstration. They do not establish commercial savings or authorize a service.}

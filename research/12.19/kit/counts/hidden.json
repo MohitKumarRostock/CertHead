@@ -1,0 +1,22 @@
+{
+  "allowance": 10,
+  "counts": [
+    [
+      764,
+      8,
+      99,
+      145,
+      8
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "format": "certhead.counts.review/1",
+  "name": "hidden",
+  "responses": 4
+}

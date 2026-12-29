@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Evaluation plan · CertHead</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#182f3e;--green:#096755;--line:#d2dcd9;--soft:#526571;--paper:#f6f6f1}
+body{margin:0;background:var(--paper);font:16px/1.48 system-ui,sans-serif;color:var(--ink)}
+main{max-width:885px;margin:auto;padding:0 28px 48px}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:1em}
+header{border-bottom:1px solid #a7b8b4;padding:18px 0}
+.brand{font: bold 23px Georgia,serif;letter-spacing:-.6px;display:flex;align-items:center;gap:10px}
+.brand i{display:block;width:22px;height:22px;border:6px solid var(--green);border-right-color:transparent;border-radius:50%}
+.eyebrow,.num{font: bold 12px/1.5 ui-monospace,monospace;letter-spacing:1.45px;text-transform:uppercase;color:var(--green)}
+.eyebrow{margin:34px 0 6px}
+h1,h2{font-family:Georgia,serif;font-weight:normal;line-height:1.08;margin:0}
+h1{font-size:clamp(39px,6vw,60px);letter-spacing:-1.7px}
+h2{font-size:30px;letter-spacing:-.6px;margin-bottom:16px}
+.num{vertical-align:middle;display:inline-block;margin-right:12px;border-bottom:2px solid;padding-bottom:3px}
+p{margin:8px 0 0}
+.intro{max-width:670px;margin:14px 0 26px;color:#344e5d;font-size:17px}
+section{background:white;border:1px solid var(--line);border-radius:12px;margin:16px 0;padding:28px 32px}
+label,th,legend{font-weight:630;text-align:left}
+label{display:block;margin-top:18px}
+.hint,small{display:block;color:var(--soft);font-size:14px;font-weight:400;margin-top:3px}
+input,select,textarea{color:inherit;font:inherit;width:100%;border:1px solid #95a8ab;border-radius:6px;background:#fbfcfc;min-width:0;min-height:44px;padding:9px 12px;display:block;margin-top:7px}
+textarea{resize:vertical}
+select{white-space:normal}
+#candidate_sha256,code{font:14px/1.5 ui-monospace,monospace;overflow-wrap:anywhere}
+:focus-visible{outline:3px solid #df9f46;outline-offset:2px}
+[aria-invalid=true]{border:2px solid #ad3826;background:#fff9f7}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+table{border-collapse:collapse;width:100%;margin-top:22px;font-variant-numeric:tabular-nums}
+td,th{padding:9px 7px;border-bottom:1px solid var(--line);font-size:15px}
+th:first-child{padding-left:0}
+thead th{font-size:13px;color:var(--soft)}
+td,thead th+th{text-align:center;width:21%}
+td input{text-align:center;margin:0;padding:6px}
+tfoot{background:#e5f2ec;color:var(--green)}
+tfoot th:first-child{padding-left:8px}
+tfoot td{font-weight:bold}
+button{border:none;background:var(--green);color:white;font:600 16px system-ui;cursor:pointer;border-radius:7px;padding:14px 22px}
+button:hover{background:#074e42}
+#print{border:1px solid #849b98;color:var(--ink);background:transparent;padding:9px 15px;font-size:14px}
+#print:hover{background:white}
+#message{color:#a4321c;font-weight:600}
+#message:empty{display:none}
+#message.ok{color:var(--green)}
+footer{margin-top:28px}
+footer code{display:block;background:#e6ebe7;padding:12px;margin:12px 0;border-left:3px solid var(--green)}
+.output{display:none}
+@media(max-width:600px){
+ main{padding:0 13px 32px}
+ section{padding:20px 14px}
+ .columns{display:block}
+ h2{font-size:26px}
+ .row{align-items:stretch;flex-direction:column}
+ td,th{padding:8px 3px;font-size:14px}
+ td,thead th+th{width:24%}
+ thead th{font-size:12px}
+ .eyebrow{letter-spacing:1px}
+}
+@page{margin:13mm}
+@media print{
+ body,section,main{background:white;padding:0;color:black;font:10pt/1.25 sans-serif}
+ header{padding:0 0 5pt}
+ .brand{font-size:14pt}
+ h1{font-size:24pt}
+ h2{font-size:15pt;margin:0 0 6pt;break-after:avoid}
+ .eyebrow{margin:8pt 0 2pt;font-size:9pt}
+ section{border:none;border-top:1pt solid #777;border-radius:0;padding-top:8pt;margin:10pt 0}
+ small,.hint,.intro,button,footer,input,textarea,select,#message,.row{display:none!important}
+ .output{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font-weight:400;margin:3pt 0}
+ label{margin:7pt 0 0;break-after:avoid}
+ table{margin:6pt 0 0;break-inside:avoid}
+ th,td,thead th{font-size:9pt;padding:2pt}
+ .columns{display:grid}
+ .columns label{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><i aria-hidden="true"></i>CertHead</div><button type="button" id="print">Print plan</button></header>
+<div class="eyebrow">Phase 12.19 &nbsp; / &nbsp; Research candidate 0.1.0rc2</div>
+<h1>Evaluation plan</h1>
+<p class="intro">Record your prediction before running the candidate. Use only public artificial data. This page sends nothing and saves no draft. Download your plan before closing it.</p>
+<noscript>Enable JavaScript to enter counts and download a plan. You can also edit plan-template.json directly.</noscript>
+<form id="plan" novalidate autocomplete="off">
+<section>
+<h2><span class="num">01</span>Review context</h2>
+<label for="role">Your role</label>
+<select id="role" required><option value="">Select a role</option><option value="outside_reviewer">Outside reviewer</option><option value="project_rehearsal">Project rehearsal</option></select>
+<label for="prior_access">Prior involvement and access
+<span class="hint">Describe your involvement and any expected results you have seen. State explicitly if you have had none.</span></label>
+<textarea id="prior_access" rows="2" required></textarea>
+<label for="digest_source">Source of the reference digest
+<span class="hint">How did you obtain the expected SHA-256 independently of the supplied kit?</span></label>
+<textarea id="digest_source" rows="2" required></textarea>
+<label for="candidate_sha256">Reference SHA-256
+<span class="hint">Enter 64 lowercase hexadecimal characters for the unified wheel certhead_unified-0.1.0rc2-py3-none-any.whl. This page checks the format only. The Python freeze command checks the lock and all three wheels.</span></label>
+<textarea id="candidate_sha256" autocapitalize="off" spellcheck="false" rows="2" required></textarea>
+</section>
+<section>
+<h2><span class="num">02</span>Artificial case</h2>
+<p class="hint">Enter a whole number in every cell, including zeros. Count each case once. The total must be between 1 and 5,000.</p>
+<div class="columns">
+<label>Catalogue size<small>Available answers, from 2 to 32</small><input id="responses" inputmode="numeric" required></label>
+<label>Change allowance<small>From zero to the total number of cases</small><input id="allowance" inputmode="numeric" required></label>
+</div>
+<table aria-label="Case counts by signal and outcome">
+<thead><tr><th scope="col">Outcome</th><th scope="col">Signal 0</th><th scope="col">Signal 1</th></tr></thead>
+<tbody id="cells"></tbody>
+<tfoot><tr><th scope="row">Total <span id="total"></span></th><td id="n0">—</td><td id="n1">—</td></tr></tfoot>
+</table>
+<p class="hint">With two available answers, both counts for different wrong answers must be zero.</p>
+</section>
+<section>
+<h2><span class="num">03</span>Prediction</h2>
+<label for="prediction">Which rules meet all four strict requirements?</label>
+<select id="prediction" required>
+<option value="">Select a prediction</option>
+<option value="all_original_optima">All original optima</option>
+<option value="some_original_optima">Some but not all original optima</option>
+<option value="revision_required">Only a revised rule can succeed</option>
+<option value="family_excluded">No rule in the family</option>
+</select>
+<label for="predicted_margin">Reoptimized margin <span class="hint">Optional. Enter an integer or reduced fraction in fewer than 80 characters. The margin must be positive unless the family is excluded, when it must be zero or negative.</span></label>
+<input id="predicted_margin" spellcheck="false">
+<label for="reasoning">Reasoning <span class="hint">Explain your calculation independently of the candidate. Each written response allows up to 4,000 characters.</span></label>
+<textarea id="reasoning" required rows="5"></textarea>
+</section>
+<div class="row"><div><strong>Local JSON file</strong><small>Exporting a plan does not verify a result or authorize operation.</small></div>
+<button type="submit">Download plan.json</button></div>
+<p role="alert" id="message"></p>
+</form>
+<footer><strong>Before running the candidate</strong>
+<p class="hint">Place plan.json in the directory containing run.py. From that directory, record the plan using a new output filename.</p>
+<code>python -ISB evaluation/evaluate.py freeze plan.json --out registration.json</code>
+<p class="hint">Keep registration.json and its digest separately. The plan alone cannot establish independence or when it was prepared.</p>
+</footer>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const categories=['Both correct','Same wrong answer','Correction','Harm','Different wrong answers'];
+const notes=['','','Only the alternative is correct','Only the primary is correct',''];
+const cell=(i,j)=>el('c'+i+j);
+categories.forEach((name,j)=>{
+  const tr=el('cells').insertRow();
+  const th=document.createElement('th');
+  th.scope='row';th.textContent=name;tr.append(th);
+  if(notes[j]){const note=document.createElement('small');note.textContent=notes[j];th.append(note);}
+  for(let i=0;i<2;i++){
+    const input=document.createElement('input');
+    input.id='c'+i+j;input.required=true;input.inputMode='numeric';
+    input.setAttribute('aria-label',name+', signal '+i);
+    tr.insertCell().append(input);
+  }
+});
+const count=x=>/^[0-9]+$/.test(x.value)?Number(x.value):NaN;
+const counts=()=>[0,1].map(i=>categories.map((_,j)=>count(cell(i,j))));
+const sum=row=>row.reduce((s,x)=>s+x,0);
+function totals(){
+  const n=counts().map(sum);
+  n.forEach((s,i)=>el('n'+i).textContent=Number.isFinite(s)?s:'—');
+  el('total').textContent=Number.isFinite(sum(n))?'· '+sum(n):'';
+}
+function canonical(x){
+  if(x.length>=80||!/^(0|-?[1-9][0-9]*)(\/[1-9][0-9]*)?$/.test(x))return false;
+  if(!x.includes('/'))return true;
+  let [a,b]=x.replace('-','').split('/').map(BigInt);
+  if(b===1n)return false;
+  while(b!==0n)[a,b]=[b,a%b];
+  return a===1n;
+}
+function written(x){
+  const t=x.value.replace(/^[\p{White_Space}\u001c-\u001f]+|[\p{White_Space}\u001c-\u001f]+$/gu,'');
+  if(!t.length||[...t].length>4000)fail(x,'Enter 1 to 4,000 characters, excluding surrounding spaces.');
+  return t;
+}
+function fail(x,message){throw {field:x,message};}
+function readPlan(){
+  const role=el('role').value;
+  if(!role)fail(el('role'),'Choose your role.');
+  const prior_access=written(el('prior_access')),digest_source=written(el('digest_source'));
+  const candidate_sha256=el('candidate_sha256').value;
+  if(!/^[0-9a-f]{64}$/.test(candidate_sha256))fail(el('candidate_sha256'),'Enter the 64 lowercase hexadecimal characters of the independent reference digest.');
+  const responses=count(el('responses')),allowance=count(el('allowance')),rows=counts();
+  if(!(responses>=2&&responses<=32))fail(el('responses'),'Enter a catalogue size from 2 to 32.');
+  const n=sum(rows.map(sum));
+  for(let j=0;j<5;j++)for(let i=0;i<2;i++){
+    if(!(rows[i][j]>=0&&rows[i][j]<=5000))fail(cell(i,j),'Enter a whole number from 0 to 5,000.');
+    if(responses===2&&j===4&&rows[i][j])fail(cell(i,j),'With two answers, different wrong answers are impossible. Enter zero.');
+  }
+  if(n<1||n>5000)fail(cell(0,0),'The full table must contain 1 to 5,000 cases.');
+  if(!(allowance>=0&&allowance<=n))fail(el('allowance'),'Enter a whole number from 0 to '+n+' for the allowance.');
+  const prediction=el('prediction').value;
+  if(!prediction)fail(el('prediction'),'Select a predicted decision.');
+  const predicted_margin=el('predicted_margin').value||null;
+  if(predicted_margin!==null){
+    if(!canonical(predicted_margin))fail(el('predicted_margin'),'Use an integer or a reduced fraction with a positive denominator, no spaces and fewer than 80 characters.');
+    if((BigInt(predicted_margin.split('/')[0])>0n)===(prediction==='family_excluded'))
+      fail(el('predicted_margin'),'The sign of the margin disagrees with the selected decision.');
+  }
+  const reasoning=written(el('reasoning'));
+  return {role,prior_access,digest_source,candidate_sha256,table:{responses,counts:rows,allowance},prediction,predicted_margin,reasoning};
+}
+const message=el('message');
+function clear(){
+  document.querySelectorAll('[aria-invalid]').forEach(x=>{x.removeAttribute('aria-invalid');x.removeAttribute('aria-describedby');});
+  message.textContent='';message.className='';el('plan').append(message);totals();
+}
+el('plan').addEventListener('input',clear);
+el('plan').addEventListener('submit',event=>{
+  event.preventDefault();clear();
+  try{
+    const data=JSON.stringify(readPlan(),null,2)+'\n';
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download='plan.json';
+    document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+    message.className='ok';message.textContent='Download requested. Check your downloads for plan.json before closing this page.';
+  }catch(e){
+    if(!e.field)throw e;
+    const table=e.field.closest('table');
+    if(table)table.before(message);
+    else (e.field.closest('label')||e.field).after(message);
+    message.textContent=e.message;
+    e.field.setAttribute('aria-invalid','true');e.field.setAttribute('aria-describedby','message');
+    e.field.focus();e.field.scrollIntoView({block:'center'});
+  }
+});
+function preparePrint(){
+  document.querySelectorAll('.output').forEach(x=>x.remove());
+  document.querySelectorAll('input,textarea,select').forEach(x=>{
+    const span=document.createElement('span');span.className='output';
+    span.textContent=x.value?(x.tagName==='SELECT'?x.selectedOptions[0].text:x.value):'—';
+    x.after(span);
+  });
+}
+window.addEventListener('beforeprint',preparePrint);
+el('print').onclick=()=>window.print();
+totals();
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "data": {
+    "allowance": 10,
+    "counts": [
+      [
+        734,
+        1,
+        18,
+        142,
+        1
+      ],
+      [
+        30,
+        7,
+        81,
+        3,
+        7
+      ]
+    ],
+    "format": "certhead.counts.review/1",
+    "name": "main",
+    "responses": 4
+  },
+  "format": "certhead.unified.request/1",
+  "kind": "finite"
+}

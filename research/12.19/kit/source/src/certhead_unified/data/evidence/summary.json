@@ -1,0 +1,33 @@
+{
+  "mode": "score_replay",
+  "operating_permission": false,
+  "report_sha256": "01b4fec0a56982db938d4b15e14aa560f4f21f135994f62ac15ba4d7b8d90f9f",
+  "variants": {
+    "orders": {
+      "always_skip": true,
+      "both_wrong": 5,
+      "error_floor": "1/3",
+      "head_status": "requirements_failed",
+      "held_out": 15,
+      "intervention_status": "family_excluded",
+      "joint_support": false,
+      "margin": "-1/5",
+      "primary_wrong": 6,
+      "squared_error": "33/100",
+      "transcript_ratio": 4
+    },
+    "orders_swap": {
+      "always_skip": true,
+      "both_wrong": 4,
+      "error_floor": "4/15",
+      "head_status": "requirements_failed",
+      "held_out": 15,
+      "intervention_status": "family_excluded",
+      "joint_support": false,
+      "margin": "-2/15",
+      "primary_wrong": 5,
+      "squared_error": "101/300",
+      "transcript_ratio": 4
+    }
+  }
+}

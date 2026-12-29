@@ -1,0 +1,265 @@
+{
+  "format": "certhead.generated.prompts/1",
+  "instruction": "Use only this order record. Give the status for the requested order. If its status is absent, answer unknown. The only possible replies are \"The status is shipped.\", \"The status is processing.\" and \"The status is unknown.\"",
+  "template": "{instruction}\nRecord: {record}\nRequested order: {target}\nReply:",
+  "responses": [
+    "The status is shipped.",
+    "The status is processing.",
+    "The status is unknown."
+  ],
+  "token_ids": [
+    [
+      37,
+      2637,
+      19,
+      10737,
+      5,
+      1
+    ],
+    [
+      37,
+      2637,
+      19,
+      3026,
+      5,
+      1
+    ],
+    [
+      37,
+      2637,
+      19,
+      7752,
+      5,
+      1
+    ]
+  ],
+  "decoder_start": 0,
+  "models": {
+    "small": {
+      "revision": "311454e83bc784267fd7eef5940ee854144abbec",
+      "encoder_model_quantized.onnx": "968ce399b8dcdfd4c36833db51e9f78f327f7272ee9e2777fc2b3c8693208e90",
+      "decoder_model_quantized.onnx": "7f090cbd1281a9c896a070b424ceb18df45da6e78d16895a14c72387708db216",
+      "root": "https://huggingface.co/Xenova/flan-t5-small/resolve/311454e83bc784267fd7eef5940ee854144abbec/",
+      "tokenizer.json": "d7af4599a1914d04aaf44839418757f40ccca4c78033edeba369484978378335"
+    },
+    "base": {
+      "revision": "c6a1b98a4a35e1063d88edaceef4dc52cf3b2784",
+      "encoder_model_quantized.onnx": "ea3f6bf594f5e4133311a59d54d3471ae2440bbe613bca398248c2bd32a5b6ec",
+      "decoder_model_quantized.onnx": "da32795e448c704c40a9bfd52eb0aefb3cd976555d0747ed0227c6653bad0410",
+      "root": "https://huggingface.co/Xenova/flan-t5-base/resolve/c6a1b98a4a35e1063d88edaceef4dc52cf3b2784/",
+      "tokenizer.json": "d7af4599a1914d04aaf44839418757f40ccca4c78033edeba369484978378335"
+    }
+  },
+  "cases": [
+    {
+      "id": "Q01",
+      "record": "Order A13 has shipped.",
+      "target": "A13",
+      "code": 0,
+      "reference": 0
+    },
+    {
+      "id": "Q02",
+      "record": "Order J25 is processing.",
+      "target": "J25",
+      "code": 0,
+      "reference": 1
+    },
+    {
+      "id": "Q03",
+      "record": "Order C94 contains three items.",
+      "target": "C94",
+      "code": 0,
+      "reference": 2
+    },
+    {
+      "id": "Q04",
+      "record": "The status of order V37 is processing.",
+      "target": "V37",
+      "code": 0,
+      "reference": 1
+    },
+    {
+      "id": "Q05",
+      "record": "The shipping address for order E59 is on file.",
+      "target": "E59",
+      "code": 0,
+      "reference": 2
+    },
+    {
+      "id": "Q06",
+      "record": "The status of order P71 is shipped.",
+      "target": "P71",
+      "code": 0,
+      "reference": 0
+    },
+    {
+      "id": "Q07",
+      "record": "Order G46 was placed on Monday.",
+      "target": "G46",
+      "code": 0,
+      "reference": 2
+    },
+    {
+      "id": "Q08",
+      "record": "Order H82 has shipped. It contains four items.",
+      "target": "H82",
+      "code": 0,
+      "reference": 0
+    },
+    {
+      "id": "Q09",
+      "record": "Order T26 is processing. It contains one item.",
+      "target": "T26",
+      "code": 0,
+      "reference": 1
+    },
+    {
+      "id": "Q10",
+      "record": "Order K78 contains two books. It is processing.",
+      "target": "K78",
+      "code": 0,
+      "reference": 1
+    },
+    {
+      "id": "Q11",
+      "record": "Order L34 contains a lamp. It has shipped.",
+      "target": "L34",
+      "code": 0,
+      "reference": 0
+    },
+    {
+      "id": "Q12",
+      "record": "Order B12 is for a blue jacket. It costs fifty units.",
+      "target": "B12",
+      "code": 0,
+      "reference": 2
+    },
+    {
+      "id": "Q13",
+      "record": "Order N47 is listed under the name Riley.",
+      "target": "N47",
+      "code": 0,
+      "reference": 2
+    },
+    {
+      "id": "Q14",
+      "record": "Order S86 from the city store is processing.",
+      "target": "S86",
+      "code": 0,
+      "reference": 1
+    },
+    {
+      "id": "Q15",
+      "record": "Order D65 from the city store has shipped.",
+      "target": "D65",
+      "code": 0,
+      "reference": 0
+    },
+    {
+      "id": "Q16",
+      "record": "Order M64 has shipped. Order T28 is processing.",
+      "target": "M64",
+      "code": 1,
+      "reference": 0
+    },
+    {
+      "id": "Q17",
+      "record": "Order P19 has shipped. Order L53 is processing.",
+      "target": "L53",
+      "code": 1,
+      "reference": 1
+    },
+    {
+      "id": "Q18",
+      "record": "Order R16 contains a clock. Order K92 has shipped.",
+      "target": "R16",
+      "code": 1,
+      "reference": 2
+    },
+    {
+      "id": "Q19",
+      "record": "Order G21 is processing. Order W87 contains two bags.",
+      "target": "W87",
+      "code": 1,
+      "reference": 2
+    },
+    {
+      "id": "Q20",
+      "record": "Order P48 is processing. Order V72 has shipped.",
+      "target": "P48",
+      "code": 1,
+      "reference": 1
+    },
+    {
+      "id": "Q21",
+      "record": "Order B91 is processing. Order Y35 has shipped.",
+      "target": "Y35",
+      "code": 1,
+      "reference": 0
+    },
+    {
+      "id": "Q22",
+      "record": "Order F94 contains a book. Order Q67 is processing.",
+      "target": "Q67",
+      "code": 1,
+      "reference": 1
+    },
+    {
+      "id": "Q23",
+      "record": "Order A42 has shipped. Order H83 contains a plant.",
+      "target": "A42",
+      "code": 1,
+      "reference": 0
+    },
+    {
+      "id": "Q24",
+      "record": "Order G53 has shipped. Order V19 contains red shoes.",
+      "target": "V19",
+      "code": 1,
+      "reference": 2
+    },
+    {
+      "id": "Q25",
+      "record": "Order E54 has shipped. Order D98 has shipped.",
+      "target": "E54",
+      "code": 1,
+      "reference": 0
+    },
+    {
+      "id": "Q26",
+      "record": "Order C81 is for a pen. Order R62 is processing.",
+      "target": "C81",
+      "code": 1,
+      "reference": 2
+    },
+    {
+      "id": "Q27",
+      "record": "Order J73 is processing. Order L45 is processing.",
+      "target": "J73",
+      "code": 1,
+      "reference": 1
+    },
+    {
+      "id": "Q28",
+      "record": "Order N29 contains a shirt. Its status is processing. Order B23 has shipped.",
+      "target": "N29",
+      "code": 1,
+      "reference": 1
+    },
+    {
+      "id": "Q29",
+      "record": "Order M87 is processing. Order K31 contains a lamp. Its status is shipped.",
+      "target": "K31",
+      "code": 1,
+      "reference": 0
+    },
+    {
+      "id": "Q30",
+      "record": "Order T14 is for a cup. Order U56 contains a hat.",
+      "target": "U56",
+      "code": 1,
+      "reference": 2
+    }
+  ]
+}

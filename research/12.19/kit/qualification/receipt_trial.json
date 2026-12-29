@@ -1,0 +1,10 @@
+{
+  "archive_exit": 2,
+  "audit_exit": 2,
+  "changed_receipt_verified": false,
+  "external_replication": false,
+  "manifest_refreshed": true,
+  "operating_permission": false,
+  "original_passed": true,
+  "same_report_sha256": "77540653af87d45b7bb7a99dd7abcf5d6c571bb66041ae223ee7447276d435d2"
+}

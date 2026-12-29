@@ -1,0 +1,8 @@
+{
+  "data": {
+    "ratio_limit": "4",
+    "study": "composition"
+  },
+  "format": "certhead.unified.request/1",
+  "kind": "joint"
+}

@@ -1,0 +1,7 @@
+# Planned artificial comparison
+
+This supplementary experiment uses only the original CertHead v2.1.0 task interface and artificial inputs. The stable first-task example motivates the input generator. An artificial latent class sets both the signal and the label. The labeled table is an idealized example with no claim of a realistic predictor. No protected records or external services enter the study.
+
+The public reference has 1,000 rows. The screen, fit, first assessment and second assessment each have 12,000 rows with distinct identifiers. One in five cases has high status. The ambient feature cycles through seven integers, the signal equals 10 or 14, and the split is at 12. Charges for a miss, false alarm and review are 3, 1 and 1/10. The first and second review capacity limits are 9/20 and 1/20. The experiment uses the stable privacy mechanisms with their original randomness, a fresh isolated synthetic ledger and no live calls or predictions.
+
+We expect a qualified first decision and a later loss of qualification under the more restrictive workload limit. The policy and period definitions precede all draws. The two assessments use separate noisy releases so a change in the decision cannot by itself establish causality. The first completed execution will be retained, including any early rejection or inconclusive result. Replaying its evidence is deterministic. A new run can have a different ledger, release values, decisions or identifiers.

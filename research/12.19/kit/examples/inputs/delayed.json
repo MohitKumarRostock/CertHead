@@ -1,0 +1,26 @@
+{
+  "data": {
+    "allowance": 10,
+    "counts": [
+      [
+        649,
+        8,
+        96,
+        135,
+        8
+      ],
+      [
+        115,
+        0,
+        3,
+        10,
+        0
+      ]
+    ],
+    "format": "certhead.counts.review/1",
+    "name": "delayed",
+    "responses": 4
+  },
+  "format": "certhead.unified.request/1",
+  "kind": "finite"
+}

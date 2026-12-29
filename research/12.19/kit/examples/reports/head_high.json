@@ -1,0 +1,83 @@
+{
+  "decision": {
+    "explanation": "The fitted head misses the message privacy requirement.",
+    "status": "requirements_failed"
+  },
+  "external_replication": false,
+  "field_validation": false,
+  "format": "certhead.unified.assessment/1",
+  "input_sha256": "c0f514ee819cf491c77ad9fb870341c8e714d82ea91db64c6d448e4f15ecd187",
+  "kind": "head",
+  "mode": "public_counts",
+  "operating_permission": false,
+  "report_sha256": "edc7ec251e5f861f1e17626ac15db1090cb6e16cb72d01a7b870f6aba942c84c",
+  "result": {
+    "assessment_risk": "199/1200",
+    "assessment_size": 200,
+    "central_privacy_claim": false,
+    "channel": [
+      [
+        "5/6",
+        "1/6"
+      ],
+      [
+        "5/6",
+        "1/6"
+      ],
+      [
+        "1/6",
+        "5/6"
+      ],
+      [
+        "1/6",
+        "5/6"
+      ]
+    ],
+    "decoder": [
+      "1/4",
+      "3/4"
+    ],
+    "directed_message_checks": 32,
+    "enumerated_assignments": 5740,
+    "external_replication": false,
+    "field_validation": false,
+    "format": "certhead.head.finding/1",
+    "input_sha256": "5a4c763588603024858c66af0a49a41b8e9eaa83ade21c1669f183f4bad8e7a9",
+    "joint_support": false,
+    "observation": "One randomized index from the fixed prediction head.",
+    "operating_permission": false,
+    "privacy_limit": 4,
+    "privacy_met": false,
+    "privacy_ratio": 5,
+    "response_ratio": 5,
+    "risk_limit": "1/5",
+    "risk_met": true,
+    "scope": "Exact mean squared score error on a fixed artificial assessment table.",
+    "segments": [
+      [
+        0,
+        2,
+        0
+      ],
+      [
+        2,
+        4,
+        1
+      ]
+    ],
+    "training_risk": "13/80",
+    "training_size": 400,
+    "version": "2.1.0"
+  },
+  "scope": {
+    "evidence": "Separate artificial fit and assessment counts for four input cells.",
+    "limits": "No central privacy claim for fitting and no inference to future cases.",
+    "privacy": "One randomized index from a fixed head. The probability ratio must be at most four.",
+    "risk": "Exact expected squared score error at most 1/5 on the assessment table."
+  },
+  "versions": {
+    "certhead-ai": "2.1.0",
+    "certhead-review": "0.1.0rc1",
+    "certhead-unified": "0.1.0rc2"
+  }
+}
