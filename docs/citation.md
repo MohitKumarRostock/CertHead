@@ -18,6 +18,12 @@ The repository provides [machine-readable citation metadata](https://github.com/
 
 The [research repository](https://github.com/MohitKumarRostock/certified-private-task-adaptation/tree/fe20e938ebb77215d01a4341c9e207f865d810cc) records the experiments reported in the paper. The [scientific foundations](foundations.md) explain the assumptions behind the risk bounds in the paper and the guarantees that CertHead computes for fixed evaluation sets.
 
+## Joint privacy and risk certification
+
+**CertHead project (2026).** [*Joint Privacy and Risk Certification for Trustworthy AI*](https://mohitkumarrostock.github.io/CertHead/research/12.5/). CertHead Research Edition 12.5, 29 December 2026. [Report, research kit and BibTeX](https://github.com/MohitKumarRostock/CertHead/tree/main/research/12.5)
+
+This research report extends the Phase 12.0 study. Cite the report for the mathematical and statistical extensions. Cite the software separately for its nine implemented requirements.
+
 ## Research on language-model services
 
 **CertHead (2026).** [*Joint Privacy and Risk Certificates for Trustworthy Language-Model Services*](https://mohitkumarrostock.github.io/CertHead/language-services/). CertHead research series, Phase 12.0. [Project report](https://mohitkumarrostock.github.io/CertHead/language-services/CertHead-Phase-12.0.pdf) · [Research record](https://github.com/MohitKumarRostock/CertHead/releases/tag/research-12.0) · [BibTeX](https://github.com/MohitKumarRostock/CertHead/blob/main/research/language-services/CITATION.bib)

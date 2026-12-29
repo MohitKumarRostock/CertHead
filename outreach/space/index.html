@@ -924,8 +924,15 @@ input[type=range]{min-height:30px}
 <div class="box"><strong>Screening, training and evaluation</strong>Central differential privacy applies when one record at a fixed position is replaced (ε ≤ 1, δ = 0). Screening, training and each evaluation use separate sets of records. The study team chooses the encoder, preprocessing and features independently of those records. Protecting all records from one person or machine requires a separate analysis.</div>
 </article></section>
 <section class="sheet" id="research" aria-labelledby="research-title">
+<div class="label">Research Release 12.5 &nbsp; / &nbsp; Trustworthy AI</div>
+<h2 id="research-title">Can any rule meet the privacy, error and review limits?</h2>
+<p>The research distinguishes excluding a family before training, finding one rule that works despite uncertain reference judgments, and authorizing a fixed service on fresh evidence. The interactive study lets you vary the privacy ratio, review capacity and possible reference errors on 200 hypothetical cases.</p>
+<p>Examples with language models and historical test records illustrate the limits of the evidence. The stable software and its nine requirements remain unchanged.</p>
+<div class="links"><a href="https://mohitkumarrostock.github.io/CertHead/research/12.5/" target="_blank" rel="noopener noreferrer">Interactive study</a><a href="https://mohitkumarrostock.github.io/CertHead/research/12.5/CertHead-Research-12.5.pdf" target="_blank" rel="noopener noreferrer">Research report</a><a href="https://github.com/MohitKumarRostock/CertHead/tree/main/research/12.5" target="_blank" rel="noopener noreferrer">Research kit and pilot brief</a></div>
+</section>
+<section class="sheet" id="language-study" aria-labelledby="language-study-title">
 <div class="label">Separate research &nbsp; / &nbsp; Phase 12.0</div>
-<h2 id="research-title">How does the mix of requests affect expected review workload?</h2>
+<h2 id="language-study-title">How does the mix of requests affect expected review workload?</h2>
 <p>A language service can keep the request and proposed answer local. A coordinator sees a randomized review instruction at a scheduled time. The privacy guarantee limits how much the probability of either instruction can vary across requests.</p>
 <p>For a specified request distribution, the study sets a 20% limit on the expected fraction sent for review. Among unreviewed requests, the probability of an incorrect, incomplete or withheld answer must be at most 5%. A separate assessment limits what its decision reveals about one assessment record.</p>
 <p>The interactive study varies the request distribution. It specifies no number of review slots. These research results are separate from the nine certificates in v2.1.0.</p>

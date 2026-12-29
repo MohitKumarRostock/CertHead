@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="CertHead research on private prediction, the feasibility of a service and the evidence needed to support one decision rule. Includes an interactive finite-population example.">
+<title>CertHead · Joint privacy and risk certification for trustworthy AI</title>
+<style>
+:root{
+  --ink:#102e3f;--secondary:#415f6e;--teal:#006858;--mint:#e0f3ed;
+  --line:#ccdad9;--paper:#fbfbf7;--copper:#96451d;--serif:Georgia,"Times New Roman",serif;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  font:17px/1.58 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);
+  background:var(--paper);font-variant-numeric:tabular-nums
+}
+*{box-sizing:border-box}
+html,body,figure,p,h1,h2,h3,ul,dl,dd{margin:0}
+button,input,output{font:inherit;color:inherit}
+a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:.25em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #d68335;outline-offset:5px}
+a,button,summary,input{touch-action:manipulation}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.038em;line-height:1.09;text-wrap:balance}
+h1{font-size:clamp(3rem,4.85vw,4.4rem);margin:.31em 0 .37em}
+h2{font-size:clamp(2rem,3.4vw,2.95rem);margin:.24em 0 .41em}
+h3{font-size:clamp(1.5rem,2.4vw,1.95rem)}
+:where(header,main,section,footer,div,article,figure){min-width:0}
+p{max-width:68ch}
+button,summary{cursor:pointer}
+button{border:0;padding:0;background:none}
+svg{display:block;max-width:100%}h1,h2,h3{overflow-wrap:break-word}
+.wrap{max-width:1230px;width:89.5%;margin-inline:auto}
+.skip{position:absolute;top:-200px;left:15px;background:#fff;z-index:4;padding:1em}
+.skip:focus{top:10px}
+header{border-bottom:1px solid var(--line)}
+.topbar,.brand,.nav,.links,.row,.legend,.knob,.meta,.scopes{display:flex;align-items:center}
+.topbar,.row,.knob,.meta{justify-content:space-between;gap:18px}
+.topbar{padding:21px 0}
+.brand{font-size:1.45rem;font-weight:730;letter-spacing:-.052em;line-height:1;color:var(--ink);text-decoration:none;gap:9px}
+.brand span span{color:var(--teal)}
+.nav,.links{flex-wrap:wrap}
+.nav{gap:clamp(20px,3vw,45px);font-size:.86rem;font-weight:550}
+.nav a{color:var(--ink);text-decoration:none}
+.nav a:hover,.links .action:hover{text-decoration:underline;text-underline-offset:.3em}
+.nav .study{color:var(--teal)}.nav .eyebrow{color:#8b491b;border:1px solid #cdb396;border-radius:4px;padding:4px 9px;letter-spacing:.045em}
+.eyebrow,.folio{font:600 .74rem/1.5 var(--mono);color:var(--teal);text-transform:uppercase;letter-spacing:.07em}
+.eyebrow b{font-weight:400;color:#738d8b}
+.hero{display:grid;grid-template-columns:1.18fr 1fr;gap:5.2%;align-items:center;
+  padding-block:clamp(46px,5.1vw,78px)}
+.hero p.summary{max-width:50ch;color:var(--secondary);font-size:clamp(1.04rem,1.32vw,1.18rem)}
+.links{gap:1.25em;margin-top:28px;font-size:.9rem}
+.action,.button{display:inline-flex;align-items:center;gap:.62em;font-weight:620;text-decoration:none}
+.button{background:var(--teal);color:#fff;padding:13px 19px;border-radius:5px}
+.button:hover{background:#004f46}
+.small{font-size:.85rem;line-height:1.52;color:var(--secondary)}
+.chart{border-top:2px solid var(--ink);padding-top:15px}
+.chart-title{font-size:.94rem;font-weight:640;letter-spacing:-.01em}
+.chart-key{padding:2px 0 0;display:flex;flex-wrap:wrap;gap:6px 20px;font-size:.77rem;color:var(--secondary)}
+.chart-key span{display:inline-flex;align-items:center;gap:7px}
+.key{display:inline-block;width:16px;border-top:2.5px solid var(--ink)}
+.k-lower{border-color:var(--teal)}.k-limit{border-top:2px dashed var(--copper)}
+.chart svg{width:100%;margin:10px 0 12px;overflow:visible}
+.chart .ticks{font:13px system-ui,sans-serif;fill:var(--secondary)}
+.gridlines{stroke:#d4dedc;stroke-width:1}
+.chart-note{min-height:4.7em;border-top:1px solid var(--line);padding-top:11px;font-size:.8rem;color:var(--secondary)}
+.panel{background:#f0f5f3;border-block:1px solid var(--line);padding-block:clamp(36px,4.2vw,62px)}
+.intro{max-width:83ch;color:var(--secondary)}
+.cols{display:grid;grid-template-columns: .82fr 1.18fr;gap:clamp(24px,4.7vw,72px);margin-top:32px}
+.controls{display:flex;flex-direction:column;justify-content:space-around;gap:12px}
+.knob{font-size:.9rem;font-weight:560}
+.knob output{font:640 1rem/1.4 var(--mono);color:var(--teal)}
+input[type=range]{
+  display:block;background:transparent;width:100%;height:34px;margin:0;
+  cursor:pointer;--fill:50%;appearance:none;-webkit-appearance:none;
+  --track:linear-gradient(to right,var(--teal) 0 var(--fill),#c2d6d1 var(--fill) 100%)
+}
+input[type=range]::-webkit-slider-runnable-track{background:var(--track);height:4px;border-radius:6px}
+input[type=range]::-moz-range-track{background:var(--track);height:4px;border-radius:6px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;margin-top:-7px;background:var(--teal);border:3px solid white;box-shadow:0 0 0 1px var(--teal)}
+input[type=range]::-moz-range-thumb{width:12px;height:12px;background:var(--teal);border-radius:50%;border:3px solid white;box-shadow:0 0 0 1px var(--teal)}
+.railnotes{display:flex;justify-content:space-between;margin-top:-5px;color:var(--secondary);font:.74rem/1.3 var(--mono)}
+.reset{color:var(--teal);font-size:.85rem;display:flex;align-items:center;gap:.45em;font-weight:580;min-height:39px}
+.reset:hover{text-decoration:underline}
+.result{background:white;border:1px solid var(--line);border-radius:8px;
+  padding:clamp(22px,2.7vw,38px);--accent:#8b491b}
+.result[data-status=supported]{--accent:var(--teal)}
+.result[data-status=excluded]{--accent:#993d36}
+.result .eyebrow{color:var(--accent)}
+.result h3{font-size:clamp(2rem,3.2vw,2.8rem);margin:.16em 0;color:var(--accent)}
+.reason{font-size:.94rem;line-height:1.48;min-height:4.5em}
+.numbers{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding-top:18px;margin:18px 0 24px;border-top:1px solid var(--line)}
+.numbers dt{font-size:.83rem;line-height:1.3}
+.numbers dd{font:400 clamp(1.55rem,2.8vw,2.15rem)/1.3 var(--serif);letter-spacing:-.02em;white-space:nowrap}
+.numbers div:first-child{color:var(--teal)}.numbers div:nth-child(2){text-align:center}
+.numbers div:last-child{color:var(--copper);text-align:right}
+.gauge{margin:0 7px 20px;position:relative;--lo:34%;--hi:55.5%;--limit:40%}
+.g-track{position:relative;height:9px;border-radius:3px;background:#e2ebe9}
+.range{position:absolute;left:var(--lo);right:calc(100% - var(--hi));top:0;bottom:0;background:#76bcaa}
+.diamond,.dot,.limit{position:absolute;top:50%;transform:translate(-50%,-50%);z-index:1}
+.diamond{width:16px;height:16px;left:var(--lo);background:white;border:3px solid var(--teal);transform:translate(-50%,-50%) rotate(45deg)}
+.dot{width:14px;height:14px;left:var(--hi);background:var(--ink);border:2px solid white;border-radius:50%}
+.limit{height:34px;width:2px;background:var(--copper);left:var(--limit);top:50%;z-index:2}
+.g-axis{display:flex;justify-content:space-between;margin:16px -8px 0;color:var(--secondary);font:.75rem/1.25 var(--mono)}
+.optional{padding:14px 0 0;border-top:1px solid var(--line);font-size:.84rem;line-height:1.5}
+.optional strong{font-weight:620;color:var(--ink)}
+details{margin-top:25px;border-top:1px solid var(--line);padding-top:17px}
+summary{font-weight:600;font-size:.92rem;color:var(--teal)}
+.explain{display:grid;grid-template-columns:1fr 1fr;gap:1.6em 4em;font-size:.9rem;color:var(--secondary);padding:18px 0 0}
+.explain p+p{margin-top:12px}
+.evidence{padding-block:clamp(42px,5.7vw,85px)}
+.records{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,66px);margin-top:25px}
+article{border-top:2px solid var(--ink);padding-top:20px}
+article h3{margin:10px 0 16px}
+article p{color:var(--secondary);font-size:.94rem}
+article table{margin:18px 0;border-collapse:collapse;font-size:.86rem;width:100%;line-height:1.4}
+th,td{padding:.73em 0;border-bottom:1px solid var(--line);text-align:left}
+th{font-weight:580}
+thead{color:var(--secondary);font-size:.9em}td{text-align:right;font:600 .92rem var(--mono);color:var(--teal)}
+thead th+th{text-align:right}
+article a.action{margin-top:16px;font-size:.9rem}
+footer{padding-block:33px;background:var(--ink);color:white;font-size:.84rem}
+footer p{max-width:75ch;color:#d3e2e3}
+footer a{color:white}
+footer .links{flex-shrink:0;gap:1.2em;margin:0}
+.meta{align-items:flex-start;gap:25px}
+footer strong{color:#fff}
+[hidden]{display:none!important}
+@media (max-width:1050px){
+ .hero{gap:3%}.hero h1{font-size:clamp(2.65rem,5vw,3.4rem)}
+ .eyebrow,.folio{font-size:.695rem;letter-spacing:.045em}.hero .links{gap:1em}
+ .cols{grid-template-columns:.75fr 1.25fr}
+}
+@media (max-width:860px){
+ .wrap{width:88%}
+ .hero,.cols,.explain,.records{grid-template-columns:1fr;gap:28px}
+ .hero h1{font-size:clamp(2.55rem,7vw,3.75rem);max-width:20ch}
+ .hero p.summary{max-width:60ch}
+ .chart{max-width:590px}
+ .nav{gap:14px}.topbar{padding-block:18px}
+ .meta{flex-direction:column}
+ .controls{display:grid;grid-template-columns:1fr 1fr;gap:19px 32px}
+ .result{padding:26px}
+ .explain{gap:12px}
+ .cols{margin-top:20px}
+}
+@media(max-width:640px){
+ :root{font-size:16px}
+ .hero{padding:37px 0 29px}
+ .nav a{display:none}
+ .hero h1{font-size:clamp(2.2rem,8.8vw,3.1rem)}
+ .links{gap:14px}
+ .chart-key{gap:5px 12px}.chart-key span{gap:5px}
+ .key{width:12px}.chart .ticks{font-size:15px}
+ .eyebrow{font-size:.72rem;letter-spacing:.045em}
+ .panel h2{font-size:2.08rem}
+ .panel .row{display:block}
+ .controls{display:flex;flex-direction:column;gap:10px}
+ .knob{gap:10px}.result{padding:19px}
+ .result h3{font-size:2rem}.numbers dt{font-size:.78rem}.numbers dd{font-size:clamp(1.25rem,5.6vw,1.7rem)}
+ .g-axis{font-size:.78rem}.chart-title{font-size:.89rem}
+ .meta{gap:16px}
+ .button{padding:11px 14px}
+}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media print{
+ :root{font-size:11pt;background:white}.wrap{width:100%;max-width:none}
+ header .nav,.reset,.hero .links,.controls,footer .links,article a,.skip{display:none}
+ .hero,.panel,.evidence,footer{padding:12pt 0}
+ .cols,.explain{display:block}.panel,.result,footer{background:white;color:var(--ink)}
+ .panel,.result,article,.chart{break-inside:avoid}
+ footer p,footer strong{color:var(--ink)}
+ .gauge,.chart{print-color-adjust:exact}
+ .hero h1{font-size:28pt}
+}
+</style>
+</head>
+<body>
+<a href="#main" class="skip">Skip to research</a>
+<header>
+<div class="wrap topbar">
+<a class="brand" href="#main" aria-label="CertHead home">
+<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+<path fill="none" stroke="#0b3447" stroke-width="3.6" d="M29 9.5A14 14 0 1 0 29 24.5"/>
+<path fill="none" stroke="#006858" stroke-width="3.5" d="M25 13a9 9 0 1 0 0 8"/>
+<path fill="none" stroke="#006858" stroke-width="2.9" d="M13 16.7l3.1 3.1L23 12.9"/>
+</svg>
+<span>Cert<span>Head</span></span></a>
+<nav class="nav" aria-label="Research sections">
+<span class="eyebrow">Research</span><a href="#study">Interactive study</a><a href="#evidence">Evidence</a>
+<a href="#pilot" class="study">Study value <span aria-hidden="true">↗</span></a>
+</nav>
+</div>
+</header>
+<main id="main">
+<section class="wrap hero" aria-labelledby="title">
+<div>
+<p class="eyebrow">Research edition 12.5 &nbsp;<b>/</b>&nbsp; 29 December 2026</p>
+<h1 id="title">Joint privacy and risk certification for trustworthy AI</h1>
+<p class="summary">Before further training, can any rule protect an input and keep errors within the agreed limit? CertHead asks when the evidence supports one rule despite imperfect reference judgments.</p>
+<div class="links">
+<a class="button" href="#study">Test the decision
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M3 13 13 3M3 3h10v10"/></svg></a>
+<a class="action" href="#evidence">Explore the evidence <span aria-hidden="true">↓</span></a>
+</div>
+</div>
+<figure class="chart" aria-labelledby="risk-title">
+<div class="chart-title" id="risk-title">Risk among automatic actions</div>
+<div class="chart-key" aria-hidden="true"><span><i class="key k-lower"></i>Favorable</span><span><i class="key"></i>Robust</span><span><i class="key k-limit"></i>Risk limit</span></div>
+<svg viewBox="0 0 450 246" role="img" aria-labelledby="graph-label graph-text">
+<title id="graph-label">Two bounds as the minimum share of automatic actions increases</title>
+<desc id="graph-text">The minimum share ranges from 50% to 100%. The points mark the selected share.</desc>
+<g class="gridlines"><path d="M42 12H427 M42 56H427 M42 100H427 M42 144H427 M42 188H427"/></g>
+<g class="ticks" text-anchor="end">
+<text x="33" y="16">20%</text><text x="33" y="60">15%</text><text x="33" y="104">10%</text><text x="33" y="148">5%</text><text x="33" y="192">0%</text>
+</g>
+<g class="ticks" text-anchor="middle">
+<text x="42" y="208">50%</text><text x="119" y="208">60%</text><text x="196" y="208">70%</text><text x="273" y="208">80%</text><text x="350" y="208">90%</text><text x="427" y="208">100%</text>
+<text x="234" y="237" font-weight="550">Minimum share of automatic actions</text>
+</g>
+<path id="band" fill="#cce8df" d="M42.0 159.84L80.5 152.16L119.0 145.76L157.5 140.34L196.0 135.70L234.5 131.68L273.0 128.16L311.5 125.05L350.0 122.29L388.5 119.82L427.0 117.60L427.0 82.40L388.5 84.07L350.0 85.92L311.5 87.99L273.0 90.32L234.5 92.96L196.0 95.98L157.5 99.46L119.0 103.52L80.5 108.32L42.0 114.08Z"/>
+<path id="curve-low" stroke="#006858" stroke-width="2.5" fill="none" d="M42.0 159.84L80.5 152.16L119.0 145.76L157.5 140.34L196.0 135.70L234.5 131.68L273.0 128.16L311.5 125.05L350.0 122.29L388.5 119.82L427.0 117.60"/>
+<path id="curve-high" stroke="#102e3f" stroke-width="2.5" fill="none" d="M42.0 114.08L80.5 108.32L119.0 103.52L157.5 99.46L196.0 95.98L234.5 92.96L273.0 90.32L311.5 87.99L350.0 85.92L388.5 84.07L427.0 82.40"/>
+<path id="selected" d="M273 12V188" stroke="#5c7777" stroke-width="1.15" opacity=".8"/>
+<path id="threshold" d="M42 117.6H427" stroke="#96451d" stroke-width="1.9" stroke-dasharray="6 5"/>
+<circle id="marker-low" cx="273" cy="128.16" r="5.1" stroke="#fff" stroke-width="2" fill="#006858"/>
+<circle id="marker-high" cx="273" cy="90.32" r="5.1" stroke="#fff" stroke-width="2" fill="#102e3f"/>
+</svg>
+<figcaption class="chart-note" id="figure-note">Illustration with 200 cases, a privacy ratio of 4 and at most 4 incorrect reference labels. At 80% automatic action, the favorable and robust risks are 6.8% and 11.1%.</figcaption>
+</figure>
+</section>
+<section class="panel" id="study" aria-labelledby="study-title">
+<div class="wrap">
+<div class="row">
+<div><p class="eyebrow">Interactive study &nbsp;/&nbsp; Specified population</p>
+<h2 id="study-title">Which rules could qualify?</h2></div>
+<button class="reset" id="reset" type="button" hidden><span aria-hidden="true">↺</span> Reset inputs</button>
+</div>
+<p class="intro">A service can act automatically or request review. Its local signal separates 200 proposals into two equally sized groups. A fallible reference flags 2 in group A and 18 in group B. Only the automatic or review instruction leaves the device.</p>
+<noscript><p>The example shows its initial settings. Enable JavaScript for interactive calculations.</p></noscript>
+<div class="cols">
+<form class="controls" id="settings" autocomplete="off" aria-label="Study assumptions">
+<div><div class="knob"><label for="coverage">Minimum automatic share</label><output id="c-out" for="coverage">80%</output></div>
+<input type="range" min="50" max="100" step="1" value="80" id="coverage" disabled>
+<div class="railnotes" aria-hidden="true"><span>50%</span><span>100%</span></div></div>
+<div><div class="knob"><label for="ratio">Privacy ratio per instruction</label><output id="r-out" for="ratio">4</output></div>
+<input type="range" min="1" max="10" step="1" value="4" id="ratio" disabled>
+<div class="railnotes" aria-hidden="true"><span>1 · strongest</span><span>10 · weakest here</span></div></div>
+<div><div class="knob"><label for="errors">Maximum incorrect reference labels</label><output id="m-out" for="errors">4 of 200</output></div>
+<input type="range" min="0" max="20" step="1" value="4" id="errors" disabled>
+<div class="railnotes" aria-hidden="true"><span>0</span><span>20</span></div></div>
+<div><div class="knob"><label for="target">Risk limit among automatic actions</label><output id="t-out" for="target">8%</output></div>
+<input type="range" min="1" max="20" step=".1" value="8" id="target" disabled>
+<div class="railnotes" aria-hidden="true"><span>1%</span><span>20%</span></div></div>
+</form>
+<div class="result" id="result" data-status="unresolved" role="status" aria-live="polite" aria-atomic="true">
+<p class="eyebrow">Finding for this pool</p>
+<h3 id="decision">Unresolved</h3>
+<p class="reason" id="reason">Some compatible labels allow a qualifying rule, but no single rule meets the limit for every compatible assignment.</p>
+<dl class="numbers">
+<div><dt>Favorable</dt><dd id="v-low">6.8%</dd></div>
+<div><dt>Robust</dt><dd id="v-high">11.1%</dd></div>
+<div><dt>Risk limit</dt><dd id="v-limit">8%</dd></div>
+</dl>
+<div class="gauge" id="gauge" aria-hidden="true">
+<div class="g-track"><span class="range"></span><span class="diamond"></span><span class="dot"></span><span class="limit"></span></div>
+<div class="g-axis"><span>0%</span><span>5%</span><span>10%</span><span>15%</span><span>20%</span></div>
+</div>
+<p class="optional"><strong>Best robust rule.</strong> <span id="rule">Act automatically on 92% of group A and 68% of group B, for an expected review share of 20%.</span></p>
+</div>
+</div>
+<details>
+<summary>How are the two risk bounds obtained?</summary>
+<div class="explain">
+<div><p><strong>The privacy condition.</strong> For each instruction, its probability in one group is at most the chosen ratio times its probability in the other. The rule may depend only on the group and fresh randomness. A separate mechanism is needed to protect confidential assessment records. This example assumes the two flag counts are known.</p>
+<p><strong>The two bounds.</strong> The favorable risk is the lowest risk attainable if the errors in the reference are located where they help the rule most. The robust risk is the smallest worst-case risk of one fixed rule across all such assignments. Both use expected automatic coverage. The band between them describes uncertainty about the labels under the assumed cap. No statistical confidence level is assigned.</p></div>
+<div><p><strong>The calculation.</strong> Let <i>c</i> be the automatic share and <i>R</i> the privacy ratio. Extra automatic actions can be referred at random without changing conditional risk. At the required share the two automatic probabilities sum to 2<i>c</i>. Their largest permitted difference is 2(1 − <i>c</i>)(<i>R</i> − 1)/(<i>R</i> + 1) for the displayed range.</p>
+<p>With favorable corrections, flags are removed first from group A. With adverse corrections, additional defects can concentrate there. Once the allowance reaches 16, equal automatic probabilities minimize worst-case risk. The decision uses exact integer comparisons before display rounding.</p></div>
+</div>
+</details>
+</div>
+</section>
+<section class="wrap evidence" id="evidence" aria-labelledby="evidence-title">
+<p class="eyebrow">Evidence &nbsp;/&nbsp; Scientific and commercial implications</p>
+<h2 id="evidence-title">What can a study establish?</h2>
+<div class="records">
+<article>
+<p class="folio">01 &nbsp; Language-model illustration</p>
+<h3>When does retrieval help?</h3>
+<p>Across 1,733 requests about technical manuals, the verifier already had a structural index. Direct lookup recovered 81 more complete responses than ranking the candidate sections with a sentence encoder.</p>
+<table>
+<thead><tr><th scope="col">Procedure</th><th scope="col">Complete responses</th></tr></thead>
+<tbody><tr><th scope="row">MiniLM sentence encoder</th><td>1,539</td></tr>
+<tr><th scope="row">Lexical ranking</th><td>1,556</td></tr>
+<tr><th scope="row">Direct lookup</th><td>1,620</td></tr></tbody>
+</table>
+<p class="small">Both recorded assessments of the MiniLM procedure withheld approval. The check measured coverage of required source sections. The correctness of free-form advice remains unverified.</p>
+<a class="action" href="https://mohitkumarrostock.github.io/CertHead/language-services/">Original study online <span aria-hidden="true">→</span></a>
+</article>
+<article>
+<p class="folio">02 &nbsp; Cost of evidence</p>
+<h3>Which judgments are worth buying?</h3>
+<p>In a specified 150-case experiment, 120 accurate judgments could be used to validate a proxy or assess outcomes directly. Direct assessment was more likely to establish that no eligible rule could meet the limits.</p>
+<table>
+<thead><tr><th scope="col">Study design</th><th scope="col">Exclusion probability</th></tr></thead>
+<tbody><tr><th scope="row">Proxy validation, then assessment</th><td>41.69%</td></tr>
+<tr><th scope="row">Direct count of failures</th><td>53.00%</td></tr>
+<tr><th scope="row">Direct counts by group</th><td>98.82%</td></tr></tbody>
+</table>
+<p class="small">The two-stage design also used 120 proxy judgments. Sampling plans and privacy costs differ. A site would need to measure the actual costs of reliable labels, review and avoidable training.</p>
+<a class="action" href="#pilot">Consider a worked investment decision <span aria-hidden="true">↗</span></a>
+</article>
+</div>
+</section>
+<section class="wrap evidence" id="pilot" aria-labelledby="pilot-title">
+<p class="eyebrow">Commercial illustration &nbsp;/&nbsp; Hypothetical inputs</p>
+<h2 id="pilot-title">When would a study pay for itself?</h2>
+<p>A team can still cancel a €50,000 training run. Its current study costs €3,000 and has a 10% chance of a justified cancellation. A proposed analysis costs €9,000 including adverse outcomes. To recover the €6,000 difference, the probability must increase by 12 percentage points.</p>
+<p style="margin-top:1em">At 27%, expected incremental value is €2,500. At 16%, it is negative €3,000. The conservative case favors pausing. The risk bounds above cannot estimate a buyer's probability of acting.</p>
+<p class="small" style="margin-top:1em">The full report, evidence replay and proposed partner brief accompany this illustration in the CertHead Research Edition 12.5 kit. The calculations on this page run locally.</p>
+</section>
+</main>
+<footer>
+<div class="wrap">
+<div class="meta">
+<p><strong>CertHead &nbsp;·&nbsp; Research edition 12.5</strong> &nbsp; / &nbsp; 29 December 2026<br>This illustration assumes a fixed population and one private binary instruction per case. It does not certify a transmitted response, future performance, industrial readiness or financial savings. All operating decisions require separate authorization.</p>
+<div class="links"><a href="https://github.com/MohitKumarRostock/CertHead">Project repository</a><a href="#main">Back to top ↑</a></div>
+</div>
+</div>
+</footer>
+<script>
+"use strict";
+// Scores are integer ratios. C is the chosen automatic share in percent.
+// The exact flag counts are (2,18), either sign of discrepancy is allowed.
+function bounds(C,R,m) {
+  const mid=C*(R+1);
+  const span=(100-C)*(R-1);
+  const high=mid+span, low=mid-span;
+  const fav=Math.max(0,2-m)*high+Math.max(0,18-Math.max(0,m-2))*low;
+  const rob=Math.min((2+m)*high+18*low,(20+m)*mid);
+  const delta=m<16 ? span : 0;
+  return {fav,rob,den:200*mid,a:mid+delta,b:mid-delta,scale:100*(R+1)};
+}
+function conclusion(q,tenth) {
+  if(q.fav*1000>tenth*q.den) return 'excluded';
+  if(q.rob*1000<=tenth*q.den) return 'supported';
+  return 'unresolved';
+}
+const $=id=>document.getElementById(id);
+const settings=['coverage','ratio','errors','target'].map($);
+const pct=value=>Math.round(value*100000+1e-8)/1000+'%';
+const text=(id,s)=>$(id).textContent=s;
+const states={
+ excluded:['Family excluded','Even the most favorable compatible labels leave the best permitted rule above the risk limit.'],
+ supported:['Rule supported','A single private rule meets both requirements for every compatible assignment of true labels.'],
+ unresolved:['Unresolved','Some compatible labels allow a qualifying rule, but no single rule meets the limit for every compatible assignment.']
+};
+function plot(C,R,m,limit,v) {
+ const lower=[],upper=[];
+ const x=c=>42+(c-50)*7.7;
+ const y=v=>188-880*v;
+ for(let c=50;c<=100;c++) {
+   const p=bounds(c,R,m);
+   lower.push(x(c).toFixed(2)+' '+y(p.fav/p.den).toFixed(2));
+   upper.push(x(c).toFixed(2)+' '+y(p.rob/p.den).toFixed(2));
+ }
+ $('curve-low').setAttribute('d','M'+lower.join('L'));
+ $('curve-high').setAttribute('d','M'+upper.join('L'));
+ $('band').setAttribute('d','M'+lower.concat(upper.reverse()).join('L')+'Z');
+ $('threshold').setAttribute('d','M42 '+y(limit)+'H427');
+ $('selected').setAttribute('d','M'+x(C)+' 12V188');
+ for (const [name,q] of [['low',v.fav],['high',v.rob]]) {
+    $('marker-'+name).setAttribute('cx',x(C));
+    $('marker-'+name).setAttribute('cy',y(q/v.den));
+ }
+ const desc='At '+C+'% automatic action, the favorable and robust risks are '+pct(v.fav/v.den)+' and '+pct(v.rob/v.den)+'.';
+ text('graph-text',desc+' The risk limit is '+pct(limit)+'.');
+ text('figure-note','Illustration with 200 cases, a privacy ratio of '+R+' and at most '+m+' incorrect reference '+(m===1?'label. ':'labels. ')+desc);
+}
+function update() {
+ const [C,R,m,t]=settings.map(el=>el.valueAsNumber);
+ const tenth=Math.round(t*10);
+ const v=bounds(C,R,m);
+ const labels=[C+'%',String(R),m+' of 200',pct(tenth/1000)];
+ for(const [i,el] of settings.entries()) {
+   text(['c-out','r-out','m-out','t-out'][i],labels[i]);
+   el.setAttribute('aria-valuetext',labels[i]);
+   el.style.setProperty('--fill',100*(el.valueAsNumber-el.min)/(el.max-el.min)+'%');
+ }
+ const state=conclusion(v,tenth);
+ $('result').dataset.status=state;
+ text('decision',states[state][0]);text('reason',states[state][1]);
+ for(const [name,value] of [['low',v.fav/v.den],['high',v.rob/v.den],['limit',tenth/1000]]) {
+   text('v-'+name,pct(value));
+   $('gauge').style.setProperty('--'+({low:'lo',high:'hi',limit:'limit'}[name]),(500*value)+'%');
+ }
+ text('rule','Act automatically on '+pct(v.a/v.scale)+' of group A and '+pct(v.b/v.scale)+' of group B, for an expected review share of '+(100-C)+'%.');
+ plot(C,R,m,tenth/1000,v);
+}
+settings.forEach(el=>{el.disabled=false;el.addEventListener('input',update)});
+$('reset').hidden=false;
+$('reset').addEventListener('click',()=>{$('settings').reset();update()});
+$('settings').addEventListener('submit',event=>event.preventDefault());
+update();
+</script>
+</body>
+</html>

@@ -4,7 +4,7 @@ repo_url: https://github.com/MohitKumarRostock/CertHead
 repo_name: MohitKumarRostock/CertHead
 edit_uri: ""
 site_author: Mohit Kumar
-site_description: CertHead — Risk and Privacy Certificates for Trustworthy AI. The framework specifies which records, inputs and decisions a guarantee covers. The software evaluates prediction models. A separate research study assesses language-model services.
+site_description: CertHead — Risk and Privacy Certificates for Trustworthy AI. The framework specifies which records, inputs and decisions a guarantee covers. The software evaluates prediction models. Research Release 12.5 examines joint privacy and risk certification under imperfect reference information.
 copyright: "CertHead 2.1.0 · Documentation © 2026 Mohit Kumar · CC BY 4.0"
 use_directory_urls: false
 theme:
@@ -37,6 +37,7 @@ markdown_extensions:
   - pymdownx.superfences
 nav:
   - Trustworthy AI: index.md
+  - Research Release 12.5: research-12.5.md
   - Risk, privacy and performance:
     - Scientific foundations: foundations.md
     - The nine certificates: certificates.md

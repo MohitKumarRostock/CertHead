@@ -1,0 +1,35 @@
+CertHead Research Edition 12.5
+Joint privacy and risk certification for trustworthy AI
+Public research release, 29 December 2026
+
+Project maintained by Mohit Kumar
+https://github.com/MohitKumarRostock/CertHead
+
+This is a separate project report. The underlying paper by Mohit Kumar and
+Somayeh Kargaran is https://arxiv.org/abs/2612.36569v1. No authorship of
+this revision is inferred from authorship of the original paper.
+
+The archive preserves the project's existing Apache-2.0 code license and
+CC BY 4.0 documentation license in LICENSE and LICENSES. Upstream rights
+remain with their holders. The original Phase 12.0 notice appears in
+illustration/Original-NOTICE.txt. The earlier browser illustration has
+a revised return link. The archived decisions are unchanged.
+
+This edition adds a general research report, an interactive finite-pool
+example, response and assessment calculations, finite-pool studies and
+a proposed commercial evaluation. These materials were developed with AI
+assistance. The example is a prospective design. No engagement, operating
+authorization, market validation or endorsement is claimed.
+
+RAGTruth membership table derived from Niu et al., ACL 2024.
+See evidence/response/catalogue for the pinned source, processing rule,
+attribution and license. Exact equality is a limited scoring criterion.
+
+SECOM, McCann and Johnston (2008), UCI Machine Learning Repository,
+https://doi.org/10.24432/C54305, CC BY 4.0. Changes consist of monthly
+aggregation, calculated probabilities and hypothetical label changes.
+The source and digest are in evidence/pool/README.md.
+
+The original sources, affected upstream works and models are identified
+in the report and the source-study inventory. No model weights, customer
+records, private assessment transcripts or raw manual corpus are included.
