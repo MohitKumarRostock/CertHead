@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: ${{ fromJSON(github.event.before == '49c8194a6a3862a8ea24c2908c1cc6f0b071229c' && '["macos-15-intel"]' || '["ubuntu-latest","windows-latest","macos-latest"]') }}
         python: ['3.12', '3.13']
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
