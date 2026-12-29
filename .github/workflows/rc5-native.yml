@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   qualification:
-    if: github.repository == 'MohitKumarRostock/CertHead'
+    if: github.repository == 'MohitKumarRostock/CertHead' && github.event.before != '48c7360f9536c297784e201516b798fc2976798d'
     name: ${{ matrix.os }} / CPython ${{ matrix.python }}
     strategy:
       fail-fast: false
@@ -44,6 +44,98 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: rc4-${{ matrix.os }}-${{ matrix.python }}
+          path: qualification/12.31/observed.json
+          retention-days: 14
+          if-no-files-found: error
+
+  apple:
+    if: github.repository == 'MohitKumarRostock/CertHead' && github.event.before == '48c7360f9536c297784e201516b798fc2976798d'
+    name: macos-15 / paired Apple silicon comparison
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        if: always() && !cancelled()
+        id: py312
+        with:
+          python-version: '3.12'
+
+      - name: Test rc5 on CPython 3.12
+        if: always() && !cancelled() && steps.py312.outcome == 'success'
+        working-directory: qualification/12.32
+        run: |
+          python -ISB -c "import platform,sys; sys.exit(0 if (platform.system(),platform.machine(),platform.python_version()[:4])==('Darwin','arm64','3.12') else 1)"
+          python -IB qualify.py --apple --out observed.json
+      - name: Record rc5 on CPython 3.12
+        if: always() && !cancelled() && steps.py312.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: rc5-macos-15-3.12
+          path: qualification/12.32/observed.json
+          retention-days: 14
+          if-no-files-found: error
+
+      - name: Set aside the rc5 CPython 3.12 record
+        if: always() && !cancelled()
+        working-directory: qualification/12.32
+        run: if test -f observed.json; then mv observed.json record312.json; fi
+
+      - name: Test rc4 on CPython 3.12
+        if: always() && !cancelled() && steps.py312.outcome == 'success'
+        working-directory: qualification/12.31
+        run: |
+          python -ISB -c "import platform,sys; sys.exit(0 if (platform.system(),platform.machine(),platform.python_version()[:4])==('Darwin','arm64','3.12') else 1)"
+          python -IB qualify.py --out observed.json
+      - name: Record rc4 on CPython 3.12
+        if: always() && !cancelled() && steps.py312.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: rc4-macos-15-3.12
+          path: qualification/12.31/observed.json
+          retention-days: 14
+          if-no-files-found: error
+
+      - name: Set aside the rc4 CPython 3.12 record
+        if: always() && !cancelled()
+        working-directory: qualification/12.31
+        run: if test -f observed.json; then mv observed.json record312.json; fi
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        if: always() && !cancelled()
+        id: py313
+        with:
+          python-version: '3.13'
+
+      - name: Test rc5 on CPython 3.13
+        if: always() && !cancelled() && steps.py313.outcome == 'success'
+        working-directory: qualification/12.32
+        run: |
+          python -ISB -c "import platform,sys; sys.exit(0 if (platform.system(),platform.machine(),platform.python_version()[:4])==('Darwin','arm64','3.13') else 1)"
+          python -IB qualify.py --apple --out observed.json
+      - name: Record rc5 on CPython 3.13
+        if: always() && !cancelled() && steps.py313.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: rc5-macos-15-3.13
+          path: qualification/12.32/observed.json
+          retention-days: 14
+          if-no-files-found: error
+
+      - name: Test rc4 on CPython 3.13
+        if: always() && !cancelled() && steps.py313.outcome == 'success'
+        working-directory: qualification/12.31
+        run: |
+          python -ISB -c "import platform,sys; sys.exit(0 if (platform.system(),platform.machine(),platform.python_version()[:4])==('Darwin','arm64','3.13') else 1)"
+          python -IB qualify.py --out observed.json
+      - name: Record rc4 on CPython 3.13
+        if: always() && !cancelled() && steps.py313.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: rc4-macos-15-3.13
           path: qualification/12.31/observed.json
           retention-days: 14
           if-no-files-found: error
