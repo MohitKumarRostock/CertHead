@@ -1,0 +1,29 @@
+{
+  "role": null,
+  "prior_access": null,
+  "digest_source": null,
+  "candidate_sha256": null,
+  "table": {
+    "responses": 2,
+    "counts": [
+      [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    ],
+    "allowance": 0
+  },
+  "prediction": null,
+  "predicted_margin": null,
+  "reasoning": null
+}

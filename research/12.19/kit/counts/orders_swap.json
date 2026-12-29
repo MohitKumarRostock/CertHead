@@ -1,0 +1,22 @@
+{
+  "allowance": 1,
+  "counts": [
+    [
+      3,
+      3,
+      2,
+      5,
+      2
+    ],
+    [
+      3,
+      5,
+      2,
+      2,
+      3
+    ]
+  ],
+  "format": "certhead.counts.review/1",
+  "name": "orders_swap",
+  "responses": 3
+}

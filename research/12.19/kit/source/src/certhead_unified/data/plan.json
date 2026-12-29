@@ -1,0 +1,19 @@
+{
+  "format": "certhead.order_sensitivity.plan/1",
+  "date": "2026-12-29",
+  "design": "Fixed paired comparison within an artificial register. The original results were known. The swapped prompts had not been scored for this comparison when the plan was recorded.",
+  "input_sha256": "71c0e96caf09d86cc2ffd13f7cacfc12bd7c1d3690d0e83d16802f32b2e38f0d",
+  "baseline_score_record_sha256": "4d6eb9ff22f6f84f975b2255d74eea204a73db28d0546d68e79f477614720195",
+  "baseline_counts": [[3, 3, 2, 5, 2], [3, 4, 2, 3, 3]],
+  "signal": "Number of distinct orders minus one, available before either call.",
+  "allowance": 1,
+  "responses": 3,
+  "treatment": "For every two-order record exchange the order blocks, retaining all sentences of each block. Keep the target, references, instruction, catalogue and signal fixed. Repeat all single-order inputs unchanged.",
+  "predictions": [
+    "Each model will reproduce all entries for the unchanged controls.",
+    "At least one model answer will change somewhere among the fifteen reordered requests.",
+    "At least six of all thirty reordered or repeated requests will have two wrong answers, excluding a strict error limit of one fifth even with free choice of either answer."
+  ],
+  "comparison": "Report every answer change and every change in correctness by model, the number of double errors before and after, and both ten-count tables. Use the unchanged model settings. Report failed predictions as well as successful ones. Do not select a preferred template from this comparison.",
+  "scope": "A single paired sensitivity check on the same cases. No statistical generalization, external validation, privacy of replies or operational approval."
+}

@@ -6,6 +6,10 @@ CertHead studies whether an AI service can limit what a message reveals about an
 
 A prediction head qualifies only if it meets seven performance requirements and two privacy requirements in the same evaluation. Central differential privacy protects individual records during screening, training and evaluation. Local differential privacy limits what a recipient can infer about an input from one authorized randomized message under a fixed model.
 
+**[Public research candidate 0.1.0rc2](https://mohitkumarrostock.github.io/CertHead/research/12.19/)** links a private prediction to a decision about whether to intervene. It tests whether a permitted rule can satisfy privacy, error, capacity and cost requirements when reference answers may be wrong. An illustration with two language models shows why a private instruction can still lead to unacceptable risk. Independent technical evaluation remains open.
+
+[Review protocol](https://mohitkumarrostock.github.io/CertHead/research-evaluation.html) · [Manuscript](https://mohitkumarrostock.github.io/CertHead/research/12.19/CertHead-Phase-12.19.pdf) · [Interactive evidence](https://mohitkumarrostock.github.io/CertHead/research/12.19/CertHead-Phase-12.19-Explorer.html) · [Offline research kit](https://mohitkumarrostock.github.io/CertHead/research/12.19/CertHead-Phase-12.19-RC2.zip) · [Source and checksums](https://github.com/MohitKumarRostock/CertHead/tree/main/research/12.19)
+
 **[Research Release 12.5, Revision 1](https://mohitkumarrostock.github.io/CertHead/research/12.5/)** derives two exact risk bounds for a fixed population with known groups, a randomized review instruction and imperfect reference judgments. The first determines when the evidence excludes every permitted rule. The second determines when one rule meets the requirements under every compatible assignment of true labels. Assessing a fixed service for future use requires separate evidence.
 
 [Report, research kit and proposed pilot](research/12.5/README.md) · [Original Phase 12.0 study](https://mohitkumarrostock.github.io/CertHead/language-services/)
@@ -154,6 +158,8 @@ Share only an approved, non-sensitive summary through the [submission form that 
 **Scientific framework** · Mohit Kumar and Somayeh Kargaran (2026). [*Certified Private Task Adaptation for Trustworthy AI: A Model-Agnostic Framework*](https://arxiv.org/abs/2612.36569v1). [DOI](https://doi.org/10.48550/arXiv.2612.36569) · [Reference experiments](https://github.com/MohitKumarRostock/certified-private-task-adaptation/tree/fe20e938ebb77215d01a4341c9e207f865d810cc)
 
 CertHead extends this research with scheduled evaluations on fixed datasets and controls on when a model can issue predictions. See [how to cite a result](docs/citation.md).
+
+**CertHead project (2026).** [*Joint privacy and risk certification for trustworthy AI. Necessary conditions for private intervention and verification of a consolidated research implementation*](https://mohitkumarrostock.github.io/CertHead/research/12.19/CertHead-Phase-12.19.pdf). Phase 12.19, public evaluation in Phase 12.20. [Research software 0.1.0rc2](https://github.com/MohitKumarRostock/CertHead/tree/main/research/12.19) · [Citation metadata](https://github.com/MohitKumarRostock/CertHead/blob/main/research/12.19/CITATION.cff)
 
 **CertHead project (2026).** [*Joint Privacy and Risk Certification for Trustworthy AI*](https://mohitkumarrostock.github.io/CertHead/research/12.5/). Research Release 12.5, Revision 1, 29 December 2026. [Research kit](https://github.com/MohitKumarRostock/CertHead/tree/main/research/12.5) · [BibTeX](https://github.com/MohitKumarRostock/CertHead/blob/main/research/12.5/CITATION.bib) · [Original 12.5 release](https://github.com/MohitKumarRostock/CertHead/releases/tag/research-12.5)
 

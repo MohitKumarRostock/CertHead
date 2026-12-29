@@ -20,6 +20,10 @@ The [research repository](https://github.com/MohitKumarRostock/certified-private
 
 ## Joint privacy and risk certification
 
+**CertHead project (2026).** [*Joint privacy and risk certification for trustworthy AI. Necessary conditions for private intervention and verification of a consolidated research implementation*](https://mohitkumarrostock.github.io/CertHead/research/12.19/CertHead-Phase-12.19.pdf). Phase 12.19, public evaluation in Phase 12.20. [Research software 0.1.0rc2](https://github.com/MohitKumarRostock/CertHead/tree/main/research/12.19) · [Citation metadata](https://github.com/MohitKumarRostock/CertHead/blob/main/research/12.19/CITATION.cff)
+
+The candidate has its own version. The stable software DOI identifies version 2.1.0. The manuscript and kit retain the designation of Phase 12.19, when the experiment was conducted.
+
 **CertHead project (2026).** [*Joint Privacy and Risk Certification for Trustworthy AI*](https://mohitkumarrostock.github.io/CertHead/research/12.5/). Research Release 12.5, Revision 1, 29 December 2026. [Research kit](https://github.com/MohitKumarRostock/CertHead/tree/main/research/12.5) · [BibTeX](https://github.com/MohitKumarRostock/CertHead/blob/main/research/12.5/CITATION.bib) · [Original 12.5 release](https://github.com/MohitKumarRostock/CertHead/releases/tag/research-12.5)
 
 This research report extends the Phase 12.0 study. Cite the report for the mathematical and statistical extensions. Cite the software separately for its nine implemented requirements.

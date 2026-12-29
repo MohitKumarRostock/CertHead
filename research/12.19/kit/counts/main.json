@@ -1,0 +1,22 @@
+{
+  "allowance": 10,
+  "counts": [
+    [
+      734,
+      1,
+      18,
+      142,
+      1
+    ],
+    [
+      30,
+      7,
+      81,
+      3,
+      7
+    ]
+  ],
+  "format": "certhead.counts.review/1",
+  "name": "main",
+  "responses": 4
+}

@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "certhead-unified"
+version = "0.1.0rc2"
+description = "Unified research interface for prediction, intervention and joint observation in CertHead"
+readme = "README.md"
+authors = [{name = "CertHead project"}]
+requires-python = ">=3.12"
+license = "Apache-2.0 AND CC-BY-4.0"
+license-files = ["LICENSE", "NOTICE", "CC-BY-4.0.txt", "ORIGIN.txt"]
+dependencies = ["certhead-ai==2.1.0", "certhead-review==0.1.0rc1"]
+classifiers = [
+ "Development Status :: 4 - Beta",
+ "Intended Audience :: Science/Research",
+ "Programming Language :: Python :: 3",
+ "Programming Language :: Python :: 3.12",
+ "Programming Language :: Python :: 3.13",
+ "Topic :: Scientific/Engineering :: Artificial Intelligence"
+]
+
+[project.optional-dependencies]
+language = ["numpy==2.3.5", "onnxruntime==1.23.2", "tokenizers==0.22.1"]
+
+[project.urls]
+Homepage = "https://mohitkumarrostock.github.io/CertHead/"
+Repository = "https://github.com/MohitKumarRostock/CertHead"
+
+[project.scripts]
+certhead-unified = "certhead_unified.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["certhead_unified"]
+
+[tool.setuptools.package-data]
+certhead_unified = ["data/*.json", "data/evidence/*.json"]

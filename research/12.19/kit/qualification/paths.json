@@ -1,0 +1,3579 @@
+{
+  "decision": "existence",
+  "elapsed": {
+    "near_boundary": {
+      "direct": {
+        "median_seconds": 2.455067099,
+        "nanoseconds": [
+          2684178591,
+          2427442088,
+          2363924074,
+          2482692110
+        ]
+      },
+      "staged": {
+        "median_seconds": 0.3933111965,
+        "nanoseconds": [
+          370411353,
+          328483866,
+          416211040,
+          486351712
+        ]
+      }
+    },
+    "seeded": {
+      "direct": {
+        "median_seconds": 8.957094531,
+        "nanoseconds": [
+          9594970531,
+          8727128882,
+          7474795188,
+          9187060180
+        ]
+      },
+      "staged": {
+        "median_seconds": 3.401585745,
+        "nanoseconds": [
+          3424714565,
+          3200986406,
+          3378456925,
+          3522674260
+        ]
+      }
+    },
+    "small": {
+      "direct": {
+        "median_seconds": 0.632571415,
+        "nanoseconds": [
+          645572295,
+          638804958,
+          626337872,
+          610662710
+        ]
+      },
+      "staged": {
+        "median_seconds": 0.6315016005,
+        "nanoseconds": [
+          600202892,
+          664609916,
+          627306136,
+          635697065
+        ]
+      }
+    }
+  },
+  "external_replication": false,
+  "machine": "x86_64",
+  "operating_permission": false,
+  "python": "3.12.16",
+  "studies": {
+    "near_boundary": {
+      "cases": 28,
+      "excluded": 24,
+      "false_exclusions": 0,
+      "feasible": 4,
+      "records": [
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 0,
+            "counts": [
+              [
+                1433,
+                324,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                15,
+                29,
+                0,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 2
+          },
+          "margin": "-12272683/870333250",
+          "report_sha256": "2996810e8e67e9f54884e76391aca0f102a92af1ffa0dc20fe64e6a593db4512",
+          "screen": "family_excluded",
+          "screen_sha256": "9e070b98446a05456fa327dd5b34b735a591a0831f2e8141bdcc9f94da401962"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 1,
+            "counts": [
+              [
+                1433,
+                324,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                15,
+                29,
+                0,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 2
+          },
+          "margin": "-12272683/870333250",
+          "report_sha256": "e055afb9c5f6bdcf55ea017dad6e449a71a3490875cb7a25436a26fe5d7395e2",
+          "screen": "family_excluded",
+          "screen_sha256": "942f896d11883955bd4b9edd642bc2c169d4851def682f38de359c5121b298bd"
+        },
+        {
+          "feasible": true,
+          "input": {
+            "allowance": 0,
+            "counts": [
+              [
+                1373,
+                324,
+                0,
+                60,
+                0
+              ],
+              [
+                0,
+                15,
+                29,
+                0,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 2
+          },
+          "margin": "1/966500",
+          "report_sha256": "faaa54d9830514a3bc15475afbafec27ac84a5bbf7a1171154897bd6bba9836c",
+          "screen": "unresolved",
+          "screen_sha256": "e78bc0593f0eb4b4e55d2ce06f58eaa69f91d5bc42b190c65461b97d2f0679e5"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 1,
+            "counts": [
+              [
+                1373,
+                324,
+                0,
+                60,
+                0
+              ],
+              [
+                0,
+                15,
+                29,
+                0,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 2
+          },
+          "margin": "-399/966500",
+          "report_sha256": "06ab78d10e61af33b5073b902545027b13207dbfa6182f3c52d2f36d21db115c",
+          "screen": "family_excluded",
+          "screen_sha256": "11c69f99470c71b0dfacecade7cec96b148ea0e025c86231b69a8a876c8acd43"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 0,
+            "counts": [
+              [
+                1432,
+                325,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                15,
+                29,
+                0,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 2
+          },
+          "margin": "-12272683/870333250",
+          "report_sha256": "ec8a298ce1f97cd5e050580a13c528c35e264df8af7623e10cfc3d207a10dcdf",
+          "screen": "family_excluded",
+          "screen_sha256": "b6ed17df2d94d0a5f6ba560fb553ef449708c0d663618b1a6571394c0a198a75"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 1,
+            "counts": [
+              [
+                1432,
+                325,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                15,
+                29,
+                0,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 2
+          },
+          "margin": "-12272683/870333250",
+          "report_sha256": "612b6934c20de21b4487075e2a54d78b25f00cd1803339d42b0c6993f778feb1",
+          "screen": "family_excluded",
+          "screen_sha256": "f9da61d6aac9dede549edc3a77d1be2bf1bacc484340699e8238bfd17f900eb9"
+        },
+        {
+          "feasible": true,
+          "input": {
+            "allowance": 0,
+            "counts": [
+              [
+                1372,
+                325,
+                0,
+                60,
+                0
+              ],
+              [
+                0,
+                15,
+                29,
+                0,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 2
+          },
+          "margin": "1/966500",
+          "report_sha256": "02fd96eed93bd67bf504acae193e44ccee58d94e0ab66fdc5e007e01d72e2be6",
+          "screen": "unresolved",
+          "screen_sha256": "dd525ce6e25920a1f9bd2aefe0ded389bdd55f6d5db72436e5e8e2fa74fc89d1"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 1,
+            "counts": [
+              [
+                1372,
+                325,
+                0,
+                60,
+                0
+              ],
+              [
+                0,
+                15,
+                29,
+                0,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 2
+          },
+          "margin": "-399/966500",
+          "report_sha256": "cd25a2b2858ae710a463ec0d41673a6ae52b020914e4575b16d3780e10aea429",
+          "screen": "family_excluded",
+          "screen_sha256": "d4f3e9c15c4e86bbbf07a50cd40998ce97552a23b2950f64b1db681efb84de98"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 0,
+            "counts": [
+              [
+                1431,
+                326,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                15,
+                29,
+                0,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 2
+          },
+          "margin": "-12272683/870333250",
+          "report_sha256": "d3438031e77ea5c7e6143c46b7a782cd8154bd9e61e8a522257ad0b4c3a61565",
+          "screen": "family_excluded",
+          "screen_sha256": "d292445600ef6bcf01e66325f3ed87c69771646d5b94da5f7f4477e4b6c815a8"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 1,
+            "counts": [
+              [
+                1431,
+                326,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                15,
+                29,
+                0,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 2
+          },
+          "margin": "-12272683/870333250",
+          "report_sha256": "4ec172bd22678e703e851a8985972663d203eca14491aefbf57b5117674c190c",
+          "screen": "family_excluded",
+          "screen_sha256": "a8d910535c4044b91594c92e4d1545681daf48e80ca28e1d9b7de17dc8755228"
+        },
+        {
+          "feasible": true,
+          "input": {
+            "allowance": 0,
+            "counts": [
+              [
+                1371,
+                326,
+                0,
+                60,
+                0
+              ],
+              [
+                0,
+                15,
+                29,
+                0,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 2
+          },
+          "margin": "1/966500",
+          "report_sha256": "1763d9cda06f3af550c02db810dc34fc5083997247a4f71e1b2ab31bb371823c",
+          "screen": "unresolved",
+          "screen_sha256": "7dd2f450b66e5c047580bf87f833592d47b5f432c527ab305102e5d4a690a007"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 1,
+            "counts": [
+              [
+                1371,
+                326,
+                0,
+                60,
+                0
+              ],
+              [
+                0,
+                15,
+                29,
+                0,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 2
+          },
+          "margin": "-399/966500",
+          "report_sha256": "208a3047a8f2cc7ca274f09661d5180d912603f0c6aec4037bd78e412346ff92",
+          "screen": "family_excluded",
+          "screen_sha256": "3f5147105d0b17a9b1ed89d4d43b2bab4860435c197566d622592d88f8b2a685"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 0,
+            "counts": [
+              [
+                1430,
+                327,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                15,
+                29,
+                0,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 2
+          },
+          "margin": "-12272683/870333250",
+          "report_sha256": "e58d6016b0f98021a00ab06b01d61606418dcce778c7e5d53dcc761ddc10cbfd",
+          "screen": "family_excluded",
+          "screen_sha256": "7bc55476fd992b063ddc2a6fa03d3d4c01634c774857b3e251e3422c5ccb7844"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 1,
+            "counts": [
+              [
+                1430,
+                327,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                15,
+                29,
+                0,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 2
+          },
+          "margin": "-12272683/870333250",
+          "report_sha256": "f115e34ce54e21bcc2818454066f270939b011de98321a8a4098f7d0211488c7",
+          "screen": "family_excluded",
+          "screen_sha256": "a964b7c5ae1d5754e2b94c722477aa991d4c5bfab7a72cc9e27566ca7e342d85"
+        },
+        {
+          "feasible": true,
+          "input": {
+            "allowance": 0,
+            "counts": [
+              [
+                1370,
+                327,
+                0,
+                60,
+                0
+              ],
+              [
+                0,
+                15,
+                29,
+                0,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 2
+          },
+          "margin": "1/966500",
+          "report_sha256": "7407f22e68946b07c73a9c64151f4323210b345451611c4120b28aa159c6e64e",
+          "screen": "unresolved",
+          "screen_sha256": "58758f7680dfd3bf35b75a858de6c120121c8322901b8a44bee5127cf524b76b"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 1,
+            "counts": [
+              [
+                1370,
+                327,
+                0,
+                60,
+                0
+              ],
+              [
+                0,
+                15,
+                29,
+                0,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 2
+          },
+          "margin": "-9589/17406665",
+          "report_sha256": "cfde7ed3a2c694bb0ce547460b5cd30adb21547540bfe11e43c1144788e0a8d5",
+          "screen": "family_excluded",
+          "screen_sha256": "5b0c08ee04b6911c631c25a98f560a2225e0298d5962179d91d0d16afa252ff8"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 0,
+            "counts": [
+              [
+                1429,
+                328,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                15,
+                29,
+                0,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 2
+          },
+          "margin": "-12272683/870333250",
+          "report_sha256": "f86580a23012706cb9dd8781a543f9383f8f39cd18db2e163216117163c8c781",
+          "screen": "family_excluded",
+          "screen_sha256": "0b608ca7686bfcb20eb5db54566b3d3a9b8eb34a2d2487f66869bb92f1cfa8b4"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 1,
+            "counts": [
+              [
+                1429,
+                328,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                15,
+                29,
+                0,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 2
+          },
+          "margin": "-12272683/870333250",
+          "report_sha256": "2e4873dda867ef22a8ba4f4dc9d8342b7e28ea7cc60d51c82845b0cc4178c141",
+          "screen": "family_excluded",
+          "screen_sha256": "d82f8407327c0fffaea18315caf67ec9ac482034a154f635e2bff37560b3f54f"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 0,
+            "counts": [
+              [
+                1369,
+                328,
+                0,
+                60,
+                0
+              ],
+              [
+                0,
+                15,
+                29,
+                0,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 2
+          },
+          "margin": "-9589/17406665",
+          "report_sha256": "4e1cb3b7210f53c82ecc8a88e6f31121772d7b665f77dd8a137317b9a8a6aa64",
+          "screen": "family_excluded",
+          "screen_sha256": "1c9f7494fab4de717aaad32ccd3e12bc3e0da84868fedd9aced7c446296a44c2"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 1,
+            "counts": [
+              [
+                1369,
+                328,
+                0,
+                60,
+                0
+              ],
+              [
+                0,
+                15,
+                29,
+                0,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 2
+          },
+          "margin": "-19254/17406665",
+          "report_sha256": "e17a71aeb6117a1994b3100ae2d302a26ac18f291f064a01c87f3eba4e9b2367",
+          "screen": "family_excluded",
+          "screen_sha256": "16051161c45cef81cb9ad3b28352ad0f57f8c85628cb68c4de330c59a34fa102"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 0,
+            "counts": [
+              [
+                1428,
+                329,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                15,
+                29,
+                0,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 2
+          },
+          "margin": "-12272683/870333250",
+          "report_sha256": "a90375e7e6ea41ccfd45f14fb837773f307b946e5a1046048759a6040b47fb68",
+          "screen": "family_excluded",
+          "screen_sha256": "0eb8c9de415f09da2357969fd4c2c10d9c2e3942afca40581530e7f740533393"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 1,
+            "counts": [
+              [
+                1428,
+                329,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                15,
+                29,
+                0,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 2
+          },
+          "margin": "-12272683/870333250",
+          "report_sha256": "72e799f9ad4a9441ae0a7dab551f76500c79f0325712546da67cee8c254f9482",
+          "screen": "family_excluded",
+          "screen_sha256": "00650f53b42054d5a4a794867c5d15c20f3409c0460920ebb9656443bd89aa0f"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 0,
+            "counts": [
+              [
+                1368,
+                329,
+                0,
+                60,
+                0
+              ],
+              [
+                0,
+                15,
+                29,
+                0,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 2
+          },
+          "margin": "-19254/17406665",
+          "report_sha256": "ac79829ef0ede3ba225d3f59f7827d27b20ce497319d8e4136a764f05cd1a977",
+          "screen": "family_excluded",
+          "screen_sha256": "ad217f796d4ae7a6a31773af293cff30150f377e0c88b328e43282eabe1d8a1b"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 1,
+            "counts": [
+              [
+                1368,
+                329,
+                0,
+                60,
+                0
+              ],
+              [
+                0,
+                15,
+                29,
+                0,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 2
+          },
+          "margin": "-28919/17406665",
+          "report_sha256": "77a196cd4eb995b5ab1b81e096fccf98f13e435b1d929aaa5a1dec504d3c6277",
+          "screen": "family_excluded",
+          "screen_sha256": "7459f3a2da1e0ef9a7283dbc82173881d7481b29989962f40d72c11bdb574ef1"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 0,
+            "counts": [
+              [
+                1427,
+                330,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                15,
+                29,
+                0,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 2
+          },
+          "margin": "-12272683/870333250",
+          "report_sha256": "4c05146c0b36b95a99d8f99372e1b8e5bdc38370432137750e82fa7b90fd8aef",
+          "screen": "family_excluded",
+          "screen_sha256": "af53418539da7a3d26a37b7706f0bf15c910267b6af50f68590ada1ede6c2e9a"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 1,
+            "counts": [
+              [
+                1427,
+                330,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                15,
+                29,
+                0,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 2
+          },
+          "margin": "-12272683/870333250",
+          "report_sha256": "a8f259e03ecde888b59632361bbbe4bda7464fc9aa419c442090321b9f8bb4b5",
+          "screen": "family_excluded",
+          "screen_sha256": "3bfbdd2f897796ad34257196d66b2a0617ffccefc93869df2faa76d6ddee1d68"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 0,
+            "counts": [
+              [
+                1367,
+                330,
+                0,
+                60,
+                0
+              ],
+              [
+                0,
+                15,
+                29,
+                0,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 2
+          },
+          "margin": "-28919/17406665",
+          "report_sha256": "6938a39fb7b12b66d23bb380bebcf5ec93dcfaa60c99e02e3d2f54ab8d2f118c",
+          "screen": "family_excluded",
+          "screen_sha256": "aa83a305ab1d6adf8e8c2bec6cab60ecff3530ae92ae3b6ce7bab45b1a40c3ad"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 1,
+            "counts": [
+              [
+                1367,
+                330,
+                0,
+                60,
+                0
+              ],
+              [
+                0,
+                15,
+                29,
+                0,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 2
+          },
+          "margin": "-38584/17406665",
+          "report_sha256": "c14152384024c54a4c96cfff017253a21c5d1ce4cb14d8b7196088ec136ea01b",
+          "screen": "family_excluded",
+          "screen_sha256": "4622b79b471c14099f958391a6038ae79606a55d2e3530a0207234f5311d0872"
+        }
+      ],
+      "unresolved_infeasible": 0
+    },
+    "seeded": {
+      "cases": 84,
+      "excluded": 55,
+      "false_exclusions": 0,
+      "feasible": 23,
+      "records": [
+        {
+          "feasible": true,
+          "input": {
+            "allowance": 0,
+            "counts": [
+              [
+                215,
+                12,
+                0,
+                23,
+                0
+              ],
+              [
+                0,
+                0,
+                14,
+                0,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 2
+          },
+          "margin": "941/76500",
+          "report_sha256": "a9ac476b25c9a1568e48ed47226f33ec575869f56cf47fc83b6a052269edce6b",
+          "screen": "unresolved",
+          "screen_sha256": "cdaffe17b1fa165889cb75357eaf28b959d3bf8d02fa87513811e4fdbbd77bc4"
+        },
+        {
+          "feasible": true,
+          "input": {
+            "allowance": 1,
+            "counts": [
+              [
+                217,
+                2,
+                1,
+                38,
+                0
+              ],
+              [
+                1,
+                1,
+                16,
+                1,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 3
+          },
+          "margin": "799/83500",
+          "report_sha256": "c466a9e99fccc742d4388bfa075242dee38ec0dde10bdf569f00fc29e56b311d",
+          "screen": "unresolved",
+          "screen_sha256": "15cba2d887e7d551c75c2d651368e01247a63ebf41d5ff69c1b204b8eaf47840"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 2,
+            "counts": [
+              [
+                227,
+                7,
+                2,
+                37,
+                4
+              ],
+              [
+                2,
+                2,
+                4,
+                2,
+                4
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 4
+          },
+          "margin": "-1/250",
+          "report_sha256": "fc04e6e7546acd816e08a8b5a36f5559ff31f2c70d23f3ba7c637085da40da9f",
+          "screen": "family_excluded",
+          "screen_sha256": "226857e5253a6bf40001fa917afb64bad5da2c11257a7c9e510588ef3c5e76c7"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 3,
+            "counts": [
+              [
+                237,
+                6,
+                3,
+                25,
+                0
+              ],
+              [
+                3,
+                3,
+                9,
+                0,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 2
+          },
+          "margin": "-393/165500",
+          "report_sha256": "90bb4da82c2365abc7b319b5f6a8c9d327ec6e3fbccc83309e86055914933e5f",
+          "screen": "family_excluded",
+          "screen_sha256": "245c3be7defa2b80d146c35d587260bc09ed911304edcabe1d13bc16e4e56ae8"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 4,
+            "counts": [
+              [
+                106,
+                12,
+                0,
+                22,
+                3
+              ],
+              [
+                4,
+                4,
+                20,
+                1,
+                3
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 3
+          },
+          "margin": "-1707/47425",
+          "report_sha256": "7862676c50bc1b04c47e05e1ec63368d9a0aa4a9c5f68e222ad55fb6d8d65756",
+          "screen": "family_excluded",
+          "screen_sha256": "e690c048fa3444dbbd676a213146b8c92f10e80dfb1a6adc2b2037679e0cefda"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 5,
+            "counts": [
+              [
+                193,
+                14,
+                1,
+                23,
+                0
+              ],
+              [
+                5,
+                0,
+                28,
+                2,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 4
+          },
+          "margin": "-50399/1762250",
+          "report_sha256": "00b58b32d7016c433040f1e6898c9aedf485edff09a330289fd7662a9a4c5457",
+          "screen": "unresolved",
+          "screen_sha256": "05bcd080228a253d62932472243a83d3e5c47646ab8fd8d482919fee82842fac"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 6,
+            "counts": [
+              [
+                152,
+                3,
+                2,
+                16,
+                0
+              ],
+              [
+                0,
+                1,
+                7,
+                0,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 2
+          },
+          "margin": "-33331/1855250",
+          "report_sha256": "fa6817b705d71df1f81fb68c4e7bf067d4c8d5bf5589a259334ac6e20ae22179",
+          "screen": "family_excluded",
+          "screen_sha256": "2940e560c6395c9a45059c47d6b54389f63b03259fb9c1f520736683100f2aa2"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 0,
+            "counts": [
+              [
+                219,
+                15,
+                3,
+                36,
+                6
+              ],
+              [
+                1,
+                2,
+                1,
+                1,
+                6
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 3
+          },
+          "margin": "-1/250",
+          "report_sha256": "528bac70169ab2607ef5e94e7e823743b78a5a2696e26d1a0e2743aae6be4041",
+          "screen": "family_excluded",
+          "screen_sha256": "c17e9592fcb5742a8155f03021176e8267ee92563a48eb280ae2060025c44149"
+        },
+        {
+          "feasible": true,
+          "input": {
+            "allowance": 1,
+            "counts": [
+              [
+                224,
+                1,
+                0,
+                18,
+                1
+              ],
+              [
+                2,
+                3,
+                13,
+                2,
+                1
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 4
+          },
+          "margin": "51/10250",
+          "report_sha256": "b8ec66b3b9d17fbd2359e577922400244e78316688ba5333b655afd9d00ffca2",
+          "screen": "unresolved",
+          "screen_sha256": "055f04884bff9889f986159098187ed8dba3500b7f378453cbfde022c98f5169"
+        },
+        {
+          "feasible": true,
+          "input": {
+            "allowance": 2,
+            "counts": [
+              [
+                106,
+                2,
+                1,
+                36,
+                0
+              ],
+              [
+                3,
+                4,
+                28,
+                0,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 2
+          },
+          "margin": "19/900",
+          "report_sha256": "405bb025ecd614a9212204716c2d1c5a4117e4518e128d674fb29c6524663b34",
+          "screen": "unresolved",
+          "screen_sha256": "4f3ed04ed43b2586ce964dcb75fc738db8c9a2c6ac9d803faf8cc5f4c22e8d7a"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 3,
+            "counts": [
+              [
+                110,
+                3,
+                2,
+                3,
+                2
+              ],
+              [
+                4,
+                0,
+                26,
+                1,
+                2
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 3
+          },
+          "margin": "-21473/133875",
+          "report_sha256": "cc379a63c02d9a223f735f98c6133c0ea4222ad165a27e5783071487b408cc8b",
+          "screen": "family_excluded",
+          "screen_sha256": "7fa4ea84062e4551cc0ed1dc1a7300942c2cdcb5dc4122604218ac206464127d"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 4,
+            "counts": [
+              [
+                161,
+                10,
+                3,
+                39,
+                6
+              ],
+              [
+                5,
+                1,
+                13,
+                2,
+                6
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 4
+          },
+          "margin": "-127/54500",
+          "report_sha256": "81fae742916fd4aa1ac873511bd23a8121ddffedc165dcfe660f5e742da5a6b8",
+          "screen": "family_excluded",
+          "screen_sha256": "ee099b6a1bfed9de0e71cf04926d299592c66b16d3d61cbca147e031fcc4b936"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 5,
+            "counts": [
+              [
+                117,
+                14,
+                0,
+                40,
+                0
+              ],
+              [
+                0,
+                2,
+                33,
+                0,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 2
+          },
+          "margin": "-24834/800825",
+          "report_sha256": "e2ee6ecf1518b79fbb7669239597f3546e2e64b0812c01ba9e7f60f49cafb891",
+          "screen": "unresolved",
+          "screen_sha256": "d411e1fd0d9972af1ecb673e1b8419b5df475a4657bb714be9d027bebead67f6"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 6,
+            "counts": [
+              [
+                223,
+                11,
+                1,
+                8,
+                6
+              ],
+              [
+                1,
+                3,
+                28,
+                1,
+                6
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 3
+          },
+          "margin": "-199/2250",
+          "report_sha256": "b5e5bd8ca23f70e94036f0f652d357629cc4d0135ebefba1fcfe687b65d93c60",
+          "screen": "family_excluded",
+          "screen_sha256": "4c4b7bab730cb17a8ffe3ea408d9287ca089ac447b525612e70bc938119b94eb"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 0,
+            "counts": [
+              [
+                109,
+                14,
+                2,
+                7,
+                6
+              ],
+              [
+                2,
+                4,
+                2,
+                2,
+                6
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 4
+          },
+          "margin": "-8/385",
+          "report_sha256": "9e1c676d2968bb82ad9b768dff58ca5baad4176e7c45112a4d02c2f139501703",
+          "screen": "family_excluded",
+          "screen_sha256": "dfbb2e971e21107ffe9c378b1d3bdb728dad43771b15cbf045dea39bff8a341f"
+        },
+        {
+          "feasible": true,
+          "input": {
+            "allowance": 1,
+            "counts": [
+              [
+                141,
+                14,
+                3,
+                43,
+                0
+              ],
+              [
+                3,
+                0,
+                10,
+                0,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 2
+          },
+          "margin": "841/126500",
+          "report_sha256": "b9bcd43b8e971b80c1ae0ae2608bf095964ddb63777ed83a591339ecd3eb5edd",
+          "screen": "unresolved",
+          "screen_sha256": "8f5bf14ba8b2163a9169ab17079aab7ca391aee8a9091edef8af248ebf73d8e7"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 2,
+            "counts": [
+              [
+                149,
+                12,
+                0,
+                9,
+                4
+              ],
+              [
+                4,
+                1,
+                11,
+                1,
+                4
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 3
+          },
+          "margin": "-5927/419250",
+          "report_sha256": "b811f83b47e1c497dc138d3cdf5377b8c8c5ccd20bba43988593597b4848f208",
+          "screen": "unresolved",
+          "screen_sha256": "c9ee18a75e4087ae2375d91712b0b4c2534703f1b967f9536954f446d50abcc7"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 3,
+            "counts": [
+              [
+                206,
+                10,
+                1,
+                39,
+                0
+              ],
+              [
+                5,
+                2,
+                6,
+                2,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 4
+          },
+          "margin": "-1/250",
+          "report_sha256": "5f73998662b4128948f6c1415a3729cd43c72b9b17e80b3bfff843bbbc31c531",
+          "screen": "family_excluded",
+          "screen_sha256": "da3d4390389fc085fdfae2291dc3684cb5a28bced8cf27705dcb0333cab2105a"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 4,
+            "counts": [
+              [
+                127,
+                0,
+                2,
+                40,
+                0
+              ],
+              [
+                0,
+                3,
+                2,
+                0,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 2
+          },
+          "margin": "-1/250",
+          "report_sha256": "811f2aa80868358c7dd4d4eaf8b62c3d58dd342f579d449e72c263f8c41dfcee",
+          "screen": "family_excluded",
+          "screen_sha256": "f8cb537b7b867299fb021e85000663dfdfc30700bd2b7e19f171c00e52e63b81"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 5,
+            "counts": [
+              [
+                206,
+                16,
+                3,
+                9,
+                1
+              ],
+              [
+                1,
+                4,
+                30,
+                1,
+                1
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 3
+          },
+          "margin": "-1237563/13022000",
+          "report_sha256": "fbd3d4595f41c4309d2eba997a970241d22ff984c8431df944d5cf57f41e46d2",
+          "screen": "family_excluded",
+          "screen_sha256": "624d3d36053b032914d10b6dd47a1bbc66bfaf53aba06a78c6c2d92baa65881b"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 6,
+            "counts": [
+              [
+                195,
+                1,
+                0,
+                12,
+                5
+              ],
+              [
+                2,
+                0,
+                16,
+                2,
+                5
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 4
+          },
+          "margin": "-59771/1330250",
+          "report_sha256": "19f3d9a60250844447aee00e05d07b2e5360ecfcae00c0fe1d276cedc01c72a9",
+          "screen": "family_excluded",
+          "screen_sha256": "743112ef90a01230f4b07acc0be9875d92be2e87a8bd31f56a7baa17bcbb0917"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 0,
+            "counts": [
+              [
+                219,
+                13,
+                1,
+                19,
+                0
+              ],
+              [
+                3,
+                1,
+                31,
+                0,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 2
+          },
+          "margin": "-17743/1004500",
+          "report_sha256": "bf543df8b9fbe7f127cf2e57f0c4681517ba3bcf99e2d5d58d2da0c9d074d8f4",
+          "screen": "family_excluded",
+          "screen_sha256": "5ef40869e2a5e44095f3ecccf123b9c888283c4779748c559801806632fa2008"
+        },
+        {
+          "feasible": true,
+          "input": {
+            "allowance": 1,
+            "counts": [
+              [
+                209,
+                3,
+                2,
+                44,
+                1
+              ],
+              [
+                4,
+                2,
+                35,
+                1,
+                1
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 3
+          },
+          "margin": "5107/215500",
+          "report_sha256": "c5b3b2f9f4ace5325776d58256e6953f4dd6d5f6bf9ba76fad6773e914e3ead7",
+          "screen": "unresolved",
+          "screen_sha256": "31e9a57a77a8643354b487cc13c2881a3b55a87b329aa51cb5fbf86c9565159e"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 2,
+            "counts": [
+              [
+                85,
+                13,
+                3,
+                8,
+                7
+              ],
+              [
+                5,
+                3,
+                31,
+                2,
+                7
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 4
+          },
+          "margin": "-2601/15785",
+          "report_sha256": "bbff56aea50e4808153a542bc91c76cac65167ad569737ba758dd01277a6ccd2",
+          "screen": "family_excluded",
+          "screen_sha256": "a411df3c381c8474dbb2c8cffef66e704d1744086210d0af514d4bd2b83a78d5"
+        },
+        {
+          "feasible": true,
+          "input": {
+            "allowance": 3,
+            "counts": [
+              [
+                126,
+                2,
+                0,
+                42,
+                0
+              ],
+              [
+                0,
+                4,
+                14,
+                0,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 2
+          },
+          "margin": "437/60500",
+          "report_sha256": "2cf9c0b9806ee25f79e50eccb457feabef0a112e98d1c83ee8aab062d19d4a84",
+          "screen": "unresolved",
+          "screen_sha256": "f82fc00bed8a2c434ce03981da0ea8ac8a87b01a06dfb945989e283524ba6e29"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 4,
+            "counts": [
+              [
+                203,
+                0,
+                1,
+                5,
+                7
+              ],
+              [
+                1,
+                0,
+                24,
+                1,
+                7
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 3
+          },
+          "margin": "-77623/902625",
+          "report_sha256": "5541237d07fba286d38dd5a4ab4963d282e6eeaa972976b2dcb95dd25b100a64",
+          "screen": "family_excluded",
+          "screen_sha256": "a432484d98613426b9c60d591cecd7dc9f41343784808430ddc6b7c6385bbefc"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 5,
+            "counts": [
+              [
+                173,
+                13,
+                2,
+                28,
+                5
+              ],
+              [
+                2,
+                1,
+                27,
+                2,
+                5
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 4
+          },
+          "margin": "-23371/1983375",
+          "report_sha256": "01d272f099e58f5850e413dbb13c5c8d492406dc2005f5fb210212f807e0bbe5",
+          "screen": "unresolved",
+          "screen_sha256": "8912b64b869f22f969099dce7622782ad60a94391b124be0bfc9b9a583ff5541"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 6,
+            "counts": [
+              [
+                96,
+                13,
+                3,
+                20,
+                0
+              ],
+              [
+                3,
+                2,
+                34,
+                0,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 2
+          },
+          "margin": "-2401/19000",
+          "report_sha256": "849e4fe004dd54ff4a239dd232e4d8ffa27e9aebf90010733c1499cd4d249ef8",
+          "screen": "family_excluded",
+          "screen_sha256": "e35abb3d86cbc3d3627dae6c9a1597d343d3100b3a6ec2c6729c0ce36ac926e7"
+        },
+        {
+          "feasible": true,
+          "input": {
+            "allowance": 0,
+            "counts": [
+              [
+                178,
+                2,
+                0,
+                27,
+                6
+              ],
+              [
+                4,
+                3,
+                23,
+                1,
+                6
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 3
+          },
+          "margin": "3317/180500",
+          "report_sha256": "062f072ad40085f37edd72abffdfb96e3d4c991d996c02934a1b9362fe680a75",
+          "screen": "unresolved",
+          "screen_sha256": "36bd703706d0b787bb76af6e8ddaa3d79aa819e6848d6728a681a4fa9daaef0b"
+        },
+        {
+          "feasible": true,
+          "input": {
+            "allowance": 1,
+            "counts": [
+              [
+                164,
+                4,
+                1,
+                24,
+                3
+              ],
+              [
+                5,
+                4,
+                11,
+                2,
+                3
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 4
+          },
+          "margin": "16/4625",
+          "report_sha256": "8b44e74f52587172758e1476d05dc855a1fa4190ab3c3906ae787f91771c54c4",
+          "screen": "unresolved",
+          "screen_sha256": "e7f021ee8ab5e4334ce5abda85268f96e880a134b58aaed549afc43769cb3fbc"
+        },
+        {
+          "feasible": true,
+          "input": {
+            "allowance": 2,
+            "counts": [
+              [
+                232,
+                3,
+                2,
+                17,
+                0
+              ],
+              [
+                0,
+                0,
+                10,
+                0,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 2
+          },
+          "margin": "53/24500",
+          "report_sha256": "f7806f3928f25c2d57c0d86dc3e1ae0d4408d741c8ecd7fd159ec73448fce580",
+          "screen": "unresolved",
+          "screen_sha256": "a8cd3439158a29ebfe0cf2349b9956fce8d4590c5139028dba1fcd72492d6d23"
+        },
+        {
+          "feasible": true,
+          "input": {
+            "allowance": 3,
+            "counts": [
+              [
+                139,
+                3,
+                3,
+                38,
+                4
+              ],
+              [
+                1,
+                1,
+                34,
+                1,
+                4
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 3
+          },
+          "margin": "1/12825",
+          "report_sha256": "3279232abed844fdd000700169a0dfb1db065eadd9c8245ecdfa13e2d53c9465",
+          "screen": "unresolved",
+          "screen_sha256": "82222f69fd714557b136c224cc50a47ecb3daa3d013d550e86e5ce6b2eac4110"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 4,
+            "counts": [
+              [
+                103,
+                7,
+                0,
+                19,
+                5
+              ],
+              [
+                2,
+                2,
+                13,
+                2,
+                5
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 4
+          },
+          "margin": "-396/45425",
+          "report_sha256": "249ea547a6a772c46abd342d40f4bc87bf4ce6f10e2ddf5b5d3cef0b57815fb7",
+          "screen": "family_excluded",
+          "screen_sha256": "c87a35a4982f53db2320a8be427c89705a6b808f0fbc0d50b1fb14d5577d1622"
+        },
+        {
+          "feasible": true,
+          "input": {
+            "allowance": 5,
+            "counts": [
+              [
+                141,
+                8,
+                1,
+                41,
+                0
+              ],
+              [
+                3,
+                3,
+                34,
+                0,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 2
+          },
+          "margin": "269/50050",
+          "report_sha256": "51dc3732ccc8351ade79af211e2bc46f5232e318d77e27b992ee6fc166395a10",
+          "screen": "unresolved",
+          "screen_sha256": "6bebd717bafa85ced165416c635ba809a62ce703f58e3be0394132fcb5987f41"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 6,
+            "counts": [
+              [
+                196,
+                13,
+                2,
+                12,
+                5
+              ],
+              [
+                4,
+                4,
+                3,
+                1,
+                5
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 3
+          },
+          "margin": "-3994/226625",
+          "report_sha256": "3e071038e432658270949fe229b31c7316fe83b881f6cd7d8b5244320d00faab",
+          "screen": "family_excluded",
+          "screen_sha256": "3d199c5701057429e1d3a33a201582d616864561908f5fce8ff7d8e9ec879e57"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 0,
+            "counts": [
+              [
+                124,
+                15,
+                3,
+                25,
+                3
+              ],
+              [
+                5,
+                0,
+                26,
+                2,
+                3
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 4
+          },
+          "margin": "-30867/1617100",
+          "report_sha256": "f697259354b86db60efe3b58cfce956fcf87bb0cd7998ba862ae48d5018bf949",
+          "screen": "family_excluded",
+          "screen_sha256": "c133e9cad93d69f939fb3191e5b55333a7006298e67e89f143fffe2a6835302d"
+        },
+        {
+          "feasible": true,
+          "input": {
+            "allowance": 1,
+            "counts": [
+              [
+                214,
+                2,
+                0,
+                33,
+                0
+              ],
+              [
+                0,
+                1,
+                8,
+                0,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 2
+          },
+          "margin": "23/9500",
+          "report_sha256": "4fb0b505c3bf1eb01bb2d461efbacfab281d7950ccd03dc4a25ac216027c9d00",
+          "screen": "unresolved",
+          "screen_sha256": "b551eda631d6543a4bfe1f4b6ab2db800d21e312746741ea3c654e4ee9302954"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 2,
+            "counts": [
+              [
+                142,
+                0,
+                1,
+                1,
+                4
+              ],
+              [
+                1,
+                2,
+                9,
+                1,
+                4
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 3
+          },
+          "margin": "-2161/37125",
+          "report_sha256": "a149220e05d30c2123f8eea73f0a668e1bebccf023a440d2e10297baacbd6705",
+          "screen": "family_excluded",
+          "screen_sha256": "739460c9da1d872ed42c260d4eec5bdc2ebb4635f115dda6601dac9ba0ccdbdc"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 3,
+            "counts": [
+              [
+                197,
+                14,
+                2,
+                23,
+                0
+              ],
+              [
+                2,
+                3,
+                4,
+                2,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 4
+          },
+          "margin": "-1/250",
+          "report_sha256": "5cf86b5488545837b1edeea8301a5e02d78e70106d4e742096533cf89b3d9d34",
+          "screen": "family_excluded",
+          "screen_sha256": "9b3d392c2a3d2e96d1e6e372f107316e42e5f46d971d3a1b08ace36a9006a858"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 4,
+            "counts": [
+              [
+                190,
+                0,
+                3,
+                17,
+                0
+              ],
+              [
+                3,
+                4,
+                9,
+                0,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 2
+          },
+          "margin": "-59878/13235125",
+          "report_sha256": "bdf65d910ce75d00b592e9d0d50143c43f5cfbabbb1dbe56230046a3c673ea07",
+          "screen": "family_excluded",
+          "screen_sha256": "2ae1e69dd746ba88d43107d9ab8daa4486f1ed1faa787847512fa4200683424d"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 5,
+            "counts": [
+              [
+                129,
+                9,
+                0,
+                27,
+                3
+              ],
+              [
+                4,
+                0,
+                2,
+                1,
+                3
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 3
+          },
+          "margin": "-1/250",
+          "report_sha256": "9e06d0d24407914da4d3cb383d394ee11ee50f7864186c530ac1bcd9bb5975c7",
+          "screen": "family_excluded",
+          "screen_sha256": "e19d1a75baf42f7454fafa11909f62358045ae3adc82268a30abf1c5d4478400"
+        },
+        {
+          "feasible": true,
+          "input": {
+            "allowance": 6,
+            "counts": [
+              [
+                184,
+                3,
+                1,
+                42,
+                5
+              ],
+              [
+                5,
+                1,
+                29,
+                2,
+                5
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 4
+          },
+          "margin": "1791/201500",
+          "report_sha256": "52cc1401080292f85032ad57d32e5ef5590304d49b520b201bafb0b1b397d448",
+          "screen": "unresolved",
+          "screen_sha256": "ccd505c0abbba2069567be2fced47c67b6ce11524ed2b328343b235e51c16a92"
+        },
+        {
+          "feasible": true,
+          "input": {
+            "allowance": 0,
+            "counts": [
+              [
+                95,
+                5,
+                2,
+                8,
+                0
+              ],
+              [
+                0,
+                2,
+                3,
+                0,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 2
+          },
+          "margin": "21/6500",
+          "report_sha256": "998332c712844007f9c4e34d3a80b05b69e309ff4f8529f0cf6741ad4aa6b0c6",
+          "screen": "unresolved",
+          "screen_sha256": "905683119136794850f1f2053c2c373de1888cc06559345173d08b820673ba3d"
+        },
+        {
+          "feasible": true,
+          "input": {
+            "allowance": 1,
+            "counts": [
+              [
+                204,
+                4,
+                3,
+                25,
+                3
+              ],
+              [
+                1,
+                3,
+                22,
+                1,
+                3
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 3
+          },
+          "margin": "2723/179500",
+          "report_sha256": "f2669ed7f7c48d685b79e6ab3085ddb0a3c09e09f7ab1ec7acb6e8b7743e80c5",
+          "screen": "unresolved",
+          "screen_sha256": "cb29471deb0524fcdd1b2645ac5bfc3999ac7c15ee458e03681cd681d98b53ec"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 2,
+            "counts": [
+              [
+                155,
+                16,
+                0,
+                29,
+                4
+              ],
+              [
+                2,
+                4,
+                1,
+                2,
+                4
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 4
+          },
+          "margin": "-1/250",
+          "report_sha256": "1fe664a0cbac234839bed749b97be0d002cd1d24d138636d2f5688ee314131f1",
+          "screen": "family_excluded",
+          "screen_sha256": "208753cdebc0a4ea7c20c9c1544bb4bd498fb70eac12cf0bbe109714c5e1b27c"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 3,
+            "counts": [
+              [
+                177,
+                1,
+                1,
+                20,
+                0
+              ],
+              [
+                3,
+                0,
+                26,
+                0,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 2
+          },
+          "margin": "-16759/598500",
+          "report_sha256": "818d7d68e59c12b6fbee3670599bd9d222d1bf89524cc9c0c163e496e7b641c0",
+          "screen": "family_excluded",
+          "screen_sha256": "c1aad2cb267f13c8cf457509ba6db4b1bf0e835448e05bc28635bb7824867c07"
+        },
+        {
+          "feasible": true,
+          "input": {
+            "allowance": 4,
+            "counts": [
+              [
+                190,
+                3,
+                2,
+                39,
+                0
+              ],
+              [
+                4,
+                1,
+                19,
+                1,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 3
+          },
+          "margin": "499/83500",
+          "report_sha256": "fe308bd8ced588303249d08824b6ea747bbd1a8559b8b9052f0eaa85e2e55961",
+          "screen": "unresolved",
+          "screen_sha256": "e9cffde06dc9548bd64f245833a549a809c399d1ba5525d2634ee40d88e9e3e6"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 5,
+            "counts": [
+              [
+                203,
+                11,
+                3,
+                18,
+                4
+              ],
+              [
+                5,
+                2,
+                9,
+                2,
+                4
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 4
+          },
+          "margin": "-118983/16870750",
+          "report_sha256": "c430f266c96bfebc82e7e1334c0240843b87cea4dc4a320892533443f4ebf46d",
+          "screen": "family_excluded",
+          "screen_sha256": "9e2e317c061acddeb5c01fd8d9e5307f52a7f413ad3b1b1f56a30a7bc75a4aae"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 6,
+            "counts": [
+              [
+                129,
+                10,
+                0,
+                3,
+                0
+              ],
+              [
+                0,
+                3,
+                26,
+                0,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 2
+          },
+          "margin": "-245003/1838250",
+          "report_sha256": "c063d25fe318a8ea0123af7072736cdba459de54537d51a1d78627750897266e",
+          "screen": "family_excluded",
+          "screen_sha256": "e6beb99a69f02983eb1a80a28870cddace93493f044fce1df39e6d0e3730a130"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 0,
+            "counts": [
+              [
+                103,
+                5,
+                1,
+                30,
+                4
+              ],
+              [
+                1,
+                4,
+                31,
+                1,
+                4
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 3
+          },
+          "margin": "-45519/1412200",
+          "report_sha256": "3c39cd96d9df423959b7f8428212b7d44cd3632c18512b460662c488567e6ad9",
+          "screen": "family_excluded",
+          "screen_sha256": "af5d2470e1188ab1524aecbbc1756da47b5c8384b2d1fef9de7e24b0ee2847ad"
+        },
+        {
+          "feasible": true,
+          "input": {
+            "allowance": 1,
+            "counts": [
+              [
+                127,
+                11,
+                2,
+                15,
+                1
+              ],
+              [
+                2,
+                0,
+                11,
+                2,
+                1
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 4
+          },
+          "margin": "37/5500",
+          "report_sha256": "57d5d3853c60a310ef9cbfaf5e82e3c7ee873f03de6d19adb1e246e35d510a88",
+          "screen": "unresolved",
+          "screen_sha256": "29b120ff2515a826d196a2c58d72b1d2f6c332bbb92d3ac9f734020340f6b8b7"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 2,
+            "counts": [
+              [
+                142,
+                3,
+                3,
+                8,
+                0
+              ],
+              [
+                3,
+                1,
+                6,
+                0,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 2
+          },
+          "margin": "-11121/508375",
+          "report_sha256": "c7fee4af4f100289526e5eb5f866f68d378215929bc84fd2534159e0a6ac3c24",
+          "screen": "family_excluded",
+          "screen_sha256": "7365c4a260836cd28fc81ef2a1253428d49751e320ff9a5f332869ef1569a659"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 3,
+            "counts": [
+              [
+                151,
+                12,
+                0,
+                23,
+                1
+              ],
+              [
+                4,
+                2,
+                5,
+                1,
+                1
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 3
+          },
+          "margin": "-1/250",
+          "report_sha256": "1b0d6835fde25944d3ec6fd5fd480623436835fc88bf97d0ac41f784a70b80cc",
+          "screen": "family_excluded",
+          "screen_sha256": "8a95da0d5a4f94b9d0ec8877666cbc140c2a5057f411f1176904438e14c68be0"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 4,
+            "counts": [
+              [
+                237,
+                6,
+                1,
+                3,
+                1
+              ],
+              [
+                5,
+                3,
+                11,
+                2,
+                1
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 4
+          },
+          "margin": "-2927/63000",
+          "report_sha256": "d3daa3b9b5676fe45b283fa71f07f6ff8c78826c271fa82690eeef79e1bf101b",
+          "screen": "family_excluded",
+          "screen_sha256": "5db8ad9c040b36f7aa8ec26b237d473dd291dd8a0eeb7f36dbf3d2478d37f7c5"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 5,
+            "counts": [
+              [
+                202,
+                9,
+                2,
+                32,
+                0
+              ],
+              [
+                0,
+                4,
+                2,
+                0,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 2
+          },
+          "margin": "-1/250",
+          "report_sha256": "53068cc219b65c320776f9537538f59b16492c02d24c56a8bb16cf15ce39c2cd",
+          "screen": "family_excluded",
+          "screen_sha256": "16e264c8bc219ded024a119e8ba21ff0c0bf9ba853dff843bc5d7e477370fe09"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 6,
+            "counts": [
+              [
+                209,
+                4,
+                3,
+                10,
+                1
+              ],
+              [
+                1,
+                0,
+                33,
+                1,
+                1
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 3
+          },
+          "margin": "-2687723/24393250",
+          "report_sha256": "d209aabaed8e55771445dc355a1a4d810f360da8900a41cccb10a4e175935c7f",
+          "screen": "family_excluded",
+          "screen_sha256": "e1056af7f8e426b54a89ba2e42c3010e0f4fa4264f8dde3ad57cfa0cb1b3bc4d"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 0,
+            "counts": [
+              [
+                199,
+                14,
+                0,
+                42,
+                6
+              ],
+              [
+                2,
+                1,
+                4,
+                2,
+                6
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 4
+          },
+          "margin": "-563/160500",
+          "report_sha256": "d0005f487a5757585115d3563a10a7233c59c8a1bed68bc961c5e290dc716798",
+          "screen": "family_excluded",
+          "screen_sha256": "e306f9686e009bff58b17a11418ecb4b950034d097ad2677329319769e6f0ee2"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 1,
+            "counts": [
+              [
+                210,
+                5,
+                1,
+                18,
+                0
+              ],
+              [
+                3,
+                2,
+                31,
+                0,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 2
+          },
+          "margin": "-1439/47250",
+          "report_sha256": "3eb6d6c5573f7c5805aa2bcad74c385989db89047f5a2e6d59c5e6ef9f7c110f",
+          "screen": "family_excluded",
+          "screen_sha256": "5cacc3085409eebcf6d99775998e8b8f5f583bf543a01446d0395060464cbd34"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 2,
+            "counts": [
+              [
+                105,
+                12,
+                2,
+                6,
+                2
+              ],
+              [
+                4,
+                3,
+                3,
+                1,
+                2
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 3
+          },
+          "margin": "-2164/156625",
+          "report_sha256": "d249510e5d21f558100a99cd3f0268306d633e50270e4ad4737cafdb80870791",
+          "screen": "family_excluded",
+          "screen_sha256": "17d52cdf06fbf96acbe2e0e649bcd051e1af5a8291a618deaf260647ec5acdc4"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 3,
+            "counts": [
+              [
+                177,
+                6,
+                3,
+                10,
+                0
+              ],
+              [
+                5,
+                4,
+                13,
+                2,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 4
+          },
+          "margin": "-6903/200750",
+          "report_sha256": "755c76d6e873810aa6eae3abf020ceb6f1e0e73578e98828ad4d19f9231923ab",
+          "screen": "family_excluded",
+          "screen_sha256": "a48beea319eb94e11f56066990323dfd20fc3b3236571a73ee47eb8433485c84"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 4,
+            "counts": [
+              [
+                167,
+                11,
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                0,
+                5,
+                0,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 2
+          },
+          "margin": "-589/18500",
+          "report_sha256": "6bc60cdf7adc74d204e0fe235193c95e55447144951aef4cfd4de0cda20cb9b4",
+          "screen": "family_excluded",
+          "screen_sha256": "e4cc7e71e8e560a27f058db092e1e59f0f813ea3592424f8db19d950ad0eacf8"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 5,
+            "counts": [
+              [
+                101,
+                10,
+                1,
+                8,
+                0
+              ],
+              [
+                1,
+                1,
+                28,
+                1,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 3
+          },
+          "margin": "-182393/1151375",
+          "report_sha256": "795fc4fac40f7540f09e97c7ded4a5b3dab853a5a747e8b3cab9a6fa3493e864",
+          "screen": "family_excluded",
+          "screen_sha256": "c80f878ae40b7849eada0733cda6770827ab93586a53598437c10fc871600232"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 6,
+            "counts": [
+              [
+                211,
+                15,
+                2,
+                6,
+                0
+              ],
+              [
+                2,
+                2,
+                27,
+                2,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 4
+          },
+          "margin": "-408287/4071750",
+          "report_sha256": "58f507cc7c054402fb14f1146b772c10dcb37522e0c898304233bf1641fc74f7",
+          "screen": "family_excluded",
+          "screen_sha256": "c1b773b5f0bd065a670d1e839dffda21c0ec0c10a188dceca54251dd6bdb4af1"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 0,
+            "counts": [
+              [
+                90,
+                4,
+                3,
+                29,
+                0
+              ],
+              [
+                3,
+                3,
+                28,
+                0,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 2
+          },
+          "margin": "-3/400",
+          "report_sha256": "82a870195ee3fae1ef28bd7c907ebbd604a34560495a8922b0a6ea73a86cd913",
+          "screen": "unresolved",
+          "screen_sha256": "30a3cbe9d6aed658676a9456a99e7f26a5ca001293ff318adbf1455ba55002e4"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 1,
+            "counts": [
+              [
+                227,
+                16,
+                0,
+                20,
+                1
+              ],
+              [
+                4,
+                4,
+                35,
+                1,
+                1
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 3
+          },
+          "margin": "-23961/952750",
+          "report_sha256": "3e79c3c80a0ad13ca53db6fffb24be144331c5e8ab85d3c436726045a9106b82",
+          "screen": "family_excluded",
+          "screen_sha256": "1eef173450c8d343588342ab6c7988b0372a01a69b89d02e991300631b5f8c12"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 2,
+            "counts": [
+              [
+                152,
+                12,
+                1,
+                9,
+                6
+              ],
+              [
+                5,
+                0,
+                4,
+                2,
+                6
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 4
+          },
+          "margin": "-1/250",
+          "report_sha256": "971fc46176e3e9c50458ffd360a2ce94c629cccd48957374e933b4ae850f47ee",
+          "screen": "family_excluded",
+          "screen_sha256": "8b124a4b2c1831d1facff46931285e91cf6354b2c28659ec8e65d2e001e40157"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 3,
+            "counts": [
+              [
+                224,
+                15,
+                2,
+                7,
+                0
+              ],
+              [
+                0,
+                1,
+                3,
+                0,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 2
+          },
+          "margin": "-5311/346500",
+          "report_sha256": "4babcc060223e9978a98ffb34be0071652583d509b547744d1eabeca278dda75",
+          "screen": "family_excluded",
+          "screen_sha256": "604df1b2b4119ab16d438525b6713c462b088703283030d97b6ce53f1d8f2026"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 4,
+            "counts": [
+              [
+                155,
+                12,
+                3,
+                37,
+                2
+              ],
+              [
+                1,
+                2,
+                8,
+                1,
+                2
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 3
+          },
+          "margin": "-1/250",
+          "report_sha256": "6efc079ceb018487d7e88ecf0a50e253d48b3ece06d6f408b495b5d449aa4c83",
+          "screen": "family_excluded",
+          "screen_sha256": "2f95e71987cbac86103d0e946c75356f001027489d62a6ee602731b701d74bc6"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 5,
+            "counts": [
+              [
+                128,
+                11,
+                0,
+                43,
+                0
+              ],
+              [
+                2,
+                3,
+                1,
+                2,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 4
+          },
+          "margin": "-1/250",
+          "report_sha256": "96694f22a73e5af36821ba09399bf7f7bb309151629baab051a0b052f461c929",
+          "screen": "family_excluded",
+          "screen_sha256": "24741e3525dd802061e913ff3647d032b24edc37669cf149e1dd43d0c7a51574"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 6,
+            "counts": [
+              [
+                175,
+                16,
+                1,
+                12,
+                0
+              ],
+              [
+                3,
+                4,
+                22,
+                0,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 2
+          },
+          "margin": "-35049/466000",
+          "report_sha256": "f23825755b341da4d88c4ac5779733b10cfba8d0ad1177b836dec7236f5163ea",
+          "screen": "family_excluded",
+          "screen_sha256": "f7f73f3eea12a45b046ec7542357dd1696eb8cdd13b49883d891f85df2400c77"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 0,
+            "counts": [
+              [
+                151,
+                8,
+                2,
+                3,
+                5
+              ],
+              [
+                4,
+                0,
+                29,
+                1,
+                5
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 3
+          },
+          "margin": "-2583/26000",
+          "report_sha256": "85b681c602980ab35832e8f9bd2641bb7824897491c10e6d5a69050efd1b6dc0",
+          "screen": "family_excluded",
+          "screen_sha256": "595a826a17697eceebadb1564b79225da46b6db74685f722dc2e041bead3b88e"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 1,
+            "counts": [
+              [
+                80,
+                5,
+                3,
+                26,
+                0
+              ],
+              [
+                5,
+                1,
+                29,
+                2,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 4
+          },
+          "margin": "-57447/1978100",
+          "report_sha256": "50b06c6e88224a5dbc7abed980c69b57027aa0a805c3c4d024e63a02c76a3f02",
+          "screen": "family_excluded",
+          "screen_sha256": "3b35f5c512be9b7b98572a845de04deb2035758948200ff9df2a71e0a153ed13"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 2,
+            "counts": [
+              [
+                107,
+                4,
+                0,
+                20,
+                0
+              ],
+              [
+                0,
+                2,
+                33,
+                0,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 2
+          },
+          "margin": "-162234/2811625",
+          "report_sha256": "aa81053b360537336c960508d462dce502ce62c11625bda3307b9cbaaaca56f7",
+          "screen": "family_excluded",
+          "screen_sha256": "4a542e24deff8274dba3dd5c451518db897965fd64fcd508feb71527352d5c8b"
+        },
+        {
+          "feasible": true,
+          "input": {
+            "allowance": 3,
+            "counts": [
+              [
+                115,
+                7,
+                1,
+                21,
+                0
+              ],
+              [
+                1,
+                3,
+                12,
+                1,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 3
+          },
+          "margin": "91/26500",
+          "report_sha256": "f6deaf5ee547c0901aa584d35c60c03371b6a89b3f524a71bb7c2d849945b7c5",
+          "screen": "unresolved",
+          "screen_sha256": "9d35310b9f86086daf714b616fb3367bf8176d787771d88c9e0d6aa829287cd4"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 4,
+            "counts": [
+              [
+                105,
+                15,
+                2,
+                40,
+                6
+              ],
+              [
+                2,
+                4,
+                18,
+                2,
+                6
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 4
+          },
+          "margin": "-79/1480",
+          "report_sha256": "837014cdce6fdf4e8189fdcfe7d086b2243d1d57f6312b8baeb6126d49dbea07",
+          "screen": "family_excluded",
+          "screen_sha256": "231dd4a7ea25870bd6e0aaf5f57cc11d05d59372bc06ff24907b463d01af02de"
+        },
+        {
+          "feasible": true,
+          "input": {
+            "allowance": 5,
+            "counts": [
+              [
+                211,
+                8,
+                3,
+                41,
+                0
+              ],
+              [
+                3,
+                0,
+                24,
+                0,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 2
+          },
+          "margin": "241/26500",
+          "report_sha256": "7fb320c04b1720e99d6384cc041328877ccd1b1aaa72f26c85d88dfbd6214c5d",
+          "screen": "unresolved",
+          "screen_sha256": "1fb863a5857fcc9c57a22e4468ca841e47e907e9bb8c85e61604731dec39f551"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 6,
+            "counts": [
+              [
+                240,
+                8,
+                0,
+                16,
+                1
+              ],
+              [
+                4,
+                1,
+                33,
+                1,
+                1
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 3
+          },
+          "margin": "-17029/259250",
+          "report_sha256": "475143f1f690af9346f8edbf750b914cb5c1726cfc8bcec4e0facd9e4140c348",
+          "screen": "family_excluded",
+          "screen_sha256": "7c3016d19112fcc2dcb3205b589bc059785405562892afa9f1e6f22774b015be"
+        },
+        {
+          "feasible": true,
+          "input": {
+            "allowance": 0,
+            "counts": [
+              [
+                196,
+                1,
+                1,
+                26,
+                6
+              ],
+              [
+                5,
+                2,
+                18,
+                2,
+                6
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 4
+          },
+          "margin": "1057/90500",
+          "report_sha256": "59ca9224bd98dd6c54de0ed1ad2ce81154ae809d7a16849ebdc0965d4f856385",
+          "screen": "unresolved",
+          "screen_sha256": "975eafc8b1336e704d5522f01e713eaf414657d8d6f21450290d5fe2f6f2f65a"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 1,
+            "counts": [
+              [
+                202,
+                14,
+                2,
+                23,
+                0
+              ],
+              [
+                0,
+                3,
+                28,
+                0,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 2
+          },
+          "margin": "-15893/2482000",
+          "report_sha256": "aff3ab2dd461476e0a486137333385072e75616509b634a0ef4a9fc1a532235c",
+          "screen": "unresolved",
+          "screen_sha256": "55acdd643439b9f9334970a05143f5fbd30923fe6742afc23c57c0a135b1d2e4"
+        },
+        {
+          "feasible": true,
+          "input": {
+            "allowance": 2,
+            "counts": [
+              [
+                178,
+                12,
+                3,
+                40,
+                4
+              ],
+              [
+                1,
+                4,
+                27,
+                1,
+                4
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 3
+          },
+          "margin": "59/3500",
+          "report_sha256": "17f6aee49e8a3dfa64bd7e20f636d94a87bd7b245bdb673fa002c49052986c83",
+          "screen": "unresolved",
+          "screen_sha256": "7f24d0c586d849047dcc9c444a3c32931c8bb306803c97fe2216be1cb12e4e8f"
+        },
+        {
+          "feasible": true,
+          "input": {
+            "allowance": 3,
+            "counts": [
+              [
+                134,
+                3,
+                0,
+                35,
+                3
+              ],
+              [
+                2,
+                0,
+                25,
+                2,
+                3
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 4
+          },
+          "margin": "2491/151500",
+          "report_sha256": "682b2d085a1f61f8a855930c8b70531d7482f3a56870ab0ac7cb86a444f5492d",
+          "screen": "unresolved",
+          "screen_sha256": "75e745ce246294286eda94d3fd8ed2901695885884a86d48c3e5567a8807d7ec"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 4,
+            "counts": [
+              [
+                197,
+                7,
+                1,
+                41,
+                0
+              ],
+              [
+                3,
+                1,
+                3,
+                0,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 2
+          },
+          "margin": "-1/250",
+          "report_sha256": "ae6befa4b90f3b9e7c1454d068f8865da51cd4ebd2f1d6d7c0576280597edd67",
+          "screen": "family_excluded",
+          "screen_sha256": "029fc1565d3ee67e75e1357360817a21ef6912c2c0a3358c51fd50aad714c7a9"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 5,
+            "counts": [
+              [
+                238,
+                0,
+                2,
+                34,
+                2
+              ],
+              [
+                4,
+                2,
+                13,
+                1,
+                2
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 3
+          },
+          "margin": "-173/45500",
+          "report_sha256": "111155b1f02b5540f379cdb66a636d78fcdfc18e86e7a7434d2ca1e991f25e40",
+          "screen": "family_excluded",
+          "screen_sha256": "59b8e82346571bbd590f8844c16f3716e253fad60a4e6cab864dbc366b6a2422"
+        },
+        {
+          "feasible": false,
+          "input": {
+            "allowance": 6,
+            "counts": [
+              [
+                217,
+                7,
+                3,
+                5,
+                6
+              ],
+              [
+                5,
+                3,
+                15,
+                2,
+                6
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 4
+          },
+          "margin": "-887689/12172250",
+          "report_sha256": "9f60ca0383c4ffeb04925f239b547952256f52d4b3594028dbe451d55f27883d",
+          "screen": "family_excluded",
+          "screen_sha256": "255c115a177f58990ef4fb47ccc008f16942e71330edc8591d8e79d901aa8bed"
+        }
+      ],
+      "unresolved_infeasible": 6
+    },
+    "small": {
+      "cases": 8,
+      "excluded": 0,
+      "false_exclusions": 0,
+      "feasible": 8,
+      "records": [
+        {
+          "feasible": true,
+          "input": {
+            "allowance": 0,
+            "counts": [
+              [
+                85,
+                0,
+                0,
+                10,
+                0
+              ],
+              [
+                0,
+                0,
+                5,
+                0,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 2
+          },
+          "margin": "131/11500",
+          "report_sha256": "586c864e1cf7857d0e08832aee8ba839e7b6e25519fc9e1289c053ef3f193fea",
+          "screen": "unresolved",
+          "screen_sha256": "393746fbce634f0dcfe884e2d6eb99882f505a12a1b3504372af5b07dfe87579"
+        },
+        {
+          "feasible": true,
+          "input": {
+            "allowance": 0,
+            "counts": [
+              [
+                84,
+                0,
+                0,
+                10,
+                0
+              ],
+              [
+                0,
+                0,
+                6,
+                0,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 2
+          },
+          "margin": "423/29500",
+          "report_sha256": "dbea8fb5f852716558f727df2a3b50865476eb04d0605489b5beddbbaa0675a9",
+          "screen": "unresolved",
+          "screen_sha256": "a20fe663e55747bd9e76aa3cb545510983f7a6ecbaeef0c6dfc025ffd599acdc"
+        },
+        {
+          "feasible": true,
+          "input": {
+            "allowance": 0,
+            "counts": [
+              [
+                83,
+                0,
+                0,
+                10,
+                0
+              ],
+              [
+                0,
+                0,
+                7,
+                0,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 2
+          },
+          "margin": "1037/60500",
+          "report_sha256": "2f287006a99924b14ae47050446c0e8ffcf1b049de8b89ce53d7a7c3909d22a2",
+          "screen": "unresolved",
+          "screen_sha256": "cffdd505f0e8659b1560b38a7fcd666195f660e85c235ac2466fece687511972"
+        },
+        {
+          "feasible": true,
+          "input": {
+            "allowance": 0,
+            "counts": [
+              [
+                82,
+                0,
+                0,
+                10,
+                0
+              ],
+              [
+                0,
+                0,
+                8,
+                0,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 2
+          },
+          "margin": "307/15500",
+          "report_sha256": "269e5f86849537be2df6591669e5d6e1c742a0f215d2812155c765d6475a9882",
+          "screen": "unresolved",
+          "screen_sha256": "409db36b67d5ccb55f37b7b008d0392583658d6255a7b01d3a675e3e91290a4b"
+        },
+        {
+          "feasible": true,
+          "input": {
+            "allowance": 0,
+            "counts": [
+              [
+                81,
+                0,
+                0,
+                10,
+                0
+              ],
+              [
+                0,
+                0,
+                9,
+                0,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 2
+          },
+          "margin": "1419/63500",
+          "report_sha256": "7198d444b1ac774b82c2b2f14e71ad95ea0fafdf2c247f4fca6321f427a7d331",
+          "screen": "unresolved",
+          "screen_sha256": "98ff75de71df57689728b607ce5cb2e88bc49d23b621ee9cc73dc5190589c80a"
+        },
+        {
+          "feasible": true,
+          "input": {
+            "allowance": 0,
+            "counts": [
+              [
+                80,
+                0,
+                0,
+                10,
+                0
+              ],
+              [
+                0,
+                0,
+                10,
+                0,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 2
+          },
+          "margin": "161/6500",
+          "report_sha256": "162b8c6f4d56e20219908f397f10808ef85bac71ceff978ac47f0ae478a5054f",
+          "screen": "unresolved",
+          "screen_sha256": "9ac1ffa35b7b89b501489c9a7ec77fdcdec71768ce50e58ad3a0cb5c5e717ce6"
+        },
+        {
+          "feasible": true,
+          "input": {
+            "allowance": 0,
+            "counts": [
+              [
+                79,
+                0,
+                0,
+                10,
+                0
+              ],
+              [
+                0,
+                0,
+                11,
+                0,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 2
+          },
+          "margin": "1269/66500",
+          "report_sha256": "cb0c56a54a1c38ecf80fd2fcdb4be3ba7ff4d820b144c25167b3a966349bcc45",
+          "screen": "unresolved",
+          "screen_sha256": "7b53b2968bfb06d958b0934864a7d7d2820e3fc7591bf883f63c9c2f39860bec"
+        },
+        {
+          "feasible": true,
+          "input": {
+            "allowance": 0,
+            "counts": [
+              [
+                78,
+                0,
+                0,
+                10,
+                0
+              ],
+              [
+                0,
+                0,
+                12,
+                0,
+                0
+              ]
+            ],
+            "format": "certhead.counts.review/1",
+            "name": "trial",
+            "responses": 2
+          },
+          "margin": "24/2125",
+          "report_sha256": "c765701e1a86dad39820269140a7132d2811c29805746451634b01fc0657c6f6",
+          "screen": "unresolved",
+          "screen_sha256": "50ea83326abdcee17f2f9f84bdaa0733cb079ee24ebcfa19a7b148a9920893e5"
+        }
+      ],
+      "unresolved_infeasible": 0
+    }
+  },
+  "system": "Linux"
+}

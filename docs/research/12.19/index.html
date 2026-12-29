@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="CertHead presents a research candidate for joint privacy and risk certification, a finite feasibility result and a language-model illustration.">
+<title>CertHead · Joint privacy and risk certification for trustworthy AI · Phase 12.19</title>
+<style>
+:root{--ink:#142f41;--muted:#466171;--green:#00685c;--line:#ccdcd9;--pale:#e6f3ef;--rust:#973811}
+*{box-sizing:border-box}
+html{font:16px/1.54 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#f7f9f8;font-variant-numeric:tabular-nums}
+body,h1,h2,p,figure{margin:0}
+body{border-top:5px solid var(--green)}
+header,main,footer{max-width:1180px;margin:auto;padding-inline:clamp(18px,4vw,54px)}
+header,footer,.brand,.strip{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding-block:22px}
+.brand{font-weight:740;font-size:24px;letter-spacing:-.04em;gap:10px}
+.brand span{font-weight:650;color:var(--green);font-size:14px;letter-spacing:0}
+.brand svg{width:30px;color:var(--green)}
+.meta,footer,figcaption,.note,details{color:var(--muted);font-size:14px}
+.lead,.scope{display:grid;gap:clamp(24px,4.6vw,64px);align-items:center;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr)}
+.lead{padding-block:clamp(28px,4vw,56px);border-top:1px solid var(--line)}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.12}
+h1{font-size:clamp(38px,4.5vw,56px);letter-spacing:-.027em;margin:15px 0 18px}
+h2{font-size:26px;margin-bottom:12px;letter-spacing:-.01em}
+.label{font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--green)}
+.intro{font-size:clamp(17px,1.56vw,19px);color:var(--muted);max-width:56ch}
+figure{background:#fff;border:1px solid var(--line);border-radius:14px;padding:clamp(19px,2.25vw,29px)}
+figure h2{font-size:24px}
+figure p{font-size:15px}
+table{width:100%;border-collapse:collapse;margin:16px 0 12px;font-size:15px}
+td,th{padding:8px 10px;text-align:left;border-bottom:1px solid #e3ebe9}
+tr :last-child{text-align:right}
+thead th{font-size:13px;color:var(--muted);font-weight:600}
+tbody th{font-weight:500}
+td{color:var(--rust);font-weight:650}
+tbody tr:first-child{background:var(--pale)}
+tbody tr:first-child td{color:var(--green)}
+details{margin-top:12px}
+summary{font-weight:650;cursor:pointer;color:var(--green)}
+details p{font-size:14px;margin-top:8px}
+nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+a{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#fff;color:var(--green);border:1px solid #91b2ac;border-radius:10px;padding:17px 20px;font-weight:650;text-decoration:none;line-height:1.34}
+a small{display:block;font-weight:450;font-size:14px;color:var(--muted);margin-top:4px}
+a svg{width:22px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+a:hover{border-color:var(--green);background:var(--pale)}
+a:hover strong{text-decoration:underline;text-underline-offset:.2em}
+a:first-child{background:var(--green);color:white;border-color:var(--green)}
+a:first-child small{color:#e8f8f2}
+a:first-child:hover{background:#00544a}
+:focus-visible{outline:3px solid #126799;outline-offset:4px}
+.scope{align-items:start;padding-block:36px}
+.scope h2{margin-top:9px}
+.scope p{max-width:65ch}
+.note{background:#ebf1f0;border-left:3px solid var(--green);padding:16px 20px}
+.note strong{color:var(--ink)}
+footer{padding-block:20px 26px;font-size:13px}
+code{font-family:ui-monospace,monospace;overflow-wrap:anywhere}
+@media(max-width:940px){
+ .lead,.scope{grid-template-columns:1fr 1fr;gap:28px}
+ a{padding:14px}
+}
+@media(max-width:805px){
+ .lead,.scope{grid-template-columns:1fr}
+ .lead{gap:22px}
+ h1{max-width:21ch;font-size:clamp(32px,6.7vw,46px)}
+ .intro{max-width:none}
+ nav{grid-template-columns:1fr;gap:10px}
+ .scope{padding-block:26px}
+ header{gap:5px}
+ a{padding:13px 17px}
+ a small{margin-top:2px}
+}
+@media(max-width:425px){
+ .meta{font-size:13px}
+ header{padding-block:16px}
+ figure{padding:17px 14px}
+ td,th{padding:8px 4px;font-size:14px}
+ .note{padding:14px}
+ footer{gap:4px}
+}
+@media print{html{background:white}body{border:0}nav,figure,.scope,.note{break-inside:avoid}a:first-child,a:first-child small{color:var(--green);background:white}}
+main .publication{margin-top:24px;border-top:1px solid var(--line);padding-top:22px}
+main .publication p{max-width:90ch;color:var(--muted);margin:7px 0}
+main .publication a,header .brand a{display:inline;padding:0;border:0;background:transparent;color:var(--green);text-decoration:underline;text-underline-offset:.15em;font-weight:600}
+main .publication a:hover,header .brand a:hover{background:var(--pale);color:var(--ink)}
+main .publication code{overflow-wrap:anywhere;font-size:.86em}
+header .brand a{text-decoration:none}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M31 11A15 15 0 1 0 31 21H23A8 8 0 1 1 23 11Z"/><path d="m13 16 3 3 6-7" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><a href="../../">CertHead</a><span>Research software 12.19</span></div>
+<span class="meta">Public research candidate RC2 &nbsp; / &nbsp; Phase 12.20</span>
+</header>
+<main>
+<div class="lead">
+<div>
+<div class="label">Trustworthy AI</div>
+<h1>Joint privacy and risk certification</h1>
+<p class="intro">CertHead assesses whether an AI decision rule can limit what an observer learns while meeting specified requirements for error, cost and capacity. Each conclusion depends on the evidence, the permitted rules and the observation.</p>
+</div>
+<figure aria-labelledby="example">
+<h2 id="example">When one error changes the decision</h2>
+<p>Two procedures propose answers to 1,801 artificial cases. A shared error occurs when both answers are wrong.</p>
+<table>
+<thead><tr><th scope="col">Shared errors</th><th scope="col">Best margin</th></tr></thead>
+<tbody><tr><th scope="row">342</th><td>1/966500</td></tr>
+<tr><th scope="row">343</th><td>−9589/17406665</td></tr></tbody>
+</table>
+<figcaption>For a rule, the margin is the smallest of four signed differences from the requirements, with conditional error weighted by the probability of no call. All four requirements hold only when the margin is positive.</figcaption>
+<details><summary>Assumptions behind this comparison</summary>
+<p>The second register replaces one correct agreement with a shared error. Both use fixed references and equal case weights. In each batch of five independent draws with replacement, an instruction selects one position or skips. The probability ratio for each instruction is at most four when one eligibility bit changes.</p>
+<p>Error must stay below 1/5 overall and among uncalled cases. Intervention must reduce cost against each procedure used alone. The manuscript specifies the eligibility, capacity and price constraints.</p>
+</details>
+</figure>
+</div>
+<nav aria-label="Research materials">
+<a href="CertHead-Phase-12.19-Explorer.html"><span><strong>Explore the assessments</strong><small>Interactive HTML · Stored results</small></span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+<a href="CertHead-Phase-12.19.pdf"><span><strong>Read the manuscript</strong><small>PDF · Theory and evidence</small></span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 2h8l5 5v15H5V2h1zm8 0v6h5M9 12h6m-6 4h5"/></svg></a>
+<a href="CertHead-Phase-12.19-RC2.zip" download><span><strong>Download the research kit</strong><small>ZIP · Software and test data</small></span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v6h16v-6"/></svg></a>
+</nav>
+<div class="scope">
+<section>
+<div class="label">Mathematical result</div>
+<h2>A limit on shared errors</h2>
+<p>Under the stated intervention model, the largest feasible fraction of shared errors is <strong>342/1801</strong> for fixed references and at most 5,000 cases. A preliminary test can exclude all permitted rules. If it leaves the question open, the full assessment determines feasibility.</p>
+</section>
+<section>
+<div class="label">Illustration with language models</div>
+<h2>Privacy alone is insufficient</h2>
+<p>On the same 15 held-out artificial requests, both replies were wrong in five cases under one presentation order and four under the other. Both error floors exceed 1/5. For the messages and instruction together, the maximum probability ratio is four when one assigned index changes. The privacy claim excludes prompts, replies and logs.</p>
+</section>
+</div>
+<section class="publication">
+<h2>Independent technical evaluation</h2>
+<p>The <a href="https://mohitkumarrostock.github.io/CertHead/research-evaluation.html">review protocol</a> begins with a new artificial case. Reviewers record their calculation before running the candidate. The <a href="plan.html">registration form</a> prepares a local file and sends no data.</p>
+<p>Phase 12.20 makes the Phase 12.19 candidate available for public review. The archived manuscript and software retain their original version. The <a href="https://github.com/MohitKumarRostock/CertHead/tree/main/research/12.19">source and evidence</a> include the qualification records and <a href="CITATION.cff">software citation</a>.</p>
+<p><a href="DOWNLOADS.sha256">Download checksums</a> · <a href="https://mohitkumarrostock-certhead.static.hf.space/research-12.19.html">Hugging Face demonstration</a> · <a href="../12.5/">Earlier research release</a></p>
+</section>
+<p class="note"><strong>Scope of the research candidate.</strong> Internal checks cover the supplied evidence and software. Independent evaluation and service validation remain open. No assessment authorizes operation.</p>
+</main>
+<footer><span>Research software &nbsp; / &nbsp; <code>certhead-unified 0.1.0rc2</code></span><span>Stable software &nbsp; / &nbsp; CertHead v2.1.0 remains unchanged</span></footer>
+</body>
+</html>

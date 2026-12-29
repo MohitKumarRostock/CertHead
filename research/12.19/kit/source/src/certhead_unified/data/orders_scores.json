@@ -1,0 +1,1995 @@
+{
+  "alternative": "base",
+  "cases": [
+    {
+      "alternative": {
+        "answer": 2,
+        "logp_nano": [
+          [
+            -1577581190,
+            -72125942,
+            -451177090,
+            -5748854761,
+            -317124995,
+            -20555350
+          ],
+          [
+            -1577581190,
+            -72125942,
+            -451177090,
+            -9638666753,
+            -359561594,
+            -31368640
+          ],
+          [
+            -1577581190,
+            -72125942,
+            -451177090,
+            -1438376312,
+            -139886635,
+            -7194638
+          ]
+        ],
+        "text": "The status is unknown."
+      },
+      "code": 0,
+      "id": "Q01",
+      "primary": {
+        "answer": 2,
+        "logp_nano": [
+          [
+            -759821314,
+            -297434594,
+            -189354673,
+            -3642097935,
+            -188713374,
+            -39786299
+          ],
+          [
+            -759821314,
+            -297434594,
+            -189354673,
+            -5801180109,
+            -1070795735,
+            -92685137
+          ],
+          [
+            -759821314,
+            -297434594,
+            -189354673,
+            -2980922207,
+            -15878402,
+            -9924534
+          ]
+        ],
+        "text": "The status is unknown."
+      },
+      "prompt": "Use only this order record. Give the status for the requested order. If its status is absent, answer unknown. The only possible replies are \"The status is shipped.\", \"The status is processing.\" and \"The status is unknown.\"\nRecord: Order A13 has shipped.\nRequested order: A13\nReply:",
+      "reference": 0
+    },
+    {
+      "alternative": {
+        "answer": 2,
+        "logp_nano": [
+          [
+            -1570815778,
+            -61287857,
+            -410488286,
+            -8673485587,
+            -451018752,
+            -13460901
+          ],
+          [
+            -1570815778,
+            -61287857,
+            -410488286,
+            -6183848212,
+            -340778500,
+            -19845124
+          ],
+          [
+            -1570815778,
+            -61287857,
+            -410488286,
+            -537261645,
+            -69020877,
+            -7215667
+          ]
+        ],
+        "text": "The status is unknown."
+      },
+      "code": 0,
+      "id": "Q02",
+      "primary": {
+        "answer": 1,
+        "logp_nano": [
+          [
+            -683141079,
+            -42354110,
+            -108808388,
+            -2234718982,
+            -755369524,
+            -367772547
+          ],
+          [
+            -683141079,
+            -42354110,
+            -108808388,
+            -1621956770,
+            -429730785,
+            -50771751
+          ],
+          [
+            -683141079,
+            -42354110,
+            -108808388,
+            -5289460126,
+            -86800336,
+            -45879828
+          ]
+        ],
+        "text": "The status is processing."
+      },
+      "prompt": "Use only this order record. Give the status for the requested order. If its status is absent, answer unknown. The only possible replies are \"The status is shipped.\", \"The status is processing.\" and \"The status is unknown.\"\nRecord: Order J25 is processing.\nRequested order: J25\nReply:",
+      "reference": 1
+    },
+    {
+      "alternative": {
+        "answer": 2,
+        "logp_nano": [
+          [
+            -2189480767,
+            -1670969370,
+            -502329782,
+            -8460164628,
+            -656773935,
+            -38789468
+          ],
+          [
+            -2189480767,
+            -1670969370,
+            -502329782,
+            -11348398766,
+            -475061065,
+            -77257869
+          ],
+          [
+            -2189480767,
+            -1670969370,
+            -502329782,
+            -1259365043,
+            -86651528,
+            -96014689
+          ]
+        ],
+        "text": "The status is unknown."
+      },
+      "code": 0,
+      "id": "Q03",
+      "primary": {
+        "answer": 2,
+        "logp_nano": [
+          [
+            -1624922103,
+            -189199836,
+            -238398048,
+            -6184338787,
+            -1371738748,
+            -113043314
+          ],
+          [
+            -1624922103,
+            -189199836,
+            -238398048,
+            -9999359348,
+            -1089257790,
+            -23078789
+          ],
+          [
+            -1624922103,
+            -189199836,
+            -238398048,
+            -2784004369,
+            -36326372,
+            -6777350
+          ]
+        ],
+        "text": "The status is unknown."
+      },
+      "prompt": "Use only this order record. Give the status for the requested order. If its status is absent, answer unknown. The only possible replies are \"The status is shipped.\", \"The status is processing.\" and \"The status is unknown.\"\nRecord: Order C94 contains three items.\nRequested order: C94\nReply:",
+      "reference": 2
+    },
+    {
+      "alternative": {
+        "answer": 2,
+        "logp_nano": [
+          [
+            -1275181591,
+            -49589309,
+            -2808546456,
+            -7242538636,
+            -272952215,
+            -13013803
+          ],
+          [
+            -1275181591,
+            -49589309,
+            -2808546456,
+            -4736665432,
+            -155530828,
+            -21175652
+          ],
+          [
+            -1275181591,
+            -49589309,
+            -2808546456,
+            -1015750234,
+            -68571246,
+            -16434584
+          ]
+        ],
+        "text": "The status is unknown."
+      },
+      "code": 0,
+      "id": "Q04",
+      "primary": {
+        "answer": 0,
+        "logp_nano": [
+          [
+            -505453109,
+            -12844289,
+            -1940206127,
+            -1548742968,
+            -297555632,
+            -27032477
+          ],
+          [
+            -505453109,
+            -12844289,
+            -1940206127,
+            -2151250142,
+            -295655760,
+            -10486944
+          ],
+          [
+            -505453109,
+            -12844289,
+            -1940206127,
+            -5823787886,
+            -80706742,
+            -10597943
+          ]
+        ],
+        "text": "The status is shipped."
+      },
+      "prompt": "Use only this order record. Give the status for the requested order. If its status is absent, answer unknown. The only possible replies are \"The status is shipped.\", \"The status is processing.\" and \"The status is unknown.\"\nRecord: The status of order V37 is processing.\nRequested order: V37\nReply:",
+      "reference": 1
+    },
+    {
+      "alternative": {
+        "answer": 2,
+        "logp_nano": [
+          [
+            -1947159640,
+            -49225884,
+            -883555696,
+            -7855548671,
+            -546478152,
+            -58353529
+          ],
+          [
+            -1947159640,
+            -49225884,
+            -883555696,
+            -11293741039,
+            -298466390,
+            -132399489
+          ],
+          [
+            -1947159640,
+            -49225884,
+            -883555696,
+            -730240157,
+            -94075791,
+            -39636002
+          ]
+        ],
+        "text": "The status is unknown."
+      },
+      "code": 0,
+      "id": "Q05",
+      "primary": {
+        "answer": 0,
+        "logp_nano": [
+          [
+            -395644462,
+            -1875065684,
+            -134663970,
+            -291761039,
+            -393463127,
+            -87445106
+          ],
+          [
+            -395644462,
+            -1875065684,
+            -134663970,
+            -6154957412,
+            -552786653,
+            -81247243
+          ],
+          [
+            -395644462,
+            -1875065684,
+            -134663970,
+            -9054924367,
+            -36111301,
+            -15727818
+          ]
+        ],
+        "text": "The status is shipped."
+      },
+      "prompt": "Use only this order record. Give the status for the requested order. If its status is absent, answer unknown. The only possible replies are \"The status is shipped.\", \"The status is processing.\" and \"The status is unknown.\"\nRecord: The shipping address for order E59 is on file.\nRequested order: E59\nReply:",
+      "reference": 2
+    },
+    {
+      "alternative": {
+        "answer": 2,
+        "logp_nano": [
+          [
+            -1065646167,
+            -8558551,
+            -3098530990,
+            -3973861113,
+            -158838575,
+            -3808089
+          ],
+          [
+            -1065646167,
+            -8558551,
+            -3098530990,
+            -9195616618,
+            -207233467,
+            -22058611
+          ],
+          [
+            -1065646167,
+            -8558551,
+            -3098530990,
+            -1182261363,
+            -55418014,
+            -4189803
+          ]
+        ],
+        "text": "The status is unknown."
+      },
+      "code": 0,
+      "id": "Q06",
+      "primary": {
+        "answer": 0,
+        "logp_nano": [
+          [
+            -396330815,
+            -25906418,
+            -1665630074,
+            -832980846,
+            -77752287,
+            -16773751
+          ],
+          [
+            -396330815,
+            -25906418,
+            -1665630074,
+            -4141608094,
+            -432229570,
+            -47051310
+          ],
+          [
+            -396330815,
+            -25906418,
+            -1665630074,
+            -7575595712,
+            -29781292,
+            -19703046
+          ]
+        ],
+        "text": "The status is shipped."
+      },
+      "prompt": "Use only this order record. Give the status for the requested order. If its status is absent, answer unknown. The only possible replies are \"The status is shipped.\", \"The status is processing.\" and \"The status is unknown.\"\nRecord: The status of order P71 is shipped.\nRequested order: P71\nReply:",
+      "reference": 0
+    },
+    {
+      "alternative": {
+        "answer": 2,
+        "logp_nano": [
+          [
+            -2364577311,
+            -420146813,
+            -444685411,
+            -9199173453,
+            -756190102,
+            -20615355
+          ],
+          [
+            -2364577311,
+            -420146813,
+            -444685411,
+            -10260319236,
+            -530945643,
+            -39957155
+          ],
+          [
+            -2364577311,
+            -420146813,
+            -444685411,
+            -920178774,
+            -61992548,
+            -8557948
+          ]
+        ],
+        "text": "The status is unknown."
+      },
+      "code": 0,
+      "id": "Q07",
+      "primary": {
+        "answer": 0,
+        "logp_nano": [
+          [
+            -803221547,
+            -71058129,
+            -27753344,
+            -1509681938,
+            -934844631,
+            -19964180
+          ],
+          [
+            -803221547,
+            -71058129,
+            -27753344,
+            -5957657872,
+            -1308445672,
+            -14570926
+          ],
+          [
+            -803221547,
+            -71058129,
+            -27753344,
+            -4744906722,
+            -35428314,
+            -2503469
+          ]
+        ],
+        "text": "The status is shipped."
+      },
+      "prompt": "Use only this order record. Give the status for the requested order. If its status is absent, answer unknown. The only possible replies are \"The status is shipped.\", \"The status is processing.\" and \"The status is unknown.\"\nRecord: Order G46 was placed on Monday.\nRequested order: G46\nReply:",
+      "reference": 2
+    },
+    {
+      "alternative": {
+        "answer": 2,
+        "logp_nano": [
+          [
+            -1445632077,
+            -255198772,
+            -430156585,
+            -6630330763,
+            -375241342,
+            -53563261
+          ],
+          [
+            -1445632077,
+            -255198772,
+            -430156585,
+            -10454720698,
+            -179724029,
+            -63743373
+          ],
+          [
+            -1445632077,
+            -255198772,
+            -430156585,
+            -2380288801,
+            -71355051,
+            -8293537
+          ]
+        ],
+        "text": "The status is unknown."
+      },
+      "code": 0,
+      "id": "Q08",
+      "primary": {
+        "answer": 0,
+        "logp_nano": [
+          [
+            -935734759,
+            -322840885,
+            -23027530,
+            -1981220636,
+            -255737153,
+            -53953593
+          ],
+          [
+            -935734759,
+            -322840885,
+            -23027530,
+            -2388309836,
+            -378476658,
+            -40926618
+          ],
+          [
+            -935734759,
+            -322840885,
+            -23027530,
+            -5485940903,
+            -38111753,
+            -32909092
+          ]
+        ],
+        "text": "The status is shipped."
+      },
+      "prompt": "Use only this order record. Give the status for the requested order. If its status is absent, answer unknown. The only possible replies are \"The status is shipped.\", \"The status is processing.\" and \"The status is unknown.\"\nRecord: Order H82 has shipped. It contains four items.\nRequested order: H82\nReply:",
+      "reference": 0
+    },
+    {
+      "alternative": {
+        "answer": 2,
+        "logp_nano": [
+          [
+            -1298293613,
+            -346357917,
+            -1063288029,
+            -7488129196,
+            -274856411,
+            -84916041
+          ],
+          [
+            -1298293613,
+            -346357917,
+            -1063288029,
+            -5845819530,
+            -228580293,
+            -732034457
+          ],
+          [
+            -1298293613,
+            -346357917,
+            -1063288029,
+            -1212502060,
+            -56846575,
+            -81810022
+          ]
+        ],
+        "text": "The status is unknown."
+      },
+      "code": 0,
+      "id": "Q09",
+      "primary": {
+        "answer": 1,
+        "logp_nano": [
+          [
+            -836617507,
+            -193092460,
+            -15633244,
+            -1977279245,
+            -616373078,
+            -191511215
+          ],
+          [
+            -836617507,
+            -193092460,
+            -15633244,
+            -1308230816,
+            -270130878,
+            -81017629
+          ],
+          [
+            -836617507,
+            -193092460,
+            -15633244,
+            -6764131366,
+            -48709958,
+            -39159824
+          ]
+        ],
+        "text": "The status is processing."
+      },
+      "prompt": "Use only this order record. Give the status for the requested order. If its status is absent, answer unknown. The only possible replies are \"The status is shipped.\", \"The status is processing.\" and \"The status is unknown.\"\nRecord: Order T26 is processing. It contains one item.\nRequested order: T26\nReply:",
+      "reference": 1
+    },
+    {
+      "alternative": {
+        "answer": 2,
+        "logp_nano": [
+          [
+            -1473561111,
+            -81519517,
+            -405305453,
+            -8222766209,
+            -380595073,
+            -14326656
+          ],
+          [
+            -1473561111,
+            -81519517,
+            -405305453,
+            -8394060421,
+            -268951339,
+            -14433291
+          ],
+          [
+            -1473561111,
+            -81519517,
+            -405305453,
+            -963314700,
+            -58322480,
+            -4452231
+          ]
+        ],
+        "text": "The status is unknown."
+      },
+      "code": 0,
+      "id": "Q10",
+      "primary": {
+        "answer": 0,
+        "logp_nano": [
+          [
+            -872203063,
+            -168204159,
+            -49093952,
+            -1692775435,
+            -797863737,
+            -101586596
+          ],
+          [
+            -872203063,
+            -168204159,
+            -49093952,
+            -4032720870,
+            -701408287,
+            -16196662
+          ],
+          [
+            -872203063,
+            -168204159,
+            -49093952,
+            -5336580820,
+            -58708447,
+            -20176732
+          ]
+        ],
+        "text": "The status is shipped."
+      },
+      "prompt": "Use only this order record. Give the status for the requested order. If its status is absent, answer unknown. The only possible replies are \"The status is shipped.\", \"The status is processing.\" and \"The status is unknown.\"\nRecord: Order K78 contains two books. It is processing.\nRequested order: K78\nReply:",
+      "reference": 1
+    },
+    {
+      "alternative": {
+        "answer": 2,
+        "logp_nano": [
+          [
+            -1177235449,
+            -185434205,
+            -1593163232,
+            -6520860555,
+            -234802776,
+            -9948064
+          ],
+          [
+            -1177235449,
+            -185434205,
+            -1593163232,
+            -10142926099,
+            -247463549,
+            -30607546
+          ],
+          [
+            -1177235449,
+            -185434205,
+            -1593163232,
+            -808395507,
+            -61546340,
+            -6036593
+          ]
+        ],
+        "text": "The status is unknown."
+      },
+      "code": 0,
+      "id": "Q11",
+      "primary": {
+        "answer": 2,
+        "logp_nano": [
+          [
+            -2651474724,
+            -2010099560,
+            -772941148,
+            -8011296685,
+            -1417013950,
+            -16064842
+          ],
+          [
+            -2651474724,
+            -2010099560,
+            -772941148,
+            -11050013240,
+            -681045339,
+            -16084637
+          ],
+          [
+            -2651474724,
+            -2010099560,
+            -772941148,
+            -3281378324,
+            -263172037,
+            -16531116
+          ]
+        ],
+        "text": "The status is unknown."
+      },
+      "prompt": "Use only this order record. Give the status for the requested order. If its status is absent, answer unknown. The only possible replies are \"The status is shipped.\", \"The status is processing.\" and \"The status is unknown.\"\nRecord: Order L34 contains a lamp. It has shipped.\nRequested order: L34\nReply:",
+      "reference": 0
+    },
+    {
+      "alternative": {
+        "answer": 2,
+        "logp_nano": [
+          [
+            -1919386279,
+            -608784954,
+            -227412176,
+            -7166263417,
+            -358500857,
+            -25050392
+          ],
+          [
+            -1919386279,
+            -608784954,
+            -227412176,
+            -10190425709,
+            -234488864,
+            -28552433
+          ],
+          [
+            -1919386279,
+            -608784954,
+            -227412176,
+            -850285426,
+            -60559443,
+            -8658336
+          ]
+        ],
+        "text": "The status is unknown."
+      },
+      "code": 0,
+      "id": "Q12",
+      "primary": {
+        "answer": 2,
+        "logp_nano": [
+          [
+            -2647448883,
+            -1163277479,
+            -921371019,
+            -7389151223,
+            -1074639784,
+            -65777147
+          ],
+          [
+            -2647448883,
+            -1163277479,
+            -921371019,
+            -9987365849,
+            -533344979,
+            -34165840
+          ],
+          [
+            -2647448883,
+            -1163277479,
+            -921371019,
+            -4293073632,
+            -541538009,
+            -18844534
+          ]
+        ],
+        "text": "The status is unknown."
+      },
+      "prompt": "Use only this order record. Give the status for the requested order. If its status is absent, answer unknown. The only possible replies are \"The status is shipped.\", \"The status is processing.\" and \"The status is unknown.\"\nRecord: Order B12 is for a blue jacket. It costs fifty units.\nRequested order: B12\nReply:",
+      "reference": 2
+    },
+    {
+      "alternative": {
+        "answer": 2,
+        "logp_nano": [
+          [
+            -2425462534,
+            -986476983,
+            -435087827,
+            -8850554492,
+            -443695628,
+            -22088678
+          ],
+          [
+            -2425462534,
+            -986476983,
+            -435087827,
+            -11435252215,
+            -353998456,
+            -42870101
+          ],
+          [
+            -2425462534,
+            -986476983,
+            -435087827,
+            -582690622,
+            -44552936,
+            -9780830
+          ]
+        ],
+        "text": "The status is unknown."
+      },
+      "code": 0,
+      "id": "Q13",
+      "primary": {
+        "answer": 2,
+        "logp_nano": [
+          [
+            -1120998208,
+            -117416879,
+            -150599161,
+            -3565253100,
+            -753025988,
+            -37804863
+          ],
+          [
+            -1120998208,
+            -117416879,
+            -150599161,
+            -7823965094,
+            -1003804792,
+            -5991811
+          ],
+          [
+            -1120998208,
+            -117416879,
+            -150599161,
+            -3069605014,
+            -28986967,
+            -905457
+          ]
+        ],
+        "text": "The status is unknown."
+      },
+      "prompt": "Use only this order record. Give the status for the requested order. If its status is absent, answer unknown. The only possible replies are \"The status is shipped.\", \"The status is processing.\" and \"The status is unknown.\"\nRecord: Order N47 is listed under the name Riley.\nRequested order: N47\nReply:",
+      "reference": 2
+    },
+    {
+      "alternative": {
+        "answer": 2,
+        "logp_nano": [
+          [
+            -1434730141,
+            -295233320,
+            -1318885012,
+            -7057739032,
+            -462128185,
+            -15748871
+          ],
+          [
+            -1434730141,
+            -295233320,
+            -1318885012,
+            -7688270820,
+            -266171994,
+            -17476561
+          ],
+          [
+            -1434730141,
+            -295233320,
+            -1318885012,
+            -505526079,
+            -75725445,
+            -11734253
+          ]
+        ],
+        "text": "The status is unknown."
+      },
+      "code": 0,
+      "id": "Q14",
+      "primary": {
+        "answer": 1,
+        "logp_nano": [
+          [
+            -1018508826,
+            -168016631,
+            -30883695,
+            -2101335825,
+            -500378454,
+            -78829927
+          ],
+          [
+            -1018508826,
+            -168016631,
+            -30883695,
+            -1466888623,
+            -867281285,
+            -17227842
+          ],
+          [
+            -1018508826,
+            -168016631,
+            -30883695,
+            -6069838958,
+            -87524610,
+            -14395197
+          ]
+        ],
+        "text": "The status is processing."
+      },
+      "prompt": "Use only this order record. Give the status for the requested order. If its status is absent, answer unknown. The only possible replies are \"The status is shipped.\", \"The status is processing.\" and \"The status is unknown.\"\nRecord: Order S86 from the city store is processing.\nRequested order: S86\nReply:",
+      "reference": 1
+    },
+    {
+      "alternative": {
+        "answer": 2,
+        "logp_nano": [
+          [
+            -1511166517,
+            -64106254,
+            -969552762,
+            -4158091362,
+            -228295824,
+            -7625782
+          ],
+          [
+            -1511166517,
+            -64106254,
+            -969552762,
+            -10738500888,
+            -307995137,
+            -20040483
+          ],
+          [
+            -1511166517,
+            -64106254,
+            -969552762,
+            -978152330,
+            -41070738,
+            -4897090
+          ]
+        ],
+        "text": "The status is unknown."
+      },
+      "code": 0,
+      "id": "Q15",
+      "primary": {
+        "answer": 2,
+        "logp_nano": [
+          [
+            -1149516854,
+            -198819284,
+            -250485139,
+            -4520328804,
+            -494010318,
+            -7368471
+          ],
+          [
+            -1149516854,
+            -198819284,
+            -250485139,
+            -5620444103,
+            -694434900,
+            -4514432
+          ],
+          [
+            -1149516854,
+            -198819284,
+            -250485139,
+            -2378812714,
+            -23794497,
+            -5142194
+          ]
+        ],
+        "text": "The status is unknown."
+      },
+      "prompt": "Use only this order record. Give the status for the requested order. If its status is absent, answer unknown. The only possible replies are \"The status is shipped.\", \"The status is processing.\" and \"The status is unknown.\"\nRecord: Order D65 from the city store has shipped.\nRequested order: D65\nReply:",
+      "reference": 0
+    },
+    {
+      "alternative": {
+        "answer": 2,
+        "logp_nano": [
+          [
+            -1585805978,
+            -62387380,
+            -966383869,
+            -6299588158,
+            -304292960,
+            -345803850
+          ],
+          [
+            -1585805978,
+            -62387380,
+            -966383869,
+            -7893611862,
+            -306493937,
+            -149610856
+          ],
+          [
+            -1585805978,
+            -62387380,
+            -966383869,
+            -453545256,
+            -62998479,
+            -24732859
+          ]
+        ],
+        "text": "The status is unknown."
+      },
+      "code": 1,
+      "id": "Q16",
+      "primary": {
+        "answer": 0,
+        "logp_nano": [
+          [
+            -1097782066,
+            -176256927,
+            -30053651,
+            -841309669,
+            -499163003,
+            -132580895
+          ],
+          [
+            -1097782066,
+            -176256927,
+            -30053651,
+            -1830355289,
+            -577361340,
+            -30124192
+          ],
+          [
+            -1097782066,
+            -176256927,
+            -30053651,
+            -7053066733,
+            -28318993,
+            -10073059
+          ]
+        ],
+        "text": "The status is shipped."
+      },
+      "prompt": "Use only this order record. Give the status for the requested order. If its status is absent, answer unknown. The only possible replies are \"The status is shipped.\", \"The status is processing.\" and \"The status is unknown.\"\nRecord: Order M64 has shipped. Order T28 is processing.\nRequested order: M64\nReply:",
+      "reference": 0
+    },
+    {
+      "alternative": {
+        "answer": 2,
+        "logp_nano": [
+          [
+            -2069316872,
+            -41782948,
+            -255758314,
+            -5420566057,
+            -214467398,
+            -21035970
+          ],
+          [
+            -2069316872,
+            -41782948,
+            -255758314,
+            -7490130400,
+            -283087143,
+            -32869981
+          ],
+          [
+            -2069316872,
+            -41782948,
+            -255758314,
+            -2004949545,
+            -48938520,
+            -8344313
+          ]
+        ],
+        "text": "The status is unknown."
+      },
+      "code": 1,
+      "id": "Q17",
+      "primary": {
+        "answer": 0,
+        "logp_nano": [
+          [
+            -1179057091,
+            -64152950,
+            -81200022,
+            -337341347,
+            -492230936,
+            -296690795
+          ],
+          [
+            -1179057091,
+            -64152950,
+            -81200022,
+            -4808635989,
+            -194294985,
+            -46764348
+          ],
+          [
+            -1179057091,
+            -64152950,
+            -81200022,
+            -6893243829,
+            -19201965,
+            -20614381
+          ]
+        ],
+        "text": "The status is shipped."
+      },
+      "prompt": "Use only this order record. Give the status for the requested order. If its status is absent, answer unknown. The only possible replies are \"The status is shipped.\", \"The status is processing.\" and \"The status is unknown.\"\nRecord: Order P19 has shipped. Order L53 is processing.\nRequested order: L53\nReply:",
+      "reference": 1
+    },
+    {
+      "alternative": {
+        "answer": 2,
+        "logp_nano": [
+          [
+            -1710564272,
+            -101673730,
+            -304542166,
+            -6104418741,
+            -263351734,
+            -17188510
+          ],
+          [
+            -1710564272,
+            -101673730,
+            -304542166,
+            -12295249449,
+            -171005968,
+            -17252129
+          ],
+          [
+            -1710564272,
+            -101673730,
+            -304542166,
+            -450582133,
+            -87596740,
+            -5688375
+          ]
+        ],
+        "text": "The status is unknown."
+      },
+      "code": 1,
+      "id": "Q18",
+      "primary": {
+        "answer": 2,
+        "logp_nano": [
+          [
+            -3007640164,
+            -1945687016,
+            -1519360096,
+            -6644234735,
+            -701659889,
+            -40901291
+          ],
+          [
+            -3007640164,
+            -1945687016,
+            -1519360096,
+            -10536444861,
+            -827200200,
+            -63431817
+          ],
+          [
+            -3007640164,
+            -1945687016,
+            -1519360096,
+            -3437855202,
+            -370385456,
+            -20092565
+          ]
+        ],
+        "text": "The status is unknown."
+      },
+      "prompt": "Use only this order record. Give the status for the requested order. If its status is absent, answer unknown. The only possible replies are \"The status is shipped.\", \"The status is processing.\" and \"The status is unknown.\"\nRecord: Order R16 contains a clock. Order K92 has shipped.\nRequested order: R16\nReply:",
+      "reference": 2
+    },
+    {
+      "alternative": {
+        "answer": 2,
+        "logp_nano": [
+          [
+            -2444525750,
+            -621004653,
+            -435234108,
+            -6808738202,
+            -430030512,
+            -11580197
+          ],
+          [
+            -2444525750,
+            -621004653,
+            -435234108,
+            -6458779782,
+            -388544969,
+            -35735981
+          ],
+          [
+            -2444525750,
+            -621004653,
+            -435234108,
+            -1100918024,
+            -40500676,
+            -9930830
+          ]
+        ],
+        "text": "The status is unknown."
+      },
+      "code": 1,
+      "id": "Q19",
+      "primary": {
+        "answer": 0,
+        "logp_nano": [
+          [
+            -608951439,
+            -152316226,
+            -32569884,
+            -784084666,
+            -446809658,
+            -72419968
+          ],
+          [
+            -608951439,
+            -152316226,
+            -32569884,
+            -3717168677,
+            -173066555,
+            -79486834
+          ],
+          [
+            -608951439,
+            -152316226,
+            -32569884,
+            -6291105378,
+            -36998032,
+            -28599147
+          ]
+        ],
+        "text": "The status is shipped."
+      },
+      "prompt": "Use only this order record. Give the status for the requested order. If its status is absent, answer unknown. The only possible replies are \"The status is shipped.\", \"The status is processing.\" and \"The status is unknown.\"\nRecord: Order G21 is processing. Order W87 contains two bags.\nRequested order: W87\nReply:",
+      "reference": 2
+    },
+    {
+      "alternative": {
+        "answer": 2,
+        "logp_nano": [
+          [
+            -1494829135,
+            -8416131,
+            -604292393,
+            -5757096120,
+            -280403851,
+            -21081811
+          ],
+          [
+            -1494829135,
+            -8416131,
+            -604292393,
+            -6878521748,
+            -241536297,
+            -48836835
+          ],
+          [
+            -1494829135,
+            -8416131,
+            -604292393,
+            -1511709281,
+            -97971860,
+            -12725769
+          ]
+        ],
+        "text": "The status is unknown."
+      },
+      "code": 1,
+      "id": "Q20",
+      "primary": {
+        "answer": 0,
+        "logp_nano": [
+          [
+            -1003792190,
+            -73906958,
+            -27014148,
+            -831761358,
+            -232191720,
+            -192265103
+          ],
+          [
+            -1003792190,
+            -73906958,
+            -27014148,
+            -2656368432,
+            -187992134,
+            -319446588
+          ],
+          [
+            -1003792190,
+            -73906958,
+            -27014148,
+            -6018734453,
+            -23682769,
+            -35930068
+          ]
+        ],
+        "text": "The status is shipped."
+      },
+      "prompt": "Use only this order record. Give the status for the requested order. If its status is absent, answer unknown. The only possible replies are \"The status is shipped.\", \"The status is processing.\" and \"The status is unknown.\"\nRecord: Order P48 is processing. Order V72 has shipped.\nRequested order: P48\nReply:",
+      "reference": 1
+    },
+    {
+      "alternative": {
+        "answer": 2,
+        "logp_nano": [
+          [
+            -1854177195,
+            -53561509,
+            -393550402,
+            -4694037075,
+            -283217703,
+            -17966914
+          ],
+          [
+            -1854177195,
+            -53561509,
+            -393550402,
+            -7089280720,
+            -237808763,
+            -107741158
+          ],
+          [
+            -1854177195,
+            -53561509,
+            -393550402,
+            -1183232422,
+            -61319468,
+            -7826102
+          ]
+        ],
+        "text": "The status is unknown."
+      },
+      "code": 1,
+      "id": "Q21",
+      "primary": {
+        "answer": 2,
+        "logp_nano": [
+          [
+            -2722588142,
+            -673258463,
+            -278457226,
+            -5819512007,
+            -828795937,
+            -45141050
+          ],
+          [
+            -2722588142,
+            -673258463,
+            -278457226,
+            -8917943356,
+            -568159216,
+            -56554977
+          ],
+          [
+            -2722588142,
+            -673258463,
+            -278457226,
+            -4263986675,
+            -1180689789,
+            -16651680
+          ]
+        ],
+        "text": "The status is unknown."
+      },
+      "prompt": "Use only this order record. Give the status for the requested order. If its status is absent, answer unknown. The only possible replies are \"The status is shipped.\", \"The status is processing.\" and \"The status is unknown.\"\nRecord: Order B91 is processing. Order Y35 has shipped.\nRequested order: Y35\nReply:",
+      "reference": 0
+    },
+    {
+      "alternative": {
+        "answer": 2,
+        "logp_nano": [
+          [
+            -2502115263,
+            -158577360,
+            -489644063,
+            -7968783819,
+            -289098542,
+            -29615666
+          ],
+          [
+            -2502115263,
+            -158577360,
+            -489644063,
+            -7595461332,
+            -228636551,
+            -63079880
+          ],
+          [
+            -2502115263,
+            -158577360,
+            -489644063,
+            -452833288,
+            -44125720,
+            -9564543
+          ]
+        ],
+        "text": "The status is unknown."
+      },
+      "code": 1,
+      "id": "Q22",
+      "primary": {
+        "answer": 2,
+        "logp_nano": [
+          [
+            -3077199062,
+            -1086957660,
+            -565419260,
+            -6188591278,
+            -648761700,
+            -14215093
+          ],
+          [
+            -3077199062,
+            -1086957660,
+            -565419260,
+            -10088262475,
+            -481004879,
+            -5962961
+          ],
+          [
+            -3077199062,
+            -1086957660,
+            -565419260,
+            -3660564458,
+            -592298036,
+            -6277492
+          ]
+        ],
+        "text": "The status is unknown."
+      },
+      "prompt": "Use only this order record. Give the status for the requested order. If its status is absent, answer unknown. The only possible replies are \"The status is shipped.\", \"The status is processing.\" and \"The status is unknown.\"\nRecord: Order F94 contains a book. Order Q67 is processing.\nRequested order: Q67\nReply:",
+      "reference": 1
+    },
+    {
+      "alternative": {
+        "answer": 2,
+        "logp_nano": [
+          [
+            -2070452884,
+            -229653661,
+            -460803508,
+            -6528159881,
+            -308106291,
+            -39286151
+          ],
+          [
+            -2070452884,
+            -229653661,
+            -460803508,
+            -11268660331,
+            -384250539,
+            -65348667
+          ],
+          [
+            -2070452884,
+            -229653661,
+            -460803508,
+            -872193003,
+            -54797430,
+            -22908427
+          ]
+        ],
+        "text": "The status is unknown."
+      },
+      "code": 1,
+      "id": "Q23",
+      "primary": {
+        "answer": 2,
+        "logp_nano": [
+          [
+            -3001571119,
+            -1940102112,
+            -780859304,
+            -8988747141,
+            -441041960,
+            -21180703
+          ],
+          [
+            -3001571119,
+            -1940102112,
+            -780859304,
+            -10564051172,
+            -459171154,
+            -74028447
+          ],
+          [
+            -3001571119,
+            -1940102112,
+            -780859304,
+            -4158700010,
+            -227330050,
+            -6042775
+          ]
+        ],
+        "text": "The status is unknown."
+      },
+      "prompt": "Use only this order record. Give the status for the requested order. If its status is absent, answer unknown. The only possible replies are \"The status is shipped.\", \"The status is processing.\" and \"The status is unknown.\"\nRecord: Order A42 has shipped. Order H83 contains a plant.\nRequested order: A42\nReply:",
+      "reference": 0
+    },
+    {
+      "alternative": {
+        "answer": 2,
+        "logp_nano": [
+          [
+            -2023304392,
+            -542401588,
+            -456934883,
+            -5993542383,
+            -325834801,
+            -39661826
+          ],
+          [
+            -2023304392,
+            -542401588,
+            -456934883,
+            -12501456450,
+            -206533691,
+            -60121763
+          ],
+          [
+            -2023304392,
+            -542401588,
+            -456934883,
+            -444902728,
+            -33209032,
+            -15591388
+          ]
+        ],
+        "text": "The status is unknown."
+      },
+      "code": 1,
+      "id": "Q24",
+      "primary": {
+        "answer": 1,
+        "logp_nano": [
+          [
+            -1609125522,
+            -638091968,
+            -40657733,
+            -3064479580,
+            -768770198,
+            -27821602
+          ],
+          [
+            -1609125522,
+            -638091968,
+            -40657733,
+            -2784372082,
+            -569120576,
+            -17928941
+          ],
+          [
+            -1609125522,
+            -638091968,
+            -40657733,
+            -5314327588,
+            -28741068,
+            -21859327
+          ]
+        ],
+        "text": "The status is processing."
+      },
+      "prompt": "Use only this order record. Give the status for the requested order. If its status is absent, answer unknown. The only possible replies are \"The status is shipped.\", \"The status is processing.\" and \"The status is unknown.\"\nRecord: Order G53 has shipped. Order V19 contains red shoes.\nRequested order: V19\nReply:",
+      "reference": 2
+    },
+    {
+      "alternative": {
+        "answer": 2,
+        "logp_nano": [
+          [
+            -1753016107,
+            -50116477,
+            -592466732,
+            -4868945223,
+            -269995794,
+            -16914078
+          ],
+          [
+            -1753016107,
+            -50116477,
+            -592466732,
+            -11310988050,
+            -141946557,
+            -20968357
+          ],
+          [
+            -1753016107,
+            -50116477,
+            -592466732,
+            -1485202533,
+            -73249902,
+            -8203931
+          ]
+        ],
+        "text": "The status is unknown."
+      },
+      "code": 1,
+      "id": "Q25",
+      "primary": {
+        "answer": 0,
+        "logp_nano": [
+          [
+            -1481455105,
+            -193950896,
+            -145907793,
+            -2852479257,
+            -214585197,
+            -47263740
+          ],
+          [
+            -1481455105,
+            -193950896,
+            -145907793,
+            -3152505316,
+            -373539400,
+            -136590514
+          ],
+          [
+            -1481455105,
+            -193950896,
+            -145907793,
+            -3600167193,
+            -24910815,
+            -7673302
+          ]
+        ],
+        "text": "The status is shipped."
+      },
+      "prompt": "Use only this order record. Give the status for the requested order. If its status is absent, answer unknown. The only possible replies are \"The status is shipped.\", \"The status is processing.\" and \"The status is unknown.\"\nRecord: Order E54 has shipped. Order D98 has shipped.\nRequested order: E54\nReply:",
+      "reference": 0
+    },
+    {
+      "alternative": {
+        "answer": 2,
+        "logp_nano": [
+          [
+            -2428531071,
+            -538478142,
+            -1458253988,
+            -8213963944,
+            -331914907,
+            -20956406
+          ],
+          [
+            -2428531071,
+            -538478142,
+            -1458253988,
+            -9141240556,
+            -263454372,
+            -31621568
+          ],
+          [
+            -2428531071,
+            -538478142,
+            -1458253988,
+            -309418682,
+            -90966641,
+            -34276948
+          ]
+        ],
+        "text": "The status is unknown."
+      },
+      "code": 1,
+      "id": "Q26",
+      "primary": {
+        "answer": 2,
+        "logp_nano": [
+          [
+            -3326154194,
+            -2384959375,
+            -1366667988,
+            -6867852876,
+            -1039752823,
+            -127003118
+          ],
+          [
+            -3326154194,
+            -2384959375,
+            -1366667988,
+            -12091692993,
+            -546072590,
+            -70258905
+          ],
+          [
+            -3326154194,
+            -2384959375,
+            -1366667988,
+            -3319349119,
+            -494724024,
+            -48116448
+          ]
+        ],
+        "text": "The status is unknown."
+      },
+      "prompt": "Use only this order record. Give the status for the requested order. If its status is absent, answer unknown. The only possible replies are \"The status is shipped.\", \"The status is processing.\" and \"The status is unknown.\"\nRecord: Order C81 is for a pen. Order R62 is processing.\nRequested order: C81\nReply:",
+      "reference": 2
+    },
+    {
+      "alternative": {
+        "answer": 2,
+        "logp_nano": [
+          [
+            -2170118858,
+            -173822666,
+            -1294853753,
+            -7721915821,
+            -371677450,
+            -39976165
+          ],
+          [
+            -2170118858,
+            -173822666,
+            -1294853753,
+            -7363001922,
+            -234827039,
+            -234531718
+          ],
+          [
+            -2170118858,
+            -173822666,
+            -1294853753,
+            -777882079,
+            -71957531,
+            -16047990
+          ]
+        ],
+        "text": "The status is unknown."
+      },
+      "code": 1,
+      "id": "Q27",
+      "primary": {
+        "answer": 0,
+        "logp_nano": [
+          [
+            -1497882121,
+            -113841044,
+            -62620276,
+            -874014653,
+            -223009869,
+            -202454366
+          ],
+          [
+            -1497882121,
+            -113841044,
+            -62620276,
+            -3470497109,
+            -411425281,
+            -106214277
+          ],
+          [
+            -1497882121,
+            -113841044,
+            -62620276,
+            -6756610908,
+            -68556154,
+            -38032684
+          ]
+        ],
+        "text": "The status is shipped."
+      },
+      "prompt": "Use only this order record. Give the status for the requested order. If its status is absent, answer unknown. The only possible replies are \"The status is shipped.\", \"The status is processing.\" and \"The status is unknown.\"\nRecord: Order J73 is processing. Order L45 is processing.\nRequested order: J73\nReply:",
+      "reference": 1
+    },
+    {
+      "alternative": {
+        "answer": 2,
+        "logp_nano": [
+          [
+            -1816137640,
+            -387511547,
+            -193971274,
+            -6935543170,
+            -194885321,
+            -39179608
+          ],
+          [
+            -1816137640,
+            -387511547,
+            -193971274,
+            -6929089656,
+            -176657840,
+            -229513243
+          ],
+          [
+            -1816137640,
+            -387511547,
+            -193971274,
+            -308704784,
+            -55321211,
+            -42837575
+          ]
+        ],
+        "text": "The status is unknown."
+      },
+      "code": 1,
+      "id": "Q28",
+      "primary": {
+        "answer": 2,
+        "logp_nano": [
+          [
+            -3059138012,
+            -1501296329,
+            -871614685,
+            -5359606908,
+            -1083159797,
+            -37363018
+          ],
+          [
+            -3059138012,
+            -1501296329,
+            -871614685,
+            -7506249473,
+            -396528977,
+            -19922211
+          ],
+          [
+            -3059138012,
+            -1501296329,
+            -871614685,
+            -4378024862,
+            -343706323,
+            -15424236
+          ]
+        ],
+        "text": "The status is unknown."
+      },
+      "prompt": "Use only this order record. Give the status for the requested order. If its status is absent, answer unknown. The only possible replies are \"The status is shipped.\", \"The status is processing.\" and \"The status is unknown.\"\nRecord: Order N29 contains a shirt. Its status is processing. Order B23 has shipped.\nRequested order: N29\nReply:",
+      "reference": 1
+    },
+    {
+      "alternative": {
+        "answer": 2,
+        "logp_nano": [
+          [
+            -1250050323,
+            -1202286835,
+            -460200070,
+            -4311748376,
+            -136268205,
+            -8299282
+          ],
+          [
+            -1250050323,
+            -1202286835,
+            -460200070,
+            -8763475766,
+            -203242084,
+            -65140615
+          ],
+          [
+            -1250050323,
+            -1202286835,
+            -460200070,
+            -856965175,
+            -64784261,
+            -11716296
+          ]
+        ],
+        "text": "The status is unknown."
+      },
+      "code": 1,
+      "id": "Q29",
+      "primary": {
+        "answer": 0,
+        "logp_nano": [
+          [
+            -2190616928,
+            -1362277185,
+            -1057013214,
+            -1616960227,
+            -772729649,
+            -20356317
+          ],
+          [
+            -2190616928,
+            -1362277185,
+            -1057013214,
+            -11201586186,
+            -590007751,
+            -17467545
+          ],
+          [
+            -2190616928,
+            -1362277185,
+            -1057013214,
+            -4502033427,
+            -271701516,
+            -25276915
+          ]
+        ],
+        "text": "The status is shipped."
+      },
+      "prompt": "Use only this order record. Give the status for the requested order. If its status is absent, answer unknown. The only possible replies are \"The status is shipped.\", \"The status is processing.\" and \"The status is unknown.\"\nRecord: Order M87 is processing. Order K31 contains a lamp. Its status is shipped.\nRequested order: K31\nReply:",
+      "reference": 0
+    },
+    {
+      "alternative": {
+        "answer": 2,
+        "logp_nano": [
+          [
+            -2461290265,
+            -266608959,
+            -709741879,
+            -8439725346,
+            -368496697,
+            -17997546
+          ],
+          [
+            -2461290265,
+            -266608959,
+            -709741879,
+            -9606913037,
+            -317581558,
+            -42378126
+          ],
+          [
+            -2461290265,
+            -266608959,
+            -709741879,
+            -805344052,
+            -32710231,
+            -14417061
+          ]
+        ],
+        "text": "The status is unknown."
+      },
+      "code": 1,
+      "id": "Q30",
+      "primary": {
+        "answer": 2,
+        "logp_nano": [
+          [
+            -2858633206,
+            -2343639670,
+            -812287847,
+            -7605139288,
+            -919479482,
+            -37627448
+          ],
+          [
+            -2858633206,
+            -2343639670,
+            -812287847,
+            -12106834444,
+            -689517682,
+            -32453810
+          ],
+          [
+            -2858633206,
+            -2343639670,
+            -812287847,
+            -4226977798,
+            -356397224,
+            -7849173
+          ]
+        ],
+        "text": "The status is unknown."
+      },
+      "prompt": "Use only this order record. Give the status for the requested order. If its status is absent, answer unknown. The only possible replies are \"The status is shipped.\", \"The status is processing.\" and \"The status is unknown.\"\nRecord: Order T14 is for a cup. Order U56 contains a hat.\nRequested order: U56\nReply:",
+      "reference": 2
+    }
+  ],
+  "format": "certhead.generated.register/1",
+  "operating_permission": false,
+  "primary": "small",
+  "prompts_sha256": "71c0e96caf09d86cc2ffd13f7cacfc12bd7c1d3690d0e83d16802f32b2e38f0d",
+  "responses": [
+    "The status is shipped.",
+    "The status is processing.",
+    "The status is unknown."
+  ],
+  "scale": 1000000000
+}

@@ -1,0 +1,62 @@
+{
+  "candidate_zip_sha256": "e2ce81c558c554b2b5b131a80701a4af279a2cc73c72cdb7b345a9b8a05023fc",
+  "interpreters": [
+    "CPython 3.12.16",
+    "CPython 3.13.5"
+  ],
+  "host": "Linux x86_64",
+  "clean_extractions": 2,
+  "quick_checks": 2,
+  "full_checks": 2,
+  "identical_receipts": true,
+  "common_receipt": {
+    "decisions": {
+      "adjustment": "revision_required",
+      "delayed": "family_excluded",
+      "head": "requirements_met",
+      "head_high": "requirements_failed",
+      "head_low": "requirements_failed",
+      "hidden": "family_excluded",
+      "history": "history_verified",
+      "inspection": "all_original_optima",
+      "joint": "transcript_limit_failed",
+      "joint_relaxed": "requirements_met",
+      "main": "all_original_optima",
+      "orders": "family_excluded",
+      "orders_swap": "family_excluded",
+      "sdk": "history_verified",
+      "stress": "family_excluded",
+      "tie": "some_original_optima"
+    },
+    "diagnostics": {
+      "beyond": "family_excluded",
+      "changed": "family_excluded",
+      "doubled": "unresolved",
+      "frontier": "unresolved",
+      "no_saving": "family_excluded",
+      "size_949": "unresolved",
+      "size_950": "family_excluded",
+      "swapped_signals": "unresolved"
+    },
+    "earlier_comparisons": {
+      "earlier_controls": 22,
+      "earlier_findings": 161,
+      "earlier_triplets": 9
+    },
+    "earlier_reports_matched": 16,
+    "evidence_files": 7,
+    "external_replication": false,
+    "field_validation": false,
+    "full_checks": true,
+    "individual_reports": 16,
+    "manifest_entries": 162,
+    "operating_permission": false,
+    "pipeline_sha256": "01b4fec0a56982db938d4b15e14aa560f4f21f135994f62ac15ba4d7b8d90f9f",
+    "pipeline_verified": true,
+    "ran_models": false,
+    "screen_comparisons": 120,
+    "sharp_limit": "342/1801",
+    "verified": true,
+    "version": "0.1.0rc2"
+  }
+}

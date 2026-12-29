@@ -1,0 +1,1775 @@
+{
+  "accepted_ratios": [
+    4
+  ],
+  "central_privacy_claim": false,
+  "directed_message_checks": 2032,
+  "format": "certhead.head.sensitivity/1",
+  "input": {
+    "assessment": [
+      [
+        48,
+        2
+      ],
+      [
+        46,
+        4
+      ],
+      [
+        5,
+        45
+      ],
+      [
+        1,
+        49
+      ]
+    ],
+    "fit": [
+      [
+        99,
+        1
+      ],
+      [
+        91,
+        9
+      ],
+      [
+        8,
+        92
+      ],
+      [
+        2,
+        98
+      ]
+    ],
+    "format": "certhead.head.table/1",
+    "public_artificial": true,
+    "ratio": 4
+  },
+  "operating_permission": false,
+  "rows": [
+    {
+      "assessment_risk": "1/4",
+      "decoder": [
+        "1/2"
+      ],
+      "directed_message_checks": 16,
+      "enumerated_assignments": 5740,
+      "joint_support": false,
+      "privacy_met": true,
+      "privacy_ratio": 1,
+      "response_ratio": 1,
+      "risk_met": false,
+      "segments": [
+        [
+          0,
+          4,
+          0
+        ]
+      ],
+      "training_risk": "1/4"
+    },
+    {
+      "assessment_risk": "287/1200",
+      "decoder": [
+        "1/4",
+        "3/4"
+      ],
+      "directed_message_checks": 32,
+      "enumerated_assignments": 5740,
+      "joint_support": false,
+      "privacy_met": true,
+      "privacy_ratio": 2,
+      "response_ratio": 2,
+      "risk_met": false,
+      "segments": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "training_risk": "19/80"
+    },
+    {
+      "assessment_risk": "81/400",
+      "decoder": [
+        "1/4",
+        "3/4"
+      ],
+      "directed_message_checks": 32,
+      "enumerated_assignments": 5740,
+      "joint_support": false,
+      "privacy_met": true,
+      "privacy_ratio": 3,
+      "response_ratio": 3,
+      "risk_met": false,
+      "segments": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "training_risk": "1/5"
+    },
+    {
+      "assessment_risk": "361/2000",
+      "decoder": [
+        "1/4",
+        "3/4"
+      ],
+      "directed_message_checks": 32,
+      "enumerated_assignments": 5740,
+      "joint_support": true,
+      "privacy_met": true,
+      "privacy_ratio": 4,
+      "response_ratio": 4,
+      "risk_met": true,
+      "segments": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "training_risk": "71/400"
+    },
+    {
+      "assessment_risk": "199/1200",
+      "decoder": [
+        "1/4",
+        "3/4"
+      ],
+      "directed_message_checks": 32,
+      "enumerated_assignments": 5740,
+      "joint_support": false,
+      "privacy_met": false,
+      "privacy_ratio": 5,
+      "response_ratio": 5,
+      "risk_met": true,
+      "segments": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "training_risk": "13/80"
+    },
+    {
+      "assessment_risk": "87/560",
+      "decoder": [
+        "1/4",
+        "3/4"
+      ],
+      "directed_message_checks": 32,
+      "enumerated_assignments": 5740,
+      "joint_support": false,
+      "privacy_met": false,
+      "privacy_ratio": 6,
+      "response_ratio": 6,
+      "risk_met": true,
+      "segments": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "training_risk": "17/112"
+    },
+    {
+      "assessment_risk": "59/400",
+      "decoder": [
+        "1/4",
+        "3/4"
+      ],
+      "directed_message_checks": 32,
+      "enumerated_assignments": 5740,
+      "joint_support": false,
+      "privacy_met": false,
+      "privacy_ratio": 7,
+      "response_ratio": 7,
+      "risk_met": true,
+      "segments": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "training_risk": "23/160"
+    },
+    {
+      "assessment_risk": "509/3600",
+      "decoder": [
+        "1/4",
+        "3/4"
+      ],
+      "directed_message_checks": 32,
+      "enumerated_assignments": 5740,
+      "joint_support": false,
+      "privacy_met": false,
+      "privacy_ratio": 8,
+      "response_ratio": 8,
+      "risk_met": true,
+      "segments": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "training_risk": "11/80"
+    },
+    {
+      "assessment_risk": "273/2000",
+      "decoder": [
+        "1/4",
+        "3/4"
+      ],
+      "directed_message_checks": 32,
+      "enumerated_assignments": 5740,
+      "joint_support": false,
+      "privacy_met": false,
+      "privacy_ratio": 9,
+      "response_ratio": 9,
+      "risk_met": true,
+      "segments": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "training_risk": "53/400"
+    },
+    {
+      "assessment_risk": "53/400",
+      "decoder": [
+        "1/4",
+        "3/4"
+      ],
+      "directed_message_checks": 32,
+      "enumerated_assignments": 5740,
+      "joint_support": false,
+      "privacy_met": false,
+      "privacy_ratio": 10,
+      "response_ratio": 10,
+      "risk_met": true,
+      "segments": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "training_risk": "113/880"
+    },
+    {
+      "assessment_risk": "21/160",
+      "decoder": [
+        "0",
+        "3/4"
+      ],
+      "directed_message_checks": 32,
+      "enumerated_assignments": 5740,
+      "joint_support": false,
+      "privacy_met": false,
+      "privacy_ratio": 11,
+      "response_ratio": 11,
+      "risk_met": true,
+      "segments": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "training_risk": "1/8"
+    },
+    {
+      "assessment_risk": "83/650",
+      "decoder": [
+        "0",
+        "1"
+      ],
+      "directed_message_checks": 32,
+      "enumerated_assignments": 5740,
+      "joint_support": false,
+      "privacy_met": false,
+      "privacy_ratio": 12,
+      "response_ratio": 12,
+      "risk_met": true,
+      "segments": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "training_risk": "31/260"
+    },
+    {
+      "assessment_risk": "43/350",
+      "decoder": [
+        "0",
+        "1"
+      ],
+      "directed_message_checks": 32,
+      "enumerated_assignments": 5740,
+      "joint_support": false,
+      "privacy_met": false,
+      "privacy_ratio": 13,
+      "response_ratio": 13,
+      "risk_met": true,
+      "segments": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "training_risk": "4/35"
+    },
+    {
+      "assessment_risk": "89/750",
+      "decoder": [
+        "0",
+        "1"
+      ],
+      "directed_message_checks": 32,
+      "enumerated_assignments": 5740,
+      "joint_support": false,
+      "privacy_met": false,
+      "privacy_ratio": 14,
+      "response_ratio": 14,
+      "risk_met": true,
+      "segments": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "training_risk": "11/100"
+    },
+    {
+      "assessment_risk": "23/200",
+      "decoder": [
+        "0",
+        "1"
+      ],
+      "directed_message_checks": 32,
+      "enumerated_assignments": 5740,
+      "joint_support": false,
+      "privacy_met": false,
+      "privacy_ratio": 15,
+      "response_ratio": 15,
+      "risk_met": true,
+      "segments": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "training_risk": "17/160"
+    },
+    {
+      "assessment_risk": "19/170",
+      "decoder": [
+        "0",
+        "1"
+      ],
+      "directed_message_checks": 32,
+      "enumerated_assignments": 5740,
+      "joint_support": false,
+      "privacy_met": false,
+      "privacy_ratio": 16,
+      "response_ratio": 16,
+      "risk_met": true,
+      "segments": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "training_risk": "7/68"
+    },
+    {
+      "assessment_risk": "49/450",
+      "decoder": [
+        "0",
+        "1"
+      ],
+      "directed_message_checks": 32,
+      "enumerated_assignments": 5740,
+      "joint_support": false,
+      "privacy_met": false,
+      "privacy_ratio": 17,
+      "response_ratio": 17,
+      "risk_met": true,
+      "segments": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "training_risk": "1/10"
+    },
+    {
+      "assessment_risk": "101/950",
+      "decoder": [
+        "0",
+        "1"
+      ],
+      "directed_message_checks": 32,
+      "enumerated_assignments": 5740,
+      "joint_support": false,
+      "privacy_met": false,
+      "privacy_ratio": 18,
+      "response_ratio": 18,
+      "risk_met": true,
+      "segments": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "training_risk": "37/380"
+    },
+    {
+      "assessment_risk": "13/125",
+      "decoder": [
+        "0",
+        "1"
+      ],
+      "directed_message_checks": 32,
+      "enumerated_assignments": 5740,
+      "joint_support": false,
+      "privacy_met": false,
+      "privacy_ratio": 19,
+      "response_ratio": 19,
+      "risk_met": true,
+      "segments": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "training_risk": "19/200"
+    },
+    {
+      "assessment_risk": "107/1050",
+      "decoder": [
+        "0",
+        "1"
+      ],
+      "directed_message_checks": 32,
+      "enumerated_assignments": 5740,
+      "joint_support": false,
+      "privacy_met": false,
+      "privacy_ratio": 20,
+      "response_ratio": 20,
+      "risk_met": true,
+      "segments": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "training_risk": "13/140"
+    },
+    {
+      "assessment_risk": "1/10",
+      "decoder": [
+        "0",
+        "1"
+      ],
+      "directed_message_checks": 32,
+      "enumerated_assignments": 5740,
+      "joint_support": false,
+      "privacy_met": false,
+      "privacy_ratio": 21,
+      "response_ratio": 21,
+      "risk_met": true,
+      "segments": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "training_risk": "1/11"
+    },
+    {
+      "assessment_risk": "113/1150",
+      "decoder": [
+        "0",
+        "1"
+      ],
+      "directed_message_checks": 32,
+      "enumerated_assignments": 5740,
+      "joint_support": false,
+      "privacy_met": false,
+      "privacy_ratio": 22,
+      "response_ratio": 22,
+      "risk_met": true,
+      "segments": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "training_risk": "41/460"
+    },
+    {
+      "assessment_risk": "29/300",
+      "decoder": [
+        "0",
+        "1"
+      ],
+      "directed_message_checks": 32,
+      "enumerated_assignments": 5740,
+      "joint_support": false,
+      "privacy_met": false,
+      "privacy_ratio": 23,
+      "response_ratio": 23,
+      "risk_met": true,
+      "segments": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "training_risk": "7/80"
+    },
+    {
+      "assessment_risk": "119/1250",
+      "decoder": [
+        "0",
+        "1"
+      ],
+      "directed_message_checks": 32,
+      "enumerated_assignments": 5740,
+      "joint_support": false,
+      "privacy_met": false,
+      "privacy_ratio": 24,
+      "response_ratio": 24,
+      "risk_met": true,
+      "segments": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "training_risk": "43/500"
+    },
+    {
+      "assessment_risk": "61/650",
+      "decoder": [
+        "0",
+        "1"
+      ],
+      "directed_message_checks": 32,
+      "enumerated_assignments": 5740,
+      "joint_support": false,
+      "privacy_met": false,
+      "privacy_ratio": 25,
+      "response_ratio": 25,
+      "risk_met": true,
+      "segments": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "training_risk": "11/130"
+    },
+    {
+      "assessment_risk": "5/54",
+      "decoder": [
+        "0",
+        "1"
+      ],
+      "directed_message_checks": 32,
+      "enumerated_assignments": 5740,
+      "joint_support": false,
+      "privacy_met": false,
+      "privacy_ratio": 26,
+      "response_ratio": 26,
+      "risk_met": true,
+      "segments": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "training_risk": "1/12"
+    },
+    {
+      "assessment_risk": "16/175",
+      "decoder": [
+        "0",
+        "1"
+      ],
+      "directed_message_checks": 32,
+      "enumerated_assignments": 5740,
+      "joint_support": false,
+      "privacy_met": false,
+      "privacy_ratio": 27,
+      "response_ratio": 27,
+      "risk_met": true,
+      "segments": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "training_risk": "23/280"
+    },
+    {
+      "assessment_risk": "131/1450",
+      "decoder": [
+        "0",
+        "1"
+      ],
+      "directed_message_checks": 32,
+      "enumerated_assignments": 5740,
+      "joint_support": false,
+      "privacy_met": false,
+      "privacy_ratio": 28,
+      "response_ratio": 28,
+      "risk_met": true,
+      "segments": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "training_risk": "47/580"
+    },
+    {
+      "assessment_risk": "67/750",
+      "decoder": [
+        "0",
+        "1"
+      ],
+      "directed_message_checks": 32,
+      "enumerated_assignments": 5740,
+      "joint_support": false,
+      "privacy_met": false,
+      "privacy_ratio": 29,
+      "response_ratio": 29,
+      "risk_met": true,
+      "segments": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "training_risk": "2/25"
+    },
+    {
+      "assessment_risk": "137/1550",
+      "decoder": [
+        "0",
+        "1"
+      ],
+      "directed_message_checks": 32,
+      "enumerated_assignments": 5740,
+      "joint_support": false,
+      "privacy_met": false,
+      "privacy_ratio": 30,
+      "response_ratio": 30,
+      "risk_met": true,
+      "segments": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "training_risk": "49/620"
+    },
+    {
+      "assessment_risk": "7/80",
+      "decoder": [
+        "0",
+        "1"
+      ],
+      "directed_message_checks": 32,
+      "enumerated_assignments": 5740,
+      "joint_support": false,
+      "privacy_met": false,
+      "privacy_ratio": 31,
+      "response_ratio": 31,
+      "risk_met": true,
+      "segments": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "training_risk": "5/64"
+    },
+    {
+      "assessment_risk": "13/150",
+      "decoder": [
+        "0",
+        "1"
+      ],
+      "directed_message_checks": 32,
+      "enumerated_assignments": 5740,
+      "joint_support": false,
+      "privacy_met": false,
+      "privacy_ratio": 32,
+      "response_ratio": 32,
+      "risk_met": true,
+      "segments": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "training_risk": "17/220"
+    },
+    {
+      "assessment_risk": "73/850",
+      "decoder": [
+        "0",
+        "1"
+      ],
+      "directed_message_checks": 32,
+      "enumerated_assignments": 5740,
+      "joint_support": false,
+      "privacy_met": false,
+      "privacy_ratio": 33,
+      "response_ratio": 33,
+      "risk_met": true,
+      "segments": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "training_risk": "13/170"
+    },
+    {
+      "assessment_risk": "149/1750",
+      "decoder": [
+        "0",
+        "1"
+      ],
+      "directed_message_checks": 32,
+      "enumerated_assignments": 5740,
+      "joint_support": false,
+      "privacy_met": false,
+      "privacy_ratio": 34,
+      "response_ratio": 34,
+      "risk_met": true,
+      "segments": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "training_risk": "53/700"
+    },
+    {
+      "assessment_risk": "19/225",
+      "decoder": [
+        "0",
+        "1"
+      ],
+      "directed_message_checks": 32,
+      "enumerated_assignments": 5740,
+      "joint_support": false,
+      "privacy_met": false,
+      "privacy_ratio": 35,
+      "response_ratio": 35,
+      "risk_met": true,
+      "segments": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "training_risk": "3/40"
+    },
+    {
+      "assessment_risk": "31/370",
+      "decoder": [
+        "0",
+        "1"
+      ],
+      "directed_message_checks": 32,
+      "enumerated_assignments": 5740,
+      "joint_support": false,
+      "privacy_met": false,
+      "privacy_ratio": 36,
+      "response_ratio": 36,
+      "risk_met": true,
+      "segments": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "training_risk": "11/148"
+    },
+    {
+      "assessment_risk": "79/950",
+      "decoder": [
+        "0",
+        "1"
+      ],
+      "directed_message_checks": 32,
+      "enumerated_assignments": 5740,
+      "joint_support": false,
+      "privacy_met": false,
+      "privacy_ratio": 37,
+      "response_ratio": 37,
+      "risk_met": true,
+      "segments": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "training_risk": "7/95"
+    },
+    {
+      "assessment_risk": "161/1950",
+      "decoder": [
+        "0",
+        "1"
+      ],
+      "directed_message_checks": 32,
+      "enumerated_assignments": 5740,
+      "joint_support": false,
+      "privacy_met": false,
+      "privacy_ratio": 38,
+      "response_ratio": 38,
+      "risk_met": true,
+      "segments": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "training_risk": "19/260"
+    },
+    {
+      "assessment_risk": "41/500",
+      "decoder": [
+        "0",
+        "1"
+      ],
+      "directed_message_checks": 32,
+      "enumerated_assignments": 5740,
+      "joint_support": false,
+      "privacy_met": false,
+      "privacy_ratio": 39,
+      "response_ratio": 39,
+      "risk_met": true,
+      "segments": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "training_risk": "29/400"
+    },
+    {
+      "assessment_risk": "167/2050",
+      "decoder": [
+        "0",
+        "1"
+      ],
+      "directed_message_checks": 32,
+      "enumerated_assignments": 5740,
+      "joint_support": false,
+      "privacy_met": false,
+      "privacy_ratio": 40,
+      "response_ratio": 40,
+      "risk_met": true,
+      "segments": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "training_risk": "59/820"
+    },
+    {
+      "assessment_risk": "17/210",
+      "decoder": [
+        "0",
+        "1"
+      ],
+      "directed_message_checks": 32,
+      "enumerated_assignments": 5740,
+      "joint_support": false,
+      "privacy_met": false,
+      "privacy_ratio": 41,
+      "response_ratio": 41,
+      "risk_met": true,
+      "segments": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "training_risk": "1/14"
+    },
+    {
+      "assessment_risk": "173/2150",
+      "decoder": [
+        "0",
+        "1"
+      ],
+      "directed_message_checks": 32,
+      "enumerated_assignments": 5740,
+      "joint_support": false,
+      "privacy_met": false,
+      "privacy_ratio": 42,
+      "response_ratio": 42,
+      "risk_met": true,
+      "segments": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "training_risk": "61/860"
+    },
+    {
+      "assessment_risk": "2/25",
+      "decoder": [
+        "0",
+        "1"
+      ],
+      "directed_message_checks": 32,
+      "enumerated_assignments": 5740,
+      "joint_support": false,
+      "privacy_met": false,
+      "privacy_ratio": 43,
+      "response_ratio": 43,
+      "risk_met": true,
+      "segments": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "training_risk": "31/440"
+    },
+    {
+      "assessment_risk": "179/2250",
+      "decoder": [
+        "0",
+        "1"
+      ],
+      "directed_message_checks": 32,
+      "enumerated_assignments": 5740,
+      "joint_support": false,
+      "privacy_met": false,
+      "privacy_ratio": 44,
+      "response_ratio": 44,
+      "risk_met": true,
+      "segments": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "training_risk": "7/100"
+    },
+    {
+      "assessment_risk": "91/1150",
+      "decoder": [
+        "0",
+        "1"
+      ],
+      "directed_message_checks": 32,
+      "enumerated_assignments": 5740,
+      "joint_support": false,
+      "privacy_met": false,
+      "privacy_ratio": 45,
+      "response_ratio": 45,
+      "risk_met": true,
+      "segments": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "training_risk": "8/115"
+    },
+    {
+      "assessment_risk": "37/470",
+      "decoder": [
+        "0",
+        "1"
+      ],
+      "directed_message_checks": 32,
+      "enumerated_assignments": 5740,
+      "joint_support": false,
+      "privacy_met": false,
+      "privacy_ratio": 46,
+      "response_ratio": 46,
+      "risk_met": true,
+      "segments": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "training_risk": "13/188"
+    },
+    {
+      "assessment_risk": "47/600",
+      "decoder": [
+        "0",
+        "1"
+      ],
+      "directed_message_checks": 32,
+      "enumerated_assignments": 5740,
+      "joint_support": false,
+      "privacy_met": false,
+      "privacy_ratio": 47,
+      "response_ratio": 47,
+      "risk_met": true,
+      "segments": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "training_risk": "11/160"
+    },
+    {
+      "assessment_risk": "191/2450",
+      "decoder": [
+        "0",
+        "1"
+      ],
+      "directed_message_checks": 32,
+      "enumerated_assignments": 5740,
+      "joint_support": false,
+      "privacy_met": false,
+      "privacy_ratio": 48,
+      "response_ratio": 48,
+      "risk_met": true,
+      "segments": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "training_risk": "67/980"
+    },
+    {
+      "assessment_risk": "97/1250",
+      "decoder": [
+        "0",
+        "1"
+      ],
+      "directed_message_checks": 32,
+      "enumerated_assignments": 5740,
+      "joint_support": false,
+      "privacy_met": false,
+      "privacy_ratio": 49,
+      "response_ratio": 49,
+      "risk_met": true,
+      "segments": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "training_risk": "17/250"
+    },
+    {
+      "assessment_risk": "197/2550",
+      "decoder": [
+        "0",
+        "1"
+      ],
+      "directed_message_checks": 32,
+      "enumerated_assignments": 5740,
+      "joint_support": false,
+      "privacy_met": false,
+      "privacy_ratio": 50,
+      "response_ratio": 50,
+      "risk_met": true,
+      "segments": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "training_risk": "23/340"
+    },
+    {
+      "assessment_risk": "1/13",
+      "decoder": [
+        "0",
+        "1"
+      ],
+      "directed_message_checks": 32,
+      "enumerated_assignments": 5740,
+      "joint_support": false,
+      "privacy_met": false,
+      "privacy_ratio": 51,
+      "response_ratio": 51,
+      "risk_met": true,
+      "segments": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "training_risk": "7/104"
+    },
+    {
+      "assessment_risk": "203/2650",
+      "decoder": [
+        "0",
+        "1"
+      ],
+      "directed_message_checks": 32,
+      "enumerated_assignments": 5740,
+      "joint_support": false,
+      "privacy_met": false,
+      "privacy_ratio": 52,
+      "response_ratio": 52,
+      "risk_met": true,
+      "segments": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "training_risk": "71/1060"
+    },
+    {
+      "assessment_risk": "103/1350",
+      "decoder": [
+        "0",
+        "1"
+      ],
+      "directed_message_checks": 32,
+      "enumerated_assignments": 5740,
+      "joint_support": false,
+      "privacy_met": false,
+      "privacy_ratio": 53,
+      "response_ratio": 53,
+      "risk_met": true,
+      "segments": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "training_risk": "1/15"
+    },
+    {
+      "assessment_risk": "19/250",
+      "decoder": [
+        "0",
+        "1"
+      ],
+      "directed_message_checks": 32,
+      "enumerated_assignments": 5740,
+      "joint_support": false,
+      "privacy_met": false,
+      "privacy_ratio": 54,
+      "response_ratio": 54,
+      "risk_met": true,
+      "segments": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "training_risk": "73/1100"
+    },
+    {
+      "assessment_risk": "53/700",
+      "decoder": [
+        "0",
+        "1"
+      ],
+      "directed_message_checks": 32,
+      "enumerated_assignments": 5740,
+      "joint_support": false,
+      "privacy_met": false,
+      "privacy_ratio": 55,
+      "response_ratio": 55,
+      "risk_met": true,
+      "segments": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "training_risk": "37/560"
+    },
+    {
+      "assessment_risk": "43/570",
+      "decoder": [
+        "0",
+        "1"
+      ],
+      "directed_message_checks": 32,
+      "enumerated_assignments": 5740,
+      "joint_support": false,
+      "privacy_met": false,
+      "privacy_ratio": 56,
+      "response_ratio": 56,
+      "risk_met": true,
+      "segments": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "training_risk": "5/76"
+    },
+    {
+      "assessment_risk": "109/1450",
+      "decoder": [
+        "0",
+        "1"
+      ],
+      "directed_message_checks": 32,
+      "enumerated_assignments": 5740,
+      "joint_support": false,
+      "privacy_met": false,
+      "privacy_ratio": 57,
+      "response_ratio": 57,
+      "risk_met": true,
+      "segments": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "training_risk": "19/290"
+    },
+    {
+      "assessment_risk": "221/2950",
+      "decoder": [
+        "0",
+        "1"
+      ],
+      "directed_message_checks": 32,
+      "enumerated_assignments": 5740,
+      "joint_support": false,
+      "privacy_met": false,
+      "privacy_ratio": 58,
+      "response_ratio": 58,
+      "risk_met": true,
+      "segments": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "training_risk": "77/1180"
+    },
+    {
+      "assessment_risk": "28/375",
+      "decoder": [
+        "0",
+        "1"
+      ],
+      "directed_message_checks": 32,
+      "enumerated_assignments": 5740,
+      "joint_support": false,
+      "privacy_met": false,
+      "privacy_ratio": 59,
+      "response_ratio": 59,
+      "risk_met": true,
+      "segments": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "training_risk": "13/200"
+    },
+    {
+      "assessment_risk": "227/3050",
+      "decoder": [
+        "0",
+        "1"
+      ],
+      "directed_message_checks": 32,
+      "enumerated_assignments": 5740,
+      "joint_support": false,
+      "privacy_met": false,
+      "privacy_ratio": 60,
+      "response_ratio": 60,
+      "risk_met": true,
+      "segments": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "training_risk": "79/1220"
+    },
+    {
+      "assessment_risk": "23/310",
+      "decoder": [
+        "0",
+        "1"
+      ],
+      "directed_message_checks": 32,
+      "enumerated_assignments": 5740,
+      "joint_support": false,
+      "privacy_met": false,
+      "privacy_ratio": 61,
+      "response_ratio": 61,
+      "risk_met": true,
+      "segments": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "training_risk": "2/31"
+    },
+    {
+      "assessment_risk": "233/3150",
+      "decoder": [
+        "0",
+        "1"
+      ],
+      "directed_message_checks": 32,
+      "enumerated_assignments": 5740,
+      "joint_support": false,
+      "privacy_met": false,
+      "privacy_ratio": 62,
+      "response_ratio": 62,
+      "risk_met": true,
+      "segments": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "training_risk": "9/140"
+    },
+    {
+      "assessment_risk": "59/800",
+      "decoder": [
+        "0",
+        "1"
+      ],
+      "directed_message_checks": 32,
+      "enumerated_assignments": 5740,
+      "joint_support": false,
+      "privacy_met": false,
+      "privacy_ratio": 63,
+      "response_ratio": 63,
+      "risk_met": true,
+      "segments": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "training_risk": "41/640"
+    },
+    {
+      "assessment_risk": "239/3250",
+      "decoder": [
+        "0",
+        "1"
+      ],
+      "directed_message_checks": 32,
+      "enumerated_assignments": 5740,
+      "joint_support": false,
+      "privacy_met": false,
+      "privacy_ratio": 64,
+      "response_ratio": 64,
+      "risk_met": true,
+      "segments": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "training_risk": "83/1300"
+    }
+  ],
+  "total_descriptions": 367360
+}

@@ -1,0 +1,22 @@
+{
+  "allowance": 0,
+  "counts": [
+    [
+      596,
+      4,
+      4,
+      196,
+      0
+    ],
+    [
+      1,
+      49,
+      149,
+      1,
+      0
+    ]
+  ],
+  "format": "certhead.counts.review/1",
+  "name": "composition",
+  "responses": 2
+}

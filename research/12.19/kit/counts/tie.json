@@ -1,0 +1,22 @@
+{
+  "allowance": 7,
+  "counts": [
+    [
+      204,
+      81,
+      0,
+      115,
+      0
+    ],
+    [
+      369,
+      0,
+      81,
+      0,
+      0
+    ]
+  ],
+  "format": "certhead.counts.review/1",
+  "name": "tie",
+  "responses": 3
+}

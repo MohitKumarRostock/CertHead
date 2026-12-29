@@ -1,0 +1,45 @@
+{
+  "data": {
+    "assessment": [
+      [
+        48,
+        2
+      ],
+      [
+        46,
+        4
+      ],
+      [
+        5,
+        45
+      ],
+      [
+        1,
+        49
+      ]
+    ],
+    "fit": [
+      [
+        99,
+        1
+      ],
+      [
+        91,
+        9
+      ],
+      [
+        8,
+        92
+      ],
+      [
+        2,
+        98
+      ]
+    ],
+    "format": "certhead.head.table/1",
+    "public_artificial": true,
+    "ratio": 5
+  },
+  "format": "certhead.unified.request/1",
+  "kind": "head"
+}
