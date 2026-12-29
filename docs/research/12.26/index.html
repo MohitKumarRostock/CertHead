@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A reproducible assessment of private prediction and intervention under limited evidence. Technical evaluation of CertHead research software.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>CertHead · Joint privacy and risk certification for decision services</title>
+<style>
+*{box-sizing:border-box}
+html{color:#142f41;background:#f7f9f8;font:16px/1.54 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+body,h1,h2,h3,p{margin:0} header,footer{background:#142f41;color:white}main,.bar{max-width:1140px;margin:auto;padding:0 38px}.bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;padding-block:17px}.brand{font:700 25px Georgia,serif;letter-spacing:-.04em}.brand span{color:#8ad1c1}nav{display:flex;gap:22px;flex-wrap:wrap;font-size:14px}nav a,footer a{color:#f4fcfb}a{color:#006a5d;text-underline-offset:4px;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}a:focus-visible{outline:3px solid #e8800f;outline-offset:5px}
+.tag{letter-spacing:.105em;text-transform:uppercase;font-size:12px;font-weight:750;color:#006c61}.hero{display:grid;grid-template-columns:1.32fr 1fr;gap:4%;padding:50px 0 40px;align-items:center}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.12;letter-spacing:-.024em}h1{font-size:clamp(35px,4.4vw,53px);margin:13px 0 18px;max-width:19em}h2{font-size:32px;margin:7px 0 15px}h3{font-size:17px;margin-bottom:8px}.lead{font-size:18px;color:#3d5966;max-width:55ch}
+nav a{text-decoration:none}.links{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin:24px 0 5px;font-size:15px;font-weight:650}
+.primary{display:inline-block;padding:12px 19px;background:#00685c;color:white;border-radius:5px;text-decoration:none}.primary:hover{background:#0e544c}
+aside{border:1px solid #c7dad8;border-top:4px solid #007161;background:white;padding:23px 25px;border-radius:7px;box-shadow:0 6px 20px #152f4208}aside h3{font:24px/1.18 Georgia,serif;margin:8px 0 12px}.chart{margin:15px 0 8px}.line{display:flex;justify-content:space-between;margin-top:10px;font-size:14px;gap:8px}.strip{background:#e6efee;margin-top:4px;height:9px}.strip div{height:100%;background:#276079}.strip .accent{background:#00816e}
+.note{font-size:14px;color:#466170;margin-top:12px}section{padding:32px 0;border-top:1px solid #c7dad8}.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}.cols p{color:#405a68;font-size:15px}.cols article{border-left:2px solid #91c4b8;padding-left:16px}.cols article a{display:inline-block;margin-top:11px;font-weight:600;font-size:15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}.notice{background:#e5f2f0;padding:18px 22px;border-radius:6px;font-size:15px}.notice p+p{margin-top:10px}.code{background:#152f42;border-radius:5px;padding:14px 17px;color:#f4fcfb;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.65 ui-monospace,monospace}
+ul{padding:0;list-style:none;margin:8px 0}li{padding:9px 0;border-bottom:1px solid #d7e3e2;display:flex;justify-content:space-between;gap:9px}li span{color:#4d6470;font-size:14px}
+footer{margin-top:22px}footer .bar{font-size:13px;color:#dcebea}details{margin-top:15px;font-size:14px}summary{cursor:pointer;color:#00685c;font-weight:700}details p{margin-top:8px}
+@media(max-width:840px){.hero,.grid,.cols{grid-template-columns:1fr;gap:24px}.hero{padding:28px 0}.cols{gap:20px}aside{max-width:100%}.bar,main{padding-inline:22px}.lead{font-size:17px}nav{gap:13px}section{padding:25px 0}h2{font-size:29px}}
+@media(max-width:420px){nav{font-size:13px;gap:12px}main,.bar{padding-inline:17px}aside{padding:18px}li{flex-wrap:wrap}.tag{font-size:11px}.links{gap:13px}.code{font-size:13px}}
+</style></head>
+<body>
+<header><div class="bar"><div class="brand"><span>◫</span> CertHead</div><nav aria-label="Contents"><a href="#method">Method</a><a href="#review">Evaluation</a><a href="#files">Downloads</a></nav></div></header>
+<main>
+<div class="hero">
+<div><div class="tag">RESEARCH CANDIDATE · 0.1.0rc3</div>
+<h1>Joint privacy and risk certification for decision services</h1>
+<p class="lead">When can a service request a second opinion without exceeding its privacy, error and capacity limits? CertHead evaluates the decision against the evidence available for each requirement.</p>
+<div class="links"><a class="primary" href="CertHead-Phase-12.25-Demonstration.html">Explore eight assessments →</a><a href="CertHead-Phase-12.26.pdf">Read the qualification study</a></div></div>
+<aside><div class="tag">Illustration with language models</div><h3>Access to supporting evidence</h3>
+<p>Two sites use the same predictor. A missing record counts as failure. Access and delay are simulated.</p>
+<div class="chart" role="img" aria-label="Maximum failure on 2147 SNLI cases. Primary alone 17.118 percent. With intervention 16.410 percent. Common scale from zero to twenty percent.">
+<div class="line">Primary alone <b>17.118%</b></div><div class="strip"><div style="width:85.59%"></div></div>
+<div class="line">With intervention <b>16.410%</b></div><div class="strip"><div class="accent" style="width:82.05%"></div></div>
+<div class="line"><span>0%</span><span>Failure limit 20%</span></div></div>
+<p class="note">Worst expected failure on 2,147 SNLI cases. The rule failed on 1,000 SciTail cases. Neither result estimates future service performance.</p></aside>
+</div>
+<section id="method"><div class="tag">Framework</div><h2>What does the evidence establish?</h2>
+<div class="cols"><article><h3>Privacy of an observation</h3><p>For the specified rule, changing one input bit can multiply an event probability by at most four for the randomized messages and instruction. Text, answers and logs remain outside the claim.</p></article>
+<article><h3>Risk and benefit</h3><p>The assessment checks prediction loss, overall failure, failure without a call and strict savings against both alternatives. The unit of cost is one failure. No currency savings were measured.</p></article>
+<article><h3>Incomplete evidence</h3><p>A verified result may support a rule, establish a violation or leave the decision open. A separate calculation tests whether the same completion can meet all five requirements in a restricted model.</p></article></div></section>
+<section id="review"><div class="grid"><div><div class="tag">Technical evaluation</div><h2>Record a prediction first</h2><p>For a prospective comparison, begin with the eight unworked cases. Retain a copy of your predictions with a custodian before opening worked results. Record prior access and any differences.</p>
+<div class="links"><a href="CertHead-Phase-12.26-Review.zip">Reviewer package</a><a href="CertHead-Phase-12.26-Methods.zip">Reproduction methods</a><a href="../../integrated-evaluation.html">How to participate</a></div></div>
+<div class="notice"><h3>Evidence status</h3><p>The project compared two implementations and repeated model inference using the same registered inputs. Independent evaluation and field validation remain open.</p><p>The research candidate is separate from <a href="https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.1.0">stable software v2.1.0</a>. A successful check grants no operating permission.</p></div></div></section>
+<section id="files"><div class="grid"><div><div class="tag">Research materials</div><h2>Software and studies</h2><ul>
+<li><a href="CertHead-Phase-12.25-RC3.zip">Complete software kit</a><span>ZIP · 0.1.0rc3</span></li>
+<li><a href="CertHead-Phase-12.25.pdf">Joint certification for decision services</a><span>PDF · 12.25</span></li>
+<li><a href="CertHead-Phase-12.26.pdf">Qualification and joint feasibility</a><span>PDF · 12.26</span></li>
+<li><a href="SHA256SUMS.txt">File checksums</a><a href="ATTRIBUTION.txt">Attribution</a></li>
+</ul></div>
+<div><h3>Reproduce a decision offline</h3><p>Check the software archive against a trusted digest. From its extracted directory, CPython 3.12 or 3.13 can run the stored examples without an installation.</p>
+<pre class="code">python -ISB run.py demo access --summary
+python -ISB run.py demo science --summary
+python -ISB check.py --full</pre>
+<details><summary>What if a check succeeds but a rule fails?</summary><p>Verification establishes that the calculation agrees with the recorded inputs. A negative result can be correct and reproducible.</p></details></div></div></section>
+</main>
+<footer><div class="bar"><span>CertHead · Integrated research software · Phase 12.26</span><a href="https://github.com/MohitKumarRostock/CertHead">Project repository</a></div></footer>
+</body></html>

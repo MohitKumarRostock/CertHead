@@ -20,6 +20,8 @@ The [research repository](https://github.com/MohitKumarRostock/certified-private
 
 ## Joint privacy and risk certification
 
+**CertHead project (2026).** [*Qualification of joint privacy and risk assessments under incomplete evidence*](https://mohitkumarrostock.github.io/CertHead/research/12.26/CertHead-Phase-12.26.pdf). Phase 12.26. [Joint certification for decision services](https://mohitkumarrostock.github.io/CertHead/research/12.26/CertHead-Phase-12.25.pdf) · [Research software 0.1.0rc3](https://github.com/MohitKumarRostock/CertHead/tree/main/research/12.26) · [Citation metadata](https://github.com/MohitKumarRostock/CertHead/blob/main/research/12.26/CITATION.cff)
+
 **CertHead project (2026).** [*Joint privacy and risk certification for trustworthy AI. Necessary conditions for private intervention and verification of a consolidated research implementation*](https://mohitkumarrostock.github.io/CertHead/research/12.19/CertHead-Phase-12.19.pdf). Phase 12.19, public evaluation in Phase 12.20. [Research software 0.1.0rc2](https://github.com/MohitKumarRostock/CertHead/tree/main/research/12.19) · [Citation metadata](https://github.com/MohitKumarRostock/CertHead/blob/main/research/12.19/CITATION.cff)
 
 The candidate has its own version. The stable software DOI identifies version 2.1.0. The manuscript and kit retain the designation of Phase 12.19, when the experiment was conducted.

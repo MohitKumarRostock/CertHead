@@ -1,5 +1,7 @@
 # Joint privacy and risk certification for trustworthy AI
 
+**Archived RC2 record.** The [integrated research candidate and current review materials](https://mohitkumarrostock.github.io/CertHead/research/12.26/) are available separately.
+
 **Public research candidate · Phase 12.20 · 29 December 2026**
 
 The [Phase 12.19 research software](https://mohitkumarrostock.github.io/CertHead/research/12.19/) connects the stable predictor with a private intervention and a separate calculation that verifies the resulting evidence. The archived version is `certhead-unified 0.1.0rc2`. The stable software retains version 2.1.0.

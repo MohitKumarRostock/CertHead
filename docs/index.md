@@ -14,16 +14,16 @@ CertHead studies whether an AI service can limit what a message reveals about an
 
 <div class="ch-links" markdown="1">
 
-[The nine certificates](certificates.md) [Scientific foundations](foundations.md) [Research candidate RC2](https://mohitkumarrostock.github.io/CertHead/research/12.19/) [Research Release 12.5](https://mohitkumarrostock.github.io/CertHead/research/12.5/)
+[The nine certificates](certificates.md) [Scientific foundations](foundations.md) [Research candidate RC3](https://mohitkumarrostock.github.io/CertHead/research/12.26/) [Research Release 12.5](https://mohitkumarrostock.github.io/CertHead/research/12.5/)
 
 </div>
 </div>
 
 **Prediction models.** CertHead v2.1.0 supports binary classification and bounded regression. For a fixed set of labeled records, it bounds the expected squared prediction error. Central differential privacy protects individual records during screening, training and evaluation. Local differential privacy limits what a recipient can infer about an input from one authorized randomized message under a fixed model.
 
-**[Public research candidate 0.1.0rc2](https://mohitkumarrostock.github.io/CertHead/research/12.19/)** links a private prediction to a decision about whether to intervene. It tests whether a permitted rule can satisfy privacy, error, capacity and cost requirements when reference answers may be wrong. An illustration with two language models shows why a private instruction can still lead to unacceptable risk. Independent technical evaluation remains open.
+**[Integrated research candidate 0.1.0rc3](https://mohitkumarrostock.github.io/CertHead/research/12.26/)** assesses private prediction and intervention under limits on risk, call capacity and cost. A language-model illustration shows when complementary access to evidence helps and when the same rule fails. The project has checked the calculations internally. Independent technical evaluation remains open.
 
-[Review protocol](https://mohitkumarrostock.github.io/CertHead/research-evaluation.html) · [Manuscript](https://mohitkumarrostock.github.io/CertHead/research/12.19/CertHead-Phase-12.19.pdf) · [Interactive evidence](https://mohitkumarrostock.github.io/CertHead/research/12.19/CertHead-Phase-12.19-Explorer.html) · [Offline research kit](https://mohitkumarrostock.github.io/CertHead/research/12.19/CertHead-Phase-12.19-RC2.zip) · [Source and checksums](https://github.com/MohitKumarRostock/CertHead/tree/main/research/12.19)
+[Review package](https://mohitkumarrostock.github.io/CertHead/research/12.26/CertHead-Phase-12.26-Review.zip) · [Qualification study](https://mohitkumarrostock.github.io/CertHead/research/12.26/CertHead-Phase-12.26.pdf) · [Interactive illustration](https://mohitkumarrostock.github.io/CertHead/research/12.26/CertHead-Phase-12.25-Demonstration.html) · [Offline software](https://mohitkumarrostock.github.io/CertHead/research/12.26/CertHead-Phase-12.25-RC3.zip) · [Earlier candidate RC2](https://mohitkumarrostock.github.io/CertHead/research/12.19/)
 
 **[Research Release 12.5, Revision 1](https://mohitkumarrostock.github.io/CertHead/research/12.5/)** derives two exact risk bounds for a fixed population with known groups, a randomized review instruction and imperfect reference judgments. The first determines when the evidence excludes every permitted rule. The second determines when one rule meets the requirements under every compatible assignment of true labels. Assessing a fixed service for future use requires separate evidence.
 

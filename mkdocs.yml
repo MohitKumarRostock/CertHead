@@ -37,7 +37,8 @@ markdown_extensions:
   - pymdownx.superfences
 nav:
   - Trustworthy AI: index.md
-  - Research candidate RC2: research-candidate.md
+  - Integrated candidate RC3: research-integrated.md
+  - Archived candidate RC2: research-candidate.md
   - Research Release 12.5: research-12.5.md
   - Risk, privacy and performance:
     - Scientific foundations: foundations.md
@@ -58,7 +59,8 @@ nav:
     - Model selection and authorization: wind.md
     - Verify selection and authorization: verification.md
   - Independent evaluation:
-    - Review the research candidate: research-evaluation.md
+    - Review the integrated candidate: integrated-evaluation.md
+    - Earlier RC2 protocol: research-evaluation.md
     - Choose an evaluation: participate.md
     - Demo and evaluation kit: evaluation.md
     - Reproduce model selection decisions: reproduce.md

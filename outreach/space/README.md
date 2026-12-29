@@ -27,11 +27,11 @@ CertHead v2.1.0 evaluates a task-specific model, called a prediction head, on fe
 
 ## Joint privacy and risk certification for trustworthy AI
 
-**[Public research candidate 0.1.0rc2](https://mohitkumarrostock.github.io/CertHead/research/12.19/)** links a private prediction to a decision about whether to intervene. It tests whether a permitted rule can satisfy privacy, error, capacity and cost requirements when reference answers may be wrong. An illustration with two language models shows why a private instruction can still lead to unacceptable risk. Independent technical evaluation remains open.
+**[Integrated research candidate 0.1.0rc3](https://mohitkumarrostock.github.io/CertHead/research/12.26/)** assesses private prediction and intervention under limits on risk, call capacity and cost. A language-model illustration shows when complementary access to evidence helps and when the same rule fails. The project has checked the calculations internally. Independent technical evaluation remains open.
 
-[Open the research explorer](https://mohitkumarrostock-certhead.static.hf.space/research-12.19.html) · [Independent technical evaluation](https://mohitkumarrostock.github.io/CertHead/research-evaluation.html) · [Offline research kit](https://mohitkumarrostock.github.io/CertHead/research/12.19/CertHead-Phase-12.19-RC2.zip)
+[Review package](https://mohitkumarrostock.github.io/CertHead/research/12.26/CertHead-Phase-12.26-Review.zip) · [Qualification study](https://mohitkumarrostock.github.io/CertHead/research/12.26/CertHead-Phase-12.26.pdf) · [Interactive illustration](https://mohitkumarrostock-certhead.static.hf.space/research-12.25.html) · [Offline software](https://mohitkumarrostock.github.io/CertHead/research/12.26/CertHead-Phase-12.25-RC3.zip) · [Earlier candidate RC2](https://mohitkumarrostock.github.io/CertHead/research/12.19/)
 
-The research software is available for public review in Phase 12.20. The static explorer presents stored results. It runs no language model and collects no prompts. The fixed-response illustration concerns the messages and instruction visible to the observer. The privacy statement excludes prompts, answers and logs.
+The static demonstration shows eight recorded assessments and a local sensitivity calculation. It sends no prompts and runs no language model. The numerical example concerns a binary support decision and simulated access to evidence.
 
 **[Research Release 12.5, Revision 1](https://mohitkumarrostock.github.io/CertHead/research/12.5/)** derives two exact risk bounds for a fixed population with known groups, a randomized review instruction and imperfect reference judgments. The first determines when the evidence excludes every permitted rule. The second determines when one rule meets the requirements under every compatible assignment of true labels. Assessing a fixed service for future use requires separate evidence.
 

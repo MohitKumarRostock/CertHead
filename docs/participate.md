@@ -6,7 +6,7 @@ hide: [toc]
 
 # Which CertHead claim would you test?
 
-**[Independent evaluation of the research candidate](research-evaluation.md)** examines joint privacy and risk decisions on a new artificial case. This protocol is separate from the stable software studies below.
+**[Independent evaluation of the integrated research candidate](integrated-evaluation.md)** examines eight artificial cases. A reviewer records predictions before using the candidate and checks the mathematical scope of the privacy and risk statements. The [earlier RC2 protocol](research-evaluation.md) remains available.
 
 **Open call · CertHead 2.1.0** · [Demo on Hugging Face](https://huggingface.co/spaces/MohitKumarRostock/CertHead) · [Evaluation kit](evaluation.md) · [Report without GitHub](https://certhead-evaluation.coyswordfish5.chatgpt.site/)
 
