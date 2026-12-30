@@ -1,12 +1,30 @@
-<a id="certhead-joint-privacy-and-risk-certification-for-trustworthy-ai"></a>
+<a id="certhead-assessing-privacy-and-risk-in-trustworthy-ai"></a>
 
-# CertHead | Assessing privacy and risk in trustworthy AI
+# CertHead · Joint privacy and risk certification for trustworthy AI
 
-An AI service may need a second source of information when it cannot answer a request. Asking for help can prevent a failure. The request for help can also reveal that the first source lacks information. **When does the benefit justify the cost, and how much can an observer learn?**
+CertHead is an open-source framework for assessing whether an AI system can make a useful decision while limiting what that decision reveals. It addresses two practical questions. **Which prediction model meets the requirements? When is it worth asking a second source for help?**
 
-CertHead is an open-source Python framework for assessing how well an AI system performs and what its decisions reveal about protected information. It evaluates a prediction model or a rule for seeking help against explicit requirements. A **certificate** records the evidence, the assumptions and the conclusion. A reviewer can check the calculation even when a requirement fails.
+A **certificate** states which decision was assessed, what an observer can see and which outcomes count as errors. It records the evidence, assumptions and result so another team can check the calculation.
 
 [How to read a certificate](https://mohitkumarrostock.github.io/CertHead/guide.html) · [Interactive examples](https://huggingface.co/spaces/MohitKumarRostock/CertHead) · [Assess a proposed use](docs/application.md) · [All releases](docs/releases.md)
+
+## Scientific basis
+
+A service may reduce errors by asking for help. Yet a call can reveal that a record is missing. **Joint certification** evaluates disclosure and risk for the same rule. If evidence is incomplete, the assessment considers the different ways in which errors and missing records could occur together. A rule can meet every requirement in all of these cases, in only some of them or in none.
+
+## Illustration with a language-model service
+
+A language model judged whether a passage supported a statement. Two sites could return the same judgment, but either might lack the supporting record. A second site could fill a gap. It could not correct a mistake in the shared judgment.
+
+The [worked example](https://mohitkumarrostock.github.io/CertHead/language-models.html) combines **2,147 recorded judgments** with assumptions about missing records, delays and costs. The rule can request help once for a group of five requests or skip the call.
+
+| What changes? | What the certificate shows |
+| --- | --- |
+| The observer sees only the call instruction. | The rule meets the requirements under every allowed condition at the assumed prices. |
+| The fee rises by 0.089 units per 1,000 calls. | Some allowed conditions still yield a saving. Others do not. |
+| The original prices apply, but the observer also learns which site supplied the answer. | The cost result is unchanged. The rule fails the privacy requirement. |
+
+One unit is the cost assigned to one failed request. The initial minimum saving is just 0.008461 units per 1,000 requests. A team considering a second source therefore needs local estimates of fees, delays and how often the same records are missing at both sites. The example establishes neither a return on investment nor the privacy of generated text.
 
 <a id="scope-of-the-assessment"></a>
 
@@ -31,7 +49,7 @@ python -m pip install certhead-ai==2.2.0
 python -m certhead --version
 ~~~
 
-Suppose two sites hold copies of the same answer. Each site lacks the answer on one request in eight. If the sites usually lack the **same** answers, the second site can fill very few gaps. A service therefore needs evidence about how often both sites lack the answer together.
+This separate example uses synthetic evidence. Suppose two sites hold copies of the same answer. Each site lacks the answer on one request in eight. If the sites usually lack the **same** answers, the second site can fill very few gaps. A service therefore needs evidence about how often both sites lack the answer together.
 
 In the example below, the service handles five requests at a time. It uses a randomized signal for each request to decide whether to contact the second site. It can make at most one call. Up to 5% of calls may arrive late overall. An incorrect or missing answer counts as a failure.
 
@@ -56,7 +74,7 @@ for name, agreement in (("tighter", "terms"), ("separate", "terms"), ("tighter",
 | The limit rises to 1 in 48 | The same instruction | 17/8 | `unresolved` |
 | The limit returns to 1 in 51 | The instruction and which site supplied the answer | No finite bound | `excluded` |
 
-The first rule passes under every set of conditions consistent with the evidence. The second leaves room for both success and failure. In the third case the performance calculation stays the same as in the first. The additional information can reveal a protected fact.
+The same rule applies in all three cases. In the first, the evidence supports the rule under every permitted condition. In the second, the evidence allows both success and failure. In the third, the rule still meets the performance requirements, but the extra information can reveal a protected fact.
 
 The **privacy factor** compares two batches that differ only in whether the first site has one answer. A factor of 17/8 means that any event the observer can see is at most 2.125 times as likely in either batch as in the other. In the third case, an allowed pattern of delays makes an event possible in one batch and impossible in the other. No finite factor can cover that difference.
 
@@ -97,7 +115,7 @@ A team can review 28 cases in a batch of 100. In a [synthetic example](docs/assu
 
 ## Illustrations with recorded data
 
-**Language models.** A study used 2,147 recorded judgments about whether a passage supports a statement. Under the [assumed service conditions](docs/joint.md), the rule for five requests qualifies when the observer sees only the call instruction. Identifying the source of the answer changes the decision to exclusion. The [cost comparison](https://mohitkumarrostock.github.io/CertHead/intervention/cost.html) shows how a small additional charge can remove the advantage. Actual savings require evidence from a service.
+**Language models.** The [study assumptions](docs/joint.md) specify the limits on missing records and delays. The [cost comparison](https://mohitkumarrostock.github.io/CertHead/intervention/cost.html) shows how the minimum saving changes with the fees per request and per call. The [reproducible example](docs/language-models.md) explains why a saving can coexist with a failure of privacy.
 
 **Wind power.** A [simulation](docs/wind.md) combined historical turbine measurements with delays in learning the actual power output. A model qualified at each of five assessments. The simulation still withheld 36 predictions over nine days because permission to predict had expired. The following commands check the evidence and write a local report. The filename must be unused.
 
@@ -120,4 +138,4 @@ The [paper by Mohit Kumar and Somayeh Kargaran](https://arxiv.org/abs/2612.36569
 
 Original software is available under [Apache 2.0](LICENSE). Original documentation is available under [CC BY 4.0](LICENSES/CC-BY-4.0.txt). The [source and attribution record](THIRD_PARTY.md) identifies third-party material and its terms.
 
-[Contributions](CONTRIBUTING.md) · [Public discussions](https://github.com/MohitKumarRostock/CertHead/discussions) · [Release history](CHANGELOG.md)
+[Contributions](CONTRIBUTING.md) · [Public discussions](https://github.com/MohitKumarRostock/CertHead/discussions) · [Software versions and compatibility](CHANGELOG.md)

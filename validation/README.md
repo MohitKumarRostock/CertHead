@@ -4,6 +4,8 @@
 
 [Evaluation protocol](https://mohitkumarrostock.github.io/CertHead/validation.html) · [Report template](REPORT_TEMPLATE.md) · [Public results](https://mohitkumarrostock.github.io/CertHead/dashboard.html) · [Submission form](https://certhead-evaluation.coyswordfish5.chatgpt.site/)
 
+**CertHead · Joint privacy and risk certification for trustworthy AI**
+
 A model can be accurate on earlier records yet have no permission to predict today. This kit helps a reviewer check how CertHead chose a model, what its scores reveal about an input and when the service must withhold a prediction.
 
 The v2.1.0 study uses a fixed **encoder**, a function that extracts features from each input. Training changes the prediction model and leaves the encoder unchanged. The [v2.2.0 assessment](https://mohitkumarrostock.github.io/CertHead/joint.html) considers a separate question. When can a service ask another source for help, given what the recipient may learn?

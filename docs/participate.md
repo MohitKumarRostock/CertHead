@@ -8,9 +8,11 @@ hide: [toc]
 
 <a id="independent-evaluation-of-certhead"></a>
 
-# Which part of CertHead would you like to test?
+<a id="which-part-of-certhead-would-you-like-to-test"></a>
 
-You can repeat a software calculation, check a mathematical claim or see whether a method would fit a service. These activities answer different questions. A calculation can be correct even when a proposed use would fail.
+# Independent assessment of CertHead
+
+Repeating a software calculation establishes whether the same inputs produce the reported decision. A mathematical review asks whether the result follows from the assumptions. A service study asks whether those assumptions describe the intended setting. Each requires different evidence.
 
 | Question | Evaluation |
 |---|---|
@@ -18,11 +20,13 @@ You can repeat a software calculation, check a mathematical claim or see whether
 | Can a model make reliable predictions while limiting disclosure? | The [v2.1.0 study](validation.md) covers installation, model selection, mathematical checks, privacy and use in a proposed setting. |
 | How do earlier research models compare? | The [research candidate RC3 protocol](integrated-evaluation.md) covers eight artificial cases. The [RC2 protocol](research-evaluation.md) specifies its own evidence and test conditions. |
 
-**Fixed-encoder evaluation in v2.1.0** · [Interactive demonstration](https://huggingface.co/spaces/MohitKumarRostock/CertHead) · [Evaluation kit](evaluation.md) · [Report without GitHub](https://certhead-evaluation.coyswordfish5.chatgpt.site/)
+**Prediction study in v2.1.0** · [Interactive demonstration](https://huggingface.co/spaces/MohitKumarRostock/CertHead) · [Evaluation kit](evaluation.md) · [Report without GitHub](https://certhead-evaluation.coyswordfish5.chatgpt.site/)
 
-## What can I test in the prediction study?
+<a id="what-can-i-test-in-the-prediction-study"></a>
 
-The numbers V1 to V8 below identify the eight checks for version 2.1.0. An evaluation report needs the exact version tested.
+## Software, mathematical and application studies
+
+The labels V1 to V8 identify eight experiments for version 2.1.0. Each report identifies the software version so that another team can repeat the same checks.
 
 For an independent mathematical review, use the [V3 worksheet](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/INDEPENDENT_REVIEW.md) before consulting the reference results in the protocol or dashboard.
 
@@ -35,9 +39,11 @@ For an independent mathematical review, use the [V3 worksheet](https://github.co
 
 <a id="verify-model-selection"></a>
 
-### Can I repeat the model choices?
+<a id="can-i-repeat-the-model-choices"></a>
 
-The kit repeats five decisions from a simulation using historical wind measurements. It changes a copy of the record to say there were 61 assessments instead of 60. The test checks whether the verifier notices the change.
+### Reproducing model choices
+
+The kit reconstructs five decisions from historical wind measurements. It then changes the reported number of candidate assessments from 60 to 61 in a copy of the evidence. The test succeeds only if the software rejects the copy because of that change.
 
 [Run the check](reproduce.md)
 
@@ -50,7 +56,9 @@ The kit repeats five decisions from a simulation using historical wind measureme
 
 <a id="review-risk-and-privacy-guarantees"></a>
 
-### Can I derive the result myself?
+<a id="can-i-derive-the-result-myself"></a>
+
+### Checking the mathematics
 
 In V3, a reviewer finds the smallest prediction error for a decision tree and compares how likely the same message is for different inputs. The reviewer records both results before reading the solution or code. V5 checks how privacy loss adds up.
 
@@ -63,9 +71,11 @@ In V3, a reviewer finds the smallest prediction error for a decision tree and co
 
 <a id="test-a-different-encoder"></a>
 
-### Can I use a different model to produce features?
+<a id="can-i-use-a-different-model-to-produce-features"></a>
 
-An encoder converts inputs into numbers called features. A study team records its choice of encoder, data preparation, feature and interval boundaries in a dated plan before accessing protected records.
+### Evaluating a different source of features
+
+An encoder converts inputs into numbers called features. A different encoder can change which information a model uses. The study team records the encoder, data preparation, feature and interval boundaries in a dated plan before accessing protected records.
 
 [Plan an application](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/APPLICATION_PLAN.md)
 
@@ -76,9 +86,11 @@ An encoder converts inputs into numbers called features. A study team records it
 
 <a id="observe-a-live-process"></a>
 
-### Can I observe a working service safely?
+<a id="can-i-observe-a-working-service-safely"></a>
 
-In a shadow evaluation the model runs alongside the regular process. Its predictions cannot affect decisions or equipment. Operators retain control and the original records stay at the site.
+### Observing a service without changing its decisions
+
+In a **shadow evaluation**, a model makes predictions alongside the regular process. Its predictions cannot affect decisions or equipment. Operators retain control and the original records stay at the site.
 
 [Review the shadow procedure](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/SHADOW_TRIAL.md)
 
@@ -87,7 +99,9 @@ In a shadow evaluation the model runs alongside the regular process. Its predict
 
 <a id="define-success-before-you-start"></a>
 
-## What should I record before testing?
+<a id="what-should-i-record-before-testing"></a>
+
+## Planning an evaluation before testing
 
 | Evaluation | What to specify in advance |
 |---|---|
@@ -95,7 +109,7 @@ In a shadow evaluation the model runs alongside the regular process. Its predict
 | Privacy review | Define the unit protected by differential privacy and the information released. State whether the same record can appear in more than one dataset or serve more than one purpose. |
 | Application at a site | Identify the groups to evaluate. Specify how many cases the team can review in a given period and what operators will do when the model withholds a prediction. Complete the plan before accessing protected records. |
 
-The [evidence guide](evidence.md) separates results you can reproduce with version 2.1.0 from experiments using a research prototype. Those experiments examined differences between groups and whether a review team had enough places for all requests.
+The [evidence guide](evidence.md) distinguishes studies reproducible with version 2.1.0 from prototype experiments. The latter examine performance differences between groups and the chance that demand for review exceeds available capacity.
 
 <a id="reproduce-five-decisions"></a>
 
@@ -107,7 +121,9 @@ A [wind power simulation](wind.md) evaluated 12 models on five occasions. The se
 
 The [evaluation kit](reproduce.md) works offline with a saved package. It records results in a local JSON file. A second program repeats the model choices from the published lower and upper bounds.
 
-The standalone script prints the results directly to the console.
+### Checking the same decisions from the command line
+
+The standalone script prints results directly to the console. An evaluator can use this route to record the same three tests without running the full kit.
 
 1. In a local copy of the [report template](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/REPORT_TEMPLATE.md), specify the expected results and number of attempts for [installation (V1), decision verification (V2) and detection of altered evidence (V4)](validation.md#v1-install-from-a-clean-environment). Disclose prior involvement and any assistance received.
 2. [Inspect the standalone script](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/benchmark.py) and save it as `benchmark.py` in an empty folder. Compare the hash it specifies for the Python package file (the wheel) with the [release record](https://github.com/MohitKumarRostock/CertHead/blob/main/RELEASE.md). Record the exact source commit or the script hash printed by the program.
@@ -131,7 +147,9 @@ The [verification notebook](community.md#verify-model-selection-decisions) expla
 
 <a id="report-the-evaluation-results"></a>
 
-## What happens to a report?
+<a id="what-happens-to-a-report"></a>
+
+## Reporting results and assessing independence
 
 The full report stays with the evaluator. There are two ways to share a summary.
 
@@ -146,7 +164,7 @@ A dashboard listing requires separate consent. For an application trial (V8), an
 
 Reports must exclude individual records, sensitive identifiers, logs, privacy ledgers and confidential designs. The [private reporting channel](https://github.com/MohitKumarRostock/CertHead/security/policy) covers suspected privacy violations, incorrect certificates and unauthorized predictions.
 
-A second person checks the evidence. That review can confirm that an experiment failed. The [dashboard](dashboard.md#phase-2-progress) tracks progress towards the following goals.
+A second person checks whether the evidence supports the reported outcome. A verified report can document a failed experiment. The [dashboard](dashboard.md#phase-2-progress) tracks four participation targets.
 
 - Five independent reproduction reports.
 - Two independent reviews of the mathematics or privacy accounting.

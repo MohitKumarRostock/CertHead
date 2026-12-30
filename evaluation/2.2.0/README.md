@@ -2,9 +2,11 @@
 
 # When should an AI service ask for help?
 
-If a service cannot answer a request, a second source may help. But asking for help can itself reveal that information is missing. A call also costs time and resources. CertHead 2.2.0 examines whether a rule for making calls meets privacy, risk and cost requirements together.
+**CertHead · Joint privacy and risk certification for trustworthy AI**
 
-The [evaluation ZIP of 30 December 2026](https://mohitkumarrostock.github.io/CertHead/intervention/CertHead-2.2.0-Evaluation.zip) is the originally tested edition. The guides here describe the same exercise and requirements. The [archive checksum](https://mohitkumarrostock.github.io/CertHead/intervention/CertHead-2.2.0-Evaluation.zip.sha256) identifies the download.
+A second source may supply a missing answer. The request for help may itself reveal that the first source lacks information. CertHead 2.2.0 tests whether the same rule can limit disclosure, control failures and cost less than either source used alone.
+
+The [evaluation kit](https://mohitkumarrostock.github.io/CertHead/intervention/CertHead-2.2.0-Evaluation.zip) includes the examples, checks and reporting forms. The [archive checksum](https://mohitkumarrostock.github.io/CertHead/intervention/CertHead-2.2.0-Evaluation.zip.sha256) identifies the tested files. The [language-model example](https://mohitkumarrostock.github.io/CertHead/language-models.html) illustrates a separate assessment of fees and disclosure.
 
 ## Which question would you like to investigate?
 

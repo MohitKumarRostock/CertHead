@@ -1,12 +1,12 @@
 ---
-title: CertHead — Risk and Privacy Certificates for Trustworthy AI
+title: CertHead — Joint privacy and risk certification for trustworthy AI
 emoji: 🛡️
 colorFrom: green
 colorTo: blue
 sdk: static
 app_file: index.html
 pinned: false
-short_description: Joint privacy and risk certification for AI services
+short_description: Joint privacy and risk certification for trustworthy AI
 tags:
   - arxiv:2612.36569
   - trustworthy-ai
@@ -21,7 +21,15 @@ tags:
 
 <a id="private-prediction-with-a-fixed-encoder"></a>
 
-# How can a model make a prediction while limiting disclosure?
+<a id="how-can-a-model-make-a-prediction-while-limiting-disclosure"></a>
+
+# CertHead · Joint privacy and risk certification for trustworthy AI
+
+CertHead assesses whether an AI decision meets requirements for performance and privacy together. A model can be accurate and still disclose sensitive information. A rule for obtaining help can prevent errors and still cost more than it saves.
+
+The [language-model illustration](https://mohitkumarrostock.github.io/CertHead/language-models.html) shows how access to a second copy of a record can affect a service. It distinguishes recorded judgments from assumptions about missing evidence, delays and charges. The privacy analysis covers the call instruction. Generated text requires a separate assessment.
+
+## Private prediction
 
 A device can keep the original input to itself and send a partly randomized message. A recipient uses that message to calculate a score and decide whether to ask for a human review. The offline demonstration uses synthetic cases and recorded results from CertHead 2.1.0. The [current interactive demonstration](https://huggingface.co/spaces/MohitKumarRostock/CertHead) also covers the joint assessment of privacy, risk and cost in [version 2.2.0](https://mohitkumarrostock.github.io/CertHead/joint.html).
 

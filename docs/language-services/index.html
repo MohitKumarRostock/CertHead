@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="CertHead studies what a review instruction can disclose and how a service can bound failures among requests that receive no human review.">
-<title>Joint privacy and risk certificates for trustworthy language-model services · CertHead</title>
+<title>Privacy of a request for human review | CertHead · Joint privacy and risk certification for trustworthy AI</title>
 
 <style>
 :root{color-scheme:light;--ink:#112c47;--teal:#006f67;--muted:#466176;--line:#c6dce1;--rust:#933f21}
@@ -13,9 +13,10 @@
 <header><div><strong>Cert<span>Head</span></strong><a href="https://mohitkumarrostock.github.io/CertHead/">CertHead documentation</a></div></header>
 <main>
 <div class="intro">
+<p class="eyebrow">CertHead · Joint privacy and risk certification for trustworthy AI</p>
 <p class="eyebrow">Research report &nbsp; / &nbsp; 12.0 &nbsp; / &nbsp; 28 December 2026</p>
 <h1>What can a request for human review reveal?</h1>
-<p class="lead">An AI service can keep a user’s question and the proposed answer on site. Asking someone to reserve time for a review may still suggest that the answer has a problem. Can the service limit what the coordinator learns and keep failures rare among cases that receive no review?</p>
+<p class="lead">An AI service can keep a question and its proposed answer on site. Yet asking a coordinator to reserve time for human review may suggest that the answer has a problem. CertHead studies how much the instruction reveals and how often the service fails when no reviewer intervenes.</p>
 <p>The assessment starts with a specific service and an expected mix of requests. The plan defines what evidence an answer must contain, what each recipient can see and which limits the service must meet.</p>
 <nav aria-label="Research materials"><a class="btn" href="CertHead-Phase-12.0.pdf">Research report (PDF)</a><a href="#requirements">Assessment criteria</a><a href="#illustrations">Illustrations</a><a href="https://github.com/MohitKumarRostock/CertHead/raw/main/research/language-services/CertHead-Phase-12.0-Kit.zip">Research kit (ZIP)</a></nav>
 </div>
@@ -26,7 +27,7 @@
 <article><h2>How often can review or failure occur?</h2>
 <p><span class="k">Workload.</span> On average, the service can send at most <strong>20%</strong> of requests for review. A particular group of requests may exceed this share.</p>
 <p><span class="k">Failure.</span> Among requests that receive no review, the probability of a wrong, incomplete or withheld answer must be at most <strong>5%</strong>. Withholding an answer still counts as a failure if nobody reviews the case.</p>
-<p>These limits say nothing about how well a human reviewer corrects an answer.</p></article>
+<p>The two limits apply to different groups of requests. Neither measures how well a human reviewer corrects an answer.</p></article>
 </div>
 <section class="panel"><h2>Could a service pass the test by chance?</h2>
 <p>Before testing begins, the assessor specifies the service, the answers used for comparison and how to sample requests. The test uses independent requests. If the service fails any required condition, its chance of approval is at most <strong>5%</strong> under these sampling assumptions. This probability concerns an error in the assessment. The other 5% limit concerns failures on unreviewed requests.</p>
@@ -34,7 +35,7 @@
 <section id="illustrations">
 <p class="eyebrow">Illustration with language-model services</p>
 <h2>Why can low observed error rates still leave doubts?</h2>
-<p>A sample can meet both numerical limits and still leave too much uncertainty to approve the service. In the second example, staff reviewed 387 of 2,000 requests. Only 37 of the other 1,613 requests failed. Yet the assessment withheld approval. The table shows three simulations based on public sources.</p>
+<p>The table shows three simulations using public sources. In the second simulation the service referred 387 of 2,000 requests for review. Of the remaining 1,613 requests, 37 failed. Both observed rates fell below the limits, but the sample left too much uncertainty to approve the service.</p>
 <table><thead><tr><th scope="col">Task</th><th scope="col">Requests</th><th scope="col">Reviews</th><th scope="col">Failures among unreviewed requests</th><th scope="col">Recorded decision</th></tr></thead>
 <tbody>
 <tr><td>Publication date and citation</td><td data-label="Requests">1,000</td><td data-label="Reviews">160</td><td data-label="Failures among unreviewed requests">17 of 840</td><td data-label="Decision">Approved in simulation</td></tr>
@@ -46,6 +47,8 @@
 <section class="evidence"><h2>Why does the mix of requests matter?</h2>
 <p>MiniLM, a language model, ranked manual headings by their relevance to a task. When all 1,733 combinations of a manual and a task were equally likely, the expected review rate was <strong>18.58%</strong>. Giving each of 61 manuals the same chance of selection and then picking a task at random within it raised the rate to <strong>20.29%</strong>. The same service now exceeded the workload limit.</p>
 <p>The assessor knew which sections each task required. Looking up those sections in an index gave 1,620 complete responses. Keeping the five highest-ranked headings from MiniLM gave 1,539. This check measured which sections were present. It could not establish the safety of advice generated from them or the savings in an operating service.</p>
+
+<p><strong>Implication for staffing.</strong> At 10,000 requests, the two expected rates correspond to about 1,858 and 2,029 reviews. The difference of about 171 reviews arises from the mix of requests alone. These are expected counts under the study assumptions. An operator would also need evidence on peak demand and time per review.</p>
 <a href="demo/index.html">Explore how the mix of requests changes workload →</a></section>
 <section class="evidence"><h2>How can readers reproduce the decisions?</h2>
 <p>The kit includes the report and its source, an offline demonstration and a record of the simulated requests. The following commands run in the extracted folder using Python 3.12 and its standard library. They check the recorded decisions without issuing a new certificate.</p>

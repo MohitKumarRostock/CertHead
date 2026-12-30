@@ -2,9 +2,11 @@
 
 # What can you learn from the CertHead examples?
 
+**CertHead · Joint privacy and risk certification for trustworthy AI**
+
 A prediction can be accurate and still reveal information about a person. A rule for asking for help can reduce errors and still cost too much. The demonstrations show how to compare those outcomes for the same decision. The [introductory guide](../docs/guide.md) explains how to read a certificate.
 
-The [browser demonstration](https://mohitkumarrostock.github.io/CertHead/demo/) illustrates the prediction assessment in v2.1.0. A fixed part of a model, the encoder, converts inputs to numbers called features. A smaller model, the prediction head, then chooses one of two categories or estimates a number within a specified range. Version 2.2.0 retains these tools and also asks [when a service should call a second source](../docs/joint.md).
+The [browser demonstration](https://mohitkumarrostock.github.io/CertHead/demo/) illustrates the prediction assessment in v2.1.0. A fixed part of a model, the encoder, converts inputs to numbers called features. A smaller model, the prediction head, then chooses one of two categories or estimates a number within a specified range. The [language-model illustration](../docs/language-models.md) uses CertHead 2.2.0 to assess [when a service should call a second source](../docs/joint.md) and how much the service could afford to pay.
 
 <a id="what-does-certhead-certify"></a>
 

@@ -2,9 +2,11 @@
 
 # Can a second source help when evidence is missing?
 
+**CertHead · Joint privacy and risk certification for trustworthy AI**
+
 **Research software RC3 · `certhead-unified 0.1.0rc3`**
 
-Two sites may have access to the same answer but different supporting records. If one site lacks a record, the other might supply it. If both lack it, or help arrives too late, the call may add cost without preventing a failure. The RC3 study examines one rule for deciding when to call.
+Two sites can use the same model but have different access to supporting records. A call can recover missing evidence if the second site has the record and replies in time. The sites can also share a model error that a call cannot correct. CertHead examines whether one rule for making calls meets limits on disclosure, failures, capacity and cost together.
 
 [Independent evaluation](https://github.com/MohitKumarRostock/CertHead/blob/main/docs/integrated-evaluation.md) · [Technical study](https://mohitkumarrostock.github.io/CertHead/research/12.26/CertHead-Phase-12.26.pdf) · [Demonstration](https://mohitkumarrostock.github.io/CertHead/research/12.26/CertHead-Phase-12.25-Demonstration.html) · [Review materials](https://raw.githubusercontent.com/MohitKumarRostock/CertHead/main/research/12.26/CertHead-Phase-12.26-Review.zip)
 
@@ -20,17 +22,23 @@ The recipient sees messages that include random variation and the instruction th
 
 ## What does an unresolved result mean?
 
-The evidence can support the rule, show that it fails or leave the question open. A separate check in the [methods archive](https://mohitkumarrostock.github.io/CertHead/research/12.26/CertHead-Phase-12.26-Methods.zip) shows why the distinction matters. In a restricted model of the sample, RC3 can leave the question open even when no single pattern of errors and missing records consistent with the evidence meets all five requirements. The separate check can settle this question exactly within that model.
+The evidence may support the rule, show that a requirement fails or leave the question open. Some tests check each requirement separately. The conditions that satisfy one requirement may be incompatible with the conditions that satisfy another.
+
+The [methods archive](https://mohitkumarrostock.github.io/CertHead/research/12.26/CertHead-Phase-12.26-Methods.zip) tests whether any single distribution of errors and missing records can satisfy all five performance requirements at once. For the restricted model of the sample studied here, this calculation can rule out every possibility even when RC3 leaves the decision open.
 
 The project also used a second program to check 95 inputs. The programs agreed on the bounds for the frequency of calls and how far each performance measure lay from its limit.
 
 ## Illustration with language models
 
-Both sites use the same language model to judge whether a passage supports a statement. Either a wrong judgment or a missing record counts as a failure. The study assumes a 12% chance that each site lacks the record, with at most a 2% chance that both lack it. Across all calls, at most 5% may arrive late.
+Both sites use the same language model to decide whether a passage supports a statement. The service must supply the judgment and the passage. A wrong judgment or a missing passage counts as a failure. The study assumes that each site lacks the passage on 12% of requests, that both lack it on at most 2% and that at most 5% of calls arrive late.
 
 For 2,147 cases from the Stanford Natural Language Inference dataset (SNLI), the highest expected failure rate under the allowed conditions was 17.1183% with the first site alone and 16.4097% with the rule. On a separate set of 1,000 SciTail cases, the same rule failed at least one requirement.
 
-The study assumed how often records would be missing, how late help might arrive and what calls would cost. The results cannot establish future performance or financial return.
+The study assumed availability, delay and prices. The results on one collection do not establish performance on another.
+
+## When would the additional call justify its cost?
+
+The operator needs to know how often only the second site has the passage, how often help arrives in time and what each call costs. A late call can incur the full charge without preventing a failure. Comparing those costs against both sites operating separately can show which assumptions a prospective study needs to test. The calculation does not measure financial return.
 
 <a id="reproduction"></a>
 

@@ -27,7 +27,7 @@ Consider a service that checks whether a document supports an answer. A missing 
 
 ## How much can a call cost before the advantage disappears?
 
-The rule has to cost less than **each source used alone**, even under the least favourable conditions covered by the evidence. One failure unit represents the cost assigned to a failed request. Converting a saving into money requires local estimates of the costs of failures, staff time, delays and access to evidence.
+The rule has to cost less than **each source used alone**, even under the least favorable conditions covered by the evidence. One failure unit represents the cost assigned to a failed request. Converting a saving into money requires local estimates of the costs of failures, staff time, delays and access to evidence.
 
 For example, suppose that the smallest saving across both comparisons is 12 units per 1,000 requests. A new fee of 5 units per 1,000 requests leaves 7 units. If the team expects 100 calls per 1,000 requests, an additional fee of 0.07 units per call uses up the remaining 7 units. At that price the rule can break even, so it no longer meets the requirement of a strict saving.
 
@@ -36,6 +36,12 @@ The same calculation applies at other scales. Let *M* denote the smaller of the 
 The [interactive comparison](intervention/cost.html) shows how the same charges affect two examples. The [study kit](evaluate.md) includes a plan for testing local assumptions.
 
 <a id="prospective-comparison"></a>
+
+## Illustration of a purchasing decision
+
+Suppose a supplier charges for every call to a second site. In the [language-model illustration](language-models.md), the rule makes about 95.15 calls per 1,000 requests on average. The smallest saving at the assumed prices is about 0.008461 times the cost of a failure per 1,000 requests.
+
+At an extra fee of 0.088 failure units per 1,000 calls, the minimum saving remains positive. At 0.089, it becomes negative. The same rule could still help under some conditions. A team comparing suppliers needs to know the fee per call, how often a call will be necessary and how often the supplier can provide a timely answer that the team lacks.
 
 ## How would a study work without changing normal operations?
 
@@ -46,7 +52,7 @@ Before collecting data, the team specifies the study period, eligible requests, 
 | Result | Implication for the rule under study |
 | --- | --- |
 | Supported | The rule meets the stated requirements. The operator still needs evidence that the site matches the assumptions and that every relevant disclosure is covered. |
-| Unresolved | The evidence allows both favourable and unfavourable outcomes. More information about errors, delays or coinciding gaps may distinguish them. |
+| Unresolved | The evidence allows both favorable and unfavorable outcomes. More information about errors, delays or coinciding gaps may distinguish them. |
 | Excluded | A privacy requirement fails or no allowed pattern of outcomes meets all performance requirements. Any change to the rule or to what observers see needs a new assessment. |
 
 The [prediction study](validation.md) and [application plan](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/APPLICATION_PLAN.md) cover a model using fixed features. The [research studies](releases.md) explore other rules for seeking assistance. Their examples cannot establish compliance, readiness for deployment or actual savings at another site.

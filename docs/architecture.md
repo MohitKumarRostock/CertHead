@@ -1,26 +1,39 @@
+---
+title: How information moves through CertHead
+description: The device sends one randomized message for prediction. A separate report lets reviewers check the choice of model and the conditions for its use.
+---
+
 <a id="system-architecture"></a>
 
-# How a prediction reaches its recipient
+<a id="how-a-prediction-reaches-its-recipient"></a>
 
-A device can score an input without sending the original record to the person who reviews the case. It sends a single randomized number. A separate report lets a reviewer check how the service selected the model. These two outputs answer different questions about the same system.
+# How information moves through CertHead
 
-CertHead v2.2.0 supports a [prediction assessment](certificates.md) and a [joint assessment](joint.md) of a decision to seek help. The first uses records to train and assess a model. The second examines an existing rule under stated assumptions about risk, cost and what a recipient can see.
+A reviewer who handles a case needs a score. A reviewer who checks the choice of model needs the evidence for that decision. Neither task requires the original input to leave the device. CertHead separates the message used for prediction from the report used to check the model.
+
+CertHead v2.2.0 supports a [prediction assessment](certificates.md) and a [joint assessment](joint.md) of a rule for seeking help. The first uses records to train and assess a model. The second examines a proposed rule under stated assumptions about risk, cost and what a recipient can see.
 
 <a id="follow-one-prediction"></a>
 
 <a id="from-a-fixed-encoder-to-an-authorized-prediction"></a>
 
-## What must happen before the device can send a prediction?
+<a id="what-must-happen-before-the-device-can-send-a-prediction"></a>
 
-A [fixed encoder](own-data.md#choose-an-encoder) converts an input into numerical features. Its parameters stay unchanged. A **prediction head** uses those features to predict the target of interest. CertHead learns several candidate heads from training summaries with noise added to protect individual records. It fixes the list of candidates before it examines the evaluation records and their known outcomes.
+## Model selection and permission to predict
+
+A [fixed encoder](own-data.md#choose-an-encoder) converts an input into numerical features. Its parameters stay unchanged while CertHead trains a **prediction head**, a model for a particular task. For example, the encoder might summarize a sensor reading and the head might estimate the probability of a defect.
+
+CertHead fits several candidate heads from summaries of the training records. It adds noise to protect individual records and fixes the candidate list before examining the evaluation records and their known outcomes.
 
 A head qualifies only if it meets [all nine requirements](certificates.md) in one evaluation. Before issuing a prediction, the service checks the selected head’s [current authorization](operations.md) and whether the input still has a privacy allowance. The [privacy guarantees](privacy.md) apply to the specific information released under these conditions.
 
 <a id="inside-the-trusted-environment"></a>
 
-## Who can see the original records?
+<a id="who-can-see-the-original-records"></a>
 
-Only approved devices and processes can read original records. Together they form the **trusted environment**. The study reserves separate records for the initial decision to train, for training itself and for each scheduled evaluation. The first decision is called *screening*. It determines whether CertHead may read the training records.
+## Access to the original records
+
+The **trusted environment** consists of the devices and processes authorized to read original records. The study must restrict that access and reserve separate sets of records for the initial decision to train, for training itself and for each scheduled evaluation. The initial decision, called *screening*, determines whether CertHead may read the training records.
 
 | Stage | Information used | Result | When would the process stop or withhold a result? |
 |---|---|---|---|
@@ -30,20 +43,22 @@ Only approved devices and processes can read original records. Together they for
 | Evaluation | Records with known outcomes for this period | Performance bounds and a decision for each candidate | A failed or inconclusive check disqualifies that candidate. An interrupted evaluation can suspend predictions. |
 | Prediction on a new input, also called inference | The input, its identifier and the current authorization | One randomized message | The input identifier has already been used or authorization is missing, expired or superseded. |
 
-The **privacy ledger** is a database that retains privacy expenditure, identifiers of records already used, clock readings and current permissions. An **evaluation report** records the conclusions drawn from the released summaries. Checking that report cannot restore an expired permission.
+The **privacy ledger** is a database that retains privacy expenditure, identifiers of records already used, clock readings and current permissions. An **evaluation report** records the conclusions drawn from the released summaries. A report helps a reviewer check a past decision. The service needs the ledger to decide whether it may answer now.
 
 <a id="at-the-prediction-boundary"></a>
 
 <a id="how-the-device-protects-the-input-at-inference"></a>
 
-## What does the device send?
+<a id="what-does-the-device-send"></a>
+
+## One authorized message for each input
 
 1. A trusted application supplies the input and a stable identifier for that input. It also supplies the identifier of the model selection decision it expects to be current.
 2. The device checks authorization and reserves the privacy allowance for one message. The encoder computes features locally. The head locates the selected feature value in a fixed interval and looks up the number assigned to that interval.
 3. The device usually keeps the assigned number and sometimes substitutes another. This step is called *randomized response*. The device checks authorization again before sending the resulting number, called a *symbol*.
 4. The recipient uses a table called the **decoder** for this model to convert the symbol to a score. A score of at least 0.5 on the normalized scale triggers review.
 
-The original input, feature values, interval, assigned number, identifiers, ledger and true outcomes stay in the trusted environment. The recipient could still decode an old message after the device’s permission expires. A remote application must match each message to the correct decoder and withdraw obsolete decoders. The supplied HTTP service connects trusted processes on the same computer.
+The input, features, interval, original index, identifiers, ledger and true outcomes stay in the trusted environment. A recipient could still decode an old message after the device’s permission expires. A remote application therefore needs to match messages to the correct decoder and withdraw obsolete decoders. The supplied HTTP service connects trusted processes on the same computer.
 
 <a id="keep-the-evidence-reproducible"></a>
 
@@ -51,9 +66,11 @@ The original input, feature values, interval, assigned number, identifiers, ledg
 
 <a id="reproduction-of-a-model-selection-decision"></a>
 
-## How can a reviewer check the choice of model?
+<a id="how-can-a-reviewer-check-the-choice-of-model"></a>
 
-The study plan sets the number of records at each stage, feature thresholds, time limits and review policies. Each evaluation report identifies the previous decision and gives the results for all candidates. It names the selected head if one qualifies.
+## Evidence for the choice of model
+
+The study plan sets the number of records at each stage, feature thresholds, time limits and review policies. Each evaluation report identifies the previous decision and gives the results for all candidates. It records which head, if any, the service selected.
 
 CertHead computes a decision identifier from this information. The reviewer uses public information and released summaries to reproduce the decision. The expected identifier must come from a source independent of the files being checked.
 
@@ -61,25 +78,34 @@ In the [wind simulation](wind.md), the verifier also checks delivery times, mess
 
 <a id="which-information-crosses-each-boundary"></a>
 
-## Why can a report remain valid after predictions stop?
+<a id="why-can-a-report-remain-valid-after-predictions-stop"></a>
+
+## Why a verified decision can expire
 
 ![The device checks authorization and sends one randomized message to a decoder. The verifier checks the decision using released statistics and a separately retained identifier.](flow.svg)
 
-In the wind simulation the selected model met all nine requirements on records from December 2014 through February 2015. A reviewer could still verify that result after authorization expired on 6 June 2015. During the nine days before the next decision, the service withheld predictions for all 36 requests.
+In the wind simulation the selected model met all nine requirements on records from December 2014 through February 2015. A reviewer could still verify that result after authorization expired on 6 June 2015. During the nine days before the next decision, the service withheld predictions for all 36 requests. The service needed new evidence to resume predictions.
 
 <a id="evidence-for-an-intervention"></a>
 
-## How does CertHead assess a decision to seek help?
+<a id="how-does-certhead-assess-a-decision-to-seek-help"></a>
 
-A service may be able to ask a second source when the first lacks an answer. CertHead examines the proposed rule offline. The **case** describes how often answers can be missing or wrong, which combinations of events fit the evidence and when the service can call. The **agreement** states what the recipient can observe, how much the probabilities of visible events may change and what each action costs.
+## A separate assessment for requests for help
 
-The software records its decision and the mathematical evidence for its bounds. The verifier checks the record against both inputs. A verified result can support the rule, exclude it or leave the question unresolved. The operator remains responsible for authenticating and protecting the files and for authorizing any live use.
+A call to a second source can disclose a fact that the prediction alone would keep private. CertHead examines this decision offline using two inputs.
+
+- The **case** states how often answers can be missing or wrong, which combinations of events fit the evidence and when the service can call.
+- The **agreement** states what the recipient can observe, how much the probabilities of visible events may change and what each action costs.
+
+The verifier checks the decision and the mathematical evidence for its bounds against both inputs. Changing the observation, for example by identifying the source of an answer, changes the question the verifier must check. A valid result can support the rule, exclude it or leave the question unresolved. The operator remains responsible for authenticating and protecting the files and for authorizing any live use.
 
 <a id="package-map"></a>
 
 <a id="software-interfaces"></a>
 
-## Which software component performs each task?
+<a id="which-software-component-performs-each-task"></a>
+
+## Python components and their roles
 
 | Purpose | Module or interface |
 |---|---|
