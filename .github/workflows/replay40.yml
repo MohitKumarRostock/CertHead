@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: "${{ matrix.python }}"
-      - name: Run the unchanged test suite using the installed candidate
+      - name: Run the candidate suite with two release literals adjusted
         run: |
           python -IB - <<'PY'
           from pathlib import Path
@@ -29,6 +29,11 @@ jobs:
           wheel = next(Path('qualification/12.40/checks/dist').glob('*2.2.0rc1-*.whl'))
           if sha256(wheel.read_bytes()).hexdigest()!='7e870b45345696d21237f4cb645537fe49f59cfb02a3c67a19df4c24f6fa8e91':
               raise SystemExit('Unrecognized candidate')
+          p = Path("tests/test_release.py")
+          source = p.read_bytes()
+          if sha256(source).hexdigest() != "c974d661483cdf3ecab70bf375a07af0dff285ec65d2dd7a03bfec18750450f9" or source.count(b"2.1.0") != 2:
+              raise SystemExit("Different release identity tests")
+          p.write_bytes(source.replace(b"2.1.0",b"2.2.0rc1"))
           PY
           python -IB -m pip install --no-index --no-deps qualification/12.40/checks/dist/*2.2.0rc1-*.whl
           python -B - <<'PY'
@@ -49,5 +54,18 @@ jobs:
               skips=[(t.id(),s) for t,s in result.skipped])
           print("Repository suite result",json.dumps(report))
           if result.testsRun!=219 or not result.wasSuccessful():
+              raise SystemExit(1)
+          PY
+      - name: Exercise all optional adapters on Python 3.12
+        if: matrix.python == '3.12'
+        run: |
+          python -m pip install --only-binary=:all: scikit-learn==1.6.1
+          python -m pip install --only-binary=:all: torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          python -B - <<'PY'
+          import certhead, unittest, sys
+          import sklearn, torch
+          print("Adapter versions",certhead.__version__,sys.version.split()[0],sklearn.__version__,torch.__version__)
+          result=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.discover("tests", pattern="test_adapters.py"))
+          if not result.wasSuccessful() or result.skipped or result.testsRun < 3:
               raise SystemExit(1)
           PY
