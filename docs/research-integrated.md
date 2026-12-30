@@ -40,6 +40,8 @@ A language model judged whether a passage supported a statement. Both sites used
 
 For 2,147 cases from the Stanford Natural Language Inference dataset (SNLI), the maximum expected failure rate under the assumed conditions was 17.1183% with the first site alone and 16.4097% with the rule. On a separate set of 1,000 SciTail cases, the same rule failed at least one requirement.
 
+The [study record](https://github.com/MohitKumarRostock/CertHead/blob/main/research/12.26/ATTRIBUTION.txt) identifies the models and the cases used in each calculation. The [v2.2.0 illustration](language-models.md) uses the two SNLI group error counts under a different specification of what an observer sees. The privacy factors depend on that choice.
+
 The results use assumed availability, delays and prices. Performance on one collection of requests does not establish performance on another.
 
 <a id="when-would-the-additional-call-justify-its-cost"></a>

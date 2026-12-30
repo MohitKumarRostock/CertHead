@@ -41,7 +41,7 @@ A **privacy factor** limits the ratio between the probabilities of an observable
 
 A **loss** assigns a numerical value to the consequence of each outcome. **Risk** is the expected loss under the conditions of the assessment. If an incorrect or missing answer counts as one failure and a correct answer counts as zero, the average loss is the failure probability. When the task is predicting a number, a common loss is the square of the prediction error. A large error then matters more than a small one.
 
-**Cost** can include fees for retrieving a record, time spent on review and the consequences of failure. The [cost illustration](intervention/cost.html) uses the cost of one failure as its unit. A saving of 0.01 units per 1,000 requests means one hundredth of the assigned cost of a failure across those 1,000 requests. The financial value depends on the organization.
+**Cost** can include fees for retrieving a record, time spent on review and the consequences of failure. The [cost illustration](intervention/cost.html) uses the cost of one failure as its unit. A saving of 0.01 units per 1,000 requests means one hundredth of the assigned cost of a failure across those 1,000 requests. The [purchasing example](application.md#illustration-of-a-purchasing-decision) shows why a reduction in operating cost may still leave the buyer unable to recover a fixed integration charge.
 
 <a id="what-should-i-look-for-in-the-result"></a>
 
@@ -78,4 +78,13 @@ The three outcomes in the table apply to an intervention. The [guide to uncertai
 
 Consider a language model that judges whether a passage supports a statement. A second site can supply a missing passage. If both sites use the same judgment, neither can correct an error in that judgment. The [language-model example](language-models.md) uses recorded judgments to show why a rule can reduce expected cost under stated assumptions and still disclose too much. The privacy analysis covers the instruction to contact the second site. Assessing generated text requires separate evidence.
 
-[Try the interactive examples](https://huggingface.co/spaces/MohitKumarRostock/CertHead) · [Install the software](quickstart.md) · [Find the relevant release](releases.md)
+## Examples with CertHead 2.2.0
+
+The [interactive examples](https://huggingface.co/spaces/MohitKumarRostock/CertHead) run in a browser. A single [Python installation](quickstart.md#install-certhead) supports both assessments below.
+
+| Question | Example |
+| --- | --- |
+| Can a second site supply missing evidence at an acceptable cost while limiting disclosure? | The [intervention example](joint.md#reproducible-calculation) uses synthetic data. The [language-model study](language-models.md#reproducible-assessment) uses recorded judgments and a separate evaluation kit. |
+| Can a classifier detect enough faults within the inspection team's capacity? | The [prediction tutorial](tutorial.md) compares the fraction of faults detected with the fraction of all cases sent for review. |
+
+The [release directory](releases.md) identifies the software and evidence needed to reproduce earlier studies.

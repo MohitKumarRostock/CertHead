@@ -10,7 +10,7 @@ An AI service may need a record to support its answer. If the primary source lac
 
 CertHead 2.2.0 evaluates the rule that determines when the service intervenes. The rule must limit what the recipient can infer, meet the specified performance requirements and reduce expected cost relative to each source used alone.
 
-The [evaluation kit](https://mohitkumarrostock.github.io/CertHead/intervention/CertHead-2.2.0-Evaluation.zip) contains examples, programs and reporting forms. The [archive checksum](https://mohitkumarrostock.github.io/CertHead/intervention/CertHead-2.2.0-Evaluation.zip.sha256) identifies the distributed kit. The [language-model illustration](https://mohitkumarrostock.github.io/CertHead/language-models.html) examines the influence of fees and disclosure on a separate decision.
+The [evaluation kit](https://mohitkumarrostock.github.io/CertHead/intervention/CertHead-2.2.0-Evaluation-Guide.zip) contains examples, programs and reporting forms. The [archive checksum](https://mohitkumarrostock.github.io/CertHead/intervention/CertHead-2.2.0-Evaluation-Guide.zip.sha256) identifies the distributed kit. The [language-model illustration](https://mohitkumarrostock.github.io/CertHead/language-models.html) examines the influence of fees and disclosure on a separate decision.
 
 <a id="which-question-would-you-like-to-investigate"></a>
 
@@ -83,7 +83,9 @@ The mathematical exercise assumes that the second source responds on time and th
 
 ### Illustration with language-model judgments
 
-The file `cost.html` runs offline in a recent browser. The calculation uses two fixed counts of incorrect judgments. The language model made 60 errors in 1,127 judgments in one group and 61 in 1,020 in the other. The calculation also specifies how often supporting evidence may be missing and how quickly the second source must respond.
+The file `cost.html` runs offline in a browser. The language-model example uses 2,147 judgments by a quantized DeBERTa-v3-small classifier on the Stanford Natural Language Inference validation set. Each judgment states whether a passage implies a statement. The [source record](https://github.com/MohitKumarRostock/CertHead/blob/main/research/12.26/ATTRIBUTION.txt) describes the model and the binary decision rule.
+
+When fewer than half of the distinct words in the statement appeared in the passage, the model made 60 errors in 1,127 cases. In the other group, it made 61 errors in 1,020 cases. The assessment takes these two fractions as fixed inputs and makes the following assumptions about the service.
 
 - Each site lacks evidence with probability 3/25. In each group both sites lack evidence together with probability at most 1/50.
 
@@ -91,7 +93,7 @@ The file `cost.html` runs offline in a recent browser. The calculation uses two 
 
 - Across both groups combined, at most 5% of requests to the second source may be late.
 
-The illustration uses aggregate counts and requires neither individual judgments nor a running language model. Estimating financial returns requires local evidence about costs and outcomes.
+The illustration uses aggregate counts and requires neither individual judgments nor a running language model. At the original prices the minimum expected saving is about 8.461 times the cost of a failure per million eligible requests. The [study plan](field-plan.md) explains how a buyer can compare this amount with local costs, including any additional fixed charge. The calculation establishes no financial return for a working service.
 
 
 <a id="how-to-report-and-cite-an-evaluation"></a>

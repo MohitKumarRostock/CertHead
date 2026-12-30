@@ -16,7 +16,7 @@ The strength of the evidence for a scientific claim depends on how it was obtain
 
 **CertHead 2.1.0 evaluation register** · [Evaluation options](participate.md) · [Reproduce the model choices](reproduce.md) · [Independent results](#phase-4-independent-reproduction) · [Study protocol](validation.md) · [Public report form](https://github.com/MohitKumarRostock/CertHead/issues/new?template=validation.yml) · [Report template](https://raw.githubusercontent.com/MohitKumarRostock/CertHead/main/validation/REPORT_TEMPLATE.md)
 
-The [v2.2.0 evaluation](evaluate.md) concerns a different decision. It assesses whether a service can reduce failures and costs by consulting a second source while limiting what the consultation reveals. The [project tests](#project-benchmarks) include results for this assessment.
+The [v2.2.0 evaluation](evaluate.md) concerns a different decision. It assesses whether a service can reduce failures and costs by consulting a second source while limiting what the consultation reveals. The [project tests](#project-benchmarks) include results for this assessment. The counts in the v2.1.0 register refer only to the prediction protocol. Reproducing an example does not establish a financial return or performance in an operating service.
 
 <a id="phase-3-outreach"></a>
 

@@ -17,6 +17,12 @@ The analysis specifies the protected information, what each recipient can observ
 
 CertHead considers two decisions. The first concerns how a device communicates a prediction. The second concerns whether a service should consult another source when evidence may be missing. Each decision has its own observable outcomes and therefore requires a separate privacy analysis.
 
+## Relation to differential privacy and statistical risk control
+
+The [OpenDP library](https://docs.opendp.org/en/stable/index.html) provides components for building differentially private computations, such as the release of statistics from a dataset. [Learn then Test](https://arxiv.org/abs/2110.01052), developed by Angelopoulos and colleagues, uses multiple hypothesis testing to calibrate a predictive model and obtain finite-sample guarantees on one or more risks.
+
+CertHead examines how a single randomized rule affects both the information available to a recipient and the risk of error. The [private prediction study](#prediction-from-a-randomized-message) relates attainable prediction risk to the permitted disclosure. The [intervention assessment in v2.2.0](#dependence-between-failures-at-two-sources) determines whether a specified rule meets privacy, risk and cost requirements together when evidence about failures at two sites is incomplete.
+
 <a id="private-prediction-with-a-fixed-encoder"></a>
 
 <a id="how-can-a-service-predict-from-a-private-input"></a>
@@ -41,7 +47,11 @@ The prediction mechanism protects a new input. Protecting records used to develo
 
 Suppose two sources can provide the same answer, but either may lack a supporting record. A timely request to the second source can recover an answer only when the first source lacks the record and the second has it. Switching in the opposite situation can turn an available answer into a failure. If both sources lack exactly the same records, neither can compensate for the other.
 
-A rule that changes how a service handles a request is an **intervention**. The [joint assessment](joint.md) evaluates a fixed rule for consulting a second source. Knowing how often each source lacks a record may leave the frequency of simultaneous failures undetermined. CertHead therefore considers all probability distributions of errors and missing records consistent with the evidence. It assesses whether the risk and cost requirements hold under all, some or none of these distributions. The calculation allows failures at the two sources to be dependent.
+A rule that changes how a service handles a request is an **intervention**. The [joint assessment](joint.md) evaluates a fixed rule for consulting a second source. Knowing how often each source lacks a record may leave the frequency of simultaneous failures undetermined. CertHead therefore considers all joint distributions of errors and missing records consistent with the evidence.
+
+The distinction between separate and simultaneous requirements matters even when each requirement appears achievable. For example, one distribution may satisfy the risk limit while another yields the required saving. These two findings leave open whether **one distribution satisfies both requirements**. CertHead determines whether all, some or none of the compatible distributions meet every risk and cost requirement over the specified range of operating conditions.
+
+The software solves linear optimization problems using exact fractions. The [decision record](https://github.com/MohitKumarRostock/CertHead/blob/v2.2.0/src/certhead/joint/METHOD.md#decisions-and-witnesses) includes distributions that attain the reported minima and mathematical bounds showing that no compatible distribution gives a smaller value. A verifier can check both parts without solving the optimization problems again.
 
 The privacy calculation compares two situations that differ only in whether the first source has the answer to one request. It bounds the change in the probability of each event visible to the recipient. The rule qualifies only if it meets the privacy and performance requirements throughout the permitted range. Revealing the identity of the source that supplied an answer can violate privacy even when the accuracy and cost of the answer are unchanged.
 

@@ -4,7 +4,7 @@
 
 # Assessment of a proposed application
 
-An organization considering an AI service needs to identify the decision it proposes to change, the current procedure and the improvement required to justify the change. CertHead provides separate assessments for selecting a prediction model and for changing how a service obtains evidence. Both require a description of the information that each participant can observe.
+An organization considering a new prediction model or a second source of evidence needs to compare the proposed change with its current procedure. The [purchasing example](#illustration-of-a-purchasing-decision) shows how a rule for obtaining evidence can satisfy the certificate requirements while leaving too little margin to cover integration costs.
 
 <a id="which-comparison-fits-the-decision"></a>
 
@@ -12,7 +12,9 @@ An organization considering an AI service needs to identify the decision it prop
 
 **Model selection.** The [prediction assessment](certificates.md) applies when an existing model converts inputs into numerical features. A smaller model then predicts one of two categories or a number within a specified range. The assessment compares its performance with a reference model and tests two privacy requirements.
 
-**Access to evidence.** The [intervention assessment](joint.md) applies when two sources can provide the same underlying answer but may lack different records. For example, a service may need a supporting record before it can return an answer. The rule uses randomized reports about the availability of that record to decide whether to contact the second source. Each such contact is a **call**. An observer who sees the call may learn that the first source lacks the record. Two language models that generate different answers can also make different errors. That situation needs a different analysis unless the team can justify the shared-answer assumption.
+**Access to evidence.** The [intervention assessment](joint.md) applies when two sources can provide the same underlying answer but may lack different records. A service that requires a supporting record can use randomized reports of its availability to decide whether to contact the second source. Each such contact is a **call**. Observing a call may reveal that the first source lacks the record.
+
+CertHead 2.2.0 models two groups of requests and specified rules for calls within a batch. It assumes that each site lacks evidence at the same rate in both groups. The sites can still lack different records. A service that routes requests between models that generate different answers needs a different analysis. The [study plan](https://github.com/MohitKumarRostock/CertHead/blob/main/evaluation/2.2.0/field-plan.md) identifies the assumptions a team needs to check before applying the result.
 
 <a id="evidence-required-for-a-decision"></a>
 
@@ -35,21 +37,30 @@ An organization considering an AI service needs to identify the decision it prop
 
 ## Cost of obtaining additional evidence
 
-For the intervention to qualify, its expected cost must be lower than that of **each source used alone**, even under the least favorable conditions covered by the evidence. One failure unit represents the cost assigned to a failed request. Converting a saving into money requires local estimates of the costs of failures, staff time, delays and access to evidence.
+For the intervention to qualify, its expected cost must be lower than that of **each source used alone**, even under the least favorable conditions covered by the evidence. If the current procedure already combines sources or refers cases to staff, the team also needs a direct comparison with that procedure.
 
-For example, suppose that the smallest saving across both comparisons is 12 units per 1,000 requests. A new fee of 5 units per 1,000 requests leaves 7 units. If the team expects 100 calls per 1,000 requests, an additional fee of 0.07 units per call uses up the remaining 7 units. At that price the rule can break even, so it no longer meets the requirement of a strict saving.
+One failure unit represents the cost assigned to a failed request. The [interactive comparison](intervention/cost.html) reports the smaller of the two minimum expected savings, *M*, in these units per 1,000 requests. The supplier may charge an additional fee *u* per 1,000 requests and *v* per 1,000 calls. If the probability *c* of a call per request stays fixed, the minimum saving per 1,000 requests becomes **M − u − cv**.
 
-The same calculation applies at other scales. Let *M* denote the smaller of the two minimum savings per request and *c* the probability of a call per request. Let *u* denote an extra fee per request and *v* an extra fee per call. If the rule and call probability stay fixed, the extra expected cost per request is *u* + *cv*. The remaining minimum saving is therefore **M − u − cv**.
-
-The [interactive comparison](intervention/cost.html) shows how the same charges affect two examples. The [study kit](evaluate.md) includes a plan for testing local assumptions.
+In the [language-model illustration](language-models.md), the service makes about 95.15 calls per 1,000 requests. With no extra fee per request, an additional 0.088 failure units per 1,000 calls leaves a small positive minimum saving. At 0.089, some conditions consistent with the evidence yield a saving and others yield a loss.
 
 <a id="prospective-comparison"></a>
 
 ## Illustration of a purchasing decision
 
-Suppose a supplier charges for every call to a second site. In the [language-model illustration](language-models.md), the rule makes about 95.15 calls per 1,000 requests on average. The smallest saving at the assumed prices is about 0.008461 times the cost of a failure per 1,000 requests.
+Suppose a service currently relies on the first site. Each year, one million requests require a supporting passage and qualify for retrieval from a second site. The buyer requires a positive minimum expected saving over each site used alone after integration costs. The following calculation uses the original prices and other assumptions of the language-model illustration. Only the call instruction is visible to the observer.
 
-At an extra fee of 0.088 failure units per 1,000 calls, the minimum saving remains positive. At 0.089, it becomes negative. The higher fee leaves a saving under some of the assumed conditions and a loss under others. A team comparing suppliers needs to know the fee per call, how often a call will be necessary and how often the supplier can provide a timely answer that the team lacks.
+| Quantity | Calculation | Result |
+| --- | --- | ---: |
+| Minimum expected saving at the original prices | Per 1,000 eligible requests | 0.008461 failure units |
+| Minimum expected saving for the year | 1,000 groups of 1,000 requests × 0.008461 | 8.461 failure units |
+| Value at an illustrative cost of $100 per failure | 8.461 × $100 | About $846 |
+| Minimum after an additional $1,000 integration cost | $846 − $1,000 | About −$154 |
+
+**The proposed contract falls short of the buyer’s requirement.** The original certificate covers the specified operating charges. The additional integration cost exceeds the minimum saving, so the buyer cannot count on recovering it in the first year. A loss remains possible even though the original calculation supports the rule.
+
+The 8.461 units measure cost. They do not count failures prevented. The conversion assumes that all modeled prices retain their stated ratios to the cost of a failure. The annual volume, dollar amounts and extra integration cost are hypothetical. The calculation includes each charge once and makes no claim about realized savings.
+
+**Value of further evidence.** If the decision depends on how often both sites lack the same passage, a study of the same requests at both sites can narrow the range of possible savings. Separate totals at each site cannot determine that overlap. If even the most favorable credible saving falls below the buyer’s requirement, measuring the overlap more precisely cannot justify the current offer.
 
 <a id="how-would-a-study-work-without-changing-normal-operations"></a>
 

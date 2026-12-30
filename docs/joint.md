@@ -16,8 +16,8 @@ The decision to consult the second site can itself disclose information. If the 
 
 A **call** is a request for an answer from the second site. In this example, the service processes five requests together. It can make at most one call for the group of five.
 
-1. For each request, the first site signals whether it lacks the answer. The signal is correct with probability 4/5. Otherwise it reports the opposite. The random choices are independent.
-2. The service uses these signals to choose whether to call and which request to select. The rule can select a request even when the signal indicates that the answer is available.
+1. For each request, the first site sends a randomized signal to the service. A positive signal reports that the answer is missing. A negative signal reports that it is available. The signal is correct with probability 4/5. The random choices are independent.
+2. The service uses the five signals to select a request or skip the call. For each request, the [selection probability](https://github.com/MohitKumarRostock/CertHead/blob/main/evaluation/2.2.0/worksheet.md#request-population-and-selection-rule) depends on its own signal and the number of other positive signals. With the other four signals fixed, a positive signal makes selection four times as likely as a negative signal.
 3. The service switches to the second site if the response arrives in time and the signal indicated that the first site lacked the answer. The switch applies even if the second site cannot supply the answer. All other requests retain the first site’s result.
 
 An incorrect or missing answer counts as a failure. Randomization limits what the observer can infer from a call. An inaccurate signal can also cause the service to replace an available answer with a missing one.
@@ -42,9 +42,20 @@ Requests are independent once their group memberships are specified. The proport
 
 ## Privacy of the decision to contact a second site
 
-The second input, the **agreement file**, describes what an observer sees, the largest permitted privacy factor and the added charges. In the first example, the observer sees only which request receives a call, or that the service skipped the call.
+The second input, the **agreement file**, describes what an observer sees, the largest permitted privacy factor and the added charges. The privacy factor bounds the ratio of the probabilities of any observable event in two batches that differ only in whether the first site has the answer to one request. The bound applies in both directions.
 
-Consider two batches that differ only in whether the first site has the answer to one request. For every event visible to the observer, its probability in either batch must be at most 17/8 times its probability in the other. The test covers every pattern of delay allowed by the evidence. The factor 17/8 corresponds to a pure differential privacy parameter of ln(17/8) for this single decision.
+**The service sees the signals.** For the affected request, the probability of a positive signal is 4/5 if the answer is missing and 1/5 if it is available. The ratio is 4. The other four signals have the same distribution in both batches.
+
+**The observer sees only the instruction.** The instruction identifies one request or indicates that no call occurs. Suppose that, for given signals from the other four requests, a positive signal leads to selection with probability *p*. A negative signal then leads to selection with probability *p*/4. Averaging over the two signals gives the selection probabilities for the affected request.
+
+| Availability at the first site | Probability of selecting the affected request |
+| --- | --- |
+| Missing | (4/5) × *p* + (1/5) × *p*/4 = 17*p*/20 |
+| Available | (1/5) × *p* + (4/5) × *p*/4 = 2*p*/5 |
+
+The ratio is **17/8** for every configuration of the other signals, so averaging over them gives the same ratio. Selecting another request or skipping the call gives a smaller ratio, as the [full derivation](https://github.com/MohitKumarRostock/CertHead/blob/main/evaluation/2.2.0/solution.md#privacy-of-the-selection-instruction) shows. The pure differential privacy parameter for this one instruction is therefore ln(17/8).
+
+**The observer also sees which site the service used.** A switch requires a timely response. Under the [overall limit on delays](privacy.md#disclosure-when-a-service-consults-a-second-source) in the examples below, an allowed pattern of delays can prevent every switch for one batch while permitting a switch for the other. No finite privacy factor then covers this observation.
 
 The guarantee covers the stated observation. Answer text, repeated decisions, logs and the input files need separate analysis.
 
@@ -64,7 +75,9 @@ Risk measures expected loss. Here the model predicts the probability of failure 
 | Reducing cost | The rule must cost strictly less on average than each site used alone for every allowed price multiplier. Breaking even fails this test. |
 | Limiting disclosure | The privacy factor must stay within the limit in the agreement. |
 
-For a rule that satisfies privacy, the result depends on how many compatible distributions meet all the remaining requirements. The result is **supported** if all qualify, **unresolved** if some qualify and others do not, and **excluded** if none qualify. A failure of privacy also excludes the rule. The software rejects inconsistent evidence before classifying the rule.
+CertHead checks whether each compatible distribution meets **all** the risk and cost requirements together. A distribution that meets the risk limit and a different one that yields a saving cannot by themselves establish [joint feasibility](foundations.md#dependence-between-failures-at-two-sources).
+
+When privacy holds, the result is **supported** if all compatible distributions qualify, **unresolved** if some qualify and others do not, and **excluded** if none qualify. A failure of privacy also excludes the rule. The software rejects inconsistent evidence before classifying the rule.
 
 <a id="reproducible-calculation"></a>
 
@@ -130,7 +143,7 @@ The [nine checks for a prediction model](certificates.md) address a different qu
 
 ## Illustration with language-model judgments
 
-The [language-model example](language-models.md) follows one rule from the evidence to its privacy and cost conclusions. A language model judged whether a passage supported a statement. The study used 2,147 recorded judgments on the [Stanford Natural Language Inference corpus](https://aclanthology.org/D15-1075/). The two groups differed in how many words the passage and statement shared. The model made 60 errors in 1,127 cases in one group and 61 in 1,020 in the other.
+The [language-model example](language-models.md) follows one rule from the evidence to its privacy and cost conclusions. A DeBERTa-v3-small classifier judged whether a passage implied a statement in 2,147 cases from the validation set of the [Stanford Natural Language Inference corpus](https://aclanthology.org/D15-1075/). The model made 60 errors in 1,127 cases with low word overlap and 61 errors in 1,020 cases with high overlap.
 
 The study used those two fractions as fixed error rates. It did not estimate a confidence interval for future requests. The following conditions were **assumed** for the service.
 

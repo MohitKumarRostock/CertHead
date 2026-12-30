@@ -25,15 +25,21 @@ tags:
 
 # CertHead · Joint privacy and risk certification for trustworthy AI
 
-CertHead evaluates whether a prediction model or a decision rule meets specified requirements for privacy, risk and cost. A certificate identifies the protected information, the evidence used in the assessment and the conditions under which the result holds.
+CertHead is a mathematical framework and an open-source Python package for assessing privacy, risk and cost together. A prediction can be accurate and still require more reviews than a team can complete. A request for a missing record can improve the outcome while disclosing that the first site lacks the record.
 
-In the prediction example, a device sends a randomized message to a recipient who uses it to decide whether a case requires human review. The same message affects the accuracy of the prediction, the demand for review and the information available to the recipient.
+## Joint assessment of a decision
 
-The [language-model illustration](https://mohitkumarrostock.github.io/CertHead/language-models.html) shows how access to a second copy of a record can affect a service. It distinguishes recorded judgments from assumptions about missing evidence, delays and charges. The privacy analysis covers the instruction to obtain a record from a second site. Generated text requires a separate assessment.
+The **Joint assessment** view examines a service that can obtain a supporting record from a second site. The same answer is stored at both sites. The advantage of contacting the second site depends on which records the sites lack in common. CertHead determines whether all, some or none of the patterns of errors and missing records allowed by the evidence meet the risk and cost requirements together. The software also tests the privacy of the decision.
+
+The [language-model study](https://mohitkumarrostock.github.io/CertHead/language-models.html) uses 2,147 recorded judgments from a quantized DeBERTa-v3-small classifier on whether a passage implies a statement. Missing passages, response delays and prices are assumptions. With only the selection instruction visible, the privacy factor is 17/8 for one decision. Revealing which site supplied the answer can remove any finite bound under the assumed limit on delays. The cost and failure rates stay the same. Generated text and repeated disclosures require separate assessments.
+
+The [purchasing example](https://mohitkumarrostock.github.io/CertHead/application.html#illustration-of-a-purchasing-decision) illustrates a decision before a trial. At the original prices, one million requests and an assumed cost of $100 per failure give a minimum expected saving of about $846. An additional fixed charge of $1,000 exceeds this amount. A buyer who requires a positive minimum saving would need different terms or stronger evidence.
+
+[Scientific foundations](https://mohitkumarrostock.github.io/CertHead/foundations.html) · [Cost comparison](https://mohitkumarrostock.github.io/CertHead/intervention/cost.html) · [Evaluation materials](https://mohitkumarrostock.github.io/CertHead/evaluate.html)
 
 ## Private prediction
 
-A device can keep the original input to itself and send a partly randomized message. A recipient uses that message to calculate a score and decide whether to ask for a human review. The offline demonstration uses synthetic cases and recorded results from CertHead 2.1.0. The [current interactive demonstration](https://huggingface.co/spaces/MohitKumarRostock/CertHead) also covers the joint assessment of privacy, risk and cost in [version 2.2.0](https://mohitkumarrostock.github.io/CertHead/joint.html).
+A device can keep the original input to itself and send a partly randomized message. A recipient uses that message to calculate a score and decide whether to ask for a human review. The prediction examples use synthetic cases and recorded results from CertHead 2.1.0. The [current interactive demonstration](https://huggingface.co/spaces/MohitKumarRostock/CertHead) also covers the joint assessment of privacy, risk and cost in [version 2.2.0](https://mohitkumarrostock.github.io/CertHead/joint.html).
 
 The [scientific framework](https://arxiv.org/abs/2612.36569v1) covers private task adaptation. The [release directory](https://mohitkumarrostock.github.io/CertHead/releases.html) identifies the software, research reports and assumptions for each study.
 

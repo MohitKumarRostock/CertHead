@@ -6,11 +6,13 @@
 
 ## Joint assessment of prediction and intervention
 
-CertHead v2.2.0 assesses whether a prediction model or a rule for acting on a prediction meets specified requirements for privacy, risk and cost. A certificate identifies the decision, the information available to an observer and the evidence that supports the conclusion.
+CertHead v2.2.0 assesses whether the same prediction model or decision rule meets specified requirements for privacy, risk and cost. A certificate identifies the decision, the information available to an observer and the evidence that supports the conclusion.
 
 An **intervention** changes how a service responds to a request. In this assessment, the service can consult a second site when the first site may lack a required record. Both sites have the same underlying answer. The second site can supply a missing record, but it cannot correct an error in that answer.
 
 The benefit depends on how often the same record is missing at both sites. For example, each site may lack a record for one request in eight. If those requests coincide, the second site cannot supply any of the missing records. If they never coincide, it has every record missing at the first site.
+
+The available evidence can admit several ways in which errors and missing records occur together. A pattern that meets a risk limit may fail a cost comparison. CertHead tests which patterns satisfy **all requirements together** and supplies mathematical evidence for the bounds. A verifier checks this evidence against the inputs without repeating the optimization.
 
 A fixed rule specifies when to contact the second site and when to use its answer. A request to the second site, termed a **call**, may reveal that the first site lacks a record. The privacy assessment limits what an observer can infer from the information disclosed about that decision.
 
@@ -20,7 +22,7 @@ An incorrect or missing answer counts as a failure. The `certhead.joint` module 
 
 ## Illustration with language models
 
-In a study of the [Stanford Natural Language Inference corpus](https://aclanthology.org/D15-1075/), a language model judged whether a passage supported a statement. The analysis used 2,147 recorded judgments. It considered a service that must have access to the passage before returning a judgment. Both sites use the same judgment, but access to the passage can differ.
+A quantized DeBERTa-v3-small classifier judged whether a passage implied a statement in 2,147 [validation cases](https://github.com/MohitKumarRostock/CertHead/blob/main/research/12.26/ATTRIBUTION.txt) from the [Stanford Natural Language Inference corpus](https://aclanthology.org/D15-1075/). The analysis used these recorded judgments. It considered a service that must have access to the passage before returning a judgment. Both sites use the same judgment, but access to the passage can differ.
 
 The study assigns each site a 12% probability of lacking the passage. Within each of two groups of requests, the probability that both sites lack it is at most 2%. At most 5% of calls may arrive late overall.
 
@@ -28,7 +30,9 @@ The rule permits one call or none for each batch of five requests. Under the [st
 
 The [cost comparison](https://mohitkumarrostock.github.io/CertHead/intervention/cost.html) uses the cost of one failure as its unit. Under the assumed conditions, the minimum expected saving is about 0.00846 units per 1,000 requests. An extra fee of 0.100 units per 1,000 calls makes the minimum negative. The [worked example](https://mohitkumarrostock.github.io/CertHead/language-models.html) compares two fees near the point at which the minimum reaches zero.
 
-An investment decision requires evidence from the intended service. Relevant measurements include local prices, response times and the frequency with which both sites lack the same record. The illustration provides no estimate of actual financial return.
+In the [purchasing example](https://mohitkumarrostock.github.io/CertHead/application.html#illustration-of-a-purchasing-decision), one million requests at the original prices yield a minimum expected saving of about $846 if a failure costs $100. A $1,000 integration charge exceeds this amount. The buyer cannot count on recovering that charge within the first million requests.
+
+The [evaluation kit](https://mohitkumarrostock.github.io/CertHead/evaluate.html) includes a plan for comparing procedures on the same requests. An investment decision requires evidence from the intended service. Relevant measurements include local prices, response times and the frequency with which both sites lack the same record. The illustration provides no estimate of actual financial return.
 
 <a id="a-reproducible-comparison"></a>
 

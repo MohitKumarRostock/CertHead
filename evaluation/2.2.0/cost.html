@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>CertHead · Cost of obtaining additional evidence</title>
-<meta name="description" content="When do additional charges remove a cost advantage? Examine two fixed examples from CertHead 2.2.0 with exact arithmetic and no data upload.">
+<meta name="description" content="Two CertHead examples show how fees per request and per call affect the minimum expected saving from a second source of evidence.">
 <style>
 :root{color-scheme:light;--ink:#103340;--sea:#00685e;--line:#c0d5d2;--muted:#3b5661;--bg:#f1f6f5}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font:16px/1.55 system-ui,sans-serif;color:var(--ink)}header{background:var(--ink);color:white;border-bottom:4px solid #54c4b3}
@@ -49,20 +49,25 @@ input[type=range]{width:100%;accent-color:var(--sea);height:27px;margin:5px 0 17
 <div id="result" role="status" aria-live="polite" aria-atomic="true">
 <p class="eyebrow" id="verdict"></p>
 <p class="number num" id="remaining"></p>
-<p class="minor">Minimum saving in failure units per 1,000 requests</p>
+<p class="minor">Minimum expected saving in failure units per 1,000 requests</p>
 <div class="balance">Original minimum <b id="initial"></b></div>
 <div class="balance">Calls per 1,000 requests <b id="rate"></b></div>
 <div class="balance">Additional cost <b id="extra"></b></div>
+<div class="balance">Minimum saving per million requests <b id="million"></b></div>
 <p id="explain"></p>
 </div>
 </div>
 </section>
 <h2>Interpretation of the cost comparison</h2>
-<p>Both sites use the same underlying answer. The service can make at most one call per batch of five requests. An observer sees which request the service selects, or that it selects none. The examples differ in the assumed error rates and the availability of evidence, so the initial savings differ.</p><p>Suppose the supplier charges an additional 0.100 units per 1,000 calls and no additional fee per request. The minimum saving remains positive in the synthetic example. In the language-model illustration, the same fee exceeds the minimum saving.</p>
-<p>A minimum of zero or less means that the rule fails to reduce cost under at least one set of conditions consistent with the evidence. The calculation alone cannot establish a financial return or authorize use.</p>
+<p>Both sites use the same underlying answer. The service can make at most one call per batch of five requests. An observer sees which request the service selects, or that it selects none. The examples differ in the assumed error rates and the availability of evidence, so the initial savings differ.</p>
+<p>Suppose the supplier increases only the fee per call. The minimum expected saving reaches zero at an additional charge of about <b>0.40059 units per 1,000 calls</b> in the synthetic example and <b>0.08893 units per 1,000 calls</b> in the language-model illustration. A surcharge of 0.100 units per 1,000 calls therefore leaves a positive minimum only in the synthetic example.</p>
+<p>A minimum of zero or less means that the rule fails to reduce expected cost under at least one set of conditions consistent with the evidence. This result alone cannot establish a financial return or authorize use.</p>
+<h2>From requests to a purchasing decision</h2>
+<p>The figure per million requests expresses the same expected saving at a larger volume. It measures cost in failure units. It does not count failures prevented. In the language-model illustration with no additional charges, the minimum is about 8.461 units per million requests. At an illustrative $100 per failure, this amounts to about $846. A separate $1,000 integration cost would exceed that minimum.</p>
+<p>The <a href="https://mohitkumarrostock.github.io/CertHead/application.html#illustration-of-a-purchasing-decision">purchasing example</a> explains the assumptions behind this conversion and the evidence needed to compare the proposal with current practice.</p>
 <details>
 <summary>How the minimum saving is calculated</summary>
-<p>Let <i>M</i> be the smaller of the two minimum savings relative to each site used alone, in failure units per 1,000 requests. Let <i>c</i> denote the fixed call probability per request. For an added charge <i>u</i> per 1,000 requests and <i>v</i> per 1,000 calls, the minimum becomes <b><i>M</i> − <i>u</i> − <i>cv</i></b>. The deduction is the same in every situation allowed by the evidence. It therefore reduces the smallest saving by the same amount. The result must stay above zero.</p>
+<p>The smaller of the two minimum savings relative to each site used alone is <i>M</i> failure units per 1,000 requests. The probability <i>c</i> of a call per request is fixed. With additional fees of <i>u</i> per 1,000 requests and <i>v</i> per 1,000 calls, the minimum becomes <b><i>M</i> − <i>u</i> − <i>cv</i></b>. The fees reduce the expected saving by the same amount in every situation allowed by the evidence. The result must stay above zero.</p>
 <p id="exact"></p>
 <p>The calculation uses exact fractions to determine the sign of the saving before rounding the displayed values. A full assessment also needs evidence about the service and a description of what the observer sees. The <a href="https://mohitkumarrostock.github.io/CertHead/joint.html">joint assessment guide</a> identifies the group error rates, assumptions on dependence and timing, and the charges already included.</p>
 </details>
@@ -104,6 +109,7 @@ function draw(){
  el('rate').textContent=amount(1000n*o.a,o.b,3);
  el('extra').textContent=amount(x.extra,1000n*o.b);
  el('remaining').textContent=amount(x.num,x.den);
+ el('million').textContent=amount(1000n*x.num,x.den)+' units';
  el('result').classList.toggle('lost',x.num<=0n);
  el('verdict').textContent=x.num>0n?'Positive minimum saving':'A saving is no longer assured';
  el('explain').textContent=x.num>0n?'The rule costs less than using either site alone in every situation allowed by the evidence.':'In at least one situation the rule costs as much as, or more than, using one site alone.';

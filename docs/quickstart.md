@@ -16,20 +16,22 @@ A model that meets all nine requirements can qualify for **shadow evaluation**, 
 
 ## Python environment and installation
 
-The commands reproduce the example with [certhead-ai v2.1.0](https://pypi.org/project/certhead-ai/2.1.0/) in a separate environment running Python 3.10 or later. Version 2.2.0 supports the same prediction commands and also [assesses when a service should obtain evidence from a second source](joint.md).
+[CertHead 2.2.0](https://pypi.org/project/certhead-ai/2.2.0/) supports both the prediction tasks on this page and the [assessment of a rule for obtaining evidence from a second source](joint.md#reproducible-calculation). It requires Python 3.10 or later. The package name on PyPI is `certhead-ai`. Python programs import it as `certhead`. The package listed on PyPI under the name `certhead` belongs to a different project.
 
-Install `certhead-ai` from PyPI and import it in Python as `certhead`. The PyPI package named `certhead` belongs to a different project.
-
-In Windows PowerShell, replace the `source` command with `.venv\Scripts\Activate.ps1`.
+The following commands create a virtual environment, install the software and display its version. In Windows PowerShell, the activation command is `.\.venv\Scripts\Activate.ps1` in place of `source .venv/bin/activate`.
 
 ```sh
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install certhead-ai==2.1.0
-python -m certhead verify
+python -m pip install certhead-ai==2.2.0
+python -m certhead --version
 ```
 
-The final command [checks the published results of a historical simulation](verification.md). For offline installation, download the [PyPI wheel](https://pypi.org/project/certhead-ai/2.1.0/#files), a file containing the Python package. Place the file in the working directory and replace the installation command with `python -m pip install --no-index certhead_ai-2.1.0-py3-none-any.whl`.
+The expected output is `CertHead 2.2.0`. The command `python -m certhead verify` performs a separate [check of the historical wind simulation](verification.md).
+
+**Offline installation.** With the [wheel from PyPI](https://pypi.org/project/certhead-ai/2.2.0/#files) in the working directory, the installation command becomes `python -m pip install --no-index --no-deps certhead_ai-2.2.0-py3-none-any.whl`.
+
+**Historical reproduction.** The [original prediction study](evaluation.md) uses [version 2.1.0](https://pypi.org/project/certhead-ai/2.1.0/) in a separate environment. That version supports prediction only. The intervention examples require version 2.2.0.
 
 <a id="run-the-example"></a>
 
@@ -39,13 +41,15 @@ The final command [checks the published results of a historical simulation](veri
 
 ## Running both prediction tasks
 
-The [v2.1.0 source archive](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.1.0) includes an example script that generates its own data and requires no external model or credentials. Extract the archive and open the directory containing `examples/`. Run the command below with the virtual environment active.
+The [example script](https://github.com/MohitKumarRostock/CertHead/blob/v2.2.0/examples/first_task.py) generates its own data and requires no external model or credentials. GitHub includes the script in **Source code (zip)** under the [v2.2.0 release assets](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.2.0). The PyPI distributions omit the script.
+
+The command below runs from the extracted repository directory containing `examples/`, with the virtual environment active.
 
 ```sh
 python examples/first_task.py
 ```
 
-For installation from source, activate a separate virtual environment and run `python -m pip install .` in the directory containing `pyproject.toml`. The tagged source and PyPI distributions have different names and contain the same Python package files.
+For a source installation, `python -m pip install .` installs the package from the directory containing `pyproject.toml` in a fresh environment.
 
 By default, the script removes its temporary files on exit. A study involving protected records requires a persistent database to retain the history of privacy use and authorizations.
 
@@ -72,10 +76,10 @@ In this example, one in five records represents high output. The reference model
 | Output | Interpretation | Next step |
 |---|---|---|
 | `PROCEED` | Screening found enough evidence to begin training. | The trained models still need a separate evaluation on records with known outcomes. |
-| `STOPPED` | The run ended before training. | Examine the screening result and confirm that the training data remain unread. |
-| `CERTIFY` | The selected model met all nine requirements in this evaluation. | Check that its authorization is still active before requesting a prediction. |
-| `INCONCLUSIVE` | The evidence is insufficient to assess at least one requirement. | Withhold predictions and follow the evaluation plan. |
-| `SUSPENDED` or `EXPIRED` | Permission to predict has ended. | Continue human review. |
+| `STOPPED` | The run ended before training. | The operator checks the screening result and confirms that the training data remain unread. |
+| `CERTIFY` | The selected model met all nine requirements in this evaluation. | The service checks that authorization is still active before each prediction. |
+| `INCONCLUSIVE` | The evidence is insufficient to assess at least one requirement. | The service withholds predictions pending further evaluation under the study plan. |
+| `SUSPENDED` or `EXPIRED` | Permission to predict has ended. | Human review continues. |
 
 When the evaluation selects a model, the script displays the results of all nine checks. If authorization is current, a device sends one randomized message to limit what the recipient can infer about the input. The software converts the message into a score and a decision about review. The reported time covers one local attempt to generate and decode a message.
 
@@ -89,13 +93,13 @@ Noise added to protect the data can affect model selection. Randomization of the
 
 ## Saving and verifying the evidence
 
-The following command saves the regression results in a new directory named `tutorial-run`. Choose a different name if this directory already exists.
+The following command saves the regression results in a new directory named `tutorial-run`. Each run requires an unused directory name.
 
 ```sh
 python examples/first_task.py --kind regression --out tutorial-run
 ```
 
-The value following `Trusted tip` identifies the decision history at the end of the run. Keep a copy separately from the exported results. To check the export against that history, replace `YOUR_SAVED_TIP` in the command below with the independently stored value.
+The value following `Trusted tip` identifies the decision history at the end of the run. Verification requires a copy of that value stored separately from the exported results. In the command below, `YOUR_SAVED_TIP` stands for this independently stored value.
 
 ```sh
 python examples/first_task.py --verify tutorial-run/regression.json --tip YOUR_SAVED_TIP
@@ -124,4 +128,4 @@ The option `--kind binary` selects classification and requires a different outpu
 3. **Evaluation.** `task.observe` reads the evaluation set once. Each record includes its observed outcome, called the label. All candidates face the same test. The script exports the results and checks them against the saved history identifier.
 4. **Prediction.** `task.inference` checks current authorization. For each authorized input, one randomized message determines both the score and the review flag. The classification score lies between 0 and 1. The regression estimate is in kilowatts.
 
-See [how to use your own data](own-data.md), [the nine checks](certificates.md) and [verification](verification.md).
+[Local data](own-data.md) · [The nine checks](certificates.md) · [Verification](verification.md)
