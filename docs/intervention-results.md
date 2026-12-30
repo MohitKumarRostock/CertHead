@@ -5,7 +5,7 @@ description: Software checks, independent review and service evidence support di
 
 # Evidence for intervention decisions in CertHead 2.2.0
 
-A service can consult a second site when the first may lack a supporting record. The evidence below concerns the rule for requesting and using that record. The [prediction register](dashboard.md) covers a separate study in version 2.1.0. Its counts apply only to that protocol.
+A document review service may need a second copy of a passage before a reader can check the model’s judgment. The evidence below concerns the rule for requesting a copy and deciding whether to use it. The [prediction register](dashboard.md) covers a separate study in version 2.1.0. Its counts apply only to that protocol.
 
 A reviewer undertaking an independent derivation can begin with the [worksheet without solutions](https://github.com/MohitKumarRostock/CertHead/blob/main/evaluation/2.2.0/worksheet.md). A dated derivation and a statement of prior exposure distinguish an independent calculation from a comparison with known results.
 
@@ -20,6 +20,12 @@ A reviewer undertaking an independent derivation can begin with the [worksheet w
 | Prospective service assessment | Paired observations, independent judgments, delays, costs and disclosures under a specified workload | [Study plan](https://github.com/MohitKumarRostock/CertHead/blob/main/evaluation/2.2.0/field-plan.md) |
 
 The first three rows concern reproducibility. The mathematical exercise uses simpler assumptions than the software examples. The service protocol describes evidence to collect. This register attributes no independent replication, measured service improvement or realized financial return to any of these materials.
+
+### What a reproduction establishes
+
+Recomputing a decision from aggregate counts tests the assessment procedure. A recount applies the published classification threshold to the stored scores and totals the errors using the archived group labels. Verifying the word overlap for each pair would require the original text. A fresh model run requires the original inputs, a specified model revision and a record of the inference settings. An assessment in a service additionally needs observed passage availability, delays and costs.
+
+The [report form](https://github.com/MohitKumarRostock/CertHead/blob/main/evaluation/2.2.0/report.md) separates the outcome of a check from the decision being tested. Each report identifies the date, software version, input archive and the part of this sequence that the evaluator performed.
 
 ## Reference decisions for the language-model study
 

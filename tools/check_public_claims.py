@@ -2,7 +2,8 @@
 
 Python 3.10+. This check reads source files only. The assessment kit independently
 recomputes the reference values from the inputs with the installed release.
-The optional --space directory contains README.md and joint-preview.html.
+The optional --space directory contains README.md and the deployed index.html.
+Archived preview directories use joint-preview.html instead.
 """
 from argparse import ArgumentParser
 from decimal import Decimal, localcontext
@@ -84,9 +85,15 @@ def main():
     ceiling = (100*m + 10*c - 1) / c
     max_cents = -((-100*ceiling)//1) - 1
     values_in([purchasing], [f"{volume:,}", display(F(max_cents, 100), 2)])
-    general = [DOCS/"index.md", ROOT/"README.md", ROOT/"PACKAGE.md"]
+    general = [DOCS/"index.md", DOCS/"foundations.md", ROOT/"README.md", ROOT/"PACKAGE.md"]
     if space:
-        general.extend([space/"README.md", space/"joint-preview.html"])
+        app = space / "index.html"
+        if app.is_file():
+            values_in([app], ["Prediction paper", "releases/tag/v2.2.0",
+                              "joint/METHOD.md", "2.1.0", "2.2.0"])
+        else:
+            app = space / "joint-preview.html"
+        general.extend([space/"README.md", app])
     values_in(general, [display(m, 6), display(gross, 6), display(gross-m, 6),
                         "17/8", "2,147", "846.11", "153.89"])
     values_in([DOCS/"joint.md", DOCS/"language-models.md"], [
