@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="CertHead Research Release 12.5 · Revision 1. Exact risk bounds for private decisions with imperfect labels and an interactive study of 200 cases.">
+<meta name="description" content="CertHead derives exact risk bounds for private review decisions with imperfect reference judgments. An interactive study illustrates the results on 200 cases.">
 <title>CertHead · Joint privacy and risk certification for trustworthy AI</title>
 <style>
 :root{
@@ -190,7 +190,7 @@ footer strong{color:#fff}
 <a href="#main" class="skip">Skip to research</a>
 <header>
 <div class="wrap topbar">
-<a class="brand" href="#main" aria-label="CertHead home">
+<a class="brand" href="../../" aria-label="CertHead home">
 <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
 <path fill="none" stroke="#0b3447" stroke-width="3.6" d="M29 9.5A14 14 0 1 0 29 24.5"/>
 <path fill="none" stroke="#006858" stroke-width="3.5" d="M25 13a9 9 0 1 0 0 8"/>
@@ -206,13 +206,13 @@ footer strong{color:#fff}
 <main id="main">
 <section class="wrap hero" aria-labelledby="title">
 <div>
-<p class="eyebrow">Research Release 12.5 · Revision 1 &nbsp;<b>/</b>&nbsp; 29 December 2026</p>
+<p class="eyebrow">Research Release 12.5 &nbsp;<b>/</b>&nbsp; 29 December 2026</p>
 <h1 id="title">Joint privacy and risk certification for trustworthy AI</h1>
-<p class="summary">CertHead studies whether an AI service can limit what a message reveals about an input, handle enough cases automatically and control errors among those cases. With imperfect reference judgments, two exact risk bounds distinguish exclusion of a family from support for a single rule.</p>
+<p class="summary">Can a service limit disclosure, handle a required share of cases automatically and control the probability of a defect among those cases? For a fixed population with imperfect reference judgments, two exact risk bounds determine whether the evidence excludes every permitted rule, supports one rule across all compatible assignments of true labels or leaves the decision unresolved.</p>
 <div class="links">
-<a class="button" href="CertHead-Research-12.5.pdf">Read the manuscript
+<a class="button" href="CertHead-Research-12.5.pdf">Research report
 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M3 13 13 3M3 3h10v10"/></svg></a>
-<a class="action" href="CertHead-Research-12.5-Kit.zip" download>Download the kit</a>
+<a class="action" href="CertHead-Research-12.5-Kit.zip" download>Reproducibility kit</a>
 </div>
 </div>
 <figure class="chart" aria-labelledby="risk-title">
@@ -247,8 +247,8 @@ footer strong{color:#fff}
 <h2 id="study-title">Feasibility under imperfect judgments</h2></div>
 <button class="reset" id="reset" type="button" hidden><span aria-hidden="true">↺</span> Reset inputs</button>
 </div>
-<p class="intro">A service uses a local signal and fresh randomness to decide whether to act automatically or request review. The coordinator sees only this instruction. Of 200 hypothetical cases, a reference flags 2 of 100 in group A and 18 of 100 in group B. Risk is the probability of a defect conditional on automatic handling for a case drawn uniformly from this pool.</p>
-<noscript><p>The example shows its initial settings. Enable JavaScript for interactive calculations.</p></noscript>
+<p class="intro">The service uses only group membership and fresh randomness to decide whether to act automatically or request review. The coordinator sees only the instruction. A reference assessment flags possible defects in 2 of 100 cases in group A and 18 of 100 in group B. For a case drawn uniformly from these 200 hypothetical cases, risk is the probability of a defect conditional on automatic handling.</p>
+<noscript><p>The displayed values correspond to the initial settings. Interactive calculations require JavaScript.</p></noscript>
 <div class="cols">
 <form class="controls" id="settings" autocomplete="off" aria-label="Study assumptions">
 <div><div class="knob"><label for="coverage">Minimum expected automatic share</label><output id="c-out" for="coverage">80%</output></div>
@@ -278,49 +278,49 @@ footer strong{color:#fff}
 <div class="g-axis"><span>0%</span><span>5%</span><span>10%</span><span>15%</span><span>20%</span></div>
 </div>
 <p class="optional"><strong>Rule minimizing worst-case risk.</strong> <span id="rule">The probability of automatic action for each case is 23/25 (92%) in group A and 17/25 (68%) in group B. The expected review share is 20%. This rule exceeds the risk limit in at least one compatible assignment.</span></p>
-<p class="explanation">The comparison uses exact fractions. Percentages may be rounded. The two risks reflect uncertainty about the true labels, with no assigned confidence level. The expected review share gives no guarantee that available review slots will suffice. This finding grants no operating permission.</p>
+<p class="explanation">The calculation compares exact fractions before rounding percentages. The bounds describe uncertainty about labels on this population. They have no statistical confidence level. Actual demand for review can exceed its expected value. Staffing and operating decisions require separate evidence.</p>
 </div>
 </div>
 <details>
 <summary>How are the two risk bounds obtained?</summary>
 <div class="explain">
-<div><p><strong>The privacy condition.</strong> For each instruction, its probability in one group is at most the chosen ratio times its probability in the other. The rule may depend only on the group and fresh randomness. A separate mechanism is needed to protect confidential assessment records. This example assumes the two flag counts are known.</p>
-<p><strong>The two bounds.</strong> The favorable risk is the lowest risk attainable if the errors in the reference are located where they help the rule most. The robust risk is the smallest worst-case risk of one fixed rule across all such assignments. Both use expected automatic coverage. The band between them describes uncertainty about the labels under the assumed cap. No statistical confidence level is assigned.</p></div>
-<div><p><strong>The calculation.</strong> Let <i>c</i> be the automatic share and <i>R</i> the privacy ratio. Extra automatic actions can be referred at random without changing conditional risk. At the required share the two automatic probabilities sum to 2<i>c</i>. Their largest permitted difference is 2(1 − <i>c</i>)(<i>R</i> − 1)/(<i>R</i> + 1) for the displayed range.</p>
-<p>With favorable corrections, flags are removed first from group A. With adverse corrections, additional defects can concentrate there. Once the allowance reaches 16, equal automatic probabilities minimize worst-case risk. The decision uses exact integer comparisons before display rounding.</p></div>
+<div><p><strong>The privacy condition.</strong> The probability of either instruction in one group must be at most the chosen ratio times its probability in the other, in both directions. This example assumes known reference counts. Protecting confidential assessment records requires a separate mechanism.</p>
+<p><strong>The two bounds.</strong> An assignment of true labels is compatible if the number of disagreements with the reference stays within the selected limit. The favorable risk is the minimum over permitted rules and compatible assignments. The robust risk is the minimum over rules of the largest risk across compatible assignments. Both require the specified minimum expected share of automatic actions.</p></div>
+<div><p><strong>The calculation.</strong> Let <i>c</i> be the required automatic share and <i>R</i> the privacy ratio. If the expected share exceeds <i>c</i>, the service can refer a random fraction of automatic cases for review without changing conditional risk. At equality, the two group probabilities of automatic action sum to 2<i>c</i>. For the displayed range, their largest permitted difference is 2(1 − <i>c</i>)(<i>R</i> − 1)/(<i>R</i> + 1).</p>
+<p>A favorable assignment treats flags in group A as false alarms first, since the rule can act automatically more often in that group. An adverse assignment can concentrate additional defects in that group. With at least 16 possible reference errors, equal probabilities of automatic action minimize worst-case risk.</p></div>
 </div>
 </details>
 </div>
 </section>
 <section class="wrap evidence" id="evidence" aria-labelledby="evidence-title">
-<p class="eyebrow">Evidence &nbsp;/&nbsp; Scientific and commercial implications</p>
-<h2 id="evidence-title">What can a study establish?</h2>
+<p class="eyebrow">Illustrations &nbsp;/&nbsp; Evidence and cost</p>
+<h2 id="evidence-title">What can the comparison establish?</h2>
 <div class="records">
 <article>
 <p class="folio">01 &nbsp; Language-model illustration</p>
 <h3>Direct lookup and ranking with a known source key</h3>
-<p>On 1,733 equally weighted manual–task pairs, unrestricted lookup by exact task key returned 81 more structurally complete responses than MiniLM ranking. Each ranking procedure supplied at most five headings. The verifier already had the index used for direct lookup.</p>
+<p>For each of 1,733 equally weighted pairs of manuals and tasks, the verifier knew the exact task key. Direct lookup used the verifier’s index without a limit on the number of headings. Each ranking method returned at most five headings. Direct lookup produced 81 more structurally complete responses than MiniLM ranking.</p>
 <table>
 <thead><tr><th scope="col">Procedure</th><th scope="col">Complete responses</th></tr></thead>
 <tbody><tr><th scope="row">MiniLM sentence encoder</th><td>1,539</td></tr>
 <tr><th scope="row">Lexical ranking</th><td>1,556</td></tr>
 <tr><th scope="row">Direct lookup</th><td>1,620</td></tr></tbody>
 </table>
-<p class="small">Both recorded assessments of the MiniLM procedure withheld approval. The check measured coverage of required source sections. The correctness of free-form advice remains unverified.</p>
-<a class="action" href="../../language-services/demo/">Explore the archived 12.0 study <span aria-hidden="true">→</span></a>
+<p class="small">Both recorded assessments of the MiniLM procedure withheld approval. The comparison measures coverage of required source sections. It leaves the correctness of free-form advice open.</p>
+<a class="action" href="../../language-services/demo/">Interactive study of review workload <span aria-hidden="true">→</span></a>
 </article>
 <article>
 <p class="folio">02 &nbsp; Cost of evidence</p>
 <h3>Direct assessment and proxy validation</h3>
-<p>In a separate 150-case design, all proxy judgments were correct, but the assessor did not know this. Each design used 120 accurate judgments. Direct assessment by group gave the highest probability of ruling out every permitted rule.</p>
+<p>In a separate population of 150 cases, all proxy judgments were correct. The assessor initially lacked that information. Each sampling plan used 120 accurate expert judgments. Direct assessment by group gave the highest probability of excluding the entire family of rules.</p>
 <table>
 <thead><tr><th scope="col">Study design</th><th scope="col">Calculated probability of exclusion</th></tr></thead>
 <tbody><tr><th scope="row">Proxy validation, then assessment</th><td>41.69%</td></tr>
 <tr><th scope="row">Direct count of failures</th><td>53.00%</td></tr>
 <tr><th scope="row">Direct counts by group</th><td>98.82%</td></tr></tbody>
 </table>
-<p class="small">The two-stage design also used 120 proxy judgments. Its combined privacy ratio for a record in both samples was bounded by 16. Each direct design used a ratio of 4. The calculation in Section 10 concerns these sampling plans. The value to a site depends on local costs and the spending still avoidable.</p>
-<a class="action" href="CertHead-Research-12.5-Pilot.pdf">Read the proposed pilot brief <span aria-hidden="true">↗</span></a>
+<p class="small">The two-stage design also used 120 proxy judgments. For a record in both samples, the combined privacy ratio was at most 16. Each direct design used a ratio of 4. Section 10 compares these specific sampling plans. The value of an exclusion depends on the cost of evidence and the expenditure the operator can still avoid.</p>
+<a class="action" href="CertHead-Research-12.5-Pilot.pdf">Proposed pilot study <span aria-hidden="true">↗</span></a>
 </article>
 </div>
 </section>
@@ -328,8 +328,8 @@ footer strong{color:#fff}
 <footer>
 <div class="wrap">
 <div class="meta">
-<p><strong>CertHead &nbsp;·&nbsp; Research Release 12.5 · Revision 1</strong> &nbsp; / &nbsp; 29 December 2026<br>This illustration assumes a fixed population and one private binary instruction per case. It does not certify a transmitted response, future performance, industrial readiness or financial savings. All operating decisions require separate authorization.</p>
-<div class="links"><a href="https://github.com/MohitKumarRostock/CertHead/tree/main/research/12.5">Reproduction guide</a><a href="DOWNLOADS.sha256">Checksums</a><a href="https://github.com/MohitKumarRostock/CertHead/releases/tag/research-12.5">Original 12.5</a><a href="../../">Project home</a><a href="#main">Back to top ↑</a></div>
+<p><strong>CertHead &nbsp;·&nbsp; Research Release 12.5</strong> &nbsp; / &nbsp; 29 December 2026<br>The interactive study covers a fixed population and a single randomized instruction per case. A transmitted answer requires its own privacy analysis. Future performance and financial savings require separate evidence. No calculation authorizes deployment.</p>
+<div class="links"><a href="https://github.com/MohitKumarRostock/CertHead/tree/main/research/12.5">Reproduction guide</a><a href="DOWNLOADS.sha256">Checksums</a><a href="https://github.com/MohitKumarRostock/CertHead/releases/tag/research-12.5">Research archive</a><a href="../../">CertHead documentation</a><a href="#main">Back to top ↑</a></div>
 </div>
 </div>
 </footer>
@@ -383,7 +383,7 @@ const settings=['coverage','ratio','errors','target'].map($);
 const text=(id,s)=>$(id).textContent=s;
 const states={
  excluded:['Family excluded','Even under the most favorable assignment of true labels, every permitted rule exceeds the risk limit.'],
- supported:['Rule supported','One rule satisfies the privacy, frequency and risk requirements under every compatible assignment of true labels.'],
+ supported:['Rule supported','One rule meets the privacy, automatic handling and risk requirements under every compatible assignment of true labels.'],
  unresolved:['Unresolved','At least one assignment of true labels admits a qualifying rule. No single rule qualifies under every compatible assignment.']
 };
 function plot(C,R,m,tenth,v) {

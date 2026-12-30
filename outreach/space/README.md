@@ -19,29 +19,13 @@ tags:
   - regression
 ---
 
-# CertHead — Risk and Privacy Certificates for Trustworthy AI
+# Private prediction with a fixed encoder
 
-CertHead studies whether an AI service can limit what a message reveals about an input, handle a required share of cases automatically and control the error rate among those cases. A certificate identifies the service, the population, the observations available to each recipient and the assumptions on which the guarantee depends.
+This offline demonstration illustrates how CertHead 2.1.0 evaluates a task-specific prediction model. It uses synthetic cases and recorded evidence. The [current interactive demonstration](https://huggingface.co/spaces/MohitKumarRostock/CertHead) also covers the joint assessment of privacy, risk and cost in [version 2.2.0](https://mohitkumarrostock.github.io/CertHead/joint.html).
 
-CertHead v2.1.0 evaluates a task-specific model, called a prediction head, on features from a fixed encoder. It supports binary classification and bounded regression.
+The [scientific framework](https://arxiv.org/abs/2612.36569v1) covers private task adaptation. The [release directory](https://mohitkumarrostock.github.io/CertHead/releases.html) identifies the software, research reports and assumptions for each study.
 
-## Joint privacy and risk certification for trustworthy AI
-
-**[Integrated research candidate 0.1.0rc3](https://mohitkumarrostock.github.io/CertHead/research/12.26/)** assesses private prediction and intervention under limits on risk, call capacity and cost. A language-model illustration shows when complementary access to evidence helps and when the same rule fails. The project has checked the calculations internally. Independent technical evaluation remains open.
-
-[Review package](https://mohitkumarrostock.github.io/CertHead/research/12.26/CertHead-Phase-12.26-Review.zip) · [Qualification study](https://mohitkumarrostock.github.io/CertHead/research/12.26/CertHead-Phase-12.26.pdf) · [Interactive illustration](https://mohitkumarrostock-certhead.static.hf.space/research-12.25.html) · [Offline software](https://mohitkumarrostock.github.io/CertHead/research/12.26/CertHead-Phase-12.25-RC3.zip) · [Earlier candidate RC2](https://mohitkumarrostock.github.io/CertHead/research/12.19/)
-
-The static demonstration shows eight recorded assessments and a local sensitivity calculation. It sends no prompts and runs no language model. The numerical example concerns a binary support decision and simulated access to evidence.
-
-**[Research Release 12.5, Revision 1](https://mohitkumarrostock.github.io/CertHead/research/12.5/)** derives two exact risk bounds for a fixed population with known groups, a randomized review instruction and imperfect reference judgments. The first determines when the evidence excludes every permitted rule. The second determines when one rule meets the requirements under every compatible assignment of true labels. Assessing a fixed service for future use requires separate evidence.
-
-The [interactive study](https://mohitkumarrostock.github.io/CertHead/research/12.5/#study) uses 200 hypothetical cases. Its workload limit concerns the expected review share. Actual demand can exceed that share. Staffing decisions require separate evidence.
-
-[Research report](https://mohitkumarrostock.github.io/CertHead/research/12.5/CertHead-Research-12.5.pdf) · [Interactive study](https://mohitkumarrostock.github.io/CertHead/research/12.5/) · [Reproducibility kit](https://mohitkumarrostock.github.io/CertHead/research/12.5/CertHead-Research-12.5-Kit.zip) · [Proposed pilot](https://mohitkumarrostock.github.io/CertHead/research/12.5/CertHead-Research-12.5-Pilot.pdf)
-
-The language-model and industrial examples are illustrative. They establish no deployment approval or demonstrated savings. The nine certificates and the stable software remain at v2.1.0.
-
-## What does CertHead certify?
+## Requirements for private prediction
 
 A prediction head qualifies only if it meets all nine requirements in a single evaluation. Seven certificates give confidence bounds on expected performance on the same labeled records. Two establish differential privacy under the assumptions below. An inconclusive result prevents qualification.
 
@@ -69,7 +53,7 @@ A normalized score of at least 0.5 triggers a review request. A positive case ha
 
 <a id="which-assumptions-matter"></a>
 
-## Under what assumptions do the guarantees hold?
+## Assumptions and scope
 
 **Study design.** The encoder converts each input into numerical features. The team chooses the encoder, preprocessing steps, features, interval boundaries, public reference model and study plan independently of the protected records. In the scheduled evaluation protocol, each candidate uses one feature. The team divides its range into two, three or four intervals.
 
@@ -87,7 +71,7 @@ A normalized score of at least 0.5 triggers a review request. A positive case ha
 
 [Scientific foundations](https://mohitkumarrostock.github.io/CertHead/foundations.html) · [Certificate definitions and calculations](https://mohitkumarrostock.github.io/CertHead/certificates.html) · [Subgroup performance and review capacity](https://mohitkumarrostock.github.io/CertHead/assurance.html) · [Limitations](https://mohitkumarrostock.github.io/CertHead/limitations.html)
 
-## How do the certificates guide model selection?
+## Model selection and authorization
 
 The evaluation determines which candidates qualify. A separate selection rule determines which qualifying model the service authorizes. The **Model selection** view shows how these two decisions differ.
 
@@ -137,9 +121,9 @@ The wind study simulated a 14-day delay for the third evaluation. All other dela
 
 <a id="when-can-a-language-service-rely-on-private-review"></a>
 
-## What can a review decision reveal about a request?
+## Illustration with language-model services
 
-**Separate research on language services.** Phase 12.0 studies how a language service requests human review and assesses failures among requests that receive no review. The coordinator observes a randomized instruction at a scheduled time. The request and the proposed answer remain local. The privacy guarantee limits how much the probability of either instruction can change when the local information changes.
+**Review decisions.** The study examines how a language service requests human review and assesses failures among requests that receive no review. The coordinator observes a randomized instruction at a scheduled time. The request and the proposed answer remain local. The privacy guarantee limits how much the probability of either instruction can change when the local information changes.
 
 For a specified distribution of requests, the expected fraction sent for review must be at most 20%. Among unreviewed requests, the probability of an incorrect, incomplete or withheld answer must be at most 5%. A separate assessment limits what its decision reveals about any one assessment record. These requirements are separate from the nine certificates in v2.1.0.
 
@@ -147,7 +131,7 @@ The [research report and replay](https://github.com/MohitKumarRostock/CertHead/t
 
 The [interactive study](https://mohitkumarrostock.github.io/CertHead/language-services/demo/) shows how the mix of requests affects expected review workload. It specifies no staffing level. The [standalone demonstration](https://huggingface.co/spaces/MohitKumarRostock/CertHead/resolve/main/language-services.html?download=true) also runs offline.
 
-## How can an independent evaluator check the results?
+## Independent evaluation of the prediction model
 
 The [reproduction guide](https://mohitkumarrostock.github.io/CertHead/reproduce.html) explains how to verify the installation, reconstruct five model decisions and test whether the verifier detects a change to a copy of the evidence. The [evaluation kit](https://mohitkumarrostock.github.io/CertHead/evaluation.html) requires Python 3.10 or later. The [report form](https://certhead-evaluation.coyswordfish5.chatgpt.site/) accepts successful, unsuccessful and incomplete attempts.
 
@@ -170,7 +154,7 @@ The [Space discussion](https://huggingface.co/spaces/MohitKumarRostock/CertHead/
 
 ## Attribution
 
-- **CertHead project (2026).** [*Joint Privacy and Risk Certification for Trustworthy AI*](https://mohitkumarrostock.github.io/CertHead/research/12.5/). Research Release 12.5, Revision 1, 29 December 2026. [Research kit](https://github.com/MohitKumarRostock/CertHead/tree/main/research/12.5) · [BibTeX](https://github.com/MohitKumarRostock/CertHead/blob/main/research/12.5/CITATION.bib) · [Original 12.5 release](https://github.com/MohitKumarRostock/CertHead/releases/tag/research-12.5)
+- **CertHead project (2026).** [*Joint Privacy and Risk Certification for Trustworthy AI*](https://mohitkumarrostock.github.io/CertHead/research/12.5/). Research Release 12.5, 29 December 2026. [Research kit](https://github.com/MohitKumarRostock/CertHead/tree/main/research/12.5) · [BibTeX](https://github.com/MohitKumarRostock/CertHead/blob/main/research/12.5/CITATION.bib) · [Original 12.5 release](https://github.com/MohitKumarRostock/CertHead/releases/tag/research-12.5)
 - **Original research** by Mohit Kumar and Somayeh Kargaran (2026). [Certified Private Task Adaptation for Trustworthy AI: A Model-Agnostic Framework](https://arxiv.org/abs/2612.36569). [Version 1](https://arxiv.org/abs/2612.36569v1).
 - **Software** by Mohit Kumar (2026). [CertHead 2.1.0](https://doi.org/10.5281/zenodo.25585259).
 - Copyright 2026 Mohit Kumar. Original code [Apache 2.0](https://github.com/MohitKumarRostock/CertHead/blob/main/LICENSE), original documentation [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Third-party material](https://github.com/MohitKumarRostock/CertHead/blob/main/THIRD_PARTY.md).

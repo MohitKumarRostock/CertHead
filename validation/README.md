@@ -1,57 +1,81 @@
 # CertHead 2.1.0 validation kit
 
-[Protocol](https://mohitkumarrostock.github.io/CertHead/validation.html) · [Report template](REPORT_TEMPLATE.md) · [Dashboard](https://mohitkumarrostock.github.io/CertHead/dashboard.html) · [Submit an authorized public summary](https://github.com/MohitKumarRostock/CertHead/issues/new?template=validation.yml)
+[Evaluation protocol](https://mohitkumarrostock.github.io/CertHead/validation.html) · [Report template](REPORT_TEMPLATE.md) · [Public results](https://mohitkumarrostock.github.io/CertHead/dashboard.html) · [Submission form](https://certhead-evaluation.coyswordfish5.chatgpt.site/)
 
-The validation kit checks installation, model selection and detection of altered evidence. It uses published statistics and an event log from a simulation with historical wind turbine measurements. Record the source commit for the kit and any [notebooks](../notebooks) you use. Identify the software you tested by package name, version and file hash. Reproducing the results grants no permission to deploy a model.
-
-The [independent review worksheet](INDEPENDENT_REVIEW.md) describes two calculations for experiment V3. Find the minimum prediction risk and compare the probabilities of each possible message across input indices. Save both results before reading the reference results, source code or dashboard.
-
-<a id="phase-4-independent-reproduction"></a>
-<a id="phase-4--independent-reproduction"></a>
-
-<a id="reproduce-the-five-wind-study-decisions"></a>
-
-## Reproduce model selection decisions
-
-[Download and extract the evaluation kit](https://mohitkumarrostock.github.io/CertHead/reproduce.html). Run `python -I reproduce.py` in the extracted folder. To build the kit from the repository and test it outside the source tree, run `python -I validation/exercise_kit.py` from the repository root.
-
-The kit also runs a [separate Python program](inspect_wind.py). This program opens the Python package file, called a *wheel*, without importing CertHead. The program uses the published bounds to check each candidate against the nine requirements. It reconstructs the model selection decisions and checks them against the event log. It assumes that the published interval endpoints are correct. The project supplies both programs. An independent mathematical derivation requires a separate calculation.
-
-The [project test records](rehearsal.json) document two runs with the same kit identifier. One used a download from PyPI. The other used a saved wheel. Keep each record associated with the identifier of the kit that produced it.
-
-Keep evaluators’ JSON files outside this directory. The files can be edited locally, so they cannot establish an evaluator’s identity or independence.
-
-### Review a reproduction
-
-1. Confirm the evaluator’s consent to public listing. Ask about prior involvement, assistance and conflicts of interest. Exclude project tests, duplicate submissions and repetitions of the published answer from the count of independent reports.
-2. For V1, check the kit identifier or the source commit of the standalone script. Confirm the distribution name, wheel hash, software version reported by the command line, computing environment and installation method.
-3. For V2, confirm that the verifier accepted the unaltered export with the published evidence identifier. Check the selected model and all nine requirements in each of the five periods. Compare the decisions and counts with the published results. Confirm that verification consumed no privacy budget and granted no permission to deploy.
-4. For V4, confirm that the evaluator increased the report count by one in a copy only. The verifier must reject the copy specifically because its contents differ from the published evidence. An unrelated command error leaves the test inconclusive.
-5. Ask the evaluator to explain why the service withheld predictions between authorization expiry and the next decision. The explanation should use the published dates. Investigate any disagreement with the separate Python program. Never request private logs.
-6. Record the three outcomes together. Describe the assistance received, repeated attempts and the checks you performed. A JSON file or a demo check-in alone cannot justify a Pass. Reports from the console-only procedure are also eligible.
-7. Count only verified independent reports with a Pass or Fail for all three tests toward the five-report target. Report the number of successful reproductions separately. A successful reproduction requires all three tests to pass.
-
-## Download and report without GitHub
-
-The [evaluation page](https://mohitkumarrostock.github.io/CertHead/evaluation.html) links to the demonstration, ZIP archive and [report form](https://certhead-evaluation.coyswordfish5.chatgpt.site/). To build the ZIP and its checksum, run `python -I validation/build_kit.py --out site/downloads` from the repository root. The kit identifier refers to the files in the ZIP. The software version identifies the package under test.
-
-### Maintainer procedure for external reports
-
-1. Use the site owner account to review submissions in the private evaluation inbox. Treat every entry as unverified. Check for duplicate submissions across the form and GitHub. Never copy the inbox, receipts or private text into the repository.
-2. Check for explicit consent to publication. Without consent, keep the entry private and exclude it from the public register. If consent is unclear, the same restrictions apply.
-3. With consent, examine the evidence and write a summary containing only the facts needed to evaluate the claim. Remove personal details and the receipt. Exclude trial registration details unless the evaluator has also approved publication of those details. If you cannot remove sensitive information reliably, keep the entry private.
-4. After these checks, open a public validation issue on behalf of the evaluator. Identify the source, submission route and date. Classify the relationship of the person who performed the evaluation, regardless of whose account posted the issue.
-5. Follow the public register procedure below. The evaluator and reviewer must be different people. Check the declared relationship against the available evidence. Use `Undetermined` if independence remains uncertain. A demo check-in or an internal test cannot establish an external reproduction.
+An evaluator can reproduce a selection decision, derive a risk bound independently or observe how a model behaves during a trial. Each question requires different evidence. This kit assesses **fixed-encoder prediction in v2.1.0**. The [joint assessment in v2.2.0](https://mohitkumarrostock.github.io/CertHead/joint.html) examines a fixed intervention and its disclosure to a specified recipient.
 
 <a id="take-part-in-phase-2"></a>
 
 ## Choose an evaluation
 
-[Choose an evaluation](https://mohitkumarrostock.github.io/CertHead/participate.html) that addresses the claim you want to test. For V8, use the [application plan](APPLICATION_PLAN.md) and [shadow evaluation procedure](SHADOW_TRIAL.md).
+For an independent calculation, begin with the [worksheet](INDEPENDENT_REVIEW.md). The source code, protocol and dashboard contain reference results. Save both calculations in V3 before consulting them.
 
-For the console-only test of V1, V2 and V4, compare the wheel hash in [benchmark.py](benchmark.py) with the [release record](../RELEASE.md). Copy the script to an empty folder. Run `python -I benchmark.py --reproduce` in that folder using Python 3.10 or later with `venv`.
+| Question | Evidence | Procedure |
+|---|---|---|
+| Does the software reproduce the published model choices and reject altered evidence? | Verified installation, decision history and response to a changed report count | [V1, V2 and V4](START_HERE.md) |
+| Can an evaluator derive the minimum prediction risk and the probability ratios for randomized messages? | Independent derivation using exact fractions | [V3](INDEPENDENT_REVIEW.md) |
+| How does the system account for privacy loss? | Mathematical argument and ledger tests | [V5](INDEPENDENT_REVIEW.md#v5--privacy-accounting-worksheet) |
+| When must the service withhold predictions? | Tests of screening, review workload, expiry and suspension | [V6 and V7](https://mohitkumarrostock.github.io/CertHead/validation.html#v6-withhold-when-evidence-is-insufficient) |
+| Does the implementation follow a registered plan on another task? | Prespecified criteria and a record of every decision | [V8 application plan](APPLICATION_PLAN.md) and [shadow trial guide](SHADOW_TRIAL.md) |
 
-The script installs the specified wheel from PyPI in a temporary environment. It checks the installation and the evidence, then removes the environment. It sends no report. Use the [report template](REPORT_TEMPLATE.md) to record the script’s source commit or hash, operating system, Python version, assistance received and outcome for each test.
+Each report identifies the software distribution, its version and file hash. The kit identifier describes the evaluation materials. Kits can differ even when they test the same software. For repository files and [notebooks](../notebooks), record the source commit.
+
+<a id="phase-4-independent-reproduction"></a>
+<a id="phase-4--independent-reproduction"></a>
+<a id="reproduce-the-five-wind-study-decisions"></a>
+
+## Reproduce model selection decisions
+
+The historical simulation used wind turbine measurements together with assumed request times, label delays and costs. The published statistics and event log suffice to reconstruct the five decisions. No original turbine records are needed.
+
+[Download the evaluation kit and verify its checksum](https://mohitkumarrostock.github.io/CertHead/reproduce.html). The [installation instructions](START_HERE.md) cover online and offline use. The following command runs in the extracted folder with Python 3.10 or later.
+
+```sh
+python -I reproduce.py
+```
+
+The program installs the specified package in a temporary environment, checks the decisions and tests the response to an altered copy. A [separate program](inspect_wind.py) opens the package file, or *wheel*, without importing CertHead. It checks 12 candidates against nine requirements over five periods using the published interval endpoints. It then compares the reconstructed decisions with the event log.
+
+Both programs come from the project. They assume the interval endpoints are correct. They cannot establish the origin of the observations, the mathematical validity of the bounds or permission to deploy a model. The [project test records](rehearsal.json) describe two runs of the same kit, one with a PyPI download and one with a saved wheel.
+
+For a console-only evaluation, compare the wheel hash in [benchmark.py](benchmark.py) with the [release record](../RELEASE.md). Copy the script into an empty directory and run `python -I benchmark.py --reproduce` there. The script uses `venv` and access to PyPI. It sends no report.
+
+### Review a reproduction
+
+| Check | Evidence needed for a pass |
+|---|---|
+| V1 | The installation uses the identified wheel in a clean environment. The package hash and version match the release and the dependency check succeeds. |
+| V2 | Verification accepts the original export under the trusted identifier. All five decisions and associated counts match. Each selected model meets all nine requirements. Verification consumes no additional privacy budget and grants no permission to deploy. |
+| V4 | Increasing the report count by one in a copy causes the verifier to reject that copy because the contents differ. An unrelated error leaves the result inconclusive. |
+
+The [short report](SHORT_REPORT.md) records all three outcomes, repeated attempts, assistance and any conflicts of interest. A reviewer also checks the explanation for the gap between expiry and the next decision and examines any disagreement between the two programs. A JSON file alone cannot establish the reviewer’s or evaluator’s independence.
+
+## Download and report without GitHub
+
+The [evaluation page](https://mohitkumarrostock.github.io/CertHead/evaluation.html) links to the demonstration, archive and [report form](https://certhead-evaluation.coyswordfish5.chatgpt.site/). The form sends a summary for review. The [GitHub issue form](https://github.com/MohitKumarRostock/CertHead/issues/new?template=validation.yml) makes the report and account name public immediately. Select one route and share only an approved summary. Keep individual records, identifiers, local JSON files, logs, receipts, credentials and privacy ledgers private. Suspected data disclosures, incorrect certificates and unauthorized predictions require [confidential reporting](../SECURITY.md).
+
+<a id="maintainer-procedure-for-external-reports"></a>
+<a id="maintain-the-public-register"></a>
+
+### Review and consent
+
+Listing in the [public register](reports.json) requires separate consent. Without explicit permission for publication, a submission through the report form remains private. With permission, a reviewer checks the summary for sensitive information before any public listing. Publication of the three additional V8 fields requires separate approval.
+
+A reviewer other than the evaluator checks the scope, evidence, registered criteria, assistance and relationship to the project. The reviewer classifies the evaluator as independent, collaborating or undetermined. A verified report can document a failed experiment. Withdrawn reports leave the active totals. Existing public issues and Git history may remain accessible. The [register procedure](https://github.com/MohitKumarRostock/CertHead/blob/c0ffb2e9155989c213944dce355c98214b3642d4/validation/README.md#maintain-the-public-register) specifies how decisions and corrections are recorded.
+
+<a id="review-phase-2-evidence"></a>
+<a id="count-reports-toward-the-evaluation-targets"></a>
+
+### Interpretation of the evaluation totals
+
+The [counting rules](https://mohitkumarrostock.github.io/CertHead/dashboard.html#phase-2-counting-rules) apply to [four evaluation targets](https://mohitkumarrostock.github.io/CertHead/participate.html). Duplicate submissions and repeated runs of one evaluation count once. A report may contribute to several targets.
+
+- A complete independent reproduction records a pass or fail for each of V1, V2 and V4. A successful reproduction requires all three to pass.
+- An independent review of V3 requires the evaluator’s own derivation. Passing V5 requires both mathematical justification and successful ledger tests.
+- A V8 integration test can pass when the software correctly withholds every prediction. The report must explain whether any model met all nine requirements.
+- A prospective industrial trial observes actual operations with human control. Historical or simulated observations cannot establish this result.
+
+For qualifying V8 trials, the public fields `application_id` and `encoder_id` identify distinct applications and fixed encoders. The register assigns numbers independently of site identifiers. The field `site_shadow` indicates whether the trial observed an industrial process during operation. If consent or evidence is insufficient, all three fields are omitted. The remaining report can still contribute to the applicable experiment totals.
 
 ## Reproduce the project checks
 
@@ -70,7 +94,7 @@ The benchmark uses a temporary directory. It checks the installed command-line p
 
 The operating system, Python version and elapsed time can vary. The benchmark measures the time required to start the verification process and complete a single run. It gives no estimate of the time needed for an individual prediction.
 
-The mathematical check uses exact fractions and the Python standard library. It calculates minimum risk for a finite probability distribution and checks the randomized response probabilities for two and three possible outputs. Running the supplied check reproduces the calculation. An independent review requires the evaluator’s own derivation.
+The mathematical check uses exact fractions and the Python standard library. It calculates minimum risk for a finite distribution and checks randomized response for two and three possible outputs. Running the supplied code reproduces the calculation. Independent review requires the evaluator’s own derivation.
 
 To run all three notebooks in separate Jupyter kernels, use Python 3.12, the same wheel and the tools listed below. The installation cells require access to PyPI in a clean environment. The script leaves the notebook files in the repository unchanged.
 
@@ -79,41 +103,4 @@ python -m pip install nbclient==0.11.0 nbformat==5.11.1 ipykernel==7.4.0
 python -I validation/run_notebooks.py
 ```
 
-## Maintain the public register
-
-1. Review each [validation issue](https://github.com/MohitKumarRostock/CertHead/issues/new?template=validation.yml) for sensitive information and explicit consent to public listing. Exclude issues without consent. Keep private details and raw output out of the register. Follow the [private reporting policy](../SECURITY.md) for sensitive findings.
-2. The register covers reports from people outside the maintainer team. Classify each contributor’s relationship to the project as `Independent`, `Collaborating` or `Undetermined` after reviewing involvement and assistance. The public issue link provides attribution. Report the author’s own tests separately.
-3. Count an issue that covers multiple experiments as one report. Consolidate corrections in the same entry. Use separate issues for different trials if combining them would obscure the individual results.
-4. After screening, add the entry to [reports.json](reports.json). Record the positive GitHub issue number, date in YYYY-MM-DD format and contributor relationship. Set `consent` to `true`, `state` to `Submitted` and `review_comment` to `null`.
-5. In `outcomes`, map each attempted experiment’s identifier to `Pass`, `Fail`, `Inconclusive` or `Blocked`. Omit experiments that the evaluator did not attempt.
-6. A reviewer other than the evaluator checks the procedure, registered criteria, source of the evidence, scope and outcome. Record the decision in a public issue comment without disclosing sensitive information. For `Verified`, `Disputed` and `Withdrawn` reports, set `review_comment` to the numeric identifier of that comment.
-7. A verified failure remains a failure. Only verified independent reports count toward the totals for each experiment. If the contributor withdraws consent, remove the entry and regenerate the dashboard. The public issue and Git history remain publicly accessible.
-8. Run the commands below. Submit the register and dashboard together for maintainer review. Publish approved documentation from `main` using the manual GitHub Pages workflow. The workflow does not publish issue text automatically.
-
-```sh
-python validation/dashboard.py
-python validation/dashboard.py --check
-python -m unittest discover -s validation -p "test_*.py"
-```
-
-The tests use synthetic reports held in memory. The dashboard displays the register generated from `reports.json`. It does not retrieve submissions when a reader opens the page. For the dated project benchmarks, maintain a separate record of the supporting evidence and approval for each reported result.
-
-<a id="review-phase-2-evidence"></a>
-
-## Count reports toward the evaluation targets
-
-Apply the [counting rules](https://mohitkumarrostock.github.io/CertHead/dashboard.html#phase-2-counting-rules) to the [four evaluation targets](https://mohitkumarrostock.github.io/CertHead/participate.html). A verified report can contribute to several targets. Consolidate duplicate reports of one evaluation. Count V3 only when the evaluator derived the result independently. V5 requires a mathematical justification of the privacy accounting and successful tests of the privacy ledger.
-
-A V8 integration test checks whether the system followed the registered plan. For a verified Pass from an independent or collaborating evaluator, examine the dated registration, application, fixed encoder and authorization history. Confirm that the recorded decisions can be reproduced.
-
-If the evaluator also consents to publication of the registration details, include all three fields below in the report. Otherwise omit all three. Remove them if the report ceases to meet the criteria.
-
-| Field | Reviewer action |
-|---|---|
-| `application_id` | Assign the next positive register number when an application first appears. Reuse it across repeat runs and encoder changes for that application. |
-| `encoder_id` | Assign a separate positive register number for each distinct fixed encoder. Reuse it across applications. An encoder retains its number when only the interval thresholds or file names change. |
-| `site_shadow` | Set to `true` only for a documented shadow evaluation alongside actual industrial operations with human control. Set to `false` for historical or simulated trials. |
-
-Check existing assignments before adding a report. The numbers identify entries only within the public register. Never copy or derive them from site codes, device identifiers, hashes or private records.
-
-If the evidence is insufficient to distinguish applications or encoders, or to verify site participation safely, omit all three fields. Reports without these fields can still count toward the applicable experiment totals.
+The [kit builder](build_kit.py) produces a ZIP file and its checksum with `python -I validation/build_kit.py --out site/downloads`. The command `python -I validation/exercise_kit.py` tests a local build outside the source tree. Both commands run from the repository root. For a published result, the kit identifier in the report must match the archive used for that evaluation.

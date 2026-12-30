@@ -1,6 +1,6 @@
 ---
-title: Evaluate CertHead and report a result
-description: Examine prediction risk and differential privacy, reproduce model selection decisions, or test whether CertHead v2.1.0 detects a change in the published results.
+title: Evaluation of privacy and prediction risk
+description: The v2.1.0 evaluation kit reconstructs five decisions. Separate exercises examine the mathematics, privacy accounting and response to altered evidence.
 hide: [toc]
 ---
 
@@ -8,9 +8,11 @@ hide: [toc]
 
 <div class="ch-label">CertHead 2.1.0 &nbsp; / &nbsp; External evaluation</div>
 
-# How would you test a trustworthy AI claim?
+<a id="how-would-you-test-a-trustworthy-ai-claim"></a>
 
-An evaluator can derive a risk bound independently, examine the information that leaves the device or verify when the service must withhold a prediction. Each test can be completed without a GitHub account.
+# Evaluation of privacy and prediction risk
+
+Reproducing a decision tests the software against a published record. Deriving a risk bound tests the mathematics. Reviewing the information that leaves a device tests the assumptions behind the privacy claim. Each evaluation can proceed without a GitHub account.
 
 <div class="ch-links" markdown="1">
 
@@ -19,7 +21,9 @@ An evaluator can derive a risk bound independently, examine the information that
 </div>
 </div>
 
-**Already have findings?** [Send a report without GitHub](https://certhead-evaluation.coyswordfish5.chatgpt.site/) or [open a public GitHub issue](https://github.com/MohitKumarRostock/CertHead/issues/new?template=validation.yml).
+The evaluation kit covers fixed-encoder prediction in v2.1.0. The [joint assessment in v2.2.0](joint.md) has its own inputs, privacy condition and verification procedure.
+
+[Submit an evaluation without GitHub](https://certhead-evaluation.coyswordfish5.chatgpt.site/) or [open a public GitHub issue](https://github.com/MohitKumarRostock/CertHead/issues/new?template=validation.yml).
 
 ## Choose a starting point
 
@@ -34,9 +38,9 @@ An evaluator can derive a risk bound independently, examine the information that
 
 ### Explore risk, workload and delayed labels
 
-The demonstration opens with **Nine certificates**. Each certificate identifies the quantity under assessment, the decision rule and its assumptions.
+The **Nine certificates** view identifies the quantity, decision rule and assumptions for each requirement.
 
-The **Experiments** view illustrates three questions. How does expected squared error differ from the squared error of the mean score? How many review slots keep the probability of excess demand at or below 5%? What happens when authorization expires before the labels arrive?
+The **Experiments** view compares expected squared error with the squared error of the mean score. It also examines the number of review slots needed to limit the probability of excess demand to 5% and the effect of delayed labels on authorization.
 
 [Explore the framework and examples](https://mohitkumarrostock.github.io/CertHead/demo/)
 
@@ -62,18 +66,18 @@ The evaluation kit installs CertHead in a temporary Python environment and recon
 
 ### Review risk and privacy guarantees
 
-The mathematical review (V3) has two parts. Find the minimum expected squared error for a small decision tree. Then compare the probabilities of each possible message across input indices. Save both results before consulting the protocol, source code or dashboard. A separate review (V5) examines how the software accounts for privacy loss.
+The mathematical review (V3) asks reviewers to minimize expected squared error for a small decision tree and compare message probabilities across input indices. Reviewers record both results before consulting the protocol, source code or dashboard. A separate review (V5) examines privacy accounting.
 
 [Read the worksheet](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/INDEPENDENT_REVIEW.md)
 
 </div>
 </div>
 
-The demo shows how CertHead selected a model and checked its authorization in a [simulation with historical wind turbine measurements](wind.md). The simulation specified request times, delays in receiving measured power values and costs. Reproducing the results requires a separate installation, reconstruction of the five decisions and a test of the verifier on an altered copy of the evidence.
+**Illustration with historical measurements.** A [wind power simulation](wind.md) uses historical measurements with specified request times, label delays and costs. The demonstration displays the decisions. Reproduction requires an installation, reconstruction of the five decisions and verification of a deliberately altered copy.
 
 ## Which results does this kit cover?
 
-The kit checks the recorded decisions and the integrity of the evidence distributed with v2.1.0. These checks cover the wind power simulation. The [synthetic examples](assurance.md) provide a separate Python calculation of overall recall, subgroup recall and the probability of exceeding review capacity. The kit does not test the experimental safeguards described in the [summary of the internal evaluation](evidence.md).
+The kit checks the model selection decisions and the integrity of the published wind evidence. The [synthetic examples](assurance.md) calculate overall recall, subgroup recall and the probability of exceeding review capacity separately. The [prototype safeguards](evidence.md) lie outside the scope of the kit.
 
 ## Run the kit
 
@@ -87,7 +91,7 @@ The kit checks the recorded decisions and the integrity of the evidence distribu
 python -I reproduce.py
 ```
 
-Keep `attempt-01.json` on your computer. The file includes the result of a separate calculation that uses the published interval endpoints and event log. Record the outcomes of three tests in one report.
+The local file `attempt-01.json` includes a separate calculation based on the published interval endpoints and event log. One report should record the three outcomes individually.
 
 - **V1** checks the package installation.
 - **V2** reconstructs the five model selection decisions.
@@ -99,10 +103,10 @@ For a trial on another task, complete `APPLICATION_PLAN.md` privately before acc
 
 ## Report a finding
 
-The [report form](https://certhead-evaluation.coyswordfish5.chatgpt.site/) accepts summaries for all eight experiments. A maintainer receives each submission. Keep the receipt and full report locally. Publication of a redacted summary on GitHub and the [dashboard](dashboard.md) requires separate consent. For an application trial (V8), an additional consent option covers the registration numbers assigned to the application and the encoder. It also covers whether the trial observed a real industrial process. The public counts exclude summaries without permission for publication.
+The [report form](https://certhead-evaluation.coyswordfish5.chatgpt.site/) accepts summaries for all eight experiments. A maintainer receives the submission. Keep the receipt and full report locally. A redacted summary may appear on GitHub and the [dashboard](dashboard.md) only with separate consent. For an application trial (V8), a further consent option covers the application and encoder registration numbers and whether the trial observed a real industrial process. Public counts exclude reports without permission for publication.
 
-The [GitHub alternative](https://github.com/MohitKumarRostock/CertHead/issues/new?template=validation.yml) publishes your issue and username immediately. Choose one submission route. Both require a review before the result can count as verified.
+The [GitHub issue form](https://github.com/MohitKumarRostock/CertHead/issues/new?template=validation.yml) makes the issue and username public immediately. Select one submission route. Verification requires review for either route.
 
 Exclude individual records, sensitive identifiers, logs and credentials from both forms. If you suspect a data disclosure, an incorrect certificate or an unauthorized prediction, use [private reporting](https://github.com/MohitKumarRostock/CertHead/security/policy).
 
-[View the participation goals](dashboard.md#phase-3-outreach) · [Cite the paper and software](citation.md)
+[Participation and evaluation targets](dashboard.md#phase-3-outreach) · [Cite the paper and software](citation.md)

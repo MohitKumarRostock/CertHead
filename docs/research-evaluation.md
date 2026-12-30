@@ -1,48 +1,48 @@
 # Independent evaluation of joint privacy and risk certification
 
-**Archived RC2 record.** The [integrated research candidate and current review materials](https://mohitkumarrostock.github.io/CertHead/research/12.26/) are available separately.
+**Review protocol for research software `certhead-unified 0.1.0rc2`**
 
-**CertHead · Phase 12.20**  
-Research software under review — `certhead-unified 0.1.0rc2` from Phase 12.19. Stable software remains `certhead-ai 2.1.0`.
+This protocol tests whether an evaluator can predict the decision for a new artificial case, reproduce the calculation and identify exactly what the privacy statement protects. The experiment uses the [v2.1.0 predictor](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.1.0). The [RC3 evaluation](integrated-evaluation.md) and [v2.2.0 assessment](joint.md) have separate specifications.
 
-Can an evaluator predict the decision on a new artificial case, reproduce the calculation and identify exactly what the privacy statement protects? This protocol separates a prediction recorded before execution from subsequent software checks and scientific judgment.
-
-[Download the research kit](https://mohitkumarrostock.github.io/CertHead/research/12.19/CertHead-Phase-12.19-RC2.zip) · [Local registration form](https://mohitkumarrostock.github.io/CertHead/research/12.19/plan.html) · [CertHead repository](https://github.com/MohitKumarRostock/CertHead) · [Coordinator protocol](https://github.com/MohitKumarRostock/CertHead/blob/main/research/12.19/evaluation/COORDINATION.md)
+[Research kit](https://mohitkumarrostock.github.io/CertHead/research/12.19/CertHead-Phase-12.19-RC2.zip) · [Local registration form](https://mohitkumarrostock.github.io/CertHead/research/12.19/plan.html) · [CertHead repository](https://github.com/MohitKumarRostock/CertHead) · [Coordinator protocol](https://github.com/MohitKumarRostock/CertHead/blob/main/research/12.19/evaluation/COORDINATION.md)
 
 ## Before examining the results
 
-The kit contains worked solutions. Reviewers should record any prior exposure. Only public artificial counts belong in this exercise. Please omit personal information, private records, credentials and operational data. Arrange a private return channel with the project coordinator before submitting any material.
+The review uses public artificial counts only. The evaluator records any prior access to the worked solutions and arranges a private return channel with the coordinator. The exercise excludes personal information, confidential records, credentials and service data.
 
 | File | SHA-256 |
 |---|---|
 | `CertHead-Phase-12.19-RC2.zip` | `e2ce81c558c554b2b5b131a80701a4af279a2cc73c72cdb7b345a9b8a05023fc` |
 | `dist/certhead_unified-0.1.0rc2-py3-none-any.whl` | `c6bf5396f611565c5de82237e1cab99556222d7d84091a8266053b4f8b42dd57` |
 
-Compare the download with a separately trusted reference before execution. The registration form takes the **wheel digest**. Record how it was obtained independently of the received kit. A digest copied from the downloaded files cannot establish their origin. Without a separate reference, classify the exercise as a project rehearsal. A mismatch requires investigation before proceeding.
+The evaluator compares the download with a trusted reference obtained separately before running any software. The form requires the **wheel digest** and the source of that reference. A digest copied from the downloaded kit cannot establish its origin. A mismatch requires investigation before execution. Without an independent reference, the exercise counts as a rehearsal.
 
 ## Registration and assessment
 
-The offline procedure uses Python 3.12 or 3.13 and the standard library. No service account, model weights or package installation are needed. All paths below start in the extracted directory containing `run.py`.
+The offline procedure uses Python 3.12 or 3.13 and the standard library. It requires no service account, model weights or installation. The commands assume a working directory containing the extracted `run.py` and new output filenames for each attempt.
 
-1. Read `evaluation/README.md` and `evaluation/METHOD.md`. Choose a new artificial table and a reference change allowance. Derive the expected decision independently and record the supporting inequalities or witness. The optional optimized margin is an exact rational number.
-2. Use `evaluation/plan.html` offline or complete a copy of `evaluation/plan-template.json`. Save the result as `plan.json` beside `run.py`. Use a new output path for every attempt.
+1. The evaluator uses `evaluation/README.md` and `evaluation/METHOD.md` to specify a new artificial table and the permitted changes to the reference answers.
+2. Before running the software, the evaluator derives the expected decision and records the supporting inequalities or a feasible solution. The optional optimized margin takes an exact rational value.
+3. The completed offline form `evaluation/plan.html` or a copy of `evaluation/plan-template.json` provides the file `plan.json` beside `run.py`.
+
+The following command records the plan and prints its digest.
 
 ```sh
 python -ISB evaluation/evaluate.py freeze plan.json --out registration.json
 ```
 
-Retain the complete registration and the printed plan digest with a separate custodian or independently dated record **before** running the candidate. The digest covers the canonical plan inside the registration. The registration file has a different byte digest.
+Before execution, the evaluator deposits the complete registration and printed digest with a separate custodian or in an independently dated record. This digest covers the canonical representation of the plan. The complete registration file has a different digest.
 
 ```sh
 python -ISB evaluation/evaluate.py run registration.json --out returned.json
 ```
 
-The first run matters. Status 0 records agreement with the prediction. Status 1 preserves a disagreement. For any other failure, retain the first diagnostic and the original registration. A failed scientific requirement may be reproduced correctly.
+Exit code 0 records agreement with the prediction. Exit code 1 preserves a disagreement. For any other failure, the evaluator retains the first diagnostic and the original registration. A reproducible result can establish that a rule fails.
 
 ## Scientific assessment and return
 
-Complete a separate copy of `evaluation/STATEMENT.md`. Explain the decision, compare the preliminary and full calculations, and derive a probability comparison for a specified observation and neighboring pair. Identify excluded information. Distinguish stored-score replay from fresh model execution and mark omitted tests as untested.
+The evaluator completes a separate copy of `evaluation/STATEMENT.md`. The statement explains the decision, compares the preliminary and full calculations and derives a probability ratio for a specified observation and a pair of neighboring inputs. It identifies information outside the privacy claim, states whether the evaluator used stored scores or ran the models again and lists any omitted tests.
 
-Share the original registration, complete return if available and statement through the agreed private channel after checking for sensitive content. **Keep returns out of public issues, discussions and repositories.** The software sends no data. If no channel has been arranged, retain the records locally.
+The original registration, complete return if available and statement require a check for sensitive content before private submission. Public issues, discussions and repositories are unsuitable for these records. The software sends no data. Without an agreed channel, the records remain local.
 
-An independent technical review concerns the verified version and declared cases. It confers no service authorization and supplies no population risk bound.
+An independent technical review covers the identified software and declared cases. It confers no service authorization and supplies no population risk bound.

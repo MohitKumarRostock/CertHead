@@ -1,14 +1,16 @@
 <a id="use-your-own-data-and-frozen-encoder"></a>
 
-# Use a fixed encoder with your own data
+<a id="use-a-fixed-encoder-with-your-own-data"></a>
 
-An **encoder** maps an input to a vector of features. A **prediction head** uses one selected feature to make a task-specific prediction. CertHead fits the prediction head while the encoder remains fixed.
+# Fixed encoders and local data
 
-The worked example estimates power output from two sensor readings. A meter supplies the target value after the readings become available. A separate code example illustrates how a fitted image classifier can supply a defect score as a feature. The page reports no performance results for image classification.
+An **encoder** maps an input to a vector of features. A **prediction head** uses one selected feature to predict a target. During training the head changes and the encoder remains fixed. This guide covers the prediction interface in v2.1.0 and v2.2.0. The [joint assessment](joint.md) in v2.2.0 takes a case and an agreement as separate inputs.
+
+**Illustration with sensor readings.** The example estimates power from two readings. A meter supplies the target value later. A shorter example shows how a fitted image classifier can supply a defect score. It makes no claim about the classifier’s accuracy.
 
 ## Choose an encoder
 
-CertHead accepts different encoder architectures. Each call to an encoder must process one record and return the same number of finite numeric values in the same order. Choose the encoder weights, preprocessing steps, feature order, feature used for prediction and interval boundaries independently of the protected records.
+Each encoder call processes one record and must return the same number of finite values in the same order. The weights, preprocessing, feature order, selected feature and interval boundaries must be fixed independently of the protected records.
 
 | Input or model | Adapter | Required inputs |
 |---|---|---|
@@ -18,12 +20,11 @@ CertHead accepts different encoder architectures. Each call to an encoder must p
 | Local ONNX model | `ONNXEncoder` | Supply a self-contained graph, its SHA-256 digest and preprocessing for one record. |
 | PyTorch model, text transformer or vision transformer | `TorchEncoder` or `TransformerEncoder` | Supply a dedicated local model and its preprocessing. These experimental adapters freeze the parameters of the supplied model in place. |
 
-For an external model, install its libraries and store the model weights locally. The [adapter source](https://github.com/MohitKumarRostock/CertHead/blob/v2.1.0/src/certhead/adapters.py) specifies the interface for each encoder. In the example below, `fitted_classifier` is a binary classifier that returns one probability for each class. The application supplies the classifier and an input named `sample`.
+External models require local weights and the libraries that load them. The [adapter source](https://github.com/MohitKumarRostock/CertHead/blob/v2.1.0/src/certhead/adapters.py) specifies each interface. In the following example, the application supplies a fitted binary classifier, `fitted_classifier`, and one input, `sample`. The classifier returns one probability per class.
 
 ```python
 from certhead import SklearnEncoder
 
-# fitted_classifier and sample are supplied by the local application.
 encoder = SklearnEncoder(fitted_classifier, method="predict_proba",
                          encoder_id="inspection-probabilities-v1")
 probabilities = encoder(sample)
@@ -35,9 +36,9 @@ Check the order of the class probabilities on public examples. If the second cla
 
 ## Define the task before accessing protected records
 
-The **privacy unit** for central differential privacy is one record. In the power example, each record describes one item. The target is measured power output clipped to the range from 0 to 1,000 kW. A measured output of at least 500 kW defines a positive case. A predicted output of at least 500 kW triggers review. The two thresholds equal the midpoint of the specified range.
+The **privacy unit** for central differential privacy is one record. In the power example, a record describes one item. Measured power is clipped to the range from 0 to 1,000 kW. A measurement of at least 500 kW defines a positive case. A prediction of at least 500 kW triggers review.
 
-Before adopting this example, check that the power range and the threshold of 500 kW represent the intended prediction task. Select a public reference model that represents the alternative against which to compare the candidate models. Assign each item a stable identifier that reveals no sensitive information. Use the same identifier wherever the item appears. Changing filenames or adding different prefixes can conceal repeated use of the same item.
+The power range and review threshold should reflect the intended task. The public reference model represents the alternative against which the study compares candidates. Each item needs a stable identifier that reveals no sensitive information. Different identifiers for the same item can conceal repeated use.
 
 The example uses five disjoint sets of records. Membership in each set must be independent of protected values.
 
@@ -49,13 +50,13 @@ The example uses five disjoint sets of records. Membership in each set must be i
 | Evaluation | Once for each scheduled set of labeled records | CertHead checks all nine requirements for each candidate. |
 | Inference | Only while predictions are authorized | The device generates at most one authorized randomized message per input. |
 
-Prepare separate ordered lists of identifiers for screening, training and each evaluation. If several records refer to one person, machine or production lot, protecting a single record may provide insufficient protection for the group of records. The [privacy assumptions](privacy.md) describe the scope of the record-level guarantee.
+Each screening, training and evaluation set requires a separate ordered list of identifiers. If several records refer to one person, machine or production lot, protecting a single record may offer insufficient protection for that group. The [privacy assumptions](privacy.md) specify the scope of the guarantee.
 
 <a id="supply-a-lazy-reader"></a>
 
 ## Read each dataset only when needed
 
-The function `csv_rows` in `examples/first_task.py` reads a CSV file with the header and column order shown below. The two synthetic rows illustrate the format. The public reference dataset must contain at least 18 records.
+The example uses the `csv_rows` reader from `examples/first_task.py` in the [v2.1.0 source archive](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.1.0). The two synthetic rows below show the required CSV header and column order. The public reference set must contain at least 18 records and include both positive and negative cases.
 
 ```csv
 id,ambient,signal,target
@@ -65,7 +66,7 @@ item-b,2,13.2,796.2
 
 Each row contains an identifier (`id`), a pair of sensor readings (`ambient`, `signal`) and the measured power output (`target`). The encoder receives only the two readings. Exclude the identifier, target and measurements made after the outcome from the input features. Each `.ids` file must list one identifier per line in the same order as the corresponding CSV file, without a header.
 
-Run the code from the source directory on a trusted computer. Set `private` to a directory outside the repository and under the site’s control. Store the public data in `reference.csv`. For each of `screen`, `train` and `batch1`, prepare an identifier list with the `.ids` extension. The function `rows` returns a reader that opens the corresponding `.csv` file only when CertHead calls it. This allows the evaluation labels to arrive after training.
+The code runs from the source directory on a trusted computer. The directory `private` must remain outside the repository and under the site’s control. The public reference data belong in `reference.csv`. Each of `screen`, `train` and `batch1` requires a `.csv` file and a corresponding `.ids` file. The function `rows` returns a reader that opens the data file only when CertHead calls it. This allows the evaluation labels to arrive after training.
 
 ```python
 from pathlib import Path
@@ -96,7 +97,7 @@ task = Task.design(
 
 The public reference model uses the first feature (`ambient`). Each candidate uses the second feature (`signal`). The setting `score_index=1` selects that feature because indexing starts at zero. The value 12 divides the signal into two intervals. Values below 12 belong to the lower interval, and values of 12 or more belong to the upper interval.
 
-The cost of a missed positive case is 3 units. A false alarm costs 1 unit, and each review costs 0.1 units. The expected number of reviews must be at most 450 per 1,000 items. This plan schedules one evaluation. Authorization can last up to 86,400 seconds (24 hours) after the decision, and the plan provides no further evaluation for renewal. Choose the parameters and cost assumptions before accessing protected data.
+The costs are 3 units per missed positive case, 1 unit per false alarm and 0.1 units per review. The plan limits expected demand to 450 reviews per 1,000 items. It schedules one evaluation. Authorization lasts at most 86,400 seconds (24 hours) from the decision. With no further evaluation in this plan, authorization cannot renew. The plan and its cost assumptions must be fixed before access to protected data.
 
 For binary classification, set `kind="binary"`, omit `lower`, `upper` and `unit`, and supply labels equal to 0 or 1.
 
@@ -150,7 +151,7 @@ else:
         print(name, check["status"], check["lower"], check["upper"])
 ```
 
-An evaluation result remains in the report after authorization expires. The [inference API](api.md) checks whether the model has current authorization before each prediction.
+An evaluation result remains in the report after authorization expires. The [inference API](api.md#issue-and-decode-one-message) checks whether the model has current authorization before each prediction.
 
 <a id="decide-what-to-do-next"></a>
 

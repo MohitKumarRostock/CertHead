@@ -2,7 +2,7 @@
 
 <a id="certhead-210-wind-reproduction"></a>
 
-For each attempt, record the outcome of the installation, model selection and evidence integrity checks in a separate local report. The test uses published results from a simulation with historical wind turbine measurements. It requires no raw turbine measurements.
+This worksheet records one attempt to reproduce the results of a historical wind power simulation. It covers installation, model selection and evidence integrity. The published evidence suffices without the original turbine measurements. Keep a separate local copy for each attempt.
 
 ## Before running
 
@@ -16,7 +16,7 @@ For each attempt, record the outcome of the installation, model selection and ev
 
 ## Observations
 
-Use the local JSON file to check your notes. Describe what you observed in your own words. Explain any disagreement with the automated result. Keep the JSON file out of the public report.
+Compare your observations with the local JSON file and explain any discrepancies. Keep the JSON file out of the public report.
 
 Choose an outcome for each experiment.
 
@@ -45,6 +45,6 @@ Record the details below for each attempt.
 
 ## Optional submission
 
-Review the [reporting options](https://mohitkumarrostock.github.io/CertHead/evaluation.html). Summarize your observations for V1, V2 and V4 in one report. Share only information approved for release. Dashboard listing requires separate consent. A public GitHub issue identifies the posting account.
+The [reporting options](https://mohitkumarrostock.github.io/CertHead/evaluation.html) cover all three tests. Summarize V1, V2 and V4 in one report using only information approved for release. Dashboard listing requires separate consent. A GitHub issue and the posting account become public immediately.
 
 Exclude personal details, raw records, hashes of private files, credentials, logs and privacy ledgers. [Use private reporting](https://github.com/MohitKumarRostock/CertHead/security/policy) for suspected incorrect certificates, privacy breaches or unauthorized predictions.

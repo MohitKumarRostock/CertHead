@@ -2,14 +2,14 @@
 
 Contributions can help other teams reproduce a model evaluation, check a mathematical guarantee or diagnose a failure. Submit contributions to the [CertHead repository](https://github.com/MohitKumarRostock/CertHead) through a pull request. Follow the [private reporting procedure](SECURITY.md) for security or privacy concerns.
 
-## Contribute without changing code
+## Scientific questions and evaluation reports
 
 - Use [Discussions](https://github.com/MohitKumarRostock/CertHead/discussions) for questions, proposed uses and public examples.
 - Use the [issue chooser](https://github.com/MohitKumarRostock/CertHead/issues/new/choose) for a setup problem, feature request or an approved evaluation summary. Public issues are visible to everyone.
 - Follow the [external validation protocol](docs/validation.md) and the [register procedure](validation/README.md) for reproducibility work. Include all planned attempts. For example, a test of the expiry rule succeeds when the service withholds a prediction after authorization expires.
 - For notebook contributions, use synthetic or public data, specify the exact package version, clear cell outputs and run the notebook from a clean kernel. Never submit private diagnostics, ledgers or raw records.
 
-## Start from a clean checkout
+## Reproducible installation
 
 Run the commands below from the repository root with Python 3.10 or later. The verification command checks the historical results included in the installed package.
 
@@ -24,11 +24,11 @@ python -m examples.finite_law
 python -m examples.covertype
 ```
 
-On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1`. Test the installed package as well as the editable checkout when changing packaging, examples or resource paths. See the [release checklist](RELEASE.md).
+On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1`. Test the installed package as well as the editable checkout when changing packaging, examples or resource paths. See the [distribution and verification guide](RELEASE.md).
 
 The continuous integration workflow runs tests with Python 3.10, 3.12 and 3.13. The packaging job checks the citation metadata and builds the website and Python distributions. It then installs the wheel and verifies it outside the source directory. Record the Python version and platform used for local tests.
 
-## Decide what to test
+## Evidence for a contribution
 
 | Change | Evidence to include with the review |
 |---|---|
@@ -45,7 +45,7 @@ The wind study records identifiers for the source files, lists of records, model
 
 Explain whether a change implements the [scientific framework](docs/foundations.md), extends a result or changes an operating control. Cite the applicable theorem or source commit. Document how any change in assumptions affects the guarantees. Keep software authorship and research citations distinct.
 
-## Build the guides
+## Documentation builds
 
 Use Python 3.12 for documentation and release tooling. A dedicated environment keeps these dependencies separate from the runtime.
 
@@ -55,7 +55,7 @@ python -m mkdocs build --strict
 python -m mkdocs serve
 ```
 
-Stop the local preview with Ctrl+C before rebuilding. To produce the printable guide from the repository root, install the packages in `requirements-manual.txt` in an environment compatible with WeasyPrint.
+Stop the local preview with Ctrl+C before rebuilding. The printable manual describes version 2.1.0. Its reproduction requires a separate checkout of [the v2.1.0 tag](https://github.com/MohitKumarRostock/CertHead/tree/v2.1.0). In that checkout, install the packages in `requirements-manual.txt` in an environment compatible with WeasyPrint.
 
 ```sh
 python -m pip install -r requirements-manual.txt
@@ -64,7 +64,7 @@ python tools/manual.py --out dist/manual
 
 The print build needs the system libraries used by WeasyPrint, including Pango. The reference layout uses Lato and DejaVu Sans Mono. Install them locally for equivalent pagination. Exclude generated files from the pull request. Check diagrams, tables, code blocks and page breaks in the rendered files.
 
-## Submit for review
+## Scientific and technical review
 
 Describe the user-visible behavior, changed files, test commands and any untested assumptions. Include the source and redistribution terms for test files in the [asset inventory](THIRD_PARTY.md). Contribute only material you have authority to share under the applicable terms.
 

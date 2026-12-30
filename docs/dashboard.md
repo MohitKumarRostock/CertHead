@@ -1,5 +1,5 @@
 ---
-title: Benchmark and external validation
+title: Evidence from benchmarks and external evaluations
 hide: [toc]
 ---
 
@@ -7,7 +7,7 @@ hide: [toc]
 
 **CertHead 2.1.0** · [Choose an evaluation](participate.md) · [Reproduce model selection decisions](reproduce.md) · [Independent results](#phase-4-independent-reproduction) · [Validation protocol](validation.md) · [Submit a public summary](https://github.com/MohitKumarRostock/CertHead/issues/new?template=validation.yml) · [Download the report template](https://raw.githubusercontent.com/MohitKumarRostock/CertHead/main/validation/REPORT_TEMPLATE.md)
 
-The dashboard reports independent evaluations, project tests and participation in the online demonstration separately. A reviewer verifies a report by checking the evidence for its stated outcome. An experiment may fail even when a reviewer verifies the report of that failure.
+The dashboard distinguishes external reports, tests by the project team and participation in the demonstration. Verification means a reviewer checked the evidence for the stated outcome. A verified report can document a failed experiment.
 
 <a id="phase-3-outreach"></a>
 
@@ -15,15 +15,15 @@ The dashboard reports independent evaluations, project tests and participation i
 
 [Explore the demo](https://mohitkumarrostock.github.io/CertHead/demo/) · [Download the kit](evaluation.md) · [Report without GitHub](https://certhead-evaluation.coyswordfish5.chatgpt.site/)
 
-The 90-day participation period runs from 24 December 2026 through 23 March 2027 UTC. The [demo counter](https://certhead-evaluation.coyswordfish5.chatgpt.site/reach) records voluntary check-ins toward a target of 500. It stores only daily totals. A browser setting discourages repeat entries. The total counts check-ins, so it cannot establish the number of distinct visitors.
+The 90-day participation period runs from 24 December 2026 through 23 March 2027 UTC. The [demonstration counter](https://certhead-evaluation.coyswordfish5.chatgpt.site/reach) records voluntary check-ins toward a target of 500. It stores daily totals. A browser setting discourages repeat entries. The totals cannot establish the number of distinct visitors.
 
-The totals for independent evaluations exclude demo visits, downloads and submissions without consent for public listing.
+Independent evaluation counts exclude visits, downloads and submissions without consent for public listing.
 
 ## Community reports
 
-The register lists reports approved for publication. A project reviewer checks each submission before adding it. If a contributor has no GitHub account, a maintainer can publish a summary after removing sensitive information and obtaining the contributor’s consent.
+The register covers the v2.1.0 evaluation protocol. A reviewer checks each submission before public listing. For a contributor without a GitHub account, a maintainer can publish a redacted summary with the contributor’s consent.
 
-The register uses eight experiment codes. **V1** checks installation, **V2** reconstructs the model selection decisions and **V4** tests whether the verifier detects an altered report count. **V3** asks evaluators to derive the minimum prediction risk and compare message probabilities across input indices. **V5** examines how the software accounts for privacy loss. **V6** tests whether insufficient evidence prevents prediction. **V7** tests expiry, suspension and recertification. **V8** evaluates the software on a task registered by an application team.
+The [protocol](validation.md) identifies eight experiments. **V1** checks installation, **V2** reconstructs model selection decisions and **V4** tests the response to an altered report count. **V3** requires independent calculations of minimum risk and message probabilities. **V5** examines privacy accounting. **V6** tests whether insufficient evidence prevents prediction. **V7** covers expiry, suspension and recertification. **V8** evaluates an application under a registered plan.
 
 <!-- begin community report register -->
 
@@ -87,7 +87,7 @@ One submission counts as one report. For each experiment, a verified independent
 
 ### How reports count toward the evaluation targets
 
-A single report can contribute to more than one target. The totals can therefore overlap.
+One report can contribute to several targets, so the totals can overlap.
 
 - **Independent reproduction.** A report counts when it records a Pass or Fail for each of V1, V2 and V4. The experiment table also lists inconclusive and blocked attempts.
 - **Independent method review.** A verified independent report counts once if V3, V5 or both have a Pass or Fail outcome.
@@ -109,17 +109,31 @@ For an application to count toward a V8 target, the contributor must allow publi
 
 ## Project benchmarks
 
-The project team conducted the following checks on 24 December 2026. All community counts exclude these results. The [GitHub repository](https://github.com/MohitKumarRostock/CertHead/tree/main/validation) provides the commands, reference data and notebooks.
+The following results describe software tests and controlled examples. They do not enter the external evaluation totals.
 
-### Internal assurance study
+### Joint assessment in v2.2.0
 
-The [validation summary](evidence.md) describes a separate prototype that the project team tested with AI assistance. The prototype passed 50 tests. Its additional requirements for subgroup performance and review capacity would have prevented the service from issuing predictions in all five historical evaluation periods. [Reproduce the calculations for the synthetic examples](assurance.md#reproduce-the-illustration-with-python).
+The [qualification records](https://github.com/MohitKumarRostock/CertHead/actions/runs/52701237347) cover 14 combinations of operating system, processor architecture and Python version. Each combination passed 48 tests and a check of restoration to v2.1.0. Repeated runs across environments assess compatibility. They provide no additional observations of an operating service.
+
+A [fresh installation from PyPI](https://github.com/MohitKumarRostock/CertHead/actions/runs/52704182027) reproduced the three [synthetic decisions](joint.md). The tighter bound on simultaneous absence supported the rule. The looser bound left the decision unresolved. Including the supplier in the observation violated the privacy requirement.
+
+### Prediction with a fixed encoder in v2.1.0
+
+The project team conducted the following checks on 24 December 2026. The [public materials](https://github.com/MohitKumarRostock/CertHead/tree/main/validation) include commands, reference data and links to the notebooks.
+
+<a id="internal-assurance-study"></a>
+
+#### Subgroup performance and review capacity
+
+The [evaluation summary](evidence.md) describes a separate prototype assessed by the project team with AI assistance. It passed 50 tests. Applying its additional requirements for subgroup performance and review capacity would have prevented predictions in all five historical evaluation periods. The [synthetic examples](assurance.md#reproduce-the-illustration-with-python) give reproducible calculations.
 
 <a id="reproduction-kit-rehearsal"></a>
 
-### Internal test of the reproducibility kit
+<a id="internal-test-of-the-reproducibility-kit"></a>
 
-The team ran the kit on Linux with Python 3.12.16. One run downloaded CertHead from PyPI. The other installed a saved copy of the same package. Both used the same published evidence and gave the same results for V1, V2 and V4.
+#### Comparison of online and offline installation
+
+On Linux with Python 3.12.16, the project team installed the v2.1.0 wheel from PyPI in one run and from a saved copy in another. With identical evidence, both runs gave the same results for V1, V2 and V4.
 
 A separate program checked nine requirements for each of 12 models across five periods. It reproduced all 540 outcomes and identified the nine days during which the simulated service lacked authorization.
 
@@ -129,9 +143,9 @@ A separate program checked nine requirements for each of 12 models across five p
 
 <a id="verification-of-the-wind-study"></a>
 
-### Verification of model selection and authorization
+#### Verification of model selection and authorization
 
-The verifier reconstructed five model selection decisions from 60 candidate reports. It used only the published evidence from a simulation with historical wind turbine measurements. A prediction head is the task-specific model fitted to features from a fixed encoder. The head selected in each period met all nine requirements.
+The verifier reconstructed five model selection decisions from 60 candidate reports using the published evidence from a wind power simulation. The simulation used historical measurements. In each period, the selected prediction head met all nine requirements. A prediction head is the task-specific model fitted to features from a fixed encoder.
 
 The [authorization history](wind.md) shows that one authorization expired before the next set of labels arrived. The service withheld 36 predictions during this interval.
 
@@ -149,7 +163,7 @@ The [authorization history](wind.md) shows that one authorization expired before
 
 [Inspect the recorded decisions](https://mohitkumarrostock.github.io/CertHead/explorer.html) · [Machine-readable reference results](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/reference.json)
 
-### Arithmetic and synthetic checks
+#### Arithmetic and synthetic checks
 
 | Question | Project observation | Reproduce |
 |---|---|---|
@@ -158,7 +172,7 @@ The [authorization history](wind.md) shows that one authorization expired before
 | How does the workload limit affect model selection? | In one synthetic bearing test, the model met all nine requirements with a 45% limit on expected reviews. A run with a 10% limit suspended prediction. A separate run with 50 records per dataset stopped before training. | [Notebook 02](https://github.com/MohitKumarRostock/CertHead/blob/main/notebooks/02-private-head.ipynb) |
 | Can the service resume after suspension? | Four synthetic power datasets of 9,000 records each led to certification, renewal, suspension and recertification in sequence. Clients could issue predictions only while their authorization remained valid. | [Notebook 03](https://github.com/MohitKumarRostock/CertHead/blob/main/notebooks/03-monitor-renew.ipynb) |
 
-Randomization can change the outcomes of individual synthetic trials. The wind study used historical turbine measurements and simulated timing and costs. These checks cannot establish future performance, actual financial savings, device integrity or operational safety. See [scope and limitations](limitations.md).
+Randomization can change individual synthetic outcomes. The wind study relied on simulated timing and costs. These checks cannot establish future performance, financial savings, device integrity or operational safety. The [scope of the guarantees](limitations.md) specifies the evidence each claim requires.
 
 ## Extend the benchmark
 
