@@ -1,27 +1,26 @@
-# CertHead Research 12.19 · Joint privacy and risk certification for trustworthy AI
+# Joint privacy and risk certification for private intervention
 
-**Public evaluation in Phase 12.20 · Research candidate 0.1.0rc2**
+**CertHead Research 12.19 · Research software `certhead-unified 0.1.0rc2`**
+
+The experiment combines the [CertHead v2.1.0 predictor](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.1.0) with a private decision about seeking assistance. On 120 artificial registers, a preliminary test ruled out the entire family of permitted interventions in 79 cases. Exact optimization confirmed all 79 exclusions. Among the other 41 registers, 35 admitted a feasible rule and six did not. These counts describe the test cases. They cannot estimate how often a service will benefit from intervention.
 
 [Review protocol](https://mohitkumarrostock.github.io/CertHead/research-evaluation.html) · [Manuscript](https://mohitkumarrostock.github.io/CertHead/research/12.19/CertHead-Phase-12.19.pdf) · [Interactive evidence](https://mohitkumarrostock.github.io/CertHead/research/12.19/CertHead-Phase-12.19-Explorer.html) · [Offline research kit](https://mohitkumarrostock.github.io/CertHead/research/12.19/CertHead-Phase-12.19-RC2.zip) · [Source and checksums](https://github.com/MohitKumarRostock/CertHead/tree/main/research/12.19)
 
-  
-Stable software remains CertHead v2.1.0.
-
-CertHead examines whether a decision rule can meet a privacy requirement and a risk limit under explicit assumptions about what is observed. The research interface links private prediction, finite intervention review and verification of the resulting evidence.
-
 ## What the calculation establishes
 
-In the finite intervention study, five independent draws form a batch. A private instruction selects at most one position. The assessment requires strict limits on overall and uncalled error and positive savings relative to each procedure used alone. A preliminary test can exclude every permitted eligibility map under a specified allowance for changes to reference answers. All other cases require the full assessment.
+A service draws five cases independently with replacement from a finite register. A randomized instruction selects at most one position for intervention. Changing one eligibility indicator may increase the probability of each instruction by at most a factor of four in either direction.
 
-On 120 artificial tables the preliminary test excluded 79. Exact optimization confirmed every exclusion. Of the remaining 41 tables, 35 were feasible and six were infeasible. These results concern the specified family of rules. The experiment does not estimate the prevalence of feasible decisions in an operating service.
+The service must meet its capacity limits, keep error below 20% both overall and among cases without a call, and cost less than each procedure used alone. The requirements apply to every permitted change to the reference answers. A rule that passes the preliminary test still requires a full assessment.
 
 ## Illustration with language models
 
-The illustration uses two quantized FLAN-T5 models to rank three fixed responses. On 15 artificial assessment cases the two models were both wrong on five in one presentation and four in the other. Both counts alone rule out the proposed error limit. With the fitted head and rule fixed, the probability factor of four covers the five randomized messages and their subsequent instruction for one change of assigned bit. It excludes prompts, returned text, model fitting and logs.
+Two quantized FLAN-T5 models ranked three fixed responses to each of 15 artificial requests. Both models were wrong on five requests in one presentation order and four in the other. Selecting between their answers cannot remove these shared errors. Either count rules out the proposed error limit.
+
+With the fitted predictor and rule fixed, the privacy factor of four covers five randomized messages and the instruction derived from them when one assigned bit changes. The comparison excludes prompts, returned text, model fitting and logs.
 
 ## Reproduction
 
-The complete file `CertHead-Phase-12.19-RC2.zip` contains the three locked wheels, research source, tests, paper, explorer and reviewer materials. Extract the archive and start in its top-level directory with Python 3.12 or 3.13.
+The archive `CertHead-Phase-12.19-RC2.zip` includes three versioned wheels, source code, tests, the manuscript, the interactive study and the evaluation materials. The following commands use CPython 3.12 or 3.13 in the top-level directory of the extracted kit.
 
 ```sh
 python -ISB check.py --quick
@@ -29,10 +28,14 @@ python -ISB run.py pipeline
 python -ISB check.py
 ```
 
-The offline commands replay stored scores. The language guide documents fresh local inference using six separately obtained files. The unified wheel and source archive are also supplied for inspection. The full kit is the entry point for a self-contained installation.
+The commands recompute decisions from stored scores. The language-model guide describes how to run inference locally with six separately obtained files. The complete kit supports an offline installation. The standalone wheel and source archive allow inspection of the implementation.
 
 ## Evidence and limitations
 
-Internal qualification includes two Python versions on one Linux x86-64 host, upgrades from the earlier candidate, rollback and comparisons of complete verification receipts. The candidate has no independent technical evaluation or service validation. It authorizes no operation. A reviewer can register an original artificial case before running the software using `evaluation/README.md` in the kit.
+The project tested two Python versions on one Linux x86-64 host, checked upgrades and restoration of the previous version, and compared complete verification receipts. An independent evaluator can register a new artificial case before execution using `evaluation/README.md`. The [source and proofs](https://github.com/MohitKumarRostock/CertHead/tree/research-12.19-rc2/research/12.19/kit) and [registration materials](https://github.com/MohitKumarRostock/CertHead/tree/research-12.19-rc2/research/12.19/evaluation) accompany the [archived study](https://mohitkumarrostock.github.io/CertHead/research/12.19/). The reported tests establish neither independent replication nor service validation. No assessment authorizes operation.
 
-The candidate has its own citation record. The [original scientific contribution](https://arxiv.org/abs/2612.36569v1) and [stable software](https://doi.org/10.5281/zenodo.25585259) have separate identities. Project code is supplied under Apache License 2.0. Original documentation and teaching materials use CC BY 4.0. Component notices apply.
+The [research software](https://github.com/MohitKumarRostock/CertHead/blob/main/research/12.19/CITATION.cff), [scientific paper](https://arxiv.org/abs/2612.36569v1) and [v2.1.0 predictor](https://doi.org/10.5281/zenodo.25585259) have separate citations. The Apache License 2.0 covers project code. CC BY 4.0 covers original documentation and teaching materials. Third-party notices apply to their respective components.
+
+[Scientific findings](https://github.com/MohitKumarRostock/CertHead/blob/research-12.19-rc2/research/12.19/RELEASE.md) · [Checksums](https://github.com/MohitKumarRostock/CertHead/blob/research-12.19-rc2/research/12.19/SHA256SUMS) · [Citation](https://github.com/MohitKumarRostock/CertHead/blob/research-12.19-rc2/research/12.19/CITATION.cff) · [Attribution](https://github.com/MohitKumarRostock/CertHead/blob/research-12.19-rc2/research/12.19/kit/THIRD_PARTY.md)
+
+[CertHead software and research releases](https://mohitkumarrostock.github.io/CertHead/releases.html)

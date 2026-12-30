@@ -1,39 +1,45 @@
 # Joint privacy and risk certification for trustworthy AI
 
-**CertHead Research Release 12.5, Revision 1 · 29 December 2026**
+**Research Release 12.5 · 29 December 2026**
+
+Can a service handle a required share of cases automatically, limit disclosure and keep the probability of a defect among those cases at or below a specified limit? When reference judgments can be wrong, two exact bounds identify which conclusions the evidence supports.
 
 [Research report](https://mohitkumarrostock.github.io/CertHead/research/12.5/CertHead-Research-12.5.pdf) · [Interactive study](https://mohitkumarrostock.github.io/CertHead/research/12.5/) · [Reproducibility kit](https://mohitkumarrostock.github.io/CertHead/research/12.5/CertHead-Research-12.5-Kit.zip) · [Proposed pilot](https://mohitkumarrostock.github.io/CertHead/research/12.5/CertHead-Research-12.5-Pilot.pdf)
 
-CertHead studies whether an AI service can limit what a message reveals about an input, handle a required share of cases automatically and control the error rate among those cases. A certificate identifies the service, the population, the observations available to each recipient and the assumptions on which the guarantee depends.
-
 ## Feasibility before training
 
-Consider a fixed population partitioned into known groups. For each case the service uses its group and fresh randomness to decide whether to act automatically or request review. The recipient sees only this instruction. Each permitted rule must limit disclosure and meet the minimum expected share of automatic actions. Risk is the probability of a defect conditional on automatic handling.
+The study considers a fixed population partitioned into known groups. A rule uses only the group of each case and fresh randomness to choose between automatic action and review. The recipient sees only the instruction. Each permitted rule limits the probability ratio for either instruction across groups and meets a minimum expected share of automatic actions. Risk is the probability of a defect conditional on automatic action.
 
-Reference judgments may disagree with the true labels. Theorems 2 and 3 give exact risk bounds under the stated intervals for reference counts and a limit on disagreements. The favorable bound is the smallest risk attainable for any compatible assignment of true labels. The robust bound is the smallest worst-case risk attainable by a single rule.
+The evidence specifies intervals for the number of cases flagged in each group and an upper bound on disagreements between reference judgments and true labels. An assignment of true labels is compatible if it satisfies these constraints.
 
-| Finding | Evidence |
-|---|---|
-| Family excluded | Even the favorable bound exceeds the risk limit. |
-| One rule supported | The robust bound is at or below the limit. One rule meets the requirements for every compatible assignment. |
-| Unresolved | At least one assignment admits a qualifying rule, but no single rule qualifies across all assignments. |
+The **favorable risk** is the minimum risk over all permitted rules and compatible assignments. The **robust risk** is the minimum, over permitted rules, of the largest risk across compatible assignments. Theorems 2 and 3 give exact expressions for these quantities.
 
-Every assignment can admit a different rule while the evidence remains unresolved. Section 6 gives a two-case example. The [interactive study](https://mohitkumarrostock.github.io/CertHead/research/12.5/#study) starts unresolved for 200 hypothetical cases with known reference counts. The [reproduction guide](https://github.com/MohitKumarRostock/CertHead/tree/main/research/12.5) also describes a separate example with noisy counts for three groups of 50 cases.
+| Finding | Comparison with the risk limit | Interpretation |
+|---|---|---|
+| Family excluded | The favorable risk exceeds the limit. | Every permitted rule fails under every compatible assignment. |
+| One rule supported | The robust risk is at or below the limit. | At least one rule meets the requirements under every compatible assignment. |
+| Unresolved | The favorable risk is at or below the limit and the robust risk exceeds it. | Some assignment admits a qualifying rule. No single rule qualifies across all assignments. |
+
+The distinction matters even when every assignment admits a rule. In the two-case example in Section 6, the location of a possible defect determines which rule qualifies. If that location is known, the minimum risk is at most 20%. If one rule must cover both possible locations, its worst-case risk is at least 50%. A 30% limit therefore leaves the decision unresolved.
+
+The [interactive study](https://mohitkumarrostock.github.io/CertHead/research/12.5/#study) starts with known reference counts in two groups of 100 hypothetical cases. At an 8% limit, the favorable risk of 6.8% and robust risk of 11.1% leave the decision unresolved. The [reproduction guide](https://github.com/MohitKumarRostock/CertHead/tree/main/research/12.5) gives a separate example in which noisy counts for three groups of 50 cases exclude the family.
 
 ## Independent assessment of a fixed service
 
-A claim about future cases requires a specified population and a service fixed before independent assessment. Under the sampling, audit and reference assumptions of Section 8, a finite-sample test limits the probability of false approval. Its published binary decision satisfies pure differential privacy under replacement of one complete assessment record. Operational authorization also requires verification of the privacy mechanism and the conditions of use. The research calculators grant no operating permission.
+A claim about future cases requires a specified population and a service fixed before independent assessment. Section 8 assumes independent, identically distributed cases, independent random audits and bounds on the sensitivity and false alarm rate of the reference judgments among automatic cases. Under these conditions, a finite-sample test controls the probability of false approval. Its published binary decision satisfies pure differential privacy under replacement of one complete assessment record.
+
+Operational authorization requires separate evidence that the service implements the specified privacy mechanism and satisfies the conditions of use. An expected review rate alone cannot establish that enough reviewers will be available.
 
 ## Illustrations with language models and industrial records
 
-A recipient who obtains a generated answer observes different information from a coordinator who receives only a randomized review instruction while the answer remains local. A privacy result for the instruction alone does not cover a disclosed answer.
+A coordinator who sees only a randomized instruction learns different information from a recipient who receives a generated answer. The privacy result for the instruction does not extend to the answer.
 
-With a known task key, direct lookup returned 1,620 structurally complete responses on 1,733 manual–task pairs. MiniLM ranking with at most five headings returned 1,539. The comparison concerns coverage of required source sections. It leaves the correctness of free-form advice open.
+On 1,733 equally weighted pairs of manuals and tasks with a known task key, direct lookup returned 1,620 structurally complete responses. The MiniLM sentence encoder ranked headings and returned 1,539 complete responses when limited to five headings. The comparison measures coverage of required source sections. It leaves the correctness of free-form advice open.
 
-A second illustration uses only the recorded month of a historical semiconductor test. A service with access to sensor measurements would belong to a different family. The study supplies no prospective evidence about its performance.
+A second illustration uses only the month of a historical semiconductor test. A service that also observes sensor measurements belongs to a different family and requires its own assessment.
 
 ## Prospective evaluation of decision value
 
-If planned training would change only the review rule, a valid exclusion could affect a pending investment. The [proposed pilot](https://mohitkumarrostock.github.io/CertHead/research/12.5/CertHead-Research-12.5-Pilot.pdf) compares alternatives, including the direct use of expert judgments, and accounts for expenditure still avoidable. Costs are hypothetical. Independent review, industrial validation and evidence of realized savings remain open.
+An exclusion can inform a training decision if the proposed change affects only the review rule and the operator can still cancel the expenditure. The [proposed pilot](https://mohitkumarrostock.github.io/CertHead/research/12.5/CertHead-Research-12.5-Pilot.pdf) compares the cost of obtaining evidence under alternative designs, including direct expert assessment. Costs are hypothetical. The study establishes neither realized savings nor industrial performance.
 
-[Original 12.5 release](https://github.com/MohitKumarRostock/CertHead/releases/tag/research-12.5) · [Phase 12.0 archive](https://mohitkumarrostock.github.io/CertHead/language-services/) · [Nine requirements of software v2.1.0](certificates.md)
+[Research archive](https://github.com/MohitKumarRostock/CertHead/releases/tag/research-12.5) · [Review instructions and service risk](https://mohitkumarrostock.github.io/CertHead/language-services/) · [Fixed-encoder prediction](certificates.md) · [Joint assessment in v2.2.0](joint.md)

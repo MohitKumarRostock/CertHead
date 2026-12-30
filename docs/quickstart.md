@@ -2,15 +2,15 @@
 
 # Binary classification and bounded regression
 
-This example uses CertHead to train and evaluate a binary classifier and a bounded regression model with a fixed encoder. The classifier predicts a score for the positive class. The regression model estimates a value within a specified range.
+CertHead evaluates two types of prediction with a fixed encoder. A binary classifier returns a score for the positive class. A regression model estimates a target within a specified range. Each model must meet the [nine requirements for prediction](certificates.md).
 
-Synthetic sensor readings are available before a meter reports a machine’s power output. The classifier distinguishes high output from low output. The regression model estimates power in kilowatts.
+**Illustration with synthetic measurements.** Sensor readings arrive before a meter reports a machine’s power output. The classifier distinguishes high from low output. The regression model estimates power in kilowatts.
 
-Each model must meet all nine requirements and have current authorization before it can issue predictions in **shadow mode**. In this mode, operators can inspect the predictions while the existing process controls the machine.
+Each prediction also requires current authorization. In **shadow mode**, the existing process controls the machine and the trial predictions cannot influence operational decisions.
 
 ## Install CertHead
 
-Use Python 3.10 or later in a separate virtual environment. Install the [PyPI distribution](https://pypi.org/project/certhead-ai/2.1.0/) named `certhead-ai`. The Python import name is `certhead`. The PyPI distribution named `certhead` belongs to an unrelated project.
+The example uses [certhead-ai v2.1.0](https://pypi.org/project/certhead-ai/2.1.0/) in a separate virtual environment with Python 3.10 or later. Version 2.2.0 retains the prediction interfaces and adds a [joint assessment of intervention](joint.md). The Python import name is `certhead`. On PyPI, the distribution named `certhead` belongs to another project.
 
 In Windows PowerShell, replace the `source` command with `.venv\Scripts\Activate.ps1`.
 
@@ -21,19 +21,19 @@ python -m pip install certhead-ai==2.1.0
 python -m certhead verify
 ```
 
-The final command [verifies the decisions from a historical simulation](verification.md) using results included in the package. For offline installation, download the [PyPI wheel](https://pypi.org/project/certhead-ai/2.1.0/#files) in advance. In the directory containing the wheel, replace the installation command with `python -m pip install --no-index certhead_ai-2.1.0-py3-none-any.whl`.
+The final command [verifies the historical simulation](verification.md) using the published evidence. For offline installation, download the [PyPI wheel](https://pypi.org/project/certhead-ai/2.1.0/#files) in advance. From the directory containing the wheel, replace the installation command with `python -m pip install --no-index certhead_ai-2.1.0-py3-none-any.whl`.
 
 <a id="run-the-example"></a>
 
 ## Train and evaluate both models
 
-Download and extract the [v2.1.0 source archive](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.1.0). With the virtual environment active, open the directory that contains `examples/`. The script generates its own data and requires no external models or credentials.
+The [v2.1.0 source archive](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.1.0) contains the example script. Extract it and open the directory containing `examples/` with the virtual environment active. The script generates synthetic data and requires no external model or credentials.
 
 ```sh
 python examples/first_task.py
 ```
 
-For installation directly from source, use a separate virtual environment. Run `python -m pip install .` in the directory containing `pyproject.toml`. The distribution name in the tagged source differs from the PyPI name, but both installations provide the same Python package files.
+For a source installation, run `python -m pip install .` in a separate virtual environment from the directory containing `pyproject.toml`. The distribution names in the tagged source and on PyPI differ. Both provide the same Python package files.
 
 By default, the script deletes its temporary directory on exit. A study with protected records requires a persistent database of privacy charges and authorizations.
 
@@ -61,7 +61,7 @@ One in five synthetic records represents high power output. The reference model 
 | `INCONCLUSIVE` | The evidence cannot establish whether a requirement holds. | Withhold predictions and follow the evaluation plan. |
 | `SUSPENDED` or `EXPIRED` | The model lacks authorization to issue predictions. | Continue human review. |
 
-The script reports the result of each of the nine checks. If the model has authorization, the script measures how long the local computer takes to generate and decode one randomized message. Noise added to protect the training and evaluation records can change which models qualify across runs. Randomization at inference can change the prediction for a given input.
+The script reports all nine results. If the model has authorization, it also measures the local time to generate and decode one randomized message. The result is a single timing observation. Privacy noise can change which models qualify, and randomization can change the score for an individual input.
 
 <a id="keep-and-verify-an-example"></a>
 
@@ -79,7 +79,7 @@ The value after `Trusted tip` identifies the saved run history. Record the ident
 python examples/first_task.py --verify tutorial-run/regression.json --tip YOUR_SAVED_TIP
 ```
 
-The verifier reconstructs the decisions from the saved results. It reads no raw observations, adds no noise and consumes no additional privacy budget. Verification cannot authorize predictions.
+The verifier reconstructs the recorded decisions. It reads no raw observations, adds no noise and consumes no additional privacy budget. Only the current authorization state can permit a prediction.
 
 - `regression.json` contains the exported results needed for verification.
 - `regression-track/` contains the plan, the candidate models if training took place, and the recorded decisions.

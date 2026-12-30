@@ -1,6 +1,6 @@
 # CertHead 2.1.0 external evaluation report
 
-Keep a local copy and complete the sections relevant to your evaluation. Record the planned checks before running them. Mark skipped experiments **Not run**. Replace bracketed prompts with your responses before sharing a summary.
+This worksheet records one evaluation. Keep a local copy and complete the relevant sections. The plan identifies the tests before they begin. Mark omitted experiments **Not run** and replace bracketed prompts with responses before sharing a summary.
 
 **For an independent calculation, begin with the [worksheet for V3 and V5](INDEPENDENT_REVIEW.md).** Complete the V3 calculation before reading the [protocol](https://mohitkumarrostock.github.io/CertHead/validation.html), which contains reference answers.
 
@@ -25,7 +25,7 @@ For the [independent evaluation program](https://mohitkumarrostock.github.io/Cer
 
 ## Outcomes
 
-Choose **Pass**, **Fail**, **Inconclusive**, **Blocked** or **Not run** according to the protocol. Report the software’s decision separately from the experiment’s outcome. For example, if the expected behavior is to withhold a prediction, observing that refusal can constitute a pass. Include every attempt and give the denominator for each rate. Use a separate row for each condition tested.
+The protocol defines **Pass**, **Fail**, **Inconclusive**, **Blocked** and **Not run**. A software decision and the outcome of a test can differ. For example, a test of the expiry rule passes when the software correctly withholds a prediction after expiry. Include every attempt and the denominator for each rate. Each condition tested requires a separate row.
 
 | ID | Experiment | Outcome | Expected and observed result | Safe evidence reference |
 |---|---|---|---|---|
@@ -55,7 +55,7 @@ Choose **Pass**, **Fail**, **Inconclusive**, **Blocked** or **Not run** accordin
 - **Study design.** [Identify the public plan or state where the site retains it. Describe disjointness checks, dataset sizes, label schedule, observed or simulated timing, repetitions and privacy budgets. Keep site identifiers private.]
 - **Operational result.** [Give approved aggregate results and counts of all refusals. Report whether the verifier reproduced the decisions, whether any model qualified and when predictions were authorized. State expected savings against the reference model and expected review workload with units. Include elapsed time and peak memory if measured.]
 
-Use one row for each planned evaluation period, including periods without an evaluation. Record all nine outcomes in the order of the [published certificates](https://mohitkumarrostock.github.io/CertHead/certificates.html), including any inconclusive result. Keep confidential details at the site.
+Each planned period requires a separate row, including periods without an evaluation. Record all nine outcomes in the order of the [published certificates](https://mohitkumarrostock.github.io/CertHead/certificates.html). Include any inconclusive result. Confidential details remain at the site.
 
 | Cohort and size | Candidates evaluated and qualifying | Selected head or none | Status of checks 1–9 | Decision and reason |
 |---|---|---|---|---|
@@ -65,7 +65,7 @@ Use one row for each planned evaluation period, including periods without an eva
 
 ## Sharing and review
 
-Keep the full worksheet locally. If you choose to submit a summary, use one route only. The [report form](https://certhead-evaluation.coyswordfish5.chatgpt.site/) works without GitHub. It first requests consent for maintainer review. It then offers separate choices for a public listing and the additional V8 details.
+The full worksheet stays at the site. An optional summary may follow one of two routes. The [report form](https://certhead-evaluation.coyswordfish5.chatgpt.site/) works without GitHub. It requests consent for maintainer review and offers separate choices for public listing and the additional V8 details.
 
 A [GitHub issue](https://github.com/MohitKumarRostock/CertHead/issues/new?template=validation.yml) is public immediately, even if you decline dashboard listing. Use the following consent record for public sharing.
 
@@ -75,4 +75,4 @@ A [GitHub issue](https://github.com/MohitKumarRostock/CertHead/issues/new?templa
 
 If the first box is unchecked, keep the report private. Consent to publish the summary does not imply consent to a dashboard listing.
 
-**For the reviewer.** [Record the review date, reviewer credit, independence assessment, evidence checked and limits on reproducibility. Choose Submitted, Verified, Disputed or Withdrawn and explain the decision. Link any corrections and exclude withdrawn reports from active counts.]
+**Review record.** [Give the review date, reviewer credit, independence assessment, evidence checked and limits on reproducibility. Record Submitted, Verified, Disputed or Withdrawn and explain the decision. Link any corrections. Withdrawn reports leave the active totals.]

@@ -1,22 +1,27 @@
 # Joint privacy and risk certification for trustworthy AI
 
-CertHead Research Release 12.5, Revision 1 · 29 December 2026
+**[Research Release 12.5](https://mohitkumarrostock.github.io/CertHead/research/12.5/) · 29 December 2026**
 
-**[Research Release 12.5, Revision 1](https://mohitkumarrostock.github.io/CertHead/research/12.5/)** derives two exact risk bounds for a fixed population with known groups, a randomized review instruction and imperfect reference judgments. The first determines when the evidence excludes every permitted rule. The second determines when one rule meets the requirements under every compatible assignment of true labels. Assessing a fixed service for future use requires separate evidence.
+A service can limit what a review instruction reveals and still miss its risk target. The report examines a fixed population with known groups. The service uses group membership and fresh randomness to decide whether to act automatically or request review. The recipient observes only this instruction.
 
-The report distinguishes a recipient who observes an answer from a coordinator who receives only a randomized review instruction while the answer stays local. Language models and historical industrial records illustrate these observation limits. The [original 12.5 release](https://github.com/MohitKumarRostock/CertHead/releases/tag/research-12.5) preserves the first report, calculations and checksums.
+Risk is the probability of a defect conditional on automatic handling. Given a minimum expected share of automatic actions, a privacy constraint and a bound on reference errors, two exact risk bounds answer different questions.
+
+- The **favorable risk** is the smallest risk over all permitted rules and compatible assignments of true labels. If it exceeds the limit, every permitted rule fails.
+- The **robust risk** is the smallest worst-case risk attainable by one permitted rule. If it is at or below the limit, one rule qualifies for every compatible assignment.
+
+If the favorable risk meets the limit but the robust risk exceeds it, the decision remains unresolved. A separate test assesses a fixed service for future use. Disclosure of an answer requires a privacy analysis of the answer itself.
 
 | Resource | Scope |
 |---|---|
-| [Manuscript](CertHead-Research-12.5.pdf) | Mathematical results, comparisons, experiments and limitations |
-| [Interactive study](https://mohitkumarrostock.github.io/CertHead/research/12.5/) · [offline HTML](CertHead-Research-12.5.html) | A fixed population, private binary decisions and uncertain labels |
-| [Complete research kit](CertHead-Research-12.5-Kit.zip) | LaTeX sources, calculations, two demonstrations, experimental replay and study templates |
-| [Proposed site pilot](CertHead-Research-12.5-Pilot.pdf) | A study of a cancellable investment with illustrative costs |
-| [SHA-256 digests](DOWNLOADS.sha256) · [BibTeX](CITATION.bib) · [Attribution](NOTICE) | Integrity and reuse |
+| [Manuscript](CertHead-Research-12.5.pdf) | Mathematical results, statistical assumptions, comparisons and limitations |
+| [Interactive study](https://mohitkumarrostock.github.io/CertHead/research/12.5/) · [Offline study](CertHead-Research-12.5.html) | A fixed population, private binary decisions and uncertain labels |
+| [Complete research kit](CertHead-Research-12.5-Kit.zip) | LaTeX sources, calculations, two demonstrations, recorded experiments and study templates |
+| [Proposed pilot](CertHead-Research-12.5-Pilot.pdf) | A decision about training expenditure that an operator can still avoid |
+| [SHA-256 digests](DOWNLOADS.sha256) · [BibTeX](CITATION.bib) · [Attribution](NOTICE) | File integrity, citation and reuse |
 
 ## Verification
 
-From the directory containing the four downloads and the digest file, run the following commands on a system with Python 3.12.
+The commands assume that the four downloads and the trusted digest file are in the working directory. They use `sha256sum`, Python 3.12 and the standard library. A digest mismatch requires investigation before extraction.
 
 ```sh
 sha256sum -c DOWNLOADS.sha256
@@ -26,12 +31,14 @@ python -IB check.py
 python -IB evidence/pool/assess.py evidence/pool/example.json
 ```
 
-The offline checks use the Python standard library. Open index.html from the extracted folder for both illustrations. With Node.js also installed, `python -IB web/check_study.py` checks the bounds against the general solver and the displayed comparisons at all 2,045,610 settings.
+The file `index.html` in the extracted folder opens both illustrations. With Node.js installed, `python -IB web/check_study.py` compares the bounds with the general solver and checks the displayed comparisons across all 2,045,610 settings.
 
-The interactive study starts unresolved for two groups of 100 with known flag counts. The separate example in `evidence/pool/example.json` excludes the specified family using noisy counts for three groups of 50. Neither calculation grants operating permission.
+The online study begins with two groups of 100 cases and known reference counts. Its initial decision is unresolved. The example in `evidence/pool/example.json` uses noisy counts for three groups of 50 cases and excludes the specified family. Neither calculation grants permission to operate.
 
-The three [historical decisions](../language-services/README.md) are unchanged. The date service received approval in simulation and both manual assessments withheld it. The original product test remains in that replay. Section 9 of the new report shows why it can lose power and gives a consistent alternative.
+## Illustration with language-model services
 
-These are internal research checks. They do not repeat model inference, prove the accuracy of references, or establish prospective industrial performance or savings. The AI-assisted manuscript has not undergone independent peer review. No stable software guarantee, version or authorization changes with this release.
+The [three simulations](../language-services/README.md) produced one approval for the publication date service. Both assessments of procedure retrieval withheld approval. The reproduction uses the original statistical test based on a product. Section 9 explains why the test may have low power and gives a consistent alternative.
 
-[Stable software v2.1.0](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.1.0) · [Original research paper](https://arxiv.org/abs/2612.36569v1) · [Phase 12.0 archive](https://mohitkumarrostock.github.io/CertHead/language-services/)
+These calculations use recorded evidence. They do not repeat model inference or verify the accuracy of reference judgments. The report describes research conducted with AI assistance and has not undergone independent peer review. Industrial performance and financial savings require evidence from a prospective study.
+
+[Research archive](https://github.com/MohitKumarRostock/CertHead/releases/tag/research-12.5) · [Scientific paper](https://arxiv.org/abs/2612.36569v1) · [Review instructions and service risk](https://mohitkumarrostock.github.io/CertHead/language-services/) · [v2.1.0 prediction tools](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.1.0) · [Joint assessment in v2.2.0](../../docs/joint.md)

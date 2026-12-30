@@ -1,6 +1,8 @@
 # System architecture
 
-The application supplies a fixed encoder, the data and the decision rules. A **trusted environment** consists of the devices and processes authorized to read the original records. CertHead trains and evaluates candidate models there. A reviewer can reproduce the model selection decision from the released statistics without reading the original records.
+CertHead v2.2.0 supports two assessments. A [prediction assessment](certificates.md) uses records to fit and evaluate models with a fixed encoder. A [joint assessment](joint.md) evaluates a specified intervention using explicit assumptions about risk, cost and the recipient’s observation.
+
+For prediction, the application supplies a fixed encoder, the data and the decision rules. The **trusted environment** comprises the devices and processes authorized to read original records. CertHead trains and evaluates candidate models there. A reviewer can reproduce model selection from the released statistics and public information.
 
 <a id="follow-one-prediction"></a>
 
@@ -8,7 +10,7 @@ The application supplies a fixed encoder, the data and the decision rules. A **t
 
 A [fixed encoder](own-data.md#choose-an-encoder) maps an input to a vector of features. A **prediction head** is a task-specific model that uses these features to predict a target. CertHead fits several candidate heads using differentially private training statistics. It fixes the candidate list before examining the labeled evaluation records.
 
-A candidate qualifies if it meets [all nine requirements](certificates.md) in the same evaluation. The service can issue a prediction only while the selected head has [current authorization](operations.md). For each authorized request, the device processes the input locally and sends one randomized message. The recipient derives the prediction and the review decision from this message. The [privacy guarantees](privacy.md) apply to the information released under these conditions.
+A candidate qualifies only if it meets [all nine requirements](certificates.md) in one evaluation. The service checks the selected head’s [current authorization](operations.md) and the input’s remaining privacy allowance before issuing a prediction. The device processes the input locally and sends one randomized message. The recipient derives the prediction and review decision from this message. The [privacy guarantees](privacy.md) apply to the information released under these conditions.
 
 ## Inside the trusted environment
 
@@ -22,7 +24,7 @@ The study assigns disjoint sets of protected records to screening, training and 
 | Evaluation | The labeled records for the scheduled period | Performance bounds for all candidates and a qualification decision for each | A failed or inconclusive check disqualifies the affected candidate. An interrupted evaluation can suspend predictions. |
 | Inference | An input, its identifier and the current authorization record | One randomized message | The input identifier has already been used or authorization is absent, superseded or expired. |
 
-The **privacy ledger** is a persistent database. It records privacy expenditure, identifiers of records already used, clock readings and current permissions. The **evaluation report** records the conclusions derived from the released statistics. A verified report cannot restore an expired authorization.
+The **privacy ledger** is a persistent database of privacy expenditure, identifiers of records already used, clock readings and current permissions. An **evaluation report** records the conclusions derived from the released statistics. Verifying that report cannot restore an expired authorization.
 
 <a id="at-the-prediction-boundary"></a>
 
@@ -37,19 +39,29 @@ The input, feature values, interval, original index, identifiers, ledger and lab
 
 <a id="keep-the-evidence-reproducible"></a>
 
-## How to reproduce a model selection decision
+<a id="how-to-reproduce-a-model-selection-decision"></a>
+
+## Reproduction of a model selection decision
 
 The study plan specifies the number of records in each data split, feature thresholds, time limits and review policies. Each evaluation report identifies the preceding decision, records the results for all candidates and names the selected head, if any. CertHead computes a decision identifier from this information. A reviewer compares the computed identifier with an expected identifier obtained independently of the files under review.
 
-In the wind simulation, the verifier also checks delivery times, the sequence of messages and the assignment of labels to earlier requests. Verification uses the statistics released during the study. The recorded results alone cannot establish instrument accuracy, clock integrity or whether the site followed the sampling procedure.
+In the [wind simulation](wind.md), the verifier also checks delivery times, message order and the assignment of labels to earlier requests. Verification uses the released statistics. The records alone cannot establish instrument accuracy, clock integrity or compliance with the sampling procedure.
 
 ## Which information crosses each boundary?
 
 ![The device checks authorization and sends one randomized message to a decoder. The verifier uses the released statistics and a separately retained identifier.](flow.svg)
 
-In the wind power simulation, the selected model met all nine requirements on the evaluation set for December 2014 through February 2015. A reviewer could still verify those results after authorization expired on 6 June 2015. During the nine days before the next authorization decision, the service withheld predictions for all 36 requests.
+In the wind simulation, the selected model met all nine requirements on the evaluation set for December 2014 through February 2015. A reviewer could still verify those results after authorization expired on 6 June 2015. The service withheld predictions for all 36 requests during the nine days before the next decision.
 
-## Package map
+## Evidence for an intervention
+
+The offline joint assessment takes two inputs. The **case** describes the distributions compatible with the evidence and the call schedule. The **agreement** identifies the recipient’s observation, the permitted probability ratio and the costs. The software issues a record with the decision and mathematical evidence for its bounds. The verifier checks that record against both inputs.
+
+A valid record can support the rule, exclude it or leave the result unresolved. The calculation neither authenticates the inputs nor authorizes a live service. The case and agreement require their own access controls.
+
+<a id="package-map"></a>
+
+## Software interfaces
 
 | Purpose | Module or interface |
 |---|---|
@@ -59,5 +71,6 @@ In the wind power simulation, the selected model met all nine requirements on th
 | Schedule evaluations and process labeled batches | `certhead.monitor20`, `certhead.live20` |
 | Compute performance bounds and verify them with a separate calculation | `certhead.monitor_math19`, `certhead.audit19` |
 | Reproduce study results and verify the sequence of events | `certhead.review20`, `certhead.audit20` |
+| Issue and verify a joint intervention assessment | `certhead.joint.issue`, `certhead.joint.verify` |
 
-The [public Python interface](api.md) provides access to the task, inference and authorization classes. The numbered modules in the table identify the implementations used to calculate and verify the results.
+The [Python interface](api.md) describes the task, inference and authorization classes. The [joint assessment guide](joint.md) includes a reproducible calculation and its interpretation.

@@ -2,9 +2,9 @@
 
 **CertHead 2.1.0 · V8 · Prospective observation**
 
-A **shadow evaluation** records predictions alongside a real industrial process as it operates. The site’s operators make all decisions through the existing process. Trial predictions must have no effect on equipment, production queues or operator decisions.
+A **shadow evaluation** records predictions alongside an industrial process during operation. Site operators make every decision through the existing process. Trial predictions must have no effect on equipment, production queues or operator decisions.
 
-A team can rehearse the procedure with historical records, synthetic data or simulated label delivery times. Report these rehearsals separately from observations of a live process.
+A rehearsal can use historical records, synthetic data or simulated label delivery. The report must distinguish these rehearsals from observations of an operating process.
 
 ## Prepare with the site owner
 
@@ -26,7 +26,7 @@ A team can rehearse the procedure with historical records, synthetic data or sim
 
 ## Close and review
 
-At the planned end of the trial, stop accepting requests. Ask a second person to check the retained plan, delivery receipts, authorization at each request and exported history. Run the [renewal verifier](../docs/verification.md#verify-decisions-for-another-application) against the latest independently retained history identifier. Reproducing the recorded decisions checks the history. The site needs separate evidence of actual event times and isolation from production.
+At the planned end of the trial, stop accepting requests. A second person reviews the plan, delivery receipts, authorization at each request and exported history. The [renewal verifier](../docs/verification.md#verify-decisions-for-another-application) checks the exported decisions against the latest independently retained history identifier. The site needs separate evidence of actual event times and isolation from production.
 
 Complete one row for every planned period, including periods without predictions. Keep the detailed record at the site.
 
@@ -34,8 +34,8 @@ Complete one row for every planned period, including periods without predictions
 |---|---|---|---|---|
 | [Record the start and end times.] | [Give both counts and the observed delays.] | [Count eligible requests, issued predictions and predictions withheld for each reason.] | [List decisions and the start and end of each gap.] | [Describe each departure from the plan and the reviewer’s response.] |
 
-Use the [evaluation report](REPORT_TEMPLATE.md) to record candidate results, uncertainty, runtime, expected cost and review workload. Separate expected savings under the specified costs from any outcomes the site actually measured.
+The [evaluation report](REPORT_TEMPLATE.md) records candidate results, uncertainty, runtime, expected cost and review workload. The report must distinguish savings calculated under the specified costs from outcomes measured at the site.
 
-A [V8 integration test](https://mohitkumarrostock.github.io/CertHead/validation.html#v8-register-a-new-application) passes only if the site followed the plan, the verifier reproduced the decisions and every action was authorized. Record whether any model qualified as a separate result. A correctly executed trial can end with zero qualifying models. Missing evidence cannot establish a pass.
+A [V8 integration test](https://mohitkumarrostock.github.io/CertHead/validation.html#v8-register-a-new-application) passes only if the site followed the plan, the verifier reproduced the decisions and every action was authorized. Model qualification is a separate outcome. A trial may follow the plan correctly and still yield no qualifying model. Missing evidence cannot establish a pass.
 
-Public sharing is optional. Use the [public form](https://github.com/MohitKumarRostock/CertHead/issues/new?template=validation.yml) only for a summary approved for public disclosure. Dashboard listing requires separate consent. Keep individual records, identifiers, confidential checksums, logs and ledgers at the site. Use [private reporting](../SECURITY.md) for suspected software incidents.
+Public sharing is optional. The [public form](https://github.com/MohitKumarRostock/CertHead/issues/new?template=validation.yml) publishes a summary immediately. Use it only with authorization for public disclosure. Dashboard listing and publication of registration details require separate consent. Individual records, identifiers, confidential checksums, logs and ledgers remain at the site. The [private reporting channel](../SECURITY.md) covers suspected software incidents.

@@ -1,6 +1,6 @@
 # Independent review of CertHead 2.1.0
 
-Choose **V3** for an independent mathematical calculation, **V5** for a privacy review, or both. V3 requires only the inputs on this page. Complete V3 before following any links, reading the source code or starting V5. The protocol, dashboard and code contain reference results.
+**V3** concerns an independent mathematical calculation. **V5** concerns privacy accounting. Reviewers may complete either or both. V3 requires only the inputs on this page. The protocol, dashboard and code contain reference results. Record both V3 calculations before following links, reading the source or starting V5.
 
 Record the date and identify the worksheet you used.
 
@@ -8,11 +8,11 @@ Record the date and identify the worksheet you used.
 - For a copy from the evaluation kit, record the identifier in `KIT_ID.txt`.
 - For a separate download, record the SHA-256 checksum of the worksheet file.
 
-Describe your relationship to the project, any assistance you received and any results you have already seen. Specify the checks you plan to perform and the number of repetitions. Keep a dated local copy of your findings and record any corrections separately. Use only the public inputs and synthetic tests in this exercise.
+The review should identify prior involvement with the project, any assistance received and any results already known. Specify the planned checks and number of repetitions before starting. Keep a dated local copy of the findings and record corrections separately. The exercise uses only public inputs and synthetic tests.
 
 ## V3 · Independent calculation
 
-Work by hand or write your own program without importing CertHead or consulting a supplied solution. Use exact fractions. Describe how you will establish the global minimum in part A and compare the conditional probabilities in part B.
+The review may use a hand calculation or an independently written program. The calculation must use exact fractions and proceed without importing CertHead or consulting a supplied solution. The report should explain how the method establishes the global minimum in part A and compares the conditional probabilities in part B.
 
 ### A. Minimum prediction risk
 
@@ -34,7 +34,7 @@ The eight positions in the table are the leaves of an ordered, balanced binary t
 
 ### B. Randomized response and the privacy of an input
 
-This calculation examines how the probability of each transmitted symbol depends on the input. It uses the randomized response mechanism for industrial evaluations. Construct a matrix for *k* = 2 and another for *k* = 3. Each row represents the index assigned by the model. Each column represents a possible transmitted index, also called a *symbol*. In each row, give the assigned symbol weight 369 and each alternative symbol weight 50. Divide each entry by the sum of the weights in its row.
+The second calculation examines how the probability of each transmitted symbol depends on the input. It uses the randomized response mechanism in the historical simulation. For each of *k* = 2 and *k* = 3, form a matrix with one row per input index assigned by the model and one column per possible transmitted index, or *symbol*. Within a row, assign weight 369 to the corresponding symbol and weight 50 to every other symbol. Divide each entry by its row total.
 
 **Record your result.** Give both probability matrices and their row sums. For each column, consider all ordered pairs of rows and calculate the largest ratio of their probabilities in that column. Report the maximum of these ratios over columns for each matrix.
 
@@ -46,12 +46,12 @@ For the software comparison, prepare the environment specified in V1 and run `py
 
 ## V5 · Privacy accounting worksheet
 
-Use the [V1 environment](https://mohitkumarrostock.github.io/CertHead/validation.html#v1-install-from-a-clean-environment) and [v2.1.0 source](https://github.com/MohitKumarRostock/CertHead/tree/v2.1.0) at commit `84dd7233e08665cf83180b860c857557f5608d69`. Examine two claims about the mechanisms underlying the nine certificates.
+The privacy review uses the [V1 environment](https://mohitkumarrostock.github.io/CertHead/validation.html#v1-install-from-a-clean-environment) and [v2.1.0 source](https://github.com/MohitKumarRostock/CertHead/tree/v2.1.0) at commit `84dd7233e08665cf83180b860c857557f5608d69`. It examines the two privacy guarantees among the nine requirements. The privacy parameters are ε and δ. For each permitted change, the probability of any observable event can increase by at most a factor exp(ε). The additive allowance δ is zero.
 
 - **Central differential privacy.** The privacy budget is ε ≤ 1 for replacement of one record at a fixed position in one of the disjoint protected datasets.
 - **Local differential privacy.** The privacy budget is ε ≤ 2 for one authorized randomized message when comparing any two admissible inputs under the same prediction head.
 
-Both claims use δ = 0. Derive the bounds separately. For each release of statistics, bound the sum of the absolute changes across the **entire vector** when one record is replaced. Give the Laplace rate and its reciprocal, the scale, in the implementation’s integer units. Explain how rounding affects the calculation. For the input message, calculate the largest probability ratio and its natural logarithm.
+The two bounds require separate derivations. For each release of statistics, bound the sum of the absolute changes across the **entire vector** when one record is replaced. Give the Laplace rate and its reciprocal, the scale, in the implementation’s integer units. Explain how rounding affects the calculation. For the input message, calculate the largest probability ratio and its natural logarithm.
 
 Complete one row per release. Repeat the evaluation row for each planned period.
 
@@ -85,4 +85,4 @@ Record how many tests ran and how many passed, failed or were skipped. Explain w
 
 Use the [evaluation template](REPORT_TEMPLATE.md) for each attempted check. Record Pass, Fail, Inconclusive or Blocked and explain any discrepancy. Running only the supplied calculation counts as reproduction. An independent calculation requires your own derivation or program.
 
-Keep logs, identifiers and sensitive findings private. Use [private reporting](https://github.com/MohitKumarRostock/CertHead/security/policy) for suspected privacy violations, incorrect certificates or unauthorized predictions. Sharing a public summary and listing it on the dashboard are separate choices.
+Keep logs, personal identifiers and sensitive findings private. The [private reporting procedure](https://github.com/MohitKumarRostock/CertHead/security/policy) covers suspected privacy violations, incorrect certificates and unauthorized predictions. Sharing a public summary and listing it on the dashboard are separate choices.

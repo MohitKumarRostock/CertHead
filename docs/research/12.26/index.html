@@ -23,39 +23,39 @@ footer{margin-top:22px}footer .bar{font-size:13px;color:#dcebea}details{margin-t
 @media(max-width:420px){nav{font-size:13px;gap:12px}main,.bar{padding-inline:17px}aside{padding:18px}li{flex-wrap:wrap}.tag{font-size:11px}.links{gap:13px}.code{font-size:13px}}
 </style></head>
 <body>
-<header><div class="bar"><div class="brand"><span>◫</span> CertHead</div><nav aria-label="Contents"><a href="#method">Method</a><a href="#review">Evaluation</a><a href="#files">Downloads</a></nav></div></header>
+<header><div class="bar"><div class="brand"><span>◫</span> CertHead</div><nav aria-label="Contents"><a href="../../">Documentation</a><a href="#method">Method</a><a href="#review">Evaluation</a><a href="#files">Downloads</a></nav></div></header>
 <main>
 <div class="hero">
-<div><div class="tag">RESEARCH CANDIDATE · 0.1.0rc3</div>
+<div><div class="tag">Research software · 0.1.0rc3</div>
 <h1>Joint privacy and risk certification for decision services</h1>
-<p class="lead">When can a service request a second opinion without exceeding its privacy, error and capacity limits? CertHead evaluates the decision against the evidence available for each requirement.</p>
-<div class="links"><a class="primary" href="CertHead-Phase-12.25-Demonstration.html">Explore eight assessments →</a><a href="CertHead-Phase-12.26.pdf">Read the qualification study</a></div></div>
+<p class="lead">When can a service ask a second procedure for help? CertHead tests whether a fixed rule limits disclosure, controls failures and reduces expected cost under a specified limit on calls.</p>
+<div class="links"><a class="primary" href="CertHead-Phase-12.25-Demonstration.html">Eight interactive assessments →</a><a href="CertHead-Phase-12.26.pdf">Qualification study</a></div></div>
 <aside><div class="tag">Illustration with language models</div><h3>Access to supporting evidence</h3>
-<p>Two sites use the same predictor. A missing record counts as failure. Access and delay are simulated.</p>
-<div class="chart" role="img" aria-label="Maximum failure on 2147 SNLI cases. Primary alone 17.118 percent. With intervention 16.410 percent. Common scale from zero to twenty percent.">
+<p>Two sites use the same model to judge whether a passage supports a statement. A wrong answer or missing record counts as a failure. Each site lacks the record with probability 0.12. The probability that both lack it is at most 0.02. At most 5% of calls may be late in aggregate.</p>
+<div class="chart" role="img" aria-label="Worst expected failure on 2,147 SNLI cases. Primary alone 17.118 percent. With intervention 16.410 percent. Common scale from zero to twenty percent.">
 <div class="line">Primary alone <b>17.118%</b></div><div class="strip"><div style="width:85.59%"></div></div>
 <div class="line">With intervention <b>16.410%</b></div><div class="strip"><div class="accent" style="width:82.05%"></div></div>
 <div class="line"><span>0%</span><span>Failure limit 20%</span></div></div>
-<p class="note">Worst expected failure on 2,147 SNLI cases. The rule failed on 1,000 SciTail cases. Neither result estimates future service performance.</p></aside>
+<p class="note">Worst expected failure on 2,147 Stanford Natural Language Inference (SNLI) cases under assumed availability and delay. The rule failed to meet the requirements on 1,000 SciTail cases. These comparisons give no estimate of future service performance.</p></aside>
 </div>
 <section id="method"><div class="tag">Framework</div><h2>What does the evidence establish?</h2>
-<div class="cols"><article><h3>Privacy of an observation</h3><p>For the specified rule, changing one input bit can multiply an event probability by at most four for the randomized messages and instruction. Text, answers and logs remain outside the claim.</p></article>
-<article><h3>Risk and benefit</h3><p>The assessment checks prediction loss, overall failure, failure without a call and strict savings against both alternatives. The unit of cost is one failure. No currency savings were measured.</p></article>
-<article><h3>Incomplete evidence</h3><p>A verified result may support a rule, establish a violation or leave the decision open. A separate calculation tests whether the same completion can meet all five requirements in a restricted model.</p></article></div></section>
-<section id="review"><div class="grid"><div><div class="tag">Technical evaluation</div><h2>Record a prediction first</h2><p>For a prospective comparison, begin with the eight unworked cases. Retain a copy of your predictions with a custodian before opening worked results. Record prior access and any differences.</p>
+<div class="cols"><article><h3>Privacy of an observation</h3><p>For the fixed rule, the recipient observes the randomized messages and the instruction. Changing one input bit can increase the probability of any observable event by at most a factor of four in either direction. The claim excludes text, answers, logs and repeated use.</p></article>
+<article><h3>Risk and benefit</h3><p>The assessment checks prediction loss, failure overall and among cases without a call, call capacity and cost. The rule must cost less than each procedure used alone. One failure is the unit of cost. The study measured no financial return.</p></article>
+<article><h3>Incomplete evidence</h3><p>The evidence can support the rule, establish a violation or leave the decision unresolved. In a restricted model, a separate calculation determines whether any single distribution consistent with the evidence satisfies all five performance requirements.</p></article></div></section>
+<section id="review"><div class="grid"><div><div class="tag">Technical evaluation</div><h2>Independent assessment</h2><p>The reviewer package contains eight artificial cases without solutions. Evaluators record any prior access and deposit their predictions with a custodian before viewing worked results. The review retains all discrepancies.</p>
 <div class="links"><a href="CertHead-Phase-12.26-Review.zip">Reviewer package</a><a href="CertHead-Phase-12.26-Methods.zip">Reproduction methods</a><a href="../../integrated-evaluation.html">How to participate</a></div></div>
-<div class="notice"><h3>Evidence status</h3><p>The project compared two implementations and repeated model inference using the same registered inputs. Independent evaluation and field validation remain open.</p><p>The research candidate is separate from <a href="https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.1.0">stable software v2.1.0</a>. A successful check grants no operating permission.</p></div></div></section>
+<div class="notice"><h3>Scope of the evidence</h3><p>Two implementations agreed on the performance margins and call-rate bounds for 95 inputs. The project also repeated model inference on the registered inputs. These checks establish neither external replication nor field performance.</p><p>The experiment uses the <a href="https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.1.0">v2.1.0 predictor</a>. The <a href="../../joint.html">v2.2.0 joint assessment</a> has a separate specification. Neither calculation authorizes operation.</p></div></div></section>
 <section id="files"><div class="grid"><div><div class="tag">Research materials</div><h2>Software and studies</h2><ul>
 <li><a href="CertHead-Phase-12.25-RC3.zip">Complete software kit</a><span>ZIP · 0.1.0rc3</span></li>
 <li><a href="CertHead-Phase-12.25.pdf">Joint certification for decision services</a><span>PDF · 12.25</span></li>
 <li><a href="CertHead-Phase-12.26.pdf">Qualification and joint feasibility</a><span>PDF · 12.26</span></li>
 <li><a href="SHA256SUMS.txt">File checksums</a><a href="ATTRIBUTION.txt">Attribution</a></li>
 </ul></div>
-<div><h3>Reproduce a decision offline</h3><p>Check the software archive against a trusted digest. From its extracted directory, CPython 3.12 or 3.13 can run the stored examples without an installation.</p>
+<div><h3>Reproduce a decision offline</h3><p>The commands assume an archive verified against a trusted digest. They run from the extracted directory with CPython 3.12 or 3.13 and require no installation.</p>
 <pre class="code">python -ISB run.py demo access --summary
 python -ISB run.py demo science --summary
 python -ISB check.py --full</pre>
-<details><summary>What if a check succeeds but a rule fails?</summary><p>Verification establishes that the calculation agrees with the recorded inputs. A negative result can be correct and reproducible.</p></details></div></div></section>
+<details><summary>What does verification establish?</summary><p>The verifier checks that the decision follows from the recorded inputs. A correct calculation can show that the rule fails.</p></details></div></div></section>
 </main>
-<footer><div class="bar"><span>CertHead · Integrated research software · Phase 12.26</span><a href="https://github.com/MohitKumarRostock/CertHead">Project repository</a></div></footer>
+<footer><div class="bar"><span>CertHead · Research software RC3 · Study 12.26</span><a href="https://github.com/MohitKumarRostock/CertHead">Project repository</a></div></footer>
 </body></html>

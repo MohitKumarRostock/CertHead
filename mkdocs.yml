@@ -37,34 +37,36 @@ markdown_extensions:
   - pymdownx.superfences
 nav:
   - Trustworthy AI: index.md
-  - Joint assessment in v2.2.0: joint.md
-  - Research candidate RC3: research-integrated.md
-  - Archived candidate RC2: research-candidate.md
-  - Research Release 12.5: research-12.5.md
-  - Risk, privacy and performance:
+  - Application assessment: application.md
+  - Software and research releases: releases.md
+  - Privacy and risk:
+    - Joint assessment of an intervention: joint.md
     - Scientific foundations: foundations.md
-    - The nine certificates: certificates.md
+    - Nine prediction requirements: certificates.md
     - Subgroup recall and review capacity: assurance.md
     - Architecture: architecture.md
-    - Data privacy and communication: privacy.md
+    - Privacy mechanisms: privacy.md
     - Scope and limitations: limitations.md
-  - Build a task-specific model:
-    - Privacy-preserving classification: tutorial.md
+  - Software and examples:
+    - Private classification: tutorial.md
     - Classification and regression: quickstart.md
-    - Pretrained encoders and data: own-data.md
+    - Encoders and data: own-data.md
     - Python API: api.md
-    - Monitoring and recertification: operations.md
-  - Model evaluation and evidence:
-    - Validation and reproducibility: evidence.md
+    - Monitoring and renewal: operations.md
     - Examples and notebooks: community.md
+  - Scientific studies:
+    - Evidence and reproducibility: evidence.md
+    - Incomplete evidence: research-integrated.md
+    - Feasibility of intervention: research-candidate.md
+    - Imperfect reference judgments: research-12.5.md
     - Model selection and authorization: wind.md
-    - Verify selection and authorization: verification.md
+    - Verification of decisions: verification.md
   - Independent evaluation:
-    - Review the integrated candidate: integrated-evaluation.md
-    - Earlier RC2 protocol: research-evaluation.md
-    - Choose an evaluation: participate.md
-    - Demo and evaluation kit: evaluation.md
-    - Reproduce model selection decisions: reproduce.md
+    - Study selection: participate.md
+    - Demonstration and evaluation kit: evaluation.md
+    - Model selection study: reproduce.md
     - Validation protocol: validation.md
+    - Intervention study · RC3: integrated-evaluation.md
+    - Feasibility study · RC2: research-evaluation.md
     - Results and community reports: dashboard.md
-    - Citation and reuse: citation.md
+  - Citation and reuse: citation.md

@@ -1,13 +1,15 @@
 <a id="five-minute-tutorial-when-should-a-bearing-be-reviewed"></a>
 <a id="five-minute-tutorial--when-should-a-bearing-be-reviewed"></a>
 
-# Train and evaluate a privacy-preserving classifier
+<a id="train-and-evaluate-a-privacy-preserving-classifier"></a>
 
-Can a binary classifier meet all nine requirements, including the limit on the expected fraction of cases flagged for human review? This tutorial shows how to train the classifier with a fixed encoder, evaluate it and check whether it may issue a prediction.
+# Training and evaluation of a private classifier
 
-The example uses synthetic temperature measurements to identify bearings that may need inspection. If a bearing reaches 35 °C in a room at 21 °C, will the classifier flag it for review? The example cannot establish a safe inspection policy for equipment in service.
+A classifier may have a low average error and still refer too many cases for review. This tutorial examines both quantities. A model qualifies for shadow evaluation only if it meets [all nine requirements](certificates.md). The software also checks its current authorization before issuing a prediction.
 
-The script runs locally with Python 3.10 or later and the [published package](https://pypi.org/project/certhead-ai/2.1.0/).
+**Illustration with synthetic measurements.** A bearing reaches 35 °C in a room at 21 °C. The classifier uses the temperature difference to decide whether to request inspection. The example illustrates a randomized decision and provides no basis for an equipment safety policy.
+
+The script uses Python 3.10 or later and [CertHead v2.1.0](https://pypi.org/project/certhead-ai/2.1.0/) to reproduce the fixed-encoder example. Version 2.2.0 retains these interfaces and provides a separate [joint assessment of intervention](joint.md).
 
 <a id="1-set-up-a-fresh-environment"></a>
 
@@ -29,11 +31,13 @@ The **encoder** computes two features from the temperature readings. The first i
 
 The public reference model uses only room temperature. The task-specific classifier, called the **prediction head**, uses the temperature difference. The threshold of 12 °C divides this feature into two intervals. A difference of exactly 12 °C belongs to the upper interval.
 
-In the synthetic data, one bearing in five has a fault. The temperature difference is 14 °C for a faulty bearing and 10 °C for every other bearing. The two intervals therefore separate the classes exactly. At inference, the device sends a randomized message. The recipient derives both the prediction score and the review decision from this message. A score of at least 0.5 triggers review.
+One in five synthetic bearings has a fault. The temperature difference is 14 °C for a faulty bearing and 10 °C otherwise. These values separate the classes exactly. At prediction time the device sends a randomized message. The recipient derives a score and a review decision from that message. A score of at least 0.5 triggers review.
 
-The evaluation plan limits the expected fraction of bearings flagged for review to 9/20 (45%). The script uses 500 public records to define the task. Screening, training and evaluation each use a separate set of 12,000 synthetic records. The script stores the privacy charges in a temporary database because the data are synthetic.
+The plan limits the expected fraction of bearings flagged for review to 9/20 (45%). This limit concerns average demand. An individual batch can exceed it. The [review capacity calculation](assurance.md) addresses the probability of excess demand separately.
 
-Save the following code as `bearing.py`.
+The script uses 500 public records to define the task and three disjoint sets of 12,000 synthetic records for screening, training and evaluation. A temporary database suffices for this synthetic example.
+
+The following Python program is the complete example. Save it as `bearing.py`.
 
 ```python
 from fractions import Fraction
@@ -124,7 +128,9 @@ Decision CERTIFY
 9/9 checks passed
 ```
 
-`PROCEED` means that screening allowed training to begin. `CERTIFY` means that a single classifier met all nine requirements in the evaluation. The script verifies the recorded calculations against the saved identifier for the run history. It then checks whether the classifier still has authorization to issue a prediction.
+`PROCEED` allows training to start. `CERTIFY` indicates that the selected classifier met all nine requirements in this evaluation. The script verifies the recorded calculations against the saved history identifier and checks current authorization.
+
+The privacy parameters are ε and δ. Under each permitted change, the probability of any observable event can increase by at most a factor exp(ε). The additive allowance δ is zero.
 
 | Output field | Interpretation |
 |---|---|
@@ -135,7 +141,7 @@ Decision CERTIFY
 
 CertHead uses exact values to decide whether each bound meets its limit. The script rounds the displayed numbers. When a displayed bound equals its limit, use the recorded status to determine the outcome.
 
-For the bearing in the opening example, the temperature difference is 35 − 21 = 14 °C. The bearing belongs to the upper interval. The classifier can still return either `True` or `False` for `Review requested` because it randomizes the message. The bound on average error does not guarantee a correct decision for this bearing.
+The temperature difference in the illustration is 35 − 21 = 14 °C, so the bearing lies in the upper interval. The randomized message can lead to either `True` or `False` for `Review requested`. The bound on average error gives no guarantee of a correct individual decision.
 
 <a id="4-change-one-condition"></a>
 
@@ -148,6 +154,6 @@ Run each experiment separately on the synthetic data. Change only the indicated 
 | Set `capacity = "1/10"`. | The limit on the expected fraction flagged falls from 45% to 10%. Inspect the capacity status of each candidate and check whether any classifier qualifies. |
 | Set `N = 50`. | Screening, training and evaluation each have only 50 records. Check whether screening permits training. If screening stops the run, CertHead leaves the training records unread. |
 
-CertHead adds random noise to the statistics used for screening, training and evaluation. Results can therefore differ across runs. For a study with protected records, keep the database of privacy charges and the evaluation results after the study ends. Deleting the charges before repeating the study would invalidate the privacy accounting. Store the identifiers used to verify the results separately from the result files.
+Privacy noise can change the screening, training and evaluation results across runs. A study with protected records requires a persistent database of privacy charges. Deleting past charges would invalidate privacy accounting. Retain the evaluation results and keep their trusted identifiers separately.
 
 Continue with [your own fixed encoder](own-data.md#choose-an-encoder), [the regression example](quickstart.md) or [the mathematics of the nine checks](certificates.md).

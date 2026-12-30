@@ -1,20 +1,22 @@
 ---
-title: Community and notebooks
+title: Reproducible examples and independent evaluation
 description: Three notebooks demonstrate binary classification, bounded regression and verification of recorded decisions using synthetic data or public results.
 hide: [toc]
 ---
 
-# Community and notebooks
+<a id="community-and-notebooks"></a>
 
-The three notebooks demonstrate how to train a binary classifier, evaluate a regression model over four periods and verify recorded decisions. Each notebook runs on a CPU and installs [certhead-ai 2.1.0](https://pypi.org/project/certhead-ai/2.1.0/) in its first cell. You can run any notebook without downloading the repository.
+# Reproducible examples and independent evaluation
 
-The [demo and evaluation kit](evaluation.md) provide instructions for reproducing published results, checking the mathematical calculations and evaluating CertHead on other tasks.
+The three notebooks illustrate prediction with a fixed encoder. They cover binary classification, monitoring of a regression model and verification of decisions. Each runs on a CPU and installs [CertHead v2.1.0](https://pypi.org/project/certhead-ai/2.1.0/) in the first cell. The notebooks require no local copy of the repository.
 
-The [interactive demonstration](https://mohitkumarrostock.github.io/CertHead/demo/) explains the nine requirements before illustrating their use. A separate [language-service experiment](https://mohitkumarrostock.github.io/CertHead/language-services/demo/) illustrates the effect of the request distribution on expected review workload. Neither demonstration authorizes predictions.
+The [evaluation kit](evaluation.md) supports reproduction of the historical decisions. The [v2.2.0 joint assessment](joint.md) provides a separate comparison of a primary procedure and an alternative under stated assumptions about dependence and disclosure.
+
+The [prediction demonstration](https://mohitkumarrostock.github.io/CertHead/demo/) explains the nine requirements. A [language-model illustration](https://mohitkumarrostock.github.io/CertHead/language-services/demo/) shows how the distribution of requests affects expected demand for review. Neither demonstration authorizes predictions.
 
 ## Choose a notebook
 
-Start a separate kernel with Python 3.10 or later. In Colab, inspect the code and select **Runtime → Run all**. In local Jupyter, download the notebook from GitHub and run the cells in order. The examples require no API keys, cloud drives or data uploads. On hosted services, use only the public or synthetic data supplied in the notebook.
+Use a separate kernel with Python 3.10 or later. In Colab, inspect the code and select **Runtime → Run all**. In Jupyter, download the notebook from GitHub and run the cells in order. The examples require no API keys, cloud storage or data uploads. Hosted runs should use only the supplied public or synthetic data.
 
 <div class="ch-lessons" markdown="1">
 <div markdown="1">
@@ -23,7 +25,7 @@ Start a separate kernel with Python 3.10 or later. In Colab, inspect the code an
 
 ### Fit a privacy-preserving classifier
 
-A limit on expected review workload can affect whether a classifier qualifies for use. In this example, a classifier uses synthetic temperature readings to flag bearings for inspection. The notebook compares two limits on the expected fraction of bearings flagged for inspection, 45% and 10%. A separate experiment shows what happens when the screening set contains only 50 records.
+A classifier uses synthetic temperature readings to flag bearings for inspection. The notebook compares limits of 45% and 10% on the expected fraction flagged. A separate experiment reduces the screening set to 50 records and examines whether training can proceed.
 
 [Open in Colab](https://colab.research.google.com/github/MohitKumarRostock/CertHead/blob/main/notebooks/02-private-head.ipynb) · [View on GitHub](https://github.com/MohitKumarRostock/CertHead/blob/main/notebooks/02-private-head.ipynb)
 
@@ -34,7 +36,7 @@ A limit on expected review workload can affect whether a classifier qualifies fo
 
 ### Monitor and recertify
 
-The regression model estimates power output from synthetic data. The limit on the expected fraction of cases flagged for review is 45% in the first two evaluations, 10% in the third and 45% in the fourth. After each evaluation, the notebook checks that the software can no longer use the previous authorization to decode predictions. This restriction applies even if the same model qualifies again.
+The regression model estimates power output from synthetic measurements. The limit on the expected review fraction is 45% for the first two evaluations, 10% for the third and 45% for the fourth. After each evaluation, the notebook tests whether the previous authorization has ceased to permit decoding, even when the same model qualifies again.
 
 [Open in Colab](https://colab.research.google.com/github/MohitKumarRostock/CertHead/blob/main/notebooks/03-monitor-renew.ipynb) · [View on GitHub](https://github.com/MohitKumarRostock/CertHead/blob/main/notebooks/03-monitor-renew.ipynb)
 
@@ -47,7 +49,7 @@ The regression model estimates power output from synthetic data. The limit on th
 
 ### Verify model selection decisions
 
-The verifier reconstructs five model selection decisions from a simulation with historical wind turbine measurements. For the model selected in the third evaluation, the notebook converts the upper bound on normalized mean squared error to an upper bound on root mean squared error in kilowatts. It takes the square root of the bound and multiplies the result by 1,600 kW, the width of the target range. The notebook also tests whether the verifier detects a change to one count in a copy of the results.
+The verifier reconstructs five model selection decisions from a simulation with historical wind turbine measurements. In the third period the target range spans 1,600 kW. The notebook multiplies the square root of the upper bound on normalized mean squared error by 1,600 kW to obtain an upper bound on root mean squared error. A separate check changes one count in a copy of the results and tests whether the verifier detects it.
 
 [Open in Colab](https://colab.research.google.com/github/MohitKumarRostock/CertHead/blob/main/notebooks/01-verify-wind.ipynb) · [View on GitHub](https://github.com/MohitKumarRostock/CertHead/blob/main/notebooks/01-verify-wind.ipynb)
 
@@ -68,15 +70,15 @@ Use the [private reporting process](https://github.com/MohitKumarRostock/CertHea
 
 ## Applications of fixed encoders
 
-An encoder maps an input to features. CertHead accepts several [encoder architectures](own-data.md#choose-an-encoder). The encoder, preprocessing, choice of feature and interval boundaries must be fixed independently of the protected records. During scheduled evaluations, each task-specific model uses one feature divided into two to four intervals.
+An encoder maps an input to features. CertHead accepts several [encoder architectures](own-data.md#choose-an-encoder). Each prediction head uses one feature divided into two to four intervals. The encoder, preprocessing, feature and interval boundaries must be fixed independently of protected records.
 
 | Evaluation task | Application | Available evidence |
 |---|---|---|
 | [Model selection and authorization](wind.md) | Wind energy | The study used historical wind speed, wind direction and power measurements. It simulated label delays and costs. |
 | [Binary classification](tutorial.md) | Machinery inspection | A synthetic example using temperature rise shows how a stricter limit on expected reviews can prevent authorization. |
 | [Monitoring and recertification](https://github.com/MohitKumarRostock/CertHead/blob/main/notebooks/03-monitor-renew.ipynb) | Power estimation | The regression example uses four separate sets of synthetic measurements. |
-| Visual inspection | An image classifier assigns a defect score to each image. | The V8 protocol describes how to evaluate this proposed application. |
-| Text triage | A fixed text encoder and a public scoring rule assign a score to each document. | The V8 protocol describes how to evaluate this proposed application. |
+| Defect detection | Visual inspection | A proposed V8 trial would evaluate a defect score from a fixed image classifier. |
+| Document review | Text triage | A proposed V8 trial would evaluate a fixed text encoder and a public scoring rule. |
 
 ## Ask, report or contribute
 
@@ -89,4 +91,4 @@ An encoder maps an input to features. CertHead accepts several [encoder architec
 | Contribute a fix | [Contribution guide](https://github.com/MohitKumarRostock/CertHead/blob/main/CONTRIBUTING.md) |
 | Cite the software and research | [Citation guide](citation.md) |
 
-In a **shadow trial**, operators inspect the predictions while the existing process continues to make decisions. Read the [operating guide](operations.md) and [limitations](limitations.md) before evaluating site data.
+In a **shadow trial**, the existing process remains responsible for decisions. Predictions cannot influence those decisions. The [operating guide](operations.md) and [limitations](limitations.md) describe the necessary controls.

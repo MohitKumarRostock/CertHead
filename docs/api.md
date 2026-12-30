@@ -1,8 +1,50 @@
 # Python API
 
-`Task` defines the prediction problem, trains candidate models and evaluates them. `Renewal` records the history of scheduled evaluations and controls authorization. `Inference` checks that a model has current authorization before generating a randomized message or decoding a prediction. The [quickstart](quickstart.md) provides a runnable example.
+This reference covers two CertHead interfaces. The first checks a fixed intervention against stated assumptions about privacy, risk and cost. The second trains and evaluates prediction heads with a fixed encoder and checks authorization during shadow evaluation.
 
-The following examples use `task` for a `Task` instance and `track` for the `Renewal` instance that manages the run. Arguments that follow `*` in a function signature must be passed by name.
+## Joint assessment of an intervention
+
+Version 2.2.0 provides `certhead.joint` for offline calculations. The **case** describes the population, bounds on how errors and absences coincide, the call rule and timing assumptions. The **agreement** specifies the recipient’s observation, the maximum probability ratio and the additional charges per request and per call.
+
+The following example uses synthetic evidence. The program first issues a record and then verifies it against the case and agreement.
+
+```python
+from certhead import joint
+
+case = joint.example("tighter")
+terms = joint.example("terms")
+record = joint.issue(case, terms)
+receipt = joint.verify(case, terms, record)
+print(receipt["verified"], receipt["status"], receipt["factor"])
+```
+
+The result is `True supported 17/8`. In this example the recipient observes only the instruction to call a position or skip the call. Across inputs that differ in one primary absence indicator, the largest probability ratio for an instruction is 17/8. The calculation does not cover prompt text, answer text or repeated disclosures.
+
+| Function | Inputs and result |
+|---|---|
+| `joint.example(name)` | Returns a fresh synthetic example. The cases `tighter` and `separate` differ in the limit on simultaneous absence. The agreements `terms` and `supplier` differ in what the recipient observes. |
+| `joint.load(path)` | Reads a UTF-8 JSON document of at most 1 MiB. Duplicate fields and floating-point literals are invalid. The specification uses reduced rational strings for probabilities and charges. |
+| `joint.issue(case, terms)` | Computes and checks a record that includes the decision, the privacy calculation and evidence for each optimization result. |
+| `joint.verify(case, terms, record)` | Checks the supplied evidence against both inputs. A mismatch raises `ValueError`. A valid receipt gives the decision in `status` and the privacy comparison in `privacy_met`. |
+| `joint.from_census(req, mode, cap=None)` | Converts a public aggregate census into a case under a chosen dependence assumption. Modes are `joint`, `separate`, `marginal` and `bounded`. Only `bounded` requires an absolute covariance limit in `cap`. |
+| `joint.dependence_limit(case, terms)` | Examines how a common bound on absolute covariance affects support. The case must admit zero covariance between the error and each absence indicator in both groups. Check `inclusive` at a finite boundary. A decision at the selected limit requires a new record and verification. |
+| `joint.verify_prior(request, term, record)` | Verifies an earlier aggregate comparison under its original assumptions. Retain the original request, agreement and record together. |
+
+A verified record has one of three outcomes.
+
+- **Supported** means the privacy condition holds and every compatible distribution meets the risk and cost requirements.
+- **Unresolved** means privacy holds and both passing and failing distributions exist.
+- **Excluded** means privacy fails or no compatible distribution meets the risk and cost requirements.
+
+Invalid inputs yield no decision. The [joint assessment guide](joint.md) gives the numerical examples and precise scope.
+
+Verification cannot authenticate the inputs or authorize an intervention. Retain the independently obtained case and agreement alongside the record. Review the entire observation available to the recipient before interpreting a privacy result.
+
+## Prediction with a fixed encoder
+
+Versions 2.1.0 and 2.2.0 provide the following interfaces. `Task` defines the prediction problem, trains candidate models and evaluates them. `Renewal` records the scheduled evaluations and controls authorization. `Inference` checks authorization before generating a randomized message or decoding a prediction. The [worked example](quickstart.md) covers binary classification and bounded regression.
+
+In the examples, `task` denotes a `Task` instance and `track` the `Renewal` instance for that run. Parameters after `*` in a function signature require named arguments.
 
 ```python
 from certhead import Task, Renewal, Inference, PrivacyLedger, loopback, verify_renewal
@@ -13,7 +55,7 @@ from certhead.monitor20 import commit, poll
 
 ## Which identifier does each function require?
 
-The plan defines the prediction task and evaluation schedule. The run history records the results of screening, training and evaluation. The delivery manifest specifies when each evaluation can begin and identifies the records expected in each batch.
+The plan defines the task and its evaluation schedule. The history records screening, training and evaluation results. The delivery manifest identifies the records in each batch and the time window in which its evaluation may start.
 
 | Identifier | Source | Use |
 |---|---|---|
@@ -49,7 +91,7 @@ Task(encoder, plan, *, expected_id)
 | `ttl_seconds` | The authorization lifetime begins when the decision is recorded. Specify an integer from 1 to 31,536,000 seconds. |
 | `minimum_gain` | Specify a nonnegative threshold for replacing the current model. The lower bound on the candidate’s expected cost saving per record relative to the current model must exceed this threshold in two consecutive paired evaluations with identical cost weights. |
 
-For each evaluation, specify the costs of missing a positive case (`miss`), raising a false alarm (`false_alarm`) and reviewing a case (`review`). The costs must use the same units, be nonnegative and have a positive sum. The value of `capacity` must be between 0 and 1, inclusive. It limits the expected fraction of all cases flagged for review.
+The policy assigns costs to a missed positive case (`miss`), a false alarm (`false_alarm`) and a review (`review`). These costs must be nonnegative, use the same units and have a positive sum. The parameter `capacity` lies between 0 and 1 inclusive. It bounds the expected fraction of cases flagged for review. The realized number of reviews can exceed that expectation.
 
 The example uses two disjoint evaluation sets of 12,000 records each. Both have the same cost weights and a limit of 9/20 (45%) on the expected fraction flagged. Exact numeric strings preserve the stated fractions.
 
@@ -75,7 +117,7 @@ task.inference(track, *, expected_id)
 Each data reader is a callable that takes no arguments. The keys returned by the reader must match the supplied list of record identifiers in number, value and order. The [data guide](own-data.md) describes the input format.
 
 - `start` returns the object that manages the run. Supply the trusted plan ID, an output directory that does not yet exist, a `PrivacyLedger` database and an unused account identifier (`cohort`). Use `prior_keys` to exclude records from earlier studies. Set `disjoint=True` only after confirming that no protected record occurs in multiple datasets. If screening returns `RETAIN` or `INCONCLUSIVE`, the run stops before the training reader opens.
-- `observe` requires the current history ID and the next scheduled set of labeled records. The returned event gives the decision (`action`), the history identifier (`event_id`) and the results for all candidates (`reports`). The field `focus` contains the index of the model under consideration, or `None` if there is no such model. When the index is present, `passed` counts the requirements that model met. Its nine results appear in `event["reports"][event["focus"]]["certificates"]`.
+- `observe` takes the current history ID and the next scheduled set of labeled records. The returned event contains the decision (`action`), new history identifier (`event_id`) and results for all candidates (`reports`). The field `focus` is a candidate index or `None`. For an index, `event["reports"][event["focus"]]` gives the number of requirements met (`passed`) and all nine results (`certificates`).
 - `inference` returns a client only if the supplied history ID matches the current history and authorization is active. If the ID has been superseded or authorization has lapsed, the call raises `PermissionError`.
 
 <a id="restore-and-verify"></a>
@@ -150,4 +192,4 @@ The device sends a single randomized integer, `symbol`, which indexes the possib
 
 CertHead can record a privacy charge even if the application receives no response. If a prediction request times out, the application should follow the site’s alternative procedure and avoid an automatic retry. The operator should check whether the privacy ledger already records a charge for that input. Under the [single-message privacy budget](privacy.md), a charge for the authorized message exhausts the input’s allowance.
 
-The [monitoring and recovery guide](operations.md) explains delivery schedules, dashboard commands and when to continue human review.
+The [monitoring and recovery guide](operations.md) explains delivery schedules, dashboard commands and the conditions for resuming predictions.
