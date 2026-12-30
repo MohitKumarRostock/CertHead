@@ -1,0 +1,48 @@
+name: "Phase 12.38 aggregate qualification"
+on:
+  push:
+    branches: ["qualification/phase-12.38"]
+permissions:
+  contents: read
+jobs:
+  aggregate:
+    if: github.repository == 'MohitKumarRostock/CertHead'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm, windows-2025, macos-15-intel, macos-15, macos-26]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: qualification/12.38
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - name: Check the exact test build and run native qualification on CPython 3.12
+        run: |
+          python -ISB -c "import hashlib,pathlib,sys,zipfile; p=pathlib.Path('CertHead-Qualification-12.38.zip'); hashlib.sha256(p.read_bytes()).hexdigest()=='9fb2ea60f1cef45a9e730a2beced31bc43fb692d5045a74694e6a5a69faf1631' or sys.exit('Unexpected build'); zipfile.ZipFile(p).extractall('suite312')"
+          python -IB suite312/CertHead-Qualification-12.38/qualify.py trial312 --exercise
+          python -ISB -c "from pathlib import Path; import json,sys; x=Path('trial312/qualification.json').read_bytes(); q=json.loads(x); q['python'].startswith('3.12.') and len(q['refusals'])==13 and q['original_replay_after_fault'] or sys.exit('Incomplete result'); Path('result312.json').write_bytes(x)"
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.13"
+      - name: Check the exact test build and run native qualification on CPython 3.13
+        run: |
+          python -ISB -c "import hashlib,pathlib,sys,zipfile; p=pathlib.Path('CertHead-Qualification-12.38.zip'); hashlib.sha256(p.read_bytes()).hexdigest()=='9fb2ea60f1cef45a9e730a2beced31bc43fb692d5045a74694e6a5a69faf1631' or sys.exit('Unexpected build'); zipfile.ZipFile(p).extractall('suite313')"
+          python -IB suite313/CertHead-Qualification-12.38/qualify.py trial313 --exercise
+          python -ISB -c "from pathlib import Path; import json,sys; x=Path('trial313/qualification.json').read_bytes(); q=json.loads(x); q['python'].startswith('3.13.') and len(q['refusals'])==13 and q['original_replay_after_fault'] or sys.exit('Incomplete result'); Path('result313.json').write_bytes(x)"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: aggregate-${{ matrix.os }}
+          path: qualification/12.38/result*.json
+          if-no-files-found: error
+          retention-days: 14
