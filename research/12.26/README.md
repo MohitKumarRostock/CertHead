@@ -1,12 +1,16 @@
 <a id="joint-privacy-and-risk-certification-for-decision-services"></a>
 
-# Can a second source help when evidence is missing?
+<a id="can-a-second-source-help-when-evidence-is-missing"></a>
+
+# The value of a second source when evidence is missing
 
 **CertHead · Joint privacy and risk certification for trustworthy AI**
 
 **Research software RC3 · `certhead-unified 0.1.0rc3`**
 
-Two sites can use the same model but have different access to supporting records. A call can recover missing evidence if the second site has the record and replies in time. The sites can also share a model error that a call cannot correct. CertHead examines whether one rule for making calls meets limits on disclosure, failures, capacity and cost together.
+An AI service may require a supporting record before it can return an answer. Two sites may have access to the same model judgment but differ in the records they hold. If the first site lacks a record, consulting the second site may restore access. The consultation cannot correct an error in the shared judgment.
+
+CertHead evaluates a fixed rule for contacting the second site. A request to the second site, termed a **call**, may reveal that the first site lacks a record. The assessment therefore considers disclosure, failure rates, capacity and cost together.
 
 [Independent evaluation](https://github.com/MohitKumarRostock/CertHead/blob/main/docs/integrated-evaluation.md) · [Technical study](https://mohitkumarrostock.github.io/CertHead/research/12.26/CertHead-Phase-12.26.pdf) · [Demonstration](https://mohitkumarrostock.github.io/CertHead/research/12.26/CertHead-Phase-12.25-Demonstration.html) · [Review materials](https://raw.githubusercontent.com/MohitKumarRostock/CertHead/main/research/12.26/CertHead-Phase-12.26-Review.zip)
 
@@ -14,37 +18,45 @@ Two sites can use the same model but have different access to supporting records
 
 <a id="scientific-findings"></a>
 
-## What does the rule have to achieve?
+<a id="what-does-the-rule-have-to-achieve"></a>
 
-The software checks how accurately the service predicts failure, how often it fails overall and how often it fails without a call. It also checks whether the service can handle the calls and whether the rule costs less than using either site alone.
+## Joint requirements for the decision rule
 
-The recipient sees messages that include random variation and the instruction they produce. For one decision, changing a single binary input can make any event visible to that recipient at most four times as likely. The same limit applies in reverse. The guarantee excludes prompts, answers, model training, timing, logs and repeated decisions.
+The software evaluates five performance requirements. These concern the accuracy of predicted failure probabilities, the failure rate across all requests, the failure rate among requests without a call, the frequency of calls relative to available capacity and the expected cost relative to each site used alone.
 
-## What does an unresolved result mean?
+The recipient observes randomized messages and the instruction derived from them. For one decision, changing one binary input may increase the probability of any observable event by at most a factor of four. The same bound applies in the reverse direction. The guarantee excludes prompts, answers, model training, timing, logs and repeated decisions.
 
-The evidence may support the rule, show that a requirement fails or leave the question open. Some tests check each requirement separately. The conditions that satisfy one requirement may be incompatible with the conditions that satisfy another.
+<a id="what-does-an-unresolved-result-mean"></a>
 
-The [methods archive](https://mohitkumarrostock.github.io/CertHead/research/12.26/CertHead-Phase-12.26-Methods.zip) tests whether any single distribution of errors and missing records can satisfy all five performance requirements at once. For the restricted model of the sample studied here, this calculation can rule out every possibility even when RC3 leaves the decision open.
+## Joint feasibility under incomplete evidence
 
-The project also used a second program to check 95 inputs. The programs agreed on the bounds for the frequency of calls and how far each performance measure lay from its limit.
+An assessment may support a rule, exclude it or leave the decision unresolved. In particular, the evidence may allow each performance requirement to hold separately, yet fail to admit a single set of conditions that satisfies all five.
+
+The [methods archive](https://mohitkumarrostock.github.io/CertHead/research/12.26/CertHead-Phase-12.26-Methods.zip) tests whether any single distribution of errors and missing records consistent with the evidence satisfies all five requirements. For the restricted model of the sample considered in the study, the calculation can exclude every possibility even when RC3 leaves the decision unresolved.
+
+The project compared two programs on 95 inputs. The programs agreed on the bounds for the frequency of calls and the difference between each performance measure and its limit.
 
 ## Illustration with language models
 
-Both sites use the same language model to decide whether a passage supports a statement. The service must supply the judgment and the passage. A wrong judgment or a missing passage counts as a failure. The study assumes that each site lacks the passage on 12% of requests, that both lack it on at most 2% and that at most 5% of calls arrive late.
+A language model judged whether a passage supported a statement. Both sites used the same judgment. The service had to return the judgment and the supporting passage. An incorrect judgment or a missing passage counted as a failure. The study assumed that each site lacked the passage on 12% of requests, both sites lacked it on at most 2% and at most 5% of calls arrived late.
 
-For 2,147 cases from the Stanford Natural Language Inference dataset (SNLI), the highest expected failure rate under the allowed conditions was 17.1183% with the first site alone and 16.4097% with the rule. On a separate set of 1,000 SciTail cases, the same rule failed at least one requirement.
+For 2,147 cases from the Stanford Natural Language Inference dataset (SNLI), the maximum expected failure rate under the assumed conditions was 17.1183% with the first site alone and 16.4097% with the rule. On a separate set of 1,000 SciTail cases, the same rule failed at least one requirement.
 
-The study assumed availability, delay and prices. The results on one collection do not establish performance on another.
+The results use assumed availability, delays and prices. Performance on one collection of requests does not establish performance on another.
 
-## When would the additional call justify its cost?
+<a id="when-would-the-additional-call-justify-its-cost"></a>
 
-The operator needs to know how often only the second site has the passage, how often help arrives in time and what each call costs. A late call can incur the full charge without preventing a failure. Comparing those costs against both sites operating separately can show which assumptions a prospective study needs to test. The calculation does not measure financial return.
+## Evidence for a cost comparison
+
+A service operator needs to measure how often the second site alone has the passage, how often its response arrives in time and what each consultation costs. A late response may incur the full charge without preventing a failure. The cost comparison with each site operating alone identifies assumptions for a prospective study. It provides no estimate of financial return.
 
 <a id="reproduction"></a>
 
-## How can readers check the result?
+<a id="how-can-readers-check-the-result"></a>
 
-The [review package](https://mohitkumarrostock.github.io/CertHead/research/12.26/CertHead-Phase-12.26-Review.zip) supplies eight artificial cases without answers. For an independent test, reviewers record and submit their predictions before looking at the solutions. To reproduce the published examples, readers can use the [complete software kit](https://mohitkumarrostock.github.io/CertHead/research/12.26/CertHead-Phase-12.25-RC3.zip).
+## Independent assessment and reproduction
+
+The [review package](https://mohitkumarrostock.github.io/CertHead/research/12.26/CertHead-Phase-12.26-Review.zip) contains eight synthetic cases without solutions. Independent reviewers record and submit their predicted outcomes before consulting the solutions. The [complete software kit](https://mohitkumarrostock.github.io/CertHead/research/12.26/CertHead-Phase-12.25-RC3.zip) supports reproduction of the published examples.
 
 A checksum identifies the exact file used. The kit’s SHA-256 checksum is `db73bb4091f3d6dfc5dbb99ff99d3d16e906e48ee54ab6d4eca1298a595c63f6`. After the checksum matches a trusted reference, the commands below run from the main folder of the extracted kit with CPython 3.12 or 3.13.
 
@@ -57,6 +69,6 @@ python -ISB check.py --full
 
 The kit includes all three Python installation files, or wheels, for use in a new environment without internet access. The standalone wheel and source archive allow inspection of the implementation. The option to export summary counts applies to the 15 registered service studies. The custom example already uses counts. Repeating the model predictions requires separate model and source files.
 
-The experiment uses the [v2.1.0 predictor](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.1.0). The [RC2 study](https://github.com/MohitKumarRostock/CertHead/releases/tag/research-12.19-rc2) and [joint assessment in v2.2.0](https://mohitkumarrostock.github.io/CertHead/joint.html) use different definitions and assumptions. External replication and service performance require separate evidence. A verified result gives no permission to run a service.
+The experiment uses the [v2.1.0 predictor](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.1.0). The [RC2 study](https://github.com/MohitKumarRostock/CertHead/releases/tag/research-12.19-rc2) and [joint assessment in v2.2.0](https://mohitkumarrostock.github.io/CertHead/joint.html) use different definitions and assumptions. External replication and service performance require separate evidence. Verification grants no permission to operate a service.
 
 [CertHead software and research releases](https://mohitkumarrostock.github.io/CertHead/releases.html)

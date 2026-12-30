@@ -4,7 +4,7 @@ repo_url: https://github.com/MohitKumarRostock/CertHead
 repo_name: MohitKumarRostock/CertHead
 edit_uri: ""
 site_author: Mohit Kumar
-site_description: Joint privacy and risk certification for trustworthy AI. CertHead assesses what a decision reveals, how often it may fail and whether its benefit justifies the cost.
+site_description: Joint privacy and risk certification for trustworthy AI. CertHead evaluates prediction models and decision rules under joint requirements for privacy, risk and cost.
 copyright: "CertHead 2.2.0 · Documentation © 2026 Mohit Kumar · CC BY 4.0"
 use_directory_urls: false
 theme:
@@ -39,37 +39,37 @@ nav:
   - Trustworthy AI: index.md
   - How to read a certificate: guide.md
   - Language-model illustration: language-models.md
-  - Assess a proposed use: application.md
-  - Compare software and research releases: releases.md
+  - Assessment of a proposed use: application.md
+  - Software and research releases: releases.md
   - Privacy and risk:
-    - Decisions about seeking help: joint.md
-    - How the guarantees work: foundations.md
-    - Nine checks for a prediction model: certificates.md
-    - Accuracy and review workload: assurance.md
-    - How information moves through the system: architecture.md
-    - How CertHead protects information: privacy.md
-    - What a certificate cannot establish: limitations.md
+    - Privacy and risk of an intervention: joint.md
+    - Mathematical foundations: foundations.md
+    - Nine requirements for prediction: certificates.md
+    - Accuracy and review capacity: assurance.md
+    - Information flow: architecture.md
+    - Privacy guarantees: privacy.md
+    - Limits of certification: limitations.md
   - Using the software:
-    - First example with a classifier: tutorial.md
-    - Install and run a prediction: quickstart.md
-    - Prepare your own data: own-data.md
+    - Classification example: tutorial.md
+    - Installation and first prediction: quickstart.md
+    - Data preparation: own-data.md
     - Python functions and outputs: api.md
-    - When to stop or renew predictions: operations.md
+    - Monitoring and renewal: operations.md
     - Examples and notebooks: community.md
   - Research and evidence:
-    - What the studies show: evidence.md
-    - When evidence is missing: research-integrated.md
+    - Experimental evidence: evidence.md
+    - Incomplete evidence: research-integrated.md
     - Errors shared by two sources: research-candidate.md
-    - When reference answers may be wrong: research-12.5.md
-    - How a model was selected: wind.md
-    - Check a recorded decision: verification.md
+    - Uncertainty in reference answers: research-12.5.md
+    - Model selection in a wind study: wind.md
+    - Verification of a recorded decision: verification.md
   - Evaluate CertHead:
     - Research and industry evaluation: evaluate.md
-    - Choose a study: participate.md
-    - Explore the prediction examples: evaluation.md
-    - Repeat the model selection study: reproduce.md
+    - Study directory: participate.md
+    - Prediction examples: evaluation.md
+    - Reproduction of model selection: reproduce.md
     - Eight checks for prediction: validation.md
-    - Study of missing evidence · RC3: integrated-evaluation.md
-    - Study of a second source · RC2: research-evaluation.md
+    - Missing evidence · RC3: integrated-evaluation.md
+    - Access to a second source · RC2: research-evaluation.md
     - Results and reports: dashboard.md
   - Citation and reuse: citation.md

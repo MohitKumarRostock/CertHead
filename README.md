@@ -2,45 +2,55 @@
 
 # CertHead · Joint privacy and risk certification for trustworthy AI
 
-CertHead is an open-source framework for assessing whether an AI system can make a useful decision while limiting what that decision reveals. It addresses two practical questions. **Which prediction model meets the requirements? When is it worth asking a second source for help?**
+CertHead is an open-source framework for determining whether an AI system can meet specified requirements for privacy, risk and cost. It provides a Python implementation for selecting a prediction model and for evaluating a rule that changes how a service responds to a request.
 
-A **certificate** states which decision was assessed, what an observer can see and which outcomes count as errors. It records the evidence, assumptions and result so another team can check the calculation.
+Consider a service that refers a case to a human reviewer only when the model is uncertain. Review may prevent an error, but it requires staff time. A coordinator who sees the referral can also infer that the model was uncertain, even without access to the prediction. A joint certificate evaluates the consequences of the **same decision rule** for all three requirements.
 
 [How to read a certificate](https://mohitkumarrostock.github.io/CertHead/guide.html) · [Interactive examples](https://huggingface.co/spaces/MohitKumarRostock/CertHead) · [Assess a proposed use](docs/application.md) · [All releases](docs/releases.md)
 
 ## Scientific basis
 
-A service may reduce errors by asking for help. Yet a call can reveal that a record is missing. **Joint certification** evaluates disclosure and risk for the same rule. If evidence is incomplete, the assessment considers the different ways in which errors and missing records could occur together. A rule can meet every requirement in all of these cases, in only some of them or in none.
+A **loss** assigns a numerical consequence to each possible outcome. **Risk** is the expected loss under the conditions of the assessment. For example, assigning a loss of one to a failed request and zero to a successful request makes risk equal to the probability of failure.
+
+The privacy analysis specifies which input may change and what a recipient can observe. It bounds the change in the probability of each observable event when the protected input changes. The cost analysis accounts for the consequences of errors and the resources required to implement the rule.
+
+A **certificate** states the assumptions, the evidence and the requirements that the model or rule satisfies. When the evidence leaves several patterns of errors and missing records possible, the intervention assessment determines whether the rule qualifies for all, some or none of them.
 
 ## Illustration with a language-model service
 
-A language model judged whether a passage supported a statement. Two sites could return the same judgment, but either might lack the supporting record. A second site could fill a gap. It could not correct a mistake in the shared judgment.
+The [worked example](https://mohitkumarrostock.github.io/CertHead/language-models.html) uses 2,147 recorded judgments about whether a passage supports a statement. In the hypothetical service, an answer requires both the judgment and its supporting passage. A second site can supply a passage missing at the first site. Both sites use the same judgment, so a change of site cannot correct a model error.
 
-The [worked example](https://mohitkumarrostock.github.io/CertHead/language-models.html) combines **2,147 recorded judgments** with assumptions about missing records, delays and costs. The rule can request help once for a group of five requests or skip the call.
+The service processes five requests at a time and may contact the second site for at most one of them. The instruction identifies the selected request or indicates that the service selected none. The protected fact is whether the first site has the passage for one request. The study uses assumed rates of missing passages and delays, together with illustrative prices.
 
-| What changes? | What the certificate shows |
+One cost unit represents the assigned cost of one failed request. The rule must cost less on average than either site used alone.
+
+| Conditions of the assessment | Result |
 | --- | --- |
-| The observer sees only the call instruction. | The rule meets the requirements under every allowed condition at the assumed prices. |
-| The fee rises by 0.089 units per 1,000 calls. | Some allowed conditions still yield a saving. Others do not. |
-| The original prices apply, but the observer also learns which site supplied the answer. | The cost result is unchanged. The rule fails the privacy requirement. |
+| The observer sees only the instruction. | **Supported.** At the assumed prices, the smallest expected saving is approximately 0.008461 units per 1,000 requests. The privacy and risk requirements also hold. |
+| The fee increases by 0.089 units per 1,000 contacts with the second site. | **Unresolved.** Some patterns of missing records and errors still yield a saving. Others yield a loss. |
+| The original prices apply, but the observer also learns which site supplied the answer. | **Excluded.** The rule fails the privacy requirement even though the cost comparison remains unchanged. |
 
-One unit is the cost assigned to one failed request. The initial minimum saving is just 0.008461 units per 1,000 requests. A team considering a second source therefore needs local estimates of fees, delays and how often the same records are missing at both sites. The example establishes neither a return on investment nor the privacy of generated text.
+The result identifies two design decisions for a service operator. The disclosure policy determines what an observer can learn. The fee schedule determines whether the expected reduction in failures justifies the cost of retrieval. Actual financial returns and the privacy of generated text require separate evidence.
 
 <a id="scope-of-the-assessment"></a>
 
-## What can I assess?
+<a id="what-can-i-assess"></a>
 
-| Question | What CertHead checks | Starting point |
+## Scope of the software
+
+| Assessment | Purpose | Documentation |
 | --- | --- | --- |
-| Which model should make a prediction? | How often the model makes errors, how much review it needs and how it protects records and individual messages | [First classification example](docs/tutorial.md) |
-| When should a service ask for help? | Whether a second source can reduce cost while keeping failures and disclosure within limits | [Three decisions explained](docs/joint.md) |
-| Can I reproduce a result? | Whether the evidence and the stated requirements lead to the recorded conclusion | [Evaluation kit](https://mohitkumarrostock.github.io/CertHead/evaluate.html) |
+| Prediction | Select a model subject to constraints on privacy, error, improvement over a reference model, cost and review workload. | [Classification example](docs/tutorial.md) |
+| Intervention | Evaluate a rule for consulting a second source when access to evidence is uncertain. | [Mathematical model and examples](docs/joint.md) |
+| Verification | Determine whether the recorded conclusion follows from the evidence and stated requirements. | [Evaluation kit](https://mohitkumarrostock.github.io/CertHead/evaluate.html) |
 
 <a id="get-started"></a>
 
 <a id="installation-and-first-assessment"></a>
 
-## A first example with Python
+<a id="a-first-example-with-python"></a>
+
+## Reproducible assessment in Python
 
 [CertHead v2.2.0](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.2.0) requires Python 3.10 or later. It runs without third-party dependencies. The [package on PyPI](https://pypi.org/project/certhead-ai/2.2.0/) is called `certhead-ai`. Python code imports it as `certhead`. The commands below assume a fresh virtual environment.
 
@@ -49,11 +59,11 @@ python -m pip install certhead-ai==2.2.0
 python -m certhead --version
 ~~~
 
-This separate example uses synthetic evidence. Suppose two sites hold copies of the same answer. Each site lacks the answer on one request in eight. If the sites usually lack the **same** answers, the second site can fill very few gaps. A service therefore needs evidence about how often both sites lack the answer together.
+The following example uses synthetic evidence. Each site lacks an answer with probability 1/8. The evidence specifies an upper limit on the probability that both sites lack the same answer. This limit matters because the second site can recover an answer only if it has one available.
 
-In the example below, the service handles five requests at a time. It uses a randomized signal for each request to decide whether to contact the second site. It can make at most one call. Up to 5% of calls may arrive late overall. An incorrect or missing answer counts as a failure.
+The service can contact the second site at most once per batch of five requests. Such a contact is called a **call**. The decision depends on randomized reports of whether the first site has each answer. At most 5% of calls may arrive late overall. An incorrect or missing answer counts as a failure.
 
-**Reading the code.** The case describes what is known about the two sites. The agreement specifies what an observer sees and what the service must achieve. `issue` calculates a decision. `verify` checks the record against both inputs. The three pairs of names select built-in examples with synthetic data.
+The `case` object describes the available evidence. The `terms` object specifies the observer’s information, the privacy limit and the additional charges. The function `issue` computes a decision record, and `verify` checks it against both inputs.
 
 ~~~python
 from certhead import joint
@@ -66,7 +76,9 @@ for name, agreement in (("tighter", "terms"), ("separate", "terms"), ("tighter",
     print(name, agreement, receipt["verified"], receipt["status"], receipt["factor"])
 ~~~
 
-### Why do the three results differ?
+<a id="why-do-the-three-results-differ"></a>
+
+### Effect of the evidence and the observation
 
 | What changes? | What the observer sees | Privacy factor | Decision |
 | --- | --- | --- | --- |
@@ -74,11 +86,11 @@ for name, agreement in (("tighter", "terms"), ("separate", "terms"), ("tighter",
 | The limit rises to 1 in 48 | The same instruction | 17/8 | `unresolved` |
 | The limit returns to 1 in 51 | The instruction and which site supplied the answer | No finite bound | `excluded` |
 
-The same rule applies in all three cases. In the first, the evidence supports the rule under every permitted condition. In the second, the evidence allows both success and failure. In the third, the rule still meets the performance requirements, but the extra information can reveal a protected fact.
+The first two cases differ only in the limit on simultaneous absence. Raising the limit from 1/51 to 1/48 allows the two sites to lack the same answer more often. The evidence then permits a pattern in which the intervention costs too much. The third case isolates the effect of disclosing the source of the answer.
 
 The **privacy factor** compares two batches that differ only in whether the first site has one answer. A factor of 17/8 means that any event the observer can see is at most 2.125 times as likely in either batch as in the other. In the third case, an allowed pattern of delays makes an event possible in one batch and impossible in the other. No finite factor can cover that difference.
 
-This comparison covers one decision. It gives no protection for text, repeated observations, logs or evidence files. All three records verify. All return `operating_permission=false`. The operator is responsible for deciding whether a system may run.
+The guarantee concerns one decision. It excludes answer text, repeated observations, logs and evidence files. Verification succeeds in all three cases because each conclusion follows from the inputs. The field `operating_permission=false` records that authorization remains the operator’s responsibility.
 
 [Scientific foundations](https://mohitkumarrostock.github.io/CertHead/foundations.html) · [Command-line example](docs/joint.md) · [Input format and mathematical specification](src/certhead/joint/METHOD.md) · [Check an installation](RELEASE.md) · [Distribution checksums](release/2.2.0/SHA256SUMS)
 
@@ -87,13 +99,15 @@ This comparison covers one decision. It gives no protection for text, repeated o
 
 <a id="private-prediction-with-a-fixed-encoder"></a>
 
-## How does CertHead assess a prediction model?
+<a id="how-does-certhead-assess-a-prediction-model"></a>
+
+## Private prediction and model selection
 
 An **encoder** converts an input such as a sentence into numbers called features. A small model called a **prediction head** uses these numbers to predict a category or a value within a specified range. The encoder, data preparation, features and interval boundaries are chosen independently of the protected records.
 
 CertHead checks [nine requirements](docs/certificates.md) together. Two concern privacy. During development, a trusted system adds random noise to summary statistics to limit the effect of replacing one record. During prediction, the device sends a randomized message to limit what the recipient can infer about one input.
 
-The other seven requirements cover performance, including prediction error, cost and demand for human review. Under the [stated assumptions](docs/privacy.md), all seven bounds hold together with probability at least 96% for the fixed evaluation records. The probability concerns the noise added during screening and evaluation. It gives no accuracy rate for future predictions or confidence level for the example above.
+The other seven requirements cover performance, including prediction error, cost and demand for human review. Under the [stated assumptions](docs/privacy.md), all seven bounds hold together with probability at least 96% for the fixed evaluation records. The probability concerns the noise added during screening and evaluation. The guarantee does not extend to future predictions or to the intervention assessment.
 
 [Classification tutorial](docs/tutorial.md) · [Predicting a number](docs/quickstart.md) · [Preparing inputs](docs/own-data.md) · [Python API](docs/api.md) · [Monitoring and renewal](docs/operations.md)
 
@@ -103,9 +117,11 @@ The other seven requirements cover performance, including prediction error, cost
 
 <a id="interpretation-of-operational-evidence"></a>
 
-## Can a team handle the predicted workload?
+<a id="can-a-team-handle-the-predicted-workload"></a>
 
-A team can review 28 cases in a batch of 100. In a [synthetic example](docs/assurance.md), the average is 27.16. Even so, the chance of receiving at least 29 cases is 33.17% for the stated mix of inputs and independent random choices. Planning for the average alone would leave the team short of capacity in about one batch in three.
+## Illustration of review capacity
+
+A bound on average workload leaves open how often a team will exceed its capacity. In a [synthetic example](docs/assurance.md), a team can review 28 cases per batch of 100. The expected number of referrals is 27.16. Under the specified mix of inputs and independent referral decisions, the probability of receiving at least 29 referrals is 33.17%. Planning for the average alone would leave the team short of capacity in about one batch in three.
 
 <a id="how-does-the-framework-apply-to-language-model-services"></a>
 <a id="explore-three-applications"></a>
@@ -113,11 +129,13 @@ A team can review 28 cases in a batch of 100. In a [synthetic example](docs/assu
 
 <a id="illustrations-and-reproducible-evidence"></a>
 
-## Illustrations with recorded data
+<a id="illustrations-with-recorded-data"></a>
+
+## Evidence from recorded observations
 
 **Language models.** The [study assumptions](docs/joint.md) specify the limits on missing records and delays. The [cost comparison](https://mohitkumarrostock.github.io/CertHead/intervention/cost.html) shows how the minimum saving changes with the fees per request and per call. The [reproducible example](docs/language-models.md) explains why a saving can coexist with a failure of privacy.
 
-**Wind power.** A [simulation](docs/wind.md) combined historical turbine measurements with delays in learning the actual power output. A model qualified at each of five assessments. The simulation still withheld 36 predictions over nine days because permission to predict had expired. The following commands check the evidence and write a local report. The filename must be unused.
+**Wind power.** A [simulation](docs/wind.md) combined historical turbine measurements with delays in learning the actual power output. A model qualified at each of five assessments. The simulated service withheld 36 predictions over nine days because permission to predict had expired. The following commands check the evidence and write a local report. The filename must be unused.
 
 ~~~sh
 python -m certhead verify
@@ -130,7 +148,9 @@ python -m certhead report --out wind.html
 
 <a id="evaluation-and-attribution"></a>
 
-## How to check or cite the work
+<a id="how-to-check-or-cite-the-work"></a>
+
+## Independent evaluation and citation
 
 The [evaluation guide](docs/participate.md) describes how to repeat a calculation, check a proof or plan a study. The [external evaluation form](https://certhead-evaluation.coyswordfish5.chatgpt.site/) covers the v2.1.0 prediction protocol. Suspected privacy or certification faults require [private reporting](SECURITY.md).
 

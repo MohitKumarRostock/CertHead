@@ -5,11 +5,11 @@ body:
   - type: markdown
     attributes:
       value: |
-        **This is a public issue.** Use the [private reporting policy](https://github.com/MohitKumarRostock/CertHead/security/policy) for suspected incorrect certification, security, privacy or authorization failures. For open questions, visit [Discussions](https://github.com/MohitKumarRostock/CertHead/discussions).
+        **This issue is public.** For a suspected incorrect certificate or a security, privacy or authorization failure, follow the [private reporting policy](https://github.com/MohitKumarRostock/CertHead/security/policy). Use [Discussions](https://github.com/MohitKumarRostock/CertHead/discussions) for general questions.
   - type: dropdown
     id: area
     attributes:
-      label: Where did you get stuck?
+      label: Area affected
       options:
         - Installation or package import
         - Notebook or tutorial
@@ -22,23 +22,23 @@ body:
   - type: input
     id: context
     attributes:
-      label: Version and context
-      description: For code, give the CertHead and Python versions, installation method and platform. For a documentation issue, give the public page and section.
+      label: Software version or documentation page
+      description: For software, give the CertHead and Python versions, installation method and platform. For documentation, identify the public page and section.
       placeholder: "certhead-ai 2.1.0 from PyPI, Python 3.12, Windows"
     validations:
       required: true
   - type: textarea
     id: steps
     attributes:
-      label: How can someone else reproduce the problem?
-      description: List the public tutorial steps or a minimal example with invented data. Avoid machine paths, private links, screenshots and logs.
+      label: Steps to reproduce the problem
+      description: List the steps from a public tutorial or provide a minimal example with synthetic data. Exclude local file paths, private links, screenshots and logs.
     validations:
       required: true
   - type: textarea
     id: difference
     attributes:
       label: Expected and observed behavior
-      description: Describe the difference in your own words. Mention a workaround or proposed correction if you found one.
+      description: Describe the expected result and what you observed. Include a workaround or proposed correction if available.
     validations:
       required: true
   - type: checkboxes

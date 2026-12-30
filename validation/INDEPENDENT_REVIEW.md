@@ -1,29 +1,37 @@
 <a id="independent-review-of-certhead-210"></a>
 
-# How to check the mathematics and privacy of CertHead 2.1.0
+<a id="how-to-check-the-mathematics-and-privacy-of-certhead-210"></a>
 
-**V3** asks how small the prediction error can be and how much a message can reveal. **V5** asks how the software limits privacy loss as it uses data. Reviewers can choose either question or both.
+# Independent review of prediction risk and privacy in CertHead 2.1.0
 
-All inputs for V3 appear below. The protocol, dashboard and source code contain reference answers. An independent assessment requires both V3 results to be recorded before following links, reading the source or starting V5.
+This worksheet supports two assessments. **V3** examines the minimum prediction error and the information a recipient can infer from one message. **V5** examines how the software limits privacy loss across operations. Reviewers may undertake either assessment or both.
 
-The review needs a date and a way to identify the worksheet used.
+The worksheet supplies all inputs for V3. The protocol, dashboard and source code contain reference answers. An independent V3 assessment requires a record of both results before the reviewer follows links, reads the source code or begins V5.
+
+The review record includes the date and an identifier for the worksheet used.
 
 - For a copy from the repository, record the Git commit.
 - For a copy from the evaluation kit, record the identifier in `KIT_ID.txt`.
 - For a separate download, record the SHA-256 checksum of the worksheet file.
 
-The record should state the planned checks and number of attempts before the review begins. It should disclose prior involvement with the project, assistance and results already known. A dated local copy preserves the first findings. Later corrections belong in a separate note. The exercise uses public inputs and synthetic tests.
+Before starting, the reviewer records the planned checks and number of attempts, prior project involvement, expected assistance and any results already known. A dated local copy preserves the initial findings. A separate note documents any corrections. The exercise uses public inputs and synthetic tests.
 
 <a id="v3--independent-calculation"></a>
 <a id="v3-independent-calculation"></a>
 
-## V3 · Can another reviewer derive the results?
+<a id="v3--can-another-reviewer-derive-the-results"></a>
 
-A hand calculation or an independently written program can use exact fractions. An independent review excludes importing CertHead or consulting its solution. Part A requires a proof that no allowed model can achieve smaller error. Part B compares the probabilities of messages under different inputs.
+<a id="v3-can-another-reviewer-derive-the-results"></a>
+
+## V3 · Independent derivation of the risk and privacy limits
+
+The reviewer may use exact fractions in a hand calculation or an independently written program. Independent review excludes importing CertHead or consulting its solution. Part A requires proof that no permitted model can attain a smaller error. Part B compares the probabilities of messages under different inputs.
 
 <a id="a-minimum-prediction-risk"></a>
 
-### A. How small can the average squared error be?
+<a id="a-how-small-can-the-average-squared-error-be"></a>
+
+### A. Minimum expected squared error
 
 Each position in the table has a target to predict. Its weight determines how much that position contributes to the average error. A decision tree groups positions that must share a prediction rule.
 
@@ -45,17 +53,21 @@ The full tree starts with all eight positions at its root. Each split divides a 
 
 <a id="b-randomized-response-and-the-privacy-of-an-input"></a>
 
-### B. What can one randomized message reveal?
+<a id="b-what-can-one-randomized-message-reveal"></a>
 
-The historical simulation uses a rule called **randomized response**. A device can send an index different from the one assigned by the model. How much can a change in the assigned index affect the probability of a particular message?
+### B. Privacy of one randomized message
+
+The historical simulation uses **randomized response**, a rule that allows a device to send an index different from the one assigned by the model. The calculation determines how much a change in the assigned index can affect the probability of each possible message.
 
 There are two cases, *k* = 2 and *k* = 3. In each probability matrix, rows represent assigned indices and columns represent transmitted indices, also called symbols. The corresponding symbol has weight 369 in its row. Each other symbol has weight 50. Dividing each weight by the row total gives its probability.
 
-**Evidence for the comparison.** The report needs both matrices and their row sums. In each column, each ordered pair of rows gives a ratio of the first probability to the second. What is the largest ratio in that column? What is the largest over all columns in each matrix?
+**Evidence for the comparison.** The report includes both matrices and their row sums. In each column, each ordered pair of rows defines the ratio of the first probability to the second. The reviewer determines the largest ratio in each column and the largest across all columns in each matrix.
 
 <a id="compare-only-after-saving-your-work"></a>
 
-### How to compare a completed derivation
+<a id="how-to-compare-a-completed-derivation"></a>
+
+### Comparison with the reference calculation
 
 Once both calculations are saved, the [V3 acceptance criteria](https://mohitkumarrostock.github.io/CertHead/validation.html#v3-check-the-mathematics-independently) and [reference calculation](check_math.py) allow comparison of the minimum with at most four leaves, the row sums and the maximum ratios. Different prunings, decoders and assignments may give the same minimum risk.
 
@@ -64,7 +76,11 @@ In the V1 environment, `python -m examples.finite_law` runs from the root of the
 <a id="v5--privacy-accounting-worksheet"></a>
 <a id="v5-privacy-accounting-worksheet"></a>
 
-## V5 · How does the system limit privacy loss?
+<a id="v5--how-does-the-system-limit-privacy-loss"></a>
+
+<a id="v5-how-does-the-system-limit-privacy-loss"></a>
+
+## V5 · Privacy loss across operations
 
 Two of the nine requirements concern differential privacy. One protects a record used to produce statistics. The other protects the input to a single prediction. In both cases, a permitted change may increase the probability of any observable event by at most a factor exp(ε). The additive allowance δ is zero.
 
@@ -105,7 +121,9 @@ A complete report counts tests run, passed, failed and skipped. It explains when
 
 <a id="report-your-findings"></a>
 
-## What evidence belongs in the report?
+<a id="what-evidence-belongs-in-the-report"></a>
+
+## Evidence for the evaluation report
 
 The [evaluation template](REPORT_TEMPLATE.md) records Pass, Fail, Inconclusive or Blocked for each attempted check and explains discrepancies. Running the supplied calculation establishes reproduction. Independent calculation requires the evaluator’s own derivation or program.
 

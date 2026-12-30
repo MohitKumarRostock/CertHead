@@ -1,12 +1,14 @@
 <a id="evaluate-certhead-210"></a>
 
-# What can you check with CertHead 2.1.0?
+<a id="what-can-you-check-with-certhead-210"></a>
 
-The [evaluation ZIP](https://mohitkumarrostock.github.io/CertHead/downloads/CertHead-2.1.0-Evaluation-Kit.zip) covers prediction with a fixed encoder. An encoder converts a measurement into numbers the model can use. It stays fixed while the prediction model learns. The kit lets you reproduce decisions, examine the mathematics or plan a study at your site.
+# Evaluation guide for CertHead 2.1.0
 
-A file checksum helps detect a changed download. Before extraction the ZIP’s SHA-256 checksum must match the value linked from the [evaluation page](https://mohitkumarrostock.github.io/CertHead/evaluation.html). A mismatch calls for a new, verified copy.
+The [evaluation kit](https://mohitkumarrostock.github.io/CertHead/downloads/CertHead-2.1.0-Evaluation-Kit.zip) covers prediction with a fixed encoder. An encoder converts a measurement into numerical features. It remains fixed while the prediction model learns. Reviewers can use the kit to reproduce decisions, examine the mathematical foundations or plan a study at an operating site.
 
-The study labels V1 to V8 identify different questions. The checks require no account. Each completed worksheet is a plain text file to keep locally.
+Before extraction, the SHA-256 checksum of the downloaded ZIP file must match the value linked from the [evaluation page](https://mohitkumarrostock.github.io/CertHead/evaluation.html). A mismatch requires a new, verified copy.
+
+The labels V1 to V8 identify the evaluation questions. The checks require no account. The evaluator retains each completed worksheet locally as a plain text file.
 
 | Question | Starting point |
 |---|---|
@@ -20,9 +22,11 @@ The study labels V1 to V8 identify different questions. The checks require no ac
 
 <a id="reproduce-model-selection-decisions"></a>
 
-## Can the software reproduce five model choices?
+<a id="can-the-software-reproduce-five-model-choices"></a>
 
-This example uses a simulation with historical wind measurements. Request times, delays in receiving measured outcomes and costs were assumptions. The test asks whether the software can reconstruct five choices and detect a deliberate change in a copy of the evidence.
+## Reproduction of five model selection decisions
+
+The example uses historical wind measurements in a simulation. The study assumed the request times, delays in receiving measured outcomes and costs. The test examines whether the software can reconstruct the five model selections and detect a deliberate change in a copy of the evidence.
 
 1. **Plan the test.** A local copy of the [short report](SHORT_REPORT.md) records the kit identifier, operating system, Python version, planned attempts and relationship to the project before testing. Each attempt needs its own record, including failures.
 2. **Check the files.** The programs are [reproduce.py](reproduce.py), [benchmark.py](benchmark.py) and [inspect_wind.py](inspect_wind.py). After reviewing them, compare the package checksum in [wheel.txt](wheel.txt) and the evidence identifier in `EVIDENCE_ID.txt` with the [release record](https://github.com/MohitKumarRostock/CertHead/blob/main/RELEASE.md). Any mismatch must be resolved before testing.
@@ -40,21 +44,23 @@ The script saves `attempt-01.json` locally, removes the temporary environment an
 
 <a id="offline-option"></a>
 
-### How to run the test offline
+<a id="how-to-run-the-test-offline"></a>
 
-The archive omits the wheel and raw turbine measurements. The following command downloads the wheel on a computer with internet access. It runs from the extracted folder.
+### Installation and verification without network access
+
+The archive excludes the wheel and the original turbine measurements. The following command runs in the extracted directory on a computer with internet access and downloads the wheel from PyPI.
 
 ```sh
 python -m pip download --only-binary=:all: --no-deps --require-hashes -r wheel.txt
 ```
 
-The test computer needs the verified ZIP and wheel. After extraction, the wheel belongs beside the scripts. This command verifies the same package checksum and installs the saved wheel without contacting a package index.
+The test computer requires the verified ZIP file and the wheel. With the wheel in the same directory as the extracted scripts, the following command verifies the package checksum and installs the saved file without contacting a package index.
 
 ```sh
 python -I reproduce.py --wheel certhead_ai-2.1.0-py3-none-any.whl
 ```
 
-Two shorter checks serve different purposes.
+Two shorter procedures cover different parts of the evaluation.
 
 - `python -I inspect_wind.py certhead_ai-2.1.0-py3-none-any.whl` runs the separate calculation alone. That result cannot establish a Pass for V1, V2 or V4.
 
@@ -62,9 +68,11 @@ Two shorter checks serve different purposes.
 
 <a id="if-a-check-stops"></a>
 
-### What if the test stops?
+<a id="what-if-the-test-stops"></a>
 
-The local JSON file identifies the last completed step. If the program could not create that file, a manual record should describe the failure. The [manual procedure](https://mohitkumarrostock.github.io/CertHead/validation.html#v1-install-from-a-clean-environment) helps identify problems with the archive, wheel, Python environment or network.
+### Interrupted and inconclusive tests
+
+The local JSON file identifies the last completed step. If the program could not create this file, a manual record should document the failure. The [manual procedure](https://mohitkumarrostock.github.io/CertHead/validation.html#v1-install-from-a-clean-environment) identifies potential problems with the archive, wheel, Python environment or network.
 
 A missing prerequisite can block V1. A verification error unrelated to the evidence, or a refusal with no specific reason, leaves the result inconclusive. An observation that contradicts a requirement can fail a test even if earlier tests passed. The report should include the separate program’s result and any disagreement with the verifier.
 
@@ -72,9 +80,11 @@ A missing prerequisite can block V1. A verification error unrelated to the evide
 
 <a id="identify-the-kit-and-share-a-result"></a>
 
-## Which identifiers belong in the report?
+<a id="which-identifiers-belong-in-the-report"></a>
 
-The ZIP checksum covers the whole archive. Inside it, `SHA256SUMS` lists the files and their checksums. The SHA-256 checksum of that list is the kit identifier in `KIT_ID.txt`. Different kits can test the same [software release](https://doi.org/10.5281/zenodo.25585259), so the report needs both identifiers.
+## Identification of the software and evaluation kit
+
+The ZIP checksum covers the entire archive. Within the archive, `SHA256SUMS` lists the files and their checksums. The SHA-256 checksum of this list is the kit identifier in `KIT_ID.txt`. Different kits can test the same [software release](https://doi.org/10.5281/zenodo.25585259), so the report records both the software and the kit identifiers.
 
 The [evaluation page](https://mohitkumarrostock.github.io/CertHead/evaluation.html) explains how to share an approved summary. Logs, credentials, identifiers, privacy databases and private data remain local. Public listing and disclosure of V8 registration details require separate consent. [Confidential reporting](https://github.com/MohitKumarRostock/CertHead/security/policy) covers suspected failures of privacy, authorization or certification.
 

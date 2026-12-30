@@ -1,14 +1,18 @@
 <a id="certhead-210-model-selection-and-verification-report"></a>
 
-# Did CertHead 2.1.0 reproduce the five model choices?
+<a id="did-certhead-210-reproduce-the-five-model-choices"></a>
+
+# Reproduction of model selection decisions in CertHead 2.1.0
 
 <a id="certhead-210-wind-reproduction"></a>
 
-This worksheet records one attempt to repeat the published checks from a historical wind power simulation. The three questions concern installation, the choice of model and the detection of changed evidence. The supplied results are enough to run the checks without the original turbine measurements. Each attempt needs its own local copy.
+This worksheet documents one attempt to reproduce five model selections from a simulation using historical wind measurements. It covers installation, model selection and detection of altered evidence. The published results suffice for all three checks without access to the original turbine measurements. Each attempt requires a separate local copy.
 
 <a id="before-running"></a>
 
-## What did you plan to test?
+<a id="what-did-you-plan-to-test"></a>
+
+## Test plan
 
 - Date and kit identifier — [fill in]
 - Number of planned attempts and current attempt number — [fill in]
@@ -20,9 +24,11 @@ This worksheet records one attempt to repeat the published checks from a histori
 
 <a id="observations"></a>
 
-## What happened on this attempt?
+<a id="what-happened-on-this-attempt"></a>
 
-The local JSON file records the program’s results. Any difference between those results and your observations needs an explanation. The JSON file stays private.
+## Results for this attempt
+
+The local JSON file records the program’s results. The report explains any differences between these results and the evaluator’s observations. The JSON file remains private.
 
 Each test has its own outcome.
 
@@ -38,7 +44,9 @@ Each test has its own outcome.
 | V2 · Model selection | The verifier accepts the original export with the published evidence identifier. The [expected results](https://mohitkumarrostock.github.io/CertHead/validation.html#v2-reproduce-model-selection-decisions) match, including all five decisions. Verification uses no further privacy budget and grants no permission to deploy. | Not run | |
 | V4 · Changed evidence | The original export passes verification. Increasing the report count by one in a copy causes rejection with a nonzero exit status because the evidence differs. An unrelated error leaves the result inconclusive. | Not run | |
 
-### What evidence explains the results?
+<a id="what-evidence-explains-the-results"></a>
+
+### Supporting evidence and interpretation
 
 - Did the wheel come from PyPI or a saved file? What was the script checksum? How did the attempt differ from the plan? — [fill in]
 - For V2, which evidence identifier, sequence of selected models (heads) and decisions did the verifier report? — [fill in]
@@ -51,8 +59,10 @@ Each test has its own outcome.
 
 <a id="optional-submission"></a>
 
-## Which details may be shared?
+<a id="which-details-may-be-shared"></a>
 
-The [reporting options](https://mohitkumarrostock.github.io/CertHead/evaluation.html) cover V1, V2 and V4 together in one approved summary. A GitHub issue makes both the report and posting account public immediately. Dashboard listing requires separate consent.
+## Consent to publication
+
+The [reporting options](https://mohitkumarrostock.github.io/CertHead/evaluation.html) cover V1, V2 and V4 together in a single approved summary. A GitHub issue immediately makes both the report and the posting account public. Dashboard listing requires separate consent.
 
 Personal details, raw records, checksums of private files, credentials, logs and privacy databases must remain private. The [confidential reporting procedure](https://github.com/MohitKumarRostock/CertHead/security/policy) covers suspected incorrect certificates, privacy breaches and unauthorized predictions.

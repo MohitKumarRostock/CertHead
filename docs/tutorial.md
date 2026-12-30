@@ -9,13 +9,13 @@
 
 # Balancing fault detection and review workload
 
-A classifier assigns a score to each item. A high score sends the item for inspection. Reviewing more items can help find faults, but review teams have limited time. A useful test must ask both how many faults the model finds and how many inspections it requests.
+A fault detection system assigns each item a score and flags it for inspection when the score reaches a threshold. Lowering that threshold can identify more faults and increase the number of inspections. Evaluating the system therefore requires estimates of both the proportion of faults detected and the share of all items sent for inspection.
 
-**Illustration with synthetic measurements.** A bearing reaches 35 °C in a room at 21 °C. A device uses the temperature difference to generate one randomized message. This limits what the recipient can infer about the input. The recipient uses the message to compute a score and decide whether to request inspection. The exercise provides no basis for an equipment safety policy.
+**Illustration with synthetic measurements.** A bearing reaches 35 °C in a room at 21 °C. A device encodes the temperature difference in one randomized message to limit what the recipient can infer about the measurement. The recipient uses the message to calculate a score and decide whether the bearing requires inspection. The example illustrates the calculation and provides no evidence about equipment safety.
 
-CertHead checks [nine requirements](certificates.md) covering accuracy, privacy, cost and workload. If a classifier qualifies, the software may authorize **shadow evaluation**. The service can then record its predictions while the existing process remains responsible for decisions.
+CertHead checks [nine requirements](certificates.md) covering accuracy, privacy, cost and workload. A classifier that qualifies may receive authorization for **shadow evaluation**. During this trial, the service records predictions while the existing inspection procedure determines which bearings receive attention.
 
-The script uses Python 3.10 or later and [CertHead v2.1.0](https://pypi.org/project/certhead-ai/2.1.0/) to reproduce the original example. Version 2.2.0 also supports these commands and adds a [way to assess a request for help](joint.md).
+The script uses Python 3.10 or later and [CertHead v2.1.0](https://pypi.org/project/certhead-ai/2.1.0/) to reproduce the original example. Version 2.2.0 supports these commands and a separate [assessment of decisions to obtain evidence from a second source](joint.md).
 
 <a id="1-set-up-a-fresh-environment"></a>
 
@@ -25,7 +25,7 @@ The script uses Python 3.10 or later and [CertHead v2.1.0](https://pypi.org/proj
 
 ## 1. A separate environment for the example
 
-A virtual environment keeps the example’s packages separate from other Python projects. In Windows PowerShell, `.venv\Scripts\Activate.ps1` replaces the `source` command.
+A virtual environment isolates the packages used in this example from other Python projects. In Windows PowerShell, use `.venv\Scripts\Activate.ps1` in place of the `source` command.
 
 ```sh
 python -m venv .venv
@@ -41,19 +41,19 @@ python -m pip install certhead-ai==2.1.0
 
 ## 2. Comparison with a reference model
 
-An **encoder** turns measurements into the numbers a model uses, called features. This encoder returns the room temperature and the rise in temperature above the room reading. It stays fixed throughout the study.
+An **encoder** converts measurements into numerical inputs called features. In this study the encoder returns the room temperature and the rise in bearing temperature above room temperature. The same encoder applies throughout the study.
 
-The **reference model** gives a point of comparison. It uses room temperature alone. Each candidate classifier, called a **prediction head**, uses the temperature rise alone. The rise falls into one of two intervals, below 12 °C or at least 12 °C.
+The **reference model** uses room temperature alone and provides a basis for comparison. Each candidate classifier, called a **prediction head**, uses only the temperature rise. The candidates distinguish rises below 12 °C from those of at least 12 °C.
 
-One in five synthetic bearings has a fault. The rise is 14 °C for a faulty bearing and 10 °C otherwise. The two intervals therefore separate the classes perfectly. A device sends a randomized message to limit what it reveals about the bearing. As a result, the recipient can still miss a fault or request an unnecessary inspection. A score of at least 0.5 triggers review.
+One in five synthetic bearings has a fault. The temperature rise is 14 °C for a faulty bearing and 10 °C otherwise. The two intervals therefore distinguish the classes perfectly before the device randomizes the message. Because the recipient observes only the message, the classifier may miss a fault or flag a sound bearing. A score of at least 0.5 triggers review.
 
-The plan limits the expected fraction of bearings flagged to 9/20 (45%). The calculation averages over both the records and the possible messages. A particular batch can exceed 45%. A [separate calculation](assurance.md) examines the probability of exceeding review capacity.
+The plan limits the expected fraction of bearings flagged for inspection to 9/20 (45%). This expectation averages over both records and possible messages. More than 45% of bearings may require inspection in a particular batch. A [separate calculation](assurance.md) examines the probability of exceeding review capacity.
 
-The script defines the task with 500 public records. It then uses three separate sets of 12,000 synthetic records each. **Screening** checks whether the evidence justifies training. If it does, the second set supplies training data. The third tests the resulting classifiers against the same requirements.
+The script defines the task using 500 public records. It reserves three separate sets of 12,000 synthetic records each. **Screening** uses the first set to determine whether the evidence justifies training. If screening permits training, the second set supplies the training data. The third set provides an evaluation of the resulting classifiers against the stated requirements.
 
-The plan assigns 3 cost units to a missed fault, 1 to a false alarm and 0.1 to each review. A temporary database records privacy use in this synthetic example.
+The plan assigns 3 cost units to a missed fault, 1 to a false alarm and 0.1 to each review. The synthetic example uses a temporary database to record how much of the privacy budget each operation consumes.
 
-The complete program below runs as `bearing.py`.
+Save the following program as `bearing.py`.
 
 ```python
 from fractions import Fraction
@@ -126,7 +126,7 @@ with TemporaryDirectory() as tmp:  # Synthetic data only.
         print("Prediction withheld", live["state"])
 ```
 
-The following command runs the script from the directory containing `bearing.py`.
+Run the script from the directory containing `bearing.py`.
 
 ```sh
 python bearing.py
@@ -140,7 +140,7 @@ python bearing.py
 
 ## 3. Interpreting the decision
 
-One possible run begins with these lines.
+The first lines of output can vary across runs. One possible result is shown below.
 
 ```text
 Screen PROCEED
@@ -148,20 +148,20 @@ Decision CERTIFY
 9/9 checks passed
 ```
 
-`PROCEED` means screening allowed training. `CERTIFY` means the selected classifier met all nine requirements in the evaluation. The script verifies the recorded calculations and checks that the history matches the identifier saved for that sequence of decisions. It then checks whether the classifier still has permission to issue a prediction.
+`PROCEED` means that screening allowed training. `CERTIFY` indicates that the selected classifier met all nine requirements in the evaluation. The script verifies the recorded calculations, compares the decision history with its saved identifier and checks whether the classifier still has permission to issue a prediction.
 
-The program prints four of the nine checks. The first two concern errors and review demand. The other two describe privacy. For each protected change in the table, the probability of any observable event can increase by at most a factor of exp(ε). A smaller ε gives a tighter limit. In this example the additive allowance δ is zero.
+The program displays four of the nine checks. The first two concern prediction error and inspection workload. The other two measure privacy. For each change of input specified below, the probability of any observable event may increase by at most a factor of exp(ε). A smaller ε gives a tighter limit. In this example the additive allowance δ is zero.
 
 | Output field | Interpretation |
 |---|---|
-| `risk` | The mean squared difference between the score and the fault label must have an upper bound of at most 0.10. The mean averages over the evaluation records and the random messages. |
+| `risk` | The upper bound on mean squared error must be at most 0.10. The calculation averages the squared difference between the score and the fault label over evaluation records and random messages. |
 | `capacity` | The upper bound on the expected fraction sent for inspection must be at most 0.45. |
-| `central` | Replacing one record at a fixed position in the separate screening, training or evaluation sets is the protected change. Central differential privacy requires ε ≤ 1 and δ = 0 here. |
-| `local` | The protected change replaces the input that generates one authorized message. Local differential privacy requires ε ≤ 2 and δ = 0 here. |
+| `central` | Central differential privacy limits the effect of replacing one record at a fixed position in the separate screening, training or evaluation sets. The required limits are ε ≤ 1 and δ = 0. |
+| `local` | Local differential privacy limits the effect of changing the input to one authorized message. The required limits are ε ≤ 2 and δ = 0. |
 
-CertHead makes each decision using exact values. The display rounds the numbers. If a displayed value equals its limit, the recorded status gives the result of the exact comparison.
+CertHead compares exact values with the limits before rounding the numbers for display. When a displayed value equals its limit, the recorded status gives the result of the exact comparison.
 
-In the illustration, 35 − 21 = 14 °C puts the bearing in the upper interval. Either `True` or `False` can appear after `Review requested`. A bound on average error cannot guarantee a correct decision for this bearing.
+In the illustration, the temperature rise of 35 − 21 = 14 °C places the bearing in the upper interval. Because the message is randomized, either `True` or `False` can appear after `Review requested`. A bound on average error cannot guarantee a correct decision for this bearing.
 
 <a id="4-change-one-condition"></a>
 
@@ -171,13 +171,13 @@ In the illustration, 35 − 21 = 14 °C puts the bearing in the upper interval. 
 
 ## 4. Effects of workload limits and sample size
 
-A team with less time for inspections faces a different problem from a team with too few examples to evaluate the model. Each of the following experiments starts from the original script and changes one setting on synthetic data.
+The following experiments distinguish a limit on inspection capacity from a shortage of evidence. Start each experiment with the original script and change one setting.
 
 | Edit near the top of `bearing.py` | What to inspect |
 |---|---|
-| Set `capacity = "1/10"`. | The limit falls to 10%. Finding at least 70% of the faulty bearings already requires flagging at least 14% of all bearings on average, because 20% are faulty. No candidate can meet both requirements. Which checks explain the result? |
-| Set `N = 50`. | Each stage now has only 50 records. Does the evidence still justify training? If screening stops the run, CertHead leaves the training records unread. |
+| Set `capacity = "1/10"`. | The review limit falls to 10%. Since 20% of bearings are faulty, finding at least 70% of the faults requires flagging at least 14% of all bearings on average. No candidate can meet both requirements. Inspect the results for detection and workload. |
+| Set `N = 50`. | Each stage now has only 50 records. Check whether screening permits training with this sample size. If screening stops the run, CertHead leaves the training records unread. |
 
-The software adds random noise to protect the statistics, so different runs can produce different results. With protected data, each use of the privacy budget must remain in a persistent database. Deleting earlier charges invalidates the accounting. The evaluation results and their trusted identifiers also need separate storage.
+CertHead adds random noise to protect the statistics, so outcomes can differ across runs. A study involving protected records requires a persistent database that retains every charge against the privacy budget. Deleting charges invalidates the accounting. Store trusted identifiers separately from the evaluation results.
 
 Further examples cover [local data and a fixed encoder](own-data.md#choose-an-encoder), [predicting a numerical value](quickstart.md) and [the mathematics of the nine checks](certificates.md).

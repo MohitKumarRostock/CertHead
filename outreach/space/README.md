@@ -25,9 +25,11 @@ tags:
 
 # CertHead · Joint privacy and risk certification for trustworthy AI
 
-CertHead assesses whether an AI decision meets requirements for performance and privacy together. A model can be accurate and still disclose sensitive information. A rule for obtaining help can prevent errors and still cost more than it saves.
+CertHead evaluates whether a prediction model or a decision rule meets specified requirements for privacy, risk and cost. A certificate identifies the protected information, the evidence used in the assessment and the conditions under which the result holds.
 
-The [language-model illustration](https://mohitkumarrostock.github.io/CertHead/language-models.html) shows how access to a second copy of a record can affect a service. It distinguishes recorded judgments from assumptions about missing evidence, delays and charges. The privacy analysis covers the call instruction. Generated text requires a separate assessment.
+In the prediction example, a device sends a randomized message to a recipient who uses it to decide whether a case requires human review. The same message affects the accuracy of the prediction, the demand for review and the information available to the recipient.
+
+The [language-model illustration](https://mohitkumarrostock.github.io/CertHead/language-models.html) shows how access to a second copy of a record can affect a service. It distinguishes recorded judgments from assumptions about missing evidence, delays and charges. The privacy analysis covers the instruction to obtain a record from a second site. Generated text requires a separate assessment.
 
 ## Private prediction
 
@@ -37,7 +39,9 @@ The [scientific framework](https://arxiv.org/abs/2612.36569v1) covers private ta
 
 <a id="requirements-for-private-prediction"></a>
 
-## Which checks must a prediction model pass?
+<a id="which-checks-must-a-prediction-model-pass"></a>
+
+## Nine requirements for a prediction model
 
 An encoder converts the input into numbers called features. A smaller model, the prediction head, learns to make a prediction from those features. The encoder stays fixed while the head learns.
 
@@ -69,7 +73,9 @@ A normalized score of at least 0.5 triggers a review request. A positive case ha
 
 <a id="assumptions-and-scope"></a>
 
-## Which records and messages do the guarantees cover?
+<a id="which-records-and-messages-do-the-guarantees-cover"></a>
+
+## Scope of the guarantees
 
 **Study design.** The encoder converts each input into numerical features. The team chooses the encoder, preprocessing steps, features, interval boundaries, public reference model and study plan independently of the protected records. In the scheduled evaluation protocol, each candidate uses one feature. The team divides its range into two, three or four intervals.
 
@@ -89,7 +95,9 @@ A normalized score of at least 0.5 triggers a review request. A positive case ha
 
 <a id="model-selection-and-authorization"></a>
 
-## Which model can the service use?
+<a id="which-model-can-the-service-use"></a>
+
+## Model selection and authorization
 
 The evaluation determines which candidates qualify. A separate selection rule determines which qualifying model the service authorizes. The **Model selection** view shows how these two decisions differ.
 
@@ -97,7 +105,9 @@ Certificates 7 and 8 compare each candidate with the public reference model on t
 
 For Certificate 8, expected savings equal the reference model’s expected cost minus the candidate’s expected cost. The study plan specifies the costs of a missed positive case, a review and a false alarm.
 
-### When does the service replace an authorized model?
+<a id="when-does-the-service-replace-an-authorized-model"></a>
+
+### Evidence for replacing an authorized model
 
 A replacement decision compares a qualifying alternative with the model already in use. A positive saving relative to the public reference model alone does not establish that switching models would reduce expected cost.
 
@@ -115,13 +125,17 @@ The **Authorization expiry** view shows the simulated requests before, during an
 
 <a id="prediction-error-review-capacity-and-delayed-labels"></a>
 
-## What happens when scores vary, staff are busy or answers arrive late?
+<a id="what-happens-when-scores-vary-staff-are-busy-or-answers-arrive-late"></a>
+
+## Prediction error, review capacity and delays
 
 The **Experiments** view presents three questions. The first two use synthetic examples. The third uses a simulation based on historical measurements. Each calculation appears after the reader selects an answer. The examples run in the browser. The Space accepts no data uploads, sends no answers to a server and cannot authorize predictions.
 
 <a id="1-prediction-error"></a>
 
-### 1. Does it matter when the scores are averaged?
+<a id="1-does-it-matter-when-the-scores-are-averaged"></a>
+
+### 1. Expected squared error
 
 For one input, different randomized messages can produce different scores. Is the expected squared error the same as the squared error of the mean score? The experiment shows both calculations for a fixed input and a binary label.
 
@@ -129,7 +143,9 @@ For one input, different randomized messages can produce different scores. Is th
 
 <a id="2-human-review-capacity"></a>
 
-### 2. How often will the review team run out of slots?
+<a id="2-how-often-will-the-review-team-run-out-of-slots"></a>
+
+### 2. Probability of exceeding review capacity
 
 Certificate 9 bounds the expected fraction flagged for review. A separate staffing calculation gives the probability that review requests exceed the available slots in a batch. In this example, a team has 33 review slots for a batch of 100 inputs. Each slot allows the team to review one case. Would one additional slot reduce the probability of exceeding capacity to 5% or less?
 
@@ -139,7 +155,9 @@ The **Workload limit** view illustrates the upper confidence bound in Certificat
 
 <a id="3-delayed-labels"></a>
 
-### 3. What if the correct answer arrives after permission expires?
+<a id="3-what-if-the-correct-answer-arrives-after-permission-expires"></a>
+
+### 3. Delayed observations and authorization
 
 If authorization expires before the next evaluation, the service must withhold predictions until it can authorize a model. In this example, a model uses wind speed to estimate a turbine’s active power. The label is the power measured for the same turbine during the same ten-minute interval. How many predictions must the service withhold if authorization expires before the labels arrive?
 
@@ -159,7 +177,9 @@ The [interactive study](https://mohitkumarrostock.github.io/CertHead/language-se
 
 <a id="independent-evaluation-of-the-prediction-model"></a>
 
-## What can another team check?
+<a id="what-can-another-team-check"></a>
+
+## Independent verification
 
 The [reproduction guide](https://mohitkumarrostock.github.io/CertHead/reproduce.html) explains how to verify the installation, reconstruct five model decisions and test whether the verifier detects a change to a copy of the evidence. The [evaluation kit](https://mohitkumarrostock.github.io/CertHead/evaluation.html) requires Python 3.10 or later. The [report form](https://certhead-evaluation.coyswordfish5.chatgpt.site/) accepts successful, unsuccessful and incomplete attempts.
 
@@ -178,7 +198,9 @@ The expected evidence identifier is `3f91a281078ae67ec1ed8dbdd86ab96762f103fd59e
 
 <a id="discussion-and-confidential-reporting"></a>
 
-## Where can I ask a question or report a concern?
+<a id="where-can-i-ask-a-question-or-report-a-concern"></a>
+
+## Public discussion and confidential reporting
 
 The [Space discussion](https://huggingface.co/spaces/MohitKumarRostock/CertHead/discussions/1) welcomes questions about the examples. The [Community Calls invitation](https://discuss.huggingface.co/t/when-should-a-trustworthy-ai-system-withhold-a-prediction/194550) asks reviewers to explain a gap in authorization. Public comments should exclude records, credentials, logs and personal details. The [private reporting procedure](https://github.com/MohitKumarRostock/CertHead/security/policy) covers suspected privacy violations, incorrect certificates and unauthorized predictions.
 

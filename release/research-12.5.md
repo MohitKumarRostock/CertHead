@@ -1,34 +1,44 @@
 <a id="joint-privacy-and-risk-certification-for-trustworthy-ai"></a>
 
-## Can better evidence change a decision about automation?
+<a id="can-better-evidence-change-a-decision-about-automation"></a>
+
+## The effect of reference errors on automated decisions
 
 **CertHead · Joint privacy and risk certification for trustworthy AI**
 
-A reference judgment is an answer used to assess a system. If some judgments are wrong, even a complete list of them can leave the risk of automation uncertain. CertHead derives two exact bounds that identify what the evidence can establish.
+The reliability of an automated decision depends in part on how accurately reviewers can identify defects in the outcomes. Even if a reference judgment is available for every case, errors in those judgments can leave the actual risk uncertain. CertHead derives two exact bounds for this setting.
 
-A service must handle a minimum share of requests automatically. It may refer the others for human review. In this study the rule knows only the group to which a request belongs. For each request, the service makes a fresh random choice using the probability of automatic handling set for that group. The recipient sees only the instruction to act or seek review.
+An AI service must process a minimum proportion of requests automatically. The remaining requests receive human review. The decision rule uses only the group to which each request belongs. It assigns each group a probability of automatic processing and draws a fresh random decision for each request. The recipient observes only the instruction to proceed automatically or refer the case for review.
 
-### How much do mistakes in the reference answers matter?
+<a id="how-much-do-mistakes-in-the-reference-answers-matter"></a>
 
-Risk is the probability of a defect among requests handled automatically. The privacy requirement limits how much more likely an instruction can be in one group than in another. A reference check flags possible defects. Because that check can be wrong, the analysis considers every pattern of actual defects consistent with the evidence and the allowed number of mistakes.
+### Risk bounds for a fixed population
 
-The **favorable risk** is the lowest risk attainable when both the rule and the pattern of defects are as favorable as the evidence allows. If even this risk exceeds the limit, no permitted rule works.
+**Risk** is the probability of a defect among automatically processed requests. The privacy requirement limits how much the probability of either instruction can differ between groups. A reference judgment indicates whether a case appears defective. Because reference judgments may be wrong, the analysis considers all patterns of actual defects consistent with the observations and the permitted number of judgment errors.
 
-The **robust risk** is the lowest worst-case risk attainable by a single rule. If this risk meets the limit, one rule works for every compatible pattern. If only the favorable risk meets the limit, the decision remains open. A rule that works for one pattern may fail for another.
+The **favorable risk** is the minimum risk over all permitted rules and all admissible patterns of defects. If this minimum exceeds the risk limit, every permitted rule fails.
 
-### What changes for future cases?
+The **robust risk** is the smallest worst-case risk that one rule can attain across all admissible patterns. If this bound meets the limit, at least one rule meets the requirement for every such pattern. If only the favorable risk meets the limit, the evidence leaves the decision unresolved. A rule that succeeds under one pattern of defects may fail under another.
 
-The service must be fixed before an independent assessment begins. The report states when a sample of requests and independent audits can limit the probability of approving a service that fails a requirement. An operator still needs to check how the service limits disclosure and whether the conditions of use hold.
+<a id="what-changes-for-future-cases"></a>
+
+### Statistical assessment of future cases
+
+Claims about future requests require a separate statistical assessment. The service must be fixed before the independent assessment begins. Under the stated sampling and audit assumptions, the test limits the probability of approving a service that fails a requirement. The operator must separately verify the privacy mechanism and conditions of use.
 
 ### Illustrations with language models and industrial records
 
-A language model ranked sections of a manual for a stated task. On 1,733 combinations of tasks and manuals, the five highest-ranked headings from MiniLM yielded 1,539 complete responses. Direct lookup in an index of required sections yielded 1,620. The index had access to the task identifier and no limit on the number of headings. The comparison measures the presence of required sections. It cannot establish that advice written from those sections would be correct.
+MiniLM, a language model, ranked the sections of a manual by relevance to a task. A response counted as complete if it contained all required sections. Selecting the five highest-ranked headings yielded 1,539 complete responses across 1,733 combinations of tasks and manuals. Direct lookup in an index of required sections yielded 1,620. The index used the task identifier and imposed no limit on the number of headings. These counts measure completeness of retrieval. They do not establish the correctness of advice generated from the retrieved text.
 
-A request for review and a generated answer can reveal different information. The privacy result for the instruction does not extend to the answer. In a second illustration, a rule for semiconductor tests has access only to the month of each test. A rule that also uses sensor measurements needs a separate assessment.
+The privacy result concerns the review instruction. A generated answer may disclose additional information and requires a separate analysis.
 
-### What would the evidence be worth?
+In the illustration with historical semiconductor tests, the rule has access only to the month of each test. A rule that also uses sensor measurements would require a different assessment.
 
-Before paying to train a new review rule, an operator can ask whether any rule using the permitted information could meet the requirements. Ruling them all out could avoid expenditure only if the training would change the review rule alone and the operator can still cancel it. The value of the assessment depends on the cost of obtaining reliable evidence. The proposed pilot compares ways to obtain that evidence. Its prices are hypothetical.
+<a id="what-would-the-evidence-be-worth"></a>
+
+### Evidence for a training decision
+
+The bounds can inform a decision about funding model training. If every rule that uses the permitted information fails, training another rule from the same family cannot meet the requirements. An operator can avoid that expenditure only if training would change the rule alone and the commitment can still be cancelled. Any potential saving must also account for the cost of obtaining reliable reference judgments. The proposed pilot compares methods of obtaining these judgments using hypothetical prices.
 
 [Report](https://github.com/MohitKumarRostock/CertHead/releases/download/research-12.5/CertHead-Research-12.5.pdf) · [Interactive study](https://github.com/MohitKumarRostock/CertHead/releases/download/research-12.5/CertHead-Research-12.5.html) · [Research kit](https://github.com/MohitKumarRostock/CertHead/releases/download/research-12.5/CertHead-Research-12.5-Kit.zip) · [Proposed pilot](https://github.com/MohitKumarRostock/CertHead/releases/download/research-12.5/CertHead-Research-12.5-Pilot.pdf) · [File checksums](https://github.com/MohitKumarRostock/CertHead/releases/download/research-12.5/DOWNLOADS.sha256)
 

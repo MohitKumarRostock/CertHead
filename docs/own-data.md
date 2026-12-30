@@ -8,17 +8,19 @@
 
 # Preparing local data for a prediction study
 
-A valid evaluation uses only the information that would be available at the time of prediction. For example, a later inspection can establish whether a part was defective. Including that inspection result among the model’s inputs would make the test misleading.
+A prediction study must distinguish information available at prediction time from evidence used later to assess accuracy. For example, a subsequent inspection can establish whether a part was defective. A model that receives the inspection result as an input would have information unavailable when the prediction was needed.
 
-An **encoder** converts an input into a list of numbers, called features. A **prediction head** uses one of these features to estimate the outcome. Training changes the head while the encoder stays fixed. Versions 2.1.0 and 2.2.0 support this approach. The [assessment of a decision to seek assistance](joint.md) in v2.2.0 uses a different interface for the evidence and the conditions of use.
+In versions 2.1.0 and 2.2.0, an **encoder** converts each input into numerical features. A **prediction head** estimates the outcome from one of these features. Training adjusts the prediction head while the encoder remains fixed. Version 2.2.0 uses a separate interface for the [assessment of a rule for requesting evidence from a second source](joint.md).
 
-**Illustration with sensor readings.** Two readings are available when a machine’s power output must be estimated. A meter later supplies the measured power, called the **target**. The example uses these readings to distinguish the information available at prediction time from the evidence needed to judge accuracy.
+**Illustration with sensor readings.** An application estimates a machine’s power output from two sensor readings available at prediction time. A meter later supplies the measured power, called the **target**. The study uses this measurement to evaluate the estimate.
 
 <a id="choose-an-encoder"></a>
 
-## Choosing a function to extract features
+<a id="choosing-a-function-to-extract-features"></a>
 
-The right adapter depends on how the application obtains features. An **adapter** connects an existing function or model to CertHead. For each record, the encoder must return the same number of finite values in the same order. The weights, preprocessing, order, selected feature and interval boundaries must be chosen independently of protected records.
+## Feature extraction with a fixed encoder
+
+An **adapter** connects an existing function or model to CertHead. The choice depends on how the application extracts features. For every record, the encoder must return the same number of finite values in the same order. The study design must specify the weights, preprocessing, feature order, selected feature and interval boundaries independently of protected records.
 
 | Input or model | Adapter | Required inputs |
 |---|---|---|
@@ -30,7 +32,7 @@ The right adapter depends on how the application obtains features. An **adapter*
 
 External models need local copies of their weights and the libraries that read them. The [adapter source](https://github.com/MohitKumarRostock/CertHead/blob/v2.1.0/src/certhead/adapters.py) defines each interface.
 
-**Illustration with image classification.** The application supplies a trained two-class model, `fitted_classifier`, and one input, `sample`. The model returns a probability for each class. The example shows how to obtain a feature from the classifier. It makes no claim about its accuracy.
+**Illustration with image classification.** A trained model, `fitted_classifier`, returns a probability for each of two classes for one input, `sample`. The example extracts a numerical feature from these probabilities. Assessing classification accuracy would require separate evidence.
 
 ```python
 from certhead import SklearnEncoder
@@ -40,7 +42,7 @@ encoder = SklearnEncoder(fitted_classifier, method="predict_proba",
 probabilities = encoder(sample)
 ```
 
-If the second class denotes a defect, `score_index=1` selects its probability. The first entry has index zero. Public examples can confirm the class order. CertHead divides the selected feature into two to four intervals. A different encoder or class order requires a new task design. The privacy guarantee for training the prediction head does not cover the earlier training of the encoder.
+If the second class represents a defect, `score_index=1` selects its probability because indexing begins at zero. Confirm the class order with public examples. CertHead divides the selected feature into two to four intervals. Changing the encoder or the class order requires a new task design. The privacy guarantee for training the prediction head excludes earlier training of the encoder.
 
 <a id="define-the-task-before-collecting-private-results"></a>
 
@@ -52,11 +54,11 @@ If the second class denotes a defect, `score_index=1` selects its probability. T
 
 The power example treats one record about one item as the **privacy unit**. Central differential privacy limits how much replacing that record can change the distribution of the released results.
 
-The example limits measured power to the range from 0 to 1,000 kW. Values outside this range move to the nearer endpoint. A measured value of at least 500 kW defines a positive case. A prediction of at least 500 kW triggers review.
+The power example restricts measured power to the range from 0 to 1,000 kW by replacing values outside the range with the nearest endpoint. A measurement of at least 500 kW defines a positive case. An estimate of at least 500 kW triggers review.
 
-The range and review threshold should reflect the intended use. The public reference model provides a point of comparison for the new models. Each item needs a stable identifier that reveals no sensitive information. Giving one item two identifiers can hide repeated use.
+Choose the range and review threshold to reflect the intended use. The public reference model provides a basis for comparison with the candidate models. Assign each item a stable identifier that reveals no sensitive information. Multiple identifiers for the same item can conceal repeated use.
 
-Which records enter each set must be independent of protected values. In the power example, five sets serve different purposes and have no records in common.
+The power example assigns records to five sets with distinct purposes. The sets must have no records in common, and the assignment must be independent of protected values.
 
 | Dataset | When CertHead reads it | Purpose |
 |---|---|---|
@@ -66,7 +68,7 @@ Which records enter each set must be independent of protected values. In the pow
 | Evaluation | Once for each scheduled set with known outcomes | Test all nine requirements on the same records for every candidate. |
 | Inference (prediction) | Only during active authorization | Generate at most one authorized randomized message per input. |
 
-Each screening, training and evaluation set needs its own ordered list of identifiers. If several records describe one person, machine or production lot, protection for one record may be insufficient for the whole group. The [privacy assumptions](privacy.md) explain this distinction.
+Each screening, training and evaluation set requires a separate ordered list of identifiers. When several records describe one person, machine or production lot, the guarantee for a single record may provide insufficient protection for the group. The [privacy assumptions](privacy.md) explain this distinction.
 
 <a id="supply-a-lazy-reader"></a>
 
@@ -76,7 +78,7 @@ Each screening, training and evaluation set needs its own ordered list of identi
 
 ## File layout and the timing of data access
 
-The script needs a list of cases before it reads their measurements. It uses `csv_rows` from `examples/first_task.py` in the [v2.1.0 source archive](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.1.0). The two synthetic rows below illustrate the required header and column order. The public reference set needs at least 18 records, including both positive and negative cases.
+The script registers the cases before reading their measurements. It uses `csv_rows` from `examples/first_task.py` in the [v2.1.0 source archive](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.1.0). The two synthetic rows below illustrate the required header and column order. The public reference set requires at least 18 records, including both positive and negative cases.
 
 ```csv
 id,ambient,signal,target
@@ -90,7 +92,7 @@ The code runs from the source directory on a trusted computer. The variable `pri
 
 The public records belong in `reference.csv`. Each remaining role (`screen`, `train` and `batch1`) needs two files. For example, `screen.csv` holds the records and `screen.ids` lists the matching identifiers in the same order, one per line without a header.
 
-The function `rows` prepares a reader. It opens the file only when CertHead requests its contents. This lets the measured outcomes for `batch1` arrive after training.
+The function `rows` prepares a reader that opens the file only when CertHead requests its contents. This allows measured outcomes for `batch1` to arrive after training.
 
 ```python
 from pathlib import Path
@@ -119,15 +121,15 @@ task = Task.design(
 )
 ```
 
-The public reference uses the first feature (`ambient`). Each candidate uses the second (`signal`), selected by `score_index=1`. The threshold of 12 places values below 12 in one interval and values of 12 or more in the other.
+The public reference model uses the first feature (`ambient`). Each candidate uses the second feature (`signal`), selected by `score_index=1`. The threshold of 12 separates values below 12 from values of 12 or more.
 
-A missed positive case costs 3 units, a false alarm costs 1 unit and a review costs 0.1 units. The expected workload cannot exceed 450 reviews per 1,000 items. An individual batch can exceed this average.
+A missed positive case costs 3 units, a false alarm costs 1 unit and a review costs 0.1 units. The expected workload must remain at or below 450 reviews per 1,000 items. The number of reviews in a particular batch may exceed this average.
 
-This plan schedules one evaluation. Authorization lasts at most 86,400 seconds (24 hours) from the decision. Renewal needs a further evaluation, so this plan cannot renew authorization. The plan and the assumed costs must be fixed before anyone accesses protected data.
+This plan schedules one evaluation. Authorization lasts at most 86,400 seconds (24 hours) from the decision. Renewal would require another scheduled evaluation. Fix the study plan and assumed costs before anyone accesses protected data.
 
 For a two-class problem, `kind="binary"` takes labels of 0 or 1. The arguments `lower`, `upper` and `unit` are omitted.
 
-If the input is an embedding, a fixed local encoder must return its numerical features in order. The `encoder_id` identifies the combination of model weights, preprocessing and feature order. An independent check of the stored weights is still necessary. Two models can carry the same identifier but contain different weights.
+An embedding represents an input as a sequence of numerical features. A fixed local encoder must return these features in the specified order. The `encoder_id` identifies the combination of model weights, preprocessing and feature order. Verify the stored weights independently because models with different weights can share an identifier.
 
 <a id="start-once-and-assess-only-when-labels-are-ready"></a>
 
@@ -139,7 +141,7 @@ If the input is an embedding, a fixed local encoder must return its numerical fe
 
 Before access to protected records, the site saves `task.plan` and keeps `task.plan_id` separately as `approved_id`. The example assumes that a trusted administrator has created the privacy database `authority.sqlite`. The study needs an unused account identifier (`cohort_id`) and a new directory (`trial`).
 
-Authorized staff must check for overlapping records across the datasets and earlier trials. The setting `disjoint=True` confirms that no protected record occurs in more than one set. CertHead detects matching registered keys. It cannot tell whether two different keys refer to the same record.
+Authorized staff must check for overlapping records across datasets and earlier trials before setting `disjoint=True`. This setting declares that no protected record appears in more than one set. CertHead detects matching registered keys but cannot determine whether two different keys refer to the same record.
 
 ```python
 ledger = PrivacyLedger(private / "authority.sqlite", create=False)
@@ -164,7 +166,7 @@ if initial["state"] == "PENDING":
     track.export(private / "batch1-evidence.json", expected_id=current_tip)
 ```
 
-The new identifier `current_tip` needs its own trusted copy outside the export. A direct call to `task.observe` assumes the full set is ready. The [monitoring guide](operations.md) explains how to register delivery times and check readiness when outcomes arrive late.
+Keep a trusted copy of the new identifier `current_tip` separately from the export. Invoking `task.observe` directly assumes that the full evaluation set is ready. The [monitoring guide](operations.md) explains how to register delivery times and check readiness when outcomes arrive late.
 
 <a id="inspect-the-assessment"></a>
 
@@ -174,7 +176,7 @@ The new identifier `current_tip` needs its own trusted copy outside the export. 
 
 ## Identifying the model in an evaluation report
 
-The next code block applies only if `task.observe` returned an event. An evaluation can finish without selecting a model. In that case `focus` equals `None`. Otherwise `focus` identifies the candidate whose checks appear below. Verification requires the exact lower and upper bounds.
+The following example requires an event from `task.observe`. If the evaluation selects no model, `focus` equals `None`. Otherwise `focus` identifies the candidate whose results appear below. Verification requires the exact lower and upper bounds.
 
 ```python
 if event["focus"] is None:
@@ -185,7 +187,7 @@ else:
         print(name, check["status"], check["lower"], check["upper"])
 ```
 
-A saved result can outlive the permission it records. The [prediction interface](api.md#issue-and-decode-one-message) checks current authorization before each prediction.
+A saved result remains available after authorization expires. The [prediction interface](api.md#issue-and-decode-one-message) checks current authorization before each prediction.
 
 <a id="decide-what-to-do-next"></a>
 

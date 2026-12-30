@@ -1,59 +1,73 @@
 ---
 title: How to read a CertHead certificate
-description: A first example explains what changes a privacy or risk decision, how to read the result and when further evidence is needed.
+description: An example with two sources of evidence illustrates how to interpret a certificate for privacy, risk and cost.
 ---
 
 # How to read a CertHead certificate
 
-CertHead evaluates privacy and risk together. Its certificate describes **one decision under stated conditions**. A model that performs well on a test set can still disclose information through a message. A service that keeps messages private can still make too many mistakes. CertHead asks whether the same decision meets both requirements.
+A CertHead certificate describes a specific prediction model or decision rule. It identifies the requirements that apply, the evidence used to assess them and the assumptions on which the result depends. The same rule can qualify in one setting and fail in another if the information available to an observer changes.
 
-## A first example
+The following illustration explains how privacy, risk and cost enter a single assessment. It also shows why evidence about the frequency of two events may be insufficient to determine how often they occur together.
 
-A service has to check a supporting record before it can answer a request. Two sites hold copies of the same information. The first site sometimes lacks the record. A rule decides when to ask the second site for help. CertHead calls that change to the usual way of answering an **intervention**.
+<a id="a-first-example"></a>
 
-Suppose that 80 requests arrive. The first site lacks ten records and the second also lacks ten. How many gaps could the second site fill?
+## Illustration of access to supporting records
 
-| Which ten records are missing at the second site? | How many of the first site's gaps could it fill? |
+Suppose a service must check a record before returning an answer. The service normally relies on a single site. A proposed change would allow it to request the record from a second site. We refer to this change in the procedure as an **intervention** and to each request sent to the second site as a **call**.
+
+Of 80 records needed to answer 80 requests, each site lacks ten. The value of access to the second site depends on which records it holds.
+
+| Records missing at both sites | Records the second site can supply out of the ten missing at the first |
 | --- | --- |
-| The same ten | None |
-| Five of the same ten | Five |
-| Ten different records | All ten |
+| Ten | None |
+| Five | Five |
+| None | All ten |
 
-This table counts opportunities to help. A service may have time for only a few calls. Some answers may arrive late or be wrong. The [software example](joint.md) includes those limits.
+These counts describe the maximum number of records the service could recover. The [worked assessment](joint.md) also considers limits on the number of calls, delays in receiving a response and errors in the underlying answer.
 
-## What does the observer learn?
+<a id="what-does-the-observer-learn"></a>
 
-If a service asks for help only when a record is missing, a call reveals that the first site lacks the record. Even a message with no request text can disclose that fact.
+## Information disclosed by a decision
 
-One way to limit disclosure is to introduce chance into the decision. The service can sometimes call when the record is present and sometimes skip the call when it is missing. This can protect information, but it can also waste calls or miss a chance to help.
+Suppose a coordinator sees which requests the service directs to the second site. If the service makes a call only when the first site lacks a record, the coordinator can infer that the record is missing without seeing its contents.
 
-A **privacy factor** limits how much the chance of an observable event can change when one protected fact changes. Suppose that switching one fact changes the chance of a particular instruction from 10% to 15%. That event is 1.5 times as likely. To establish a factor of 1.5 for the whole rule, the same limit would have to hold for **every** observable event and every allowed change in either direction. One example cannot establish the guarantee.
+A randomized rule can sometimes direct a request to the second site even when the first site has the record. It can also leave some requests unanswered when the record is missing. The first possibility increases the cost of retrieval. The second can increase the risk of failure.
 
-## What can go wrong?
+A **privacy factor** limits the ratio between the probabilities of an observable event before and after a specified change to protected information. Suppose that the absence of one record increases the probability of a particular instruction from 10% to 15%. That event is 1.5 times as likely. To establish a factor of 1.5 for the whole rule, the same limit would have to hold for **every** observable event and every allowed change in either direction. The comparison for a single instruction establishes only one of these inequalities.
 
-**Risk** is the average loss under the conditions being assessed. A loss assigns a consequence to an outcome. If an incorrect or missing answer counts as one failure and a correct answer counts as zero, the average loss is the failure probability. When the task is predicting a number, a common loss is the square of the prediction error. A large error then matters more than a small one.
+<a id="what-can-go-wrong"></a>
 
-**Cost** can include fees for help, time spent on review and the consequences of failure. The [cost illustration](intervention/cost.html) uses the cost of one failure as its unit. A saving of 0.01 units per 1,000 requests means one hundredth of the assigned cost of a failure across those 1,000 requests. The financial value depends on the organization.
+## Risk and cost
 
-## What should I look for in the result?
+A **loss** assigns a numerical value to the consequence of each outcome. **Risk** is the expected loss under the conditions of the assessment. If an incorrect or missing answer counts as one failure and a correct answer counts as zero, the average loss is the failure probability. When the task is predicting a number, a common loss is the square of the prediction error. A large error then matters more than a small one.
 
-For the rule that requests help, the evidence may leave several explanations possible. In the example above, knowing how many records each site lacks leaves the overlap unknown. CertHead checks the possibilities that agree with the evidence.
+**Cost** can include fees for retrieving a record, time spent on review and the consequences of failure. The [cost illustration](intervention/cost.html) uses the cost of one failure as its unit. A saving of 0.01 units per 1,000 requests means one hundredth of the assigned cost of a failure across those 1,000 requests. The financial value depends on the organization.
 
-| Result in the software | How to read it | A useful next question |
+<a id="what-should-i-look-for-in-the-result"></a>
+
+## Interpretation of an intervention certificate
+
+The separate counts of missing records in the illustration allow several patterns of overlap. CertHead considers every pattern of missing records and errors consistent with the evidence. For each pattern, the rule must meet the requirements across the full range of operating conditions under consideration.
+
+| Result | Interpretation | Evidence to examine |
 | --- | --- | --- |
-| `supported` | The rule meets the privacy requirement and passes the risk and cost tests in every allowed case. | Can we show that these assumptions hold at our site? |
-| `unresolved` | Privacy passes. Some possible explanations meet the performance requirements and others fail. | Can we measure how often both sites lack the same record? |
-| `excluded` | Privacy fails, or no explanation fits the evidence and meets every performance requirement. | Which requirement fails, and would changing the rule or the information disclosed address it? |
+| `supported` | The rule meets the privacy requirement and meets the risk and cost limits for every compatible pattern. | Evidence that the service satisfies the assumptions. |
+| `unresolved` | The privacy requirement holds. Some compatible patterns satisfy all risk and cost requirements and others do not. | The frequency with which both sites lack the same record. |
+| `excluded` | The rule fails the privacy requirement or no compatible pattern meets all risk and cost requirements. | The failed requirement and the evidence explaining the failure. |
 
-**Verification** checks whether the calculation follows from the supplied evidence and requirements. It can confirm an exclusion. **Authorization** is a separate decision about whether a service may operate. The operator must also justify the evidence and the conditions of use.
+**Verification** checks whether the calculation follows from the supplied evidence and requirements. An exclusion can therefore be a verified result. **Authorization** is a separate decision about whether a service may operate. The operator must also justify the evidence and the conditions of use.
 
-## What if the task is to choose a prediction model?
+<a id="what-if-the-task-is-to-choose-a-prediction-model"></a>
+
+## Selection of a prediction model
 
 For [private prediction](tutorial.md), a fixed part of a model converts an input into numbers called features. A smaller model uses them to make the prediction. The first part is the **encoder** and the second is the **prediction head**. The software checks [nine requirements](certificates.md) for the same head. A model qualifies only if it passes all nine.
 
-The three outcomes above belong to the assessment of a rule for seeking help. The [guide to uncertainty](limitations.md) explains why a prediction assessment can also be inconclusive and what each result means.
+The three outcomes in the table apply to an intervention. The [guide to uncertainty](limitations.md) explains why a prediction assessment can also be inconclusive and what each result means.
 
-## Where does the evidence come from?
+<a id="where-does-the-evidence-come-from"></a>
+
+## Types of evidence
 
 - A **mathematical guarantee** follows from specified assumptions. It applies to the protected change and the observations named in the proof.
 - A **statistical guarantee** states what could vary in repeated assessments and how often a bound can fail. The prediction example concerns random noise applied to fixed records.
@@ -62,6 +76,6 @@ The three outcomes above belong to the assessment of a rule for seeking help. Th
 
 ## Illustration with a language-model service
 
-If both sites rely on the same model judgment, a second site may have the missing passage but share the same error. The [language-model example](language-models.md) uses recorded judgments to show why a rule can reduce expected cost under stated assumptions and still disclose too much. The example concerns the request for help. The privacy of generated text requires separate evidence.
+Consider a language model that judges whether a passage supports a statement. A second site can supply a missing passage. If both sites use the same judgment, neither can correct an error in that judgment. The [language-model example](language-models.md) uses recorded judgments to show why a rule can reduce expected cost under stated assumptions and still disclose too much. The privacy analysis covers the instruction to contact the second site. Assessing generated text requires separate evidence.
 
 [Try the interactive examples](https://huggingface.co/spaces/MohitKumarRostock/CertHead) · [Install the software](quickstart.md) · [Find the relevant release](releases.md)

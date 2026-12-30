@@ -387,12 +387,12 @@ input[type=range]{min-height:30px}
 </svg>
 <div><div class="label">Binary classification &nbsp; / &nbsp; Bounded regression</div>
 <h1>Joint privacy and risk certification for <em>trustworthy AI</em></h1>
-<p>A prediction can reveal sensitive information even when the original record stays on a device. CertHead assesses what a message reveals, how large the prediction errors are and how much review the model requires.</p>
-<p>In this v2.1.0 example an encoder turns each input into numbers called features. It stays fixed while a model, the prediction head, learns to distinguish two classes or predict a value within a given range.</p>
-<p><a href="https://mohitkumarrostock.github.io/CertHead/joint.html" target="_blank" rel="noopener noreferrer">Decisions about seeking help</a> · <a href="https://mohitkumarrostock.github.io/CertHead/language-models.html" target="_blank" rel="noopener noreferrer">Language-model study</a> · <a href="https://mohitkumarrostock.github.io/CertHead/application.html" target="_blank" rel="noopener noreferrer">Application assessment</a> · <a href="https://mohitkumarrostock.github.io/CertHead/releases.html" target="_blank" rel="noopener noreferrer">Software and studies</a></p>
-<details class="riskDetail"><summary>When might a service ask for help?</summary><p>The <a href="https://mohitkumarrostock.github.io/CertHead/research/12.26/" target="_blank" rel="noopener noreferrer">integrated research software</a> compares two sites that can supply the same answer. One site may have evidence the other lacks. The study assumes how often evidence is missing and how long a call takes.</p>
+<p>CertHead evaluates prediction models under joint requirements for privacy, risk and cost. In this demonstration, a device keeps the original input and sends a randomized message. The recipient uses that message to calculate a prediction score and decide whether the case requires human review.</p>
+<p>The demonstration uses CertHead v2.1.0 to illustrate how the choice of model affects prediction error, the information disclosed by the message and the expected number of referrals.</p>
+<p><a href="https://mohitkumarrostock.github.io/CertHead/joint.html" target="_blank" rel="noopener noreferrer">Assessment of an intervention</a> · <a href="https://mohitkumarrostock.github.io/CertHead/language-models.html" target="_blank" rel="noopener noreferrer">Language-model study</a> · <a href="https://mohitkumarrostock.github.io/CertHead/application.html" target="_blank" rel="noopener noreferrer">Application assessment</a> · <a href="https://mohitkumarrostock.github.io/CertHead/releases.html" target="_blank" rel="noopener noreferrer">Software and studies</a></p>
+<details class="riskDetail"><summary>Access to a second source of evidence</summary><p>The <a href="https://mohitkumarrostock.github.io/CertHead/research/12.26/" target="_blank" rel="noopener noreferrer">integrated research software</a> compares two sites that can supply the same answer. One site may have evidence the other lacks. The analysis assumes how often evidence is missing and how long the second site takes to respond.</p>
 <p><a href="https://mohitkumarrostock.github.io/CertHead/research/12.5/" target="_blank" rel="noopener noreferrer">The study of imperfect reference judgments</a> asks which rules can meet the requirements when the answers used for comparison may themselves be wrong.</p></details>
-<details class="riskDetail"><summary>What does a limit on prediction error mean?</summary>
+<details class="riskDetail"><summary>Interpretation of a prediction error bound</summary>
 <p>The same input can produce different scores because the device chooses a message at random. For one record, each possible squared error is weighted by its probability. Prediction risk is the average of these expected squared errors across the records.</p>
 <p>To protect individual records, CertHead adds random noise to the summaries. An upper confidence bound allows for this noise when estimating how large the risk could be.</p>
 <p>With the screening and evaluation records held fixed, the seven performance bounds hold together with probability at least 96% over the added noise. The guarantee covers all models fixed before evaluation and up to five scheduled evaluations. Future accuracy remains unknown.</p></details></div>
@@ -411,7 +411,7 @@ input[type=range]{min-height:30px}
 <button aria-controls="gap" aria-pressed="false">Authorization expiry</button>
 </nav>
 <section id="framework" aria-label="The nine certificates">
-<div class="section-intro"><h2>Which models meet all nine requirements?</h2>
+<div class="section-intro"><h2>Nine requirements for a prediction model</h2>
 <div class="opening">
 <p>A model must meet all nine requirements in one evaluation. Seven checks bound performance on records with known outcomes. Two limit what an observer can learn from a change in one record or input. These limits are called differential privacy.</p>
 <p>A trusted process adds noise to study summaries to protect each record. This is central privacy. For a new prediction, a device sends just one randomized message. Local privacy limits what the recipient can learn about that input.</p>
@@ -425,7 +425,7 @@ input[type=range]{min-height:30px}
 <label for="selectCert">Choose a certificate<select id="selectCert"><option value="1">01 · Prediction risk</option><option value="2">02 · Excess risk</option><option value="3">03 · Central differential privacy</option><option value="4">04 · Local differential privacy</option><option value="5">05 · Recall</option><option value="6">06 · False positive rate</option><option value="7">07 · Relative reduction in prediction risk</option><option value="8">08 · Expected cost savings</option><option value="9">09 · Expected human review workload</option></select></label></div>
 <div id="cards"><article class="certificate" id="cert1" aria-labelledby="ct1">
 <div class="small">Certificate 1 · Prediction risk</div>
-<h2 id="ct1">How large is the average squared error?</h2>
+<h2 id="ct1">Average squared prediction error</h2>
 <p>A target is the true value the model tries to predict. For two classes the targets are 0 and 1. For numerical predictions, CertHead limits the target to the specified range and rescales that range to 0 through 1.</p>
 <p>The device can send different messages for the same input. Each possible message produces a score.</p>
 <p>The squared error is the difference between the score and the target, squared. For one record, the expected squared error averages these errors using the probability of each score as its weight.</p>
@@ -434,14 +434,14 @@ input[type=range]{min-height:30px}
 <details class="more"><summary>Why square the errors before averaging?</summary>
 <p>Averaging the scores first hides their variation. For a fixed input and target, the expected squared error equals the squared error of the mean score plus the variance of the score.</p><p>With two classes, the calculation uses the score before it becomes a yes or no decision about review.</p><p>A limit of 0.10 applies to squared error on the scale from 0 to 1. It gives no direct limit of 10% on the fraction of cases classified incorrectly.</p>
 </details>
-<details class="more"><summary>How is prediction risk calculated?</summary>
+<details class="more"><summary>Calculation of prediction risk</summary>
 <p>Let <i>n</i> be the number of evaluation records. For record <i>i</i>, let <i>y</i><sub>i</sub> denote the target on the normalized scale. Let <i>k</i> denote the number of possible scores. For score <i>s</i><sub>j</sub>, let <i>p</i><sub>ij</sub> be the probability that the model produces that score for record <i>i</i>. The prediction risk <i>R</i> is given by</p>
 <div class="eq math" aria-label="Prediction risk is the average over evaluation records of the probability-weighted squared differences between scores and targets.">R = (1/n) ∑<sub>i=1</sub><sup>n</sup> ∑<sub>j=1</sub><sup>k</sup> p<sub>ij</sub>(s<sub>j</sub> − y<sub>i</sub>)²</div>
 <p>The inner sum gives the expected squared error for one record. The outer sum, divided by <i>n</i>, gives the average over the evaluation set.</p>
 </details>
 
 <details class="more">
-<summary>Which records do the risk bounds describe?</summary>
+<summary>Scope of the risk bounds</summary>
 <p>Certificates 1 and 2 describe averages over the same records with known outcomes. Individual errors may be larger. Future accuracy requires separate evidence.</p>
 <p>The bounds allow for the noise added to summaries to protect individual records. They also account for rounding the targets after rescaling.</p>
 
@@ -449,7 +449,7 @@ input[type=range]{min-height:30px}
 <p>In the wind study, CertHead limited power values to 0–1,600 kW and rescaled that range to 0 through 1. The risk bound of 0.051105 is below the 0.10 limit.</p><button data-third>View all nine certificate results</button></div>
 <div class="stepfoot"><div><button data-show="privacy">Compare the two errors</button></div><button class="cta" data-cert="2">Certificate 2 →</button></div></article><article class="certificate" id="cert2" aria-labelledby="ct2" hidden="hidden">
 <div class="small">Certificate 2 · Excess risk</div>
-<h2 id="ct2">How close is the model to the best rule considered?</h2>
+<h2 id="ct2">Excess risk relative to the best candidate</h2>
 <p>A study can divide wind speed into ranges and assign a score to each range. Different rules can use different scores while keeping the same ranges. The team specifies which rules to compare before examining protected records.</p>
 <p>The comparison includes the candidate itself. All rules are assessed on the same cases with known outcomes.</p>
 <p>Excess risk measures the gap between the candidate’s risk and the lowest risk among these rules.</p>
@@ -460,7 +460,7 @@ input[type=range]{min-height:30px}
 <p>Each score has a number called an index. The device sends the assigned index or an alternative at random. The recipient looks up the corresponding score. A single score is always returned. With two scores the probabilities are 369/419 for the assigned index and 50/419 for the other. With three scores they are 369/469 for the assigned index and 50/469 for each alternative.</p>
 <p>Three wind speed ranges give 37,611 possible rule descriptions. The wind study fitted only 12 models, but it compared each with the lowest risk across all 37,611 descriptions.</p>
 </details>
-<details class="more"><summary>How is the gap in risk calculated?</summary>
+<details class="more"><summary>Calculation of excess risk</summary>
 <p>Let <i>f</i> denote the candidate rule and let <i>F</i> be the prespecified family containing <i>f</i>. For a rule <i>g</i> in this family, let <i>R</i>(<i>g</i>) be its prediction risk on the evaluation set.</p>
 <div class="eq math">Excess risk = R(f) − min<sub>g ∈ F</sub> R(g)</div>
 <p>The gap cannot be negative because the candidate is among the rules being compared. A different encoder or different boundaries between ranges could reduce risk further.</p>
@@ -476,7 +476,7 @@ input[type=range]{min-height:30px}
 <p>The risk gap is at most 0.002417 in squared-error units, below the absolute limit of 0.01.</p><button data-third>View all nine certificate results</button></div>
 <div class="stepfoot"><div><button data-show="scope">Study design and assumptions</button></div><button class="cta" data-cert="3">Certificate 3 →</button></div></article><article class="certificate" id="cert3" aria-labelledby="ct3" hidden="hidden">
 <div class="small">Certificate 3 · Central differential privacy</div>
-<h2 id="ct3">How does the study protect each record?</h2>
+<h2 id="ct3">Privacy of a study record</h2>
 <p>Screening checks whether the evidence justifies training. The study reserves separate records for screening, training and each evaluation. It assigns them independently of their protected values. Each record belongs to one set only.</p>
 <p>A trusted process reads the original records and calculates summaries for each stage. CertHead adds an independent random amount drawn from a Laplace distribution to each statistic. It rounds the result down to an integer before sharing it.</p>
 <p>Only the public plan and the noisy summaries determine whether training can proceed.</p>
@@ -509,7 +509,7 @@ input[type=range]{min-height:30px}
 <p>The bound applies to one replacement at a fixed position across sets that share no records.</p><button data-third>View all nine certificate results</button></div>
 <div class="stepfoot"><div><button data-show="scope">Privacy assumptions</button></div><button class="cta" data-cert="4">Certificate 4 →</button></div></article><article class="certificate" id="cert4" aria-labelledby="ct4" hidden="hidden">
 <div class="small">Certificate 4 · Local differential privacy</div>
-<h2 id="ct4">What can the recipient learn from one prediction?</h2>
+<h2 id="ct4">Privacy of an individual prediction</h2>
 <p>The device keeps the input and its features local. It assigns a number called an index to the input. Each index corresponds to a score.</p>
 <p>The device sends the assigned index or, when alternatives exist, sometimes a different one. This is randomized response. The model specifies the probabilities. Only the resulting number leaves the device for each authorized prediction.</p>
 <p>The recipient converts that number to a score and uses it to decide whether to request human review.</p>
@@ -541,7 +541,7 @@ input[type=range]{min-height:30px}
 <p>This budget applies to one authorized randomized message for an input under a fixed model.</p><button data-third>View all nine certificate results</button></div>
 <div class="stepfoot"><div><button data-show="privacy">Compare message probabilities</button></div><button class="cta" data-cert="5">Certificate 5 →</button></div></article><article class="certificate" id="cert5" aria-labelledby="ct5" hidden="hidden">
 <div class="small">Certificate 5 · Recall</div>
-<h2 id="ct5">How many positive cases does the model find?</h2>
+<h2 id="ct5">Detection of positive cases</h2>
 <div><p>The true outcome determines whether a case is positive. For example, an inspection study might call a defective part positive. A score of at least 0.5 on the scale from 0 to 1 triggers review.</p></div><p>A missed positive case is a false negative. Expected recall is the average chance of review among all positive cases, including those the model may miss.</p>
 <p class="rule"><b>Requirement</b>The lower confidence bound on expected recall must be at least 70%.</p>
 <details class="more"><summary>Which cases are positive and which are negative?</summary>
@@ -568,7 +568,7 @@ input[type=range]{min-height:30px}
 <p>Here, measured power of at least 800 kW defines a positive case. The lower bound on expected recall is 82.17%, above the 70% requirement.</p><button data-third>View all nine certificate results</button></div>
 <div class="stepfoot"><div><button data-show="assure">Recall by feature interval</button></div><button class="cta" data-cert="6">Certificate 6 →</button></div></article><article class="certificate" id="cert6" aria-labelledby="ct6" hidden="hidden">
 <div class="small">Certificate 6 · False positive rate</div>
-<h2 id="ct6">How often does the model raise a false alarm?</h2>
+<h2 id="ct6">False positive rate</h2>
 <div><p>The true outcome determines whether a case is positive. For example, an inspection study might call a defective part positive. A score of at least 0.5 on the scale from 0 to 1 triggers review.</p></div><p>A false positive is a negative case sent for review. The expected false positive rate is the average probability of review across all negative cases.</p>
 <p class="rule"><b>Requirement</b>The upper confidence bound on the expected false positive rate must be at most 20%.</p>
 <details class="more"><summary>Which cases are positive and which are negative?</summary>
@@ -577,7 +577,7 @@ input[type=range]{min-height:30px}
 <div class="contained"><b>Negative cases</b><p>In a two-class task, the true label is 0.</p><p>For a numerical prediction, the measured value is below the midpoint of the specified range.</p></div>
 </div>
 <p>The measured value determines the class before rounding. For example, 799.99 kW falls below the 800 kW midpoint in the wind study. It remains a negative case even if the rescaled target rounds to 0.5.</p>
-</details><details class="more"><summary>What goes in the denominator?</summary>
+</details><details class="more"><summary>Number of negative cases</summary>
 <p>CertHead sums the probabilities of flagging negative cases and divides by the number of negative cases. That count includes the ones the model leaves unflagged.</p>
 <p>Let <i>N</i> be the set of negative cases and <i>q</i><sub>i</sub> the probability that the model flags case <i>i</i>. If <i>N</i> contains at least one case,</p>
 <div class="eq math">Expected false positive rate = (1 / |N|) ∑<sub>i ∈ N</sub> q<sub>i</sub>.</div>
@@ -594,7 +594,7 @@ input[type=range]{min-height:30px}
 <p>Here a negative case has measured power below 800 kW. The upper bound on the expected false positive rate is 13.10%, below the 20% limit.</p><button data-third>View all nine certificate results</button></div>
 <div class="stepfoot"><div></div><button class="cta" data-cert="7">Certificate 7 →</button></div></article><article class="certificate" id="cert7" aria-labelledby="ct7" hidden="hidden">
 <div class="small">Certificate 7 · Relative reduction in prediction risk</div>
-<h2 id="ct7">How much does the model improve on the reference?</h2>
+<h2 id="ct7">Reduction in risk relative to the reference model</h2>
 <p>The study chooses a public model as the reference and sets its cost assumptions before examining protected records. Both models face the same cases with known outcomes.</p><p>Risk is the average expected squared error on those cases. Both models use the same targets on the same scale.</p>
 <p>To find the percentage improvement, CertHead subtracts the candidate’s risk from the reference risk and divides by the reference risk. It then multiplies by 100. This requires the reference risk to be positive.</p>
 <p>A positive result indicates lower risk for the candidate. A negative result indicates higher risk.</p>
@@ -619,7 +619,7 @@ input[type=range]{min-height:30px}
 <p>The lower bound on reference risk is 0.071275. The lower bound on the paired difference (0.95 × reference risk − candidate risk) is 0.017542. Both conditions hold.</p><button data-third>View all nine certificate results</button></div>
 <div class="stepfoot"><div></div><button class="cta" data-cert="8">Certificate 8 →</button></div></article><article class="certificate" id="cert8" aria-labelledby="ct8" hidden="hidden">
 <div class="small">Certificate 8 · Expected cost savings</div>
-<h2 id="ct8">Does the model lower the expected cost per case?</h2>
+<h2 id="ct8">Expected cost per case</h2>
 <p>The study chooses a public model as the reference and sets its cost assumptions before examining protected records. Both models face the same cases with known outcomes.</p><p>A missed positive case has a cost. Every review also has a cost, and a false alarm carries an extra charge. The study applies the same costs to both models.</p>
 <p>On each record, CertHead subtracts the candidate’s expected cost from the public reference model’s expected cost. It averages these savings across all evaluation records.</p>
 <p>A positive saving favors the candidate. A negative saving favors the reference.</p>
@@ -645,13 +645,13 @@ input[type=range]{min-height:30px}
 <p>Expected savings were at least 433.95 cost units per 1,000 records under the study assumptions. A miss cost 5 units, a false alarm cost 1 extra unit and each review cost 0.1 units. The study measured no financial return at the site.</p><button data-third>View all nine certificate results</button></div>
 <div class="stepfoot"><div></div><button class="cta" data-cert="9">Certificate 9 →</button></div></article><article class="certificate" id="cert9" aria-labelledby="ct9" hidden="hidden">
 <div class="small">Certificate 9 · Expected human review workload</div>
-<h2 id="ct9">How much work should reviewers expect?</h2>
+<h2 id="ct9">Expected demand for human review</h2>
 <p>A score of at least 0.5 triggers human review. The same input can produce different scores because the device chooses a message at random.</p>
 <p>For each record, CertHead adds the probabilities of the messages that trigger review. Expected workload is the average of these review probabilities across all records.</p>
 <p>Each flagged record creates one request. The average includes both positive and negative cases.</p>
 <p class="rule"><b>Requirement</b>The upper confidence bound on the expected fraction sent for review must stay within the study’s limit.</p>
 <p class="mini">The study team specifies the workload limit before examining the protected records.</p>
-<details class="more"><summary>How is expected workload calculated?</summary>
+<details class="more"><summary>Calculation of the expected workload</summary>
 <p>Let <i>n</i> denote the number of evaluation records. For record <i>i</i>, let <i>q</i><sub>i</sub> denote the probability of a review request under the fixed model. Let <i>K</i> be the total number of requests if the model processes each record once.</p>
 <div class="eq math">E[K] = ∑<sub>i=1</sub><sup>n</sup> q<sub>i</sub><br>W = E[K] / n</div>
 <p>The first expression gives the expected number of requests. The second gives the expected fraction of records flagged for review. Multiplying <i>W</i> by 1,000 expresses that same fraction as expected requests per 1,000 records.</p>
@@ -682,10 +682,10 @@ input[type=range]{min-height:30px}
 <div class="stepfoot"><div><button data-show="policy">Vary the workload limit</button><button data-show="assure">Explore review capacity</button></div><button class="cta" data-show="scope">Assumptions and limits →</button></div></article></div>
 </div></section>
 <article id="scope" hidden aria-label="Assumptions and limits"><div class="scopeintro">
-<h2>When do these guarantees apply?</h2><p>With the records held fixed, the seven performance bounds have at least a 96% chance of holding together. The random variation comes from the noise added to summaries for screening and evaluation.</p>
+<h2>Assumptions and scope of the guarantees</h2><p>With the records held fixed, the seven performance bounds have at least a 96% chance of holding together. The random variation comes from the noise added to summaries for screening and evaluation.</p>
 <p>Separate assumptions support the two privacy guarantees. A qualifying model can be considered for use in an evaluation under human supervision.</p>
-<details class="context" id="context0"><summary>What does the study team specify in advance?</summary><p>The encoder turns inputs into numerical features. The team fixes the encoder, preprocessing, selected feature and range boundaries independently of the protected records. Each record is processed separately.</p><p>Before accessing those records, the team chooses the public reference model, privacy budgets, costs, workload limit and evaluation schedule.</p><p>In the scheduled v2.1.0 study, each model uses one feature. Its values fall into two, three or four intervals. The team fixes the candidate models before evaluating them.</p><p>A study can include up to five evaluations in total. Each uses a separate set of records with known outcomes.</p></details>
-<details class="context" id="context1"><summary>Where does the figure of 96% come from?</summary><p>The initial screening asks whether training is justified. CertHead adds noise to summaries at screening and evaluation. With the records held fixed, the calculation limits how often any of those summaries can be too far from its original value.</p><p>The limit covers all models fixed before evaluation and up to five evaluations together. The 96% figure gives neither the accuracy of a prediction nor the chance a model will qualify.</p><p>With four intervals, the maximum allowed, screening releases 18 statistics and each evaluation releases 20. This gives at most 18 + 5 × 20 = 118 statistics. Three intervals in the wind study give 14 + 5 × 16 = 94.</p>
+<details class="context" id="context0"><summary>Study design</summary><p>The encoder turns inputs into numerical features. The team fixes the encoder, preprocessing, selected feature and range boundaries independently of the protected records. Each record is processed separately.</p><p>Before accessing those records, the team chooses the public reference model, privacy budgets, costs, workload limit and evaluation schedule.</p><p>In the scheduled v2.1.0 study, each model uses one feature. Its values fall into two, three or four intervals. The team fixes the candidate models before evaluating them.</p><p>A study can include up to five evaluations in total. Each uses a separate set of records with known outcomes.</p></details>
+<details class="context" id="context1"><summary>Simultaneous confidence of at least 96%</summary><p>The initial screening asks whether training is justified. CertHead adds noise to summaries at screening and evaluation. With the records held fixed, the calculation limits how often any of those summaries can be too far from its original value.</p><p>The limit covers all models fixed before evaluation and up to five evaluations together. The 96% figure gives neither the accuracy of a prediction nor the chance a model will qualify.</p><p>With four intervals, the maximum allowed, screening releases 18 statistics and each evaluation releases 20. This gives at most 18 + 5 × 20 = 118 statistics. Three intervals in the wind study give 14 + 5 × 16 = 94.</p>
 <p>CertHead adds Laplace noise to each statistic and rounds down to an integer. The chance of an absolute error greater than eight times the Laplace scale is at most exp(−8) per statistic. Adding these probabilities gives an upper limit of 118 × exp(−8) on the chance of any such error. The probability that all bounds hold is therefore at least 1 − 118 × exp(−8), which exceeds 96%.</p>
 <p>The candidates share the same evaluation summaries. When every error stays within the limit, the bounds apply to every candidate fixed before evaluation. Noise during training can change the candidates. The guarantee applies to the models actually fitted.</p><p>Random messages determine average prediction performance. Separate noise in the summaries determines the uncertainty in the bounds.</p></details>
 <details class="context"><summary>What protects study records and new inputs?</summary>
@@ -702,7 +702,7 @@ input[type=range]{min-height:30px}
 <div class="introCases"><h2>Prediction errors, review queues and late measurements</h2><p>The first two examples use synthetic data. The third asks when a simulated service must stop predicting while it waits for measured outcomes. Each calculation appears after you choose an answer.</p></div>
 <div class="chooser" role="group" aria-label="Choose an experiment">
 <button aria-pressed="false" aria-controls="caseLoss"><span>01</span> Prediction error<small>Does the squared error of the mean score equal the expected squared error?</small><i aria-hidden="true">→</i></button>
-<button aria-pressed="false" aria-controls="caseSlots"><span>02</span> Human review capacity<small>How likely is review demand to exceed capacity?</small><i aria-hidden="true">→</i></button>
+<button aria-pressed="false" aria-controls="caseSlots"><span>02</span> Human review capacity<small>Probability that demand exceeds review capacity</small><i aria-hidden="true">→</i></button>
 <button aria-pressed="false" aria-controls="caseTime"><span>03</span> Delayed labels<small>How many predictions must the service withhold if authorization expires before the labels arrive?</small><i aria-hidden="true">→</i></button>
 </div>
 <article id="caseLoss" class="task" hidden>
@@ -793,7 +793,7 @@ input[type=range]{min-height:30px}
 <div class="grid">
 <article>
 <div class="label">Synthetic batch &nbsp; / &nbsp; 100 inputs</div>
-<h2>How likely is review demand to exceed capacity?</h2>
+<h2>Probability that demand exceeds review capacity</h2>
 <p>Knowing the average number of requests leaves open how often a team could run out of places. This example calculates that probability for one batch.</p>
 <p>The model groups inputs by the value of one feature. A “high” message requests one review. The chance of a review is 369/419 for inputs in the upper interval and 50/419 in the lower interval. The sliders control the number in the upper interval and the number of available review slots.</p>
 <label for="hCount" class="pair">Inputs in the upper interval <output id="hVal" for="hCount">22</output></label>
@@ -820,7 +820,7 @@ input[type=range]{min-height:30px}
 </div>
 <article>
 <div class="label">Recall by feature interval</div>
-<h2>Can good overall recall hide missed defects?</h2>
+<h2>Detection rates across groups</h2>
 <p>In another synthetic batch, 4,000 defective parts fell in the upper interval and 200 in the lower one. Expected recall is the average probability of flagging a defective part. With the same review probabilities as above, expected recall was <strong>84.44%</strong> overall and <strong>11.93%</strong> in the lower interval. The model misses 88.07% of defective parts in that smaller group on average. A bound for the whole batch gives no such guarantee for the group.</p>
 <details><summary>Which safeguards were tested separately?</summary>
 <p>The authors used AI assistance to test a separate laboratory prototype. They assessed performance by group, demand above capacity, changes to the encoder, reuse of records and whether a suspension survived a restart. These safeguards fall outside the nine prediction certificates.</p>
@@ -829,10 +829,10 @@ input[type=range]{min-height:30px}
 </article>
 </section>
 <section id="real" hidden>
-<div class="row"><h2>How did the service choose between qualifying models?</h2><small>Recorded simulation &nbsp; · &nbsp; Decision dates in UTC</small></div>
+<div class="row"><h2>Selection among qualifying models</h2><small>Recorded simulation &nbsp; · &nbsp; Decision dates in UTC</small></div>
 <p>A prediction model, called a head, must meet all nine requirements at the same evaluation to qualify. The service then applies a separate rule to choose which head to authorize. To switch, it compares the alternative with the model in use.</p>
 <p><strong>Historical simulation.</strong> The study assessed 12 fixed models in five periods. The models met all nine requirements in 12 of the 60 assessments. The service chose one qualifying model in each period and switched only once.</p>
-<details><summary>Which parts of the study used real measurements?</summary>
+<details><summary>Recorded measurements and simulated conditions</summary>
 <p>The study used readings from four turbines at La Haute Borne, France. The candidates estimated power from wind speed measured during the same ten minutes. The public reference model used wind direction.</p>
 <p>The five evaluations covered 258,392 records. Separate records supplied the simulated prediction requests. The study assumed costs and delays in receiving measured power values.</p>
 <p>Head 6 qualified in every period. The service switched to head 0 after the third evaluation because that model offered sufficient extra savings under the assumed costs. Neither model changed during the study.</p></details>
@@ -846,8 +846,8 @@ input[type=range]{min-height:30px}
 <div id="facts"></div>
 <div class="box warn" id="interruption"><strong>Why did the service withhold predictions?</strong>Permission expired before the third set of measured outcomes arrived. From 6 to 14 June 2015 the service withheld all four predictions each day.</div>
 <button id="inspectGap" data-show="gap">Inspect the gap in authorization</button>
-<details><summary>Which measurements entered the comparison?</summary><p>OpenOA provided historical measurements from four ENGIE turbines. The target was power measured during the same ten minutes, limited to 0–1,600 kW. Boundaries of 5 and 7.7 m/s divided wind speed into three ranges. The reference used only wind direction. Its predictions of 400 or 560 kW never reached the 800 kW review threshold. Because the models used different inputs, the study cannot isolate the effect of private training. Timing, delays and costs were simulated. The results give no forecast of future power.</p></details>
-<details><summary>When does the service switch models?</summary><p>Certificate 8 compares each candidate with the public reference model. A switch requires another comparison, this time with the model already in use.</p><p>The alternative had to qualify in two consecutive periods under the same cost assumptions. In each period the lower bound on additional expected savings had to exceed 1 cost unit per 1,000 records. For head 0 compared with head 6, these bounds were 104.37 and 46.26 in periods 2 and 3. The service then selected head 0.</p></details>
+<details><summary>Measurements used for comparison</summary><p>OpenOA provided historical measurements from four ENGIE turbines. The target was power measured during the same ten minutes, limited to 0–1,600 kW. Boundaries of 5 and 7.7 m/s divided wind speed into three ranges. The reference used only wind direction. Its predictions of 400 or 560 kW never reached the 800 kW review threshold. Because the models used different inputs, the study cannot isolate the effect of private training. Timing, delays and costs were simulated. The results give no forecast of future power.</p></details>
+<details><summary>Conditions for replacing a model</summary><p>Certificate 8 compares each candidate with the public reference model. A switch requires another comparison, this time with the model already in use.</p><p>The alternative had to qualify in two consecutive periods under the same cost assumptions. In each period the lower bound on additional expected savings had to exceed 1 cost unit per 1,000 records. For head 0 compared with head 6, these bounds were 104.37 and 46.26 in periods 2 and 3. The service then selected head 0.</p></details>
 <div class="links"><button id="uncertain">Inspect an inconclusive result</button><button id="selection">Show the selected head</button></div>
 </article>
 <article>
@@ -860,7 +860,7 @@ input[type=range]{min-height:30px}
 <p>Let <i>B</i> be the public reference model’s prediction risk and <i>R</i> the candidate’s risk. The lower bound on <i>B</i> must be positive. The lower bound on the paired difference 0.95<i>B</i> − <i>R</i> must be at least zero.</p>
 <div id="pairedValues"></div><p id="pairStatus"></p>
 <p>Row 7 gives a percentage interval. The decision uses the two bounds above. Comparing errors on the same record can give a narrower range than combining separate risk intervals.</p><button data-cert="7">Read Certificate 7</button></details>
-<details><summary>What do the numbers mean?</summary>
+<details><summary>Interpretation of the results</summary>
 <p>Risk averages squared error across records and random predictions on a scale from 0 to 1. Excess risk compares the model with the best rule considered. Risk reduction instead compares it with the public reference model. That model must have positive risk. The candidate must reduce it by at least 5% on the same records.</p>
 <p>Measured power of at least 800 kW defines a positive case before rounding. Predicted power of at least 800 kW prompts review. The chance of review is the combined probability of scores that reach this threshold. A miss costs 5 units. A review costs 0.1 units, plus 1 extra unit for a false alarm. The table gives expected savings and review requests per 1,000 records. These costs are hypothetical. The study measured no financial return.</p>
 <p>With the records held fixed, all seven performance bounds hold together with probability at least 96% over the noise added for screening and evaluation. Future accuracy is unknown. Privacy depends on the stated mechanisms and assumptions. One inconclusive result prevents qualification.</p>
@@ -872,7 +872,7 @@ input[type=range]{min-height:30px}
 <section id="gap" class="grid equal" hidden>
 <article>
 <div class="label">Authorization expiry &nbsp; / &nbsp; Simulation</div>
-<h2>When must the service withhold a prediction?</h2>
+<h2>Conditions for withholding a prediction</h2>
 <p>Once permission expires, the service must stop predicting until it authorizes a qualifying model. An earlier result cannot extend that permission.</p>
 <p>The wind study simulated requests without affecting turbine control. On 3 March 2015 the service authorized head 6 for 95 days. Permission expired at 00:00 UTC on 6 June. Predictions stopped until the decision on 15 June.</p>
 <p>The measured outcomes for all 51,865 records in the third evaluation arrived at 00:00 UTC on 15 June, 14 days after the period ended. The service then authorized head 0.</p>
@@ -893,7 +893,7 @@ input[type=range]{min-height:30px}
 </article></section>
 <section id="policy" class="grid equal" hidden>
 <article><div class="label">Synthetic example &nbsp; / &nbsp; One model</div>
-<h2>How does a limit on reviews affect renewal?</h2>
+<h2>Review capacity and renewal</h2>
 <p>Certificate 9 requires the upper bound on expected review demand to stay within the limit set in advance.</p>
 <p>At the second evaluation, the model meets the first eight requirements. Expected review demand lies between 240 and 280 requests per 1,000 records. Which workload limits would allow the service to renew permission?</p>
 <label class="pair" for="cap">Maximum expected requests per 1,000 evaluation records <b id="limit"></b></label>

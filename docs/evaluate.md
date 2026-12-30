@@ -1,6 +1,6 @@
 ---
-title: Evaluating a decision to seek assistance in CertHead 2.2.0
-description: Review the mathematics, reproduce three software decisions or plan a study of when an AI service should ask for help.
+title: Evaluation of a second source of evidence in CertHead 2.2.0
+description: Mathematical analysis, software reproduction and service studies address different aspects of the decision to obtain missing evidence from a second source.
 hide: [toc]
 ---
 
@@ -12,9 +12,11 @@ hide: [toc]
 
 <a id="how-can-you-test-the-decision"></a>
 
-# Evaluating a <span class="ch-name">request for help</span>
+<a id="evaluating-a-request-for-help"></a>
 
-Asking a second source for help can prevent a failure. The call also costs resources and may reveal that the first source lacks evidence. CertHead 2.2.0 tests whether one rule for making calls meets the stated privacy, risk and cost requirements together.
+# Evaluation of a <span class="ch-name">second source of evidence</span>
+
+An AI service may require a supporting record before it can return an answer. If the record is missing, a second source may have a copy. CertHead 2.2.0 assesses whether a rule for contacting that source limits disclosure, controls failures and reduces expected cost.
 
 <div class="ch-links" markdown="1">
 
@@ -23,38 +25,42 @@ Asking a second source for help can prevent a failure. The call also costs resou
 </div>
 </div>
 
-**For an independent mathematical review**, start with the [worksheet without answers](https://github.com/MohitKumarRostock/CertHead/blob/main/evaluation/2.2.0/worksheet.md). A dated record of the reasoning and results should come before reading any solution, example or program output.
+**Independent mathematical review.** Reviewers begin with the [worksheet without answers](https://github.com/MohitKumarRostock/CertHead/blob/main/evaluation/2.2.0/worksheet.md). They record their reasoning, results and the date before consulting any solution, example or program output.
 
 <a id="three-ways-to-contribute"></a>
 
 <a id="which-question-would-you-like-to-answer"></a>
 
-## Three questions about the same decision
+<a id="three-questions-about-the-same-decision"></a>
 
-| Question | How to investigate | What to record |
+## Complementary forms of evidence
+
+| Assessment | Method | Evidence to report |
 | --- | --- | --- |
-| Can you reproduce the decisions? | Use the software to check three cases. Then change a result, the evidence and the rules for what a recipient can see, one at a time. | Whether installation worked, which results matched and whether the software detected each change. |
-| Does the mathematics support the claim? | Consider a rule that can request help for one of five requests. Calculate how much the call can reveal and at what price a call stops saving cost. | The assumptions, the reasoning, examples that attain the limits and a comparison with all possible cases in the exercise. |
-| Could a service benefit? | Compare the proposed rule with the current process. Consider what each person or system can see and what each option costs. | A [local study plan](https://github.com/MohitKumarRostock/CertHead/blob/main/evaluation/2.2.0/field-plan.md) covering outcomes, missing evidence, uncertainty and reasons to stop. |
+| Software reproduction | The evaluator checks three cases, then changes the recorded result, the evidence and the information visible to the recipient, one at a time. | Installation outcome, agreement with each expected result and detection of each change. |
+| Mathematical assessment | For a batch of five requests, the service can contact the second source for at most one request. The reviewer derives a limit on what the contact reveals and the price at which the expected saving disappears. | Assumptions, derivation, examples that attain the limits and a comparison with all possible cases in the exercise. |
+| Service evaluation | The team compares the proposed rule with the current procedure, including the cost of each option and the information visible to each recipient. | A [local study plan](https://github.com/MohitKumarRostock/CertHead/blob/main/evaluation/2.2.0/field-plan.md) covering outcomes, missing evidence, uncertainty and reasons to stop. |
 
-The mathematical exercise assumes timely calls and correct answers whenever available. The software examples allow delays and errors. Both protect one fact, whether the first source has the answer to one request. The privacy comparison excludes the text of a request or answer and repeated disclosures.
+The mathematical exercise assumes that the second source responds in time and that any available answer is correct. The software examples allow delays and incorrect answers. In both assessments the protected fact is whether the first source has the answer to one request. The privacy guarantee excludes the text of requests and responses as well as repeated disclosures.
 
 <a id="reproduction-with-the-public-software"></a>
 
 <a id="what-does-the-software-check"></a>
 
-## Reproducing the software decisions
+<a id="reproducing-the-software-decisions"></a>
 
-The [checksum](intervention/CertHead-2.2.0-Evaluation.zip.sha256) identifies the tested archive of 30 December 2026. The [source files](https://github.com/MohitKumarRostock/CertHead/tree/main/evaluation/2.2.0) include the worksheet, a separate solution, the programs and a report template.
+## Reproducibility of the software decisions
 
-The commands below run in the extracted folder with Python 3.10 or later in a new virtual environment. The first installs the [Python package](https://pypi.org/project/certhead-ai/2.2.0/) after checking its file identifier. The second displays the results locally. The kit also describes offline installation.
+A [checksum](intervention/CertHead-2.2.0-Evaluation.zip.sha256) is a value calculated from a file to detect changes in its contents. The published value identifies the archive tested on 30 December 2026. The [source files](https://github.com/MohitKumarRostock/CertHead/tree/main/evaluation/2.2.0) include the worksheet, a separate solution, the programs and a report template.
+
+The example uses Python 3.10 or later in a new virtual environment. Both commands run in the extracted folder. The first checks the downloaded [Python package](https://pypi.org/project/certhead-ai/2.2.0/) against the checksum listed in `requirements.txt` before installation. The second runs the study and displays the results locally. The kit also describes offline installation.
 
 ~~~sh
 python -I -m pip install --only-binary=:all: --no-deps --require-hashes -r requirements.txt
 python -I run_study.py
 ~~~
 
-The seven checks cover installation, three decisions and three deliberate changes. A check passes when the observed result agrees with the expected one. For example, a verifier should reject a changed record. A discrepancy and a blocked attempt are different outcomes. Both belong in the report. The [worked example](joint.md) explains the decisions.
+Seven checks cover installation, three decisions and three deliberately altered inputs. Each check tests whether the program produces the expected result. For example, the verifier must reject a decision record that no longer agrees with the evidence. The report distinguishes an unexpected result from an attempt that could not proceed. The [worked example](joint.md) explains the three decisions.
 
 The [project tests](https://github.com/MohitKumarRostock/CertHead/actions/runs/52714939453) reproduced the kit on macOS with both Apple silicon and Intel processors, on Windows and on Linux. The [release tests](https://github.com/MohitKumarRostock/CertHead/actions/runs/52701237347) cover the software itself. Independent findings require separate evidence from reviewers outside the project.
 
@@ -62,11 +68,13 @@ The [project tests](https://github.com/MohitKumarRostock/CertHead/actions/runs/5
 
 <a id="would-the-same-result-hold-in-a-service"></a>
 
-## Costs and evidence in a proposed service
+<a id="costs-and-evidence-in-a-proposed-service"></a>
 
-Preventing a failure can cost more than accepting it. In the [interactive comparison](intervention/cost.html), both examples initially cost less than either source used alone under every allowed condition. Adding the same fee per call removes this advantage in one example. A unit represents the assigned cost of one failure. Estimating a financial return requires prices and evidence from the intended service.
+## Expected cost and evidence from the intended service
 
-The [language-model illustration](language-models.md) shows how to reproduce the price comparison. The [application guide](application.md) explains how to compare two sources that can supply the same underlying answer. A first study can run alongside ordinary operations without affecting them. The operator retains control. A verified calculation cannot grant permission to operate.
+The benefit of preventing a failure depends on its cost relative to the cost of obtaining evidence. The [interactive comparison](intervention/cost.html) expresses both costs in units of one failed request. At the assumed prices, each example yields a lower expected cost than either source used alone under every permitted condition. When both examples incur the same additional fee for each contact with the second source, only one retains this advantage under every permitted condition.
+
+The [language-model illustration](language-models.md) shows how to reproduce the price comparison. A financial assessment requires local prices and evidence on the frequency of missing records and delays. The [application guide](application.md) describes a study in which the two sources can supply the same underlying answer. The proposed rule runs alongside ordinary operations while operators retain control. A verified calculation cannot authorize deployment.
 
 <a id="reporting-a-result-or-proposing-a-study"></a>
 
@@ -74,7 +82,7 @@ The [language-model illustration](language-models.md) shows how to reproduce the
 
 ## Evaluation reports and proposals for service studies
 
-The [public GitHub form](https://github.com/MohitKumarRostock/CertHead/issues/new?template=joint-evaluation.yml) accepts voluntary summaries and nonconfidential enquiries. A hypothetical example can describe the present procedure, the proposed change and who would see a request for help. An evaluation report should disclose prior knowledge, assistance and any connection to the project. The [local report](https://github.com/MohitKumarRostock/CertHead/blob/main/evaluation/2.2.0/report.md) can stay with the evaluator.
+The [public GitHub form](https://github.com/MohitKumarRostock/CertHead/issues/new?template=joint-evaluation.yml) accepts voluntary summaries and nonconfidential enquiries. A hypothetical example can describe the current procedure, the proposed change and the recipients who could observe contact with a second source. An evaluation report should disclose prior knowledge of the results, assistance received and any connection to the project. The evaluator may retain the [local report](https://github.com/MohitKumarRostock/CertHead/blob/main/evaluation/2.2.0/report.md) privately.
 
 Public submissions must exclude private records, prompts, responses, logs, commercial terms and identifying details. Suspected incorrect certification, unauthorized predictions and security or privacy incidents require the [private reporting procedure](https://github.com/MohitKumarRostock/CertHead/security/policy).
 
