@@ -20,6 +20,8 @@ A software test establishes whether a team can reproduce a recorded decision fro
 | Private prediction | The [v2.1.0 study](validation.md) covers software installation, model selection, mathematical guarantees, privacy and application to a proposed task. |
 | Research models | The [research candidate RC3 protocol](integrated-evaluation.md) assesses a specified rule on eight artificial cases. The [RC2 protocol](research-evaluation.md) examines whether any permitted rule can satisfy the requirements when two sources make some of the same errors. |
 
+For a proposed change in how a service retrieves evidence, the [purchasing example](application.md#illustration-of-a-purchasing-decision) and [study plan](https://github.com/MohitKumarRostock/CertHead/blob/main/evaluation/2.2.0/field-plan.md) identify which prices, delays and paired observations could change the decision. A separate [v2.2.0 reporting form](https://github.com/MohitKumarRostock/CertHead/issues/new?template=joint-evaluation.yml) accepts public, nonconfidential summaries.
+
 **Prediction study in v2.1.0** · [Interactive demonstration](https://huggingface.co/spaces/MohitKumarRostock/CertHead) · [Evaluation kit](evaluation.md) · [Report without GitHub](https://certhead-evaluation.coyswordfish5.chatgpt.site/)
 
 <a id="what-can-i-test-in-the-prediction-study"></a>

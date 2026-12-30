@@ -20,7 +20,7 @@ An AI service may require a supporting record before it can return an answer. If
 
 <div class="ch-links" markdown="1">
 
-[Download the evaluation kit](intervention/CertHead-2.2.0-Evaluation.zip) [Compare the costs](intervention/cost.html)
+[Download the evaluation kit](intervention/CertHead-2.2.0-Evaluation-Guide.zip) [Compare the costs](intervention/cost.html)
 
 </div>
 </div>
@@ -51,7 +51,9 @@ The mathematical exercise assumes that the second source responds in time and th
 
 ## Reproducibility of the software decisions
 
-A [checksum](intervention/CertHead-2.2.0-Evaluation.zip.sha256) is a value calculated from a file to detect changes in its contents. The published value identifies the archive tested on 30 December 2026. The [source files](https://github.com/MohitKumarRostock/CertHead/tree/main/evaluation/2.2.0) include the worksheet, a separate solution, the programs and a report template.
+The [evaluation kit](intervention/CertHead-2.2.0-Evaluation-Guide.zip) includes the [study materials](https://github.com/MohitKumarRostock/CertHead/tree/main/evaluation/2.2.0), an offline cost calculator and a plan for a study in the intended service. The [SHA-256 checksum](intervention/CertHead-2.2.0-Evaluation-Guide.zip.sha256) identifies this download. A match with the published value helps a reviewer check that the file is intact.
+
+The [original archive](intervention/CertHead-2.2.0-Evaluation.zip) and its [checksum](intervention/CertHead-2.2.0-Evaluation.zip.sha256) identify the materials used in the cross-platform study. Both kits use the same Python programs and the same CertHead 2.2.0 distribution.
 
 The example uses Python 3.10 or later in a new virtual environment. Both commands run in the extracted folder. The first checks the downloaded [Python package](https://pypi.org/project/certhead-ai/2.2.0/) against the checksum listed in `requirements.txt` before installation. The second runs the study and displays the results locally. The kit also describes offline installation.
 
@@ -72,9 +74,16 @@ The [project tests](https://github.com/MohitKumarRostock/CertHead/actions/runs/5
 
 ## Expected cost and evidence from the intended service
 
-The benefit of preventing a failure depends on its cost relative to the cost of obtaining evidence. The [interactive comparison](intervention/cost.html) expresses both costs in units of one failed request. At the assumed prices, each example yields a lower expected cost than either source used alone under every permitted condition. When both examples incur the same additional fee for each contact with the second source, only one retains this advantage under every permitted condition.
+The [interactive comparison](intervention/cost.html) measures cost in units of one failed request. At the original prices, the rule costs less on average than either site used alone in both examples under every condition allowed by the evidence. Suppose the supplier adds **0.100 units per 1,000 calls** and no extra fee per request.
 
-The [language-model illustration](language-models.md) shows how to reproduce the price comparison. A financial assessment requires local prices and evidence on the frequency of missing records and delays. The [application guide](application.md) describes a study in which the two sources can supply the same underlying answer. The proposed rule runs alongside ordinary operations while operators retain control. A verified calculation cannot authorize deployment.
+| Example | Minimum saving per 1,000 requests at original prices | Minimum saving per 1,000 requests after the surcharge |
+| --- | ---: | ---: |
+| Synthetic evidence | +0.038155 | +0.028630 |
+| [Language-model judgments](language-models.md) | +0.008461 | −0.001054 |
+
+The synthetic example retains a cost advantage under every permitted condition. In the language-model example, the surcharge makes the proposed rule more expensive under at least one permitted condition. The negative minimum alone cannot establish how often the service would incur a loss.
+
+The [purchasing example](application.md#illustration-of-a-purchasing-decision) shows how annual volume and fixed costs affect the decision. A service study compares the proposed rule with the current procedure on the same eligible requests. It requires local evidence about costs, missing records, delays and what each recipient can observe. Operators retain control throughout the study. A verified calculation cannot authorize deployment.
 
 <a id="reporting-a-result-or-proposing-a-study"></a>
 

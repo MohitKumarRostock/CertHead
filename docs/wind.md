@@ -17,7 +17,9 @@ description: A simulation with historical turbine measurements illustrates how p
 
 In a simulation using data from the La Haute Borne wind farm, a prediction service estimated electrical power from wind measurements while the operator awaited meter readings. The study examined which models met the requirements for use, when a change of model was justified and how long the service could continue to issue predictions without new evidence.
 
-One model met all [nine requirements for prediction](certificates.md) in every evaluation. The service switched to another qualifying model when two consecutive evaluations indicated lower expected costs. Even a qualifying model required current authorization and sufficient privacy budget for each input. When measured outcomes arrived too late to renew authorization, the service withheld predictions for nine days.
+In each evaluation, at least one model met all [nine requirements for prediction](certificates.md). The service switched to another qualifying model when two consecutive evaluations indicated lower expected costs. Even a qualifying model required current authorization and sufficient privacy budget for each input. When measured outcomes arrived too late to renew authorization, the service withheld predictions for nine days.
+
+A [retrospective analysis](evidence.md#retrospective-assessment-of-model-selection) of the same 258,392 evaluation records considered additional requirements for specific wind speed ranges and for the probability of exceeding review capacity. Under those requirements, a separate prototype would have withheld predictions in every period. This comparison illustrates why an operator needs to specify the groups and workload limits relevant to the proposed use before assessing the model.
 
 <a id="illustration-with-historical-turbine-measurements"></a>
 

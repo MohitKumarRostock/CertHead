@@ -10,7 +10,7 @@ CertHead evaluates whether a specified decision rule meets privacy and risk requ
 
 The [language-model illustration](language-models.md) examines the effect of access to a supporting passage on the privacy, reliability and cost of a decision.
 
-The current stable package is **v2.2.0**. Reproduction of a published result requires the software version and inputs used in the corresponding study.
+The current stable package is **v2.2.0**. The [installation guide](quickstart.md#install-certhead) covers both prediction and intervention. Reproduction of a published result requires the software version and inputs used in the corresponding study.
 
 <a id="stable-software"></a>
 

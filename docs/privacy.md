@@ -17,7 +17,7 @@ A privacy guarantee specifies **which information is protected** and **what a re
 
 For [scheduled prediction](certificates.md), **differential privacy** limits how much a change in the protected information can affect the probability of any observable event. It applies separately to study summaries and to a message about a new input.
 
-The **privacy budget** ε determines the maximum change in probability. For every observable event, the probability under either of two permitted inputs is at most exp(ε) times the probability under the other. Smaller budgets impose tighter limits for the same comparison. The mechanisms here have an additive allowance δ of zero. This form of protection is called *pure differential privacy*.
+The **privacy budget** ε limits the ratio of probabilities. For every observable event, the probability under either of two permitted inputs is at most exp(ε) times the probability under the other. Smaller budgets impose tighter limits for the same comparison. The mechanisms here have an additive allowance δ of zero. This form of protection is called *pure differential privacy*.
 
 | Privacy mechanism | Permitted change | Privacy bound |
 |---|---|---|
@@ -38,9 +38,17 @@ The statistical guarantee for performance has a different interpretation. With t
 
 When a service lacks a supporting record, it may request a copy from a second source. This action is an example of an **intervention**. An observer who sees the request for a copy may infer that the first source lacks the record. The [joint assessment](joint.md) compares two batches of requests that differ only in the availability of the first source’s answer at one position. It evaluates the probability of each observable event under every pattern of delays allowed by the stated operating conditions.
 
-In the example, the service may consult the second source for at most one of five requests. Across all consultations, at most 1/20 of the replies may arrive late. The observer initially sees only the instruction identifying the selected request or indicating that the service consulted no second source. The maximum probability ratio for this observation is 17/8. Thus an instruction can be up to 2.125 times as likely in one batch as in the other.
+The service receives five randomized signals about the availability of the answers. It may consult the second source for at most one request. The instruction identifies the selected request or indicates that no call occurs. In both the synthetic example and the language-model illustration, a reply may arrive late on at most 5% of calls overall.
 
-If the observer also learns which source supplied the answer, the privacy conclusion changes. Under a permitted pattern of delays, a switch to the second source can occur in one batch but be impossible in the other. The probability of this event is positive in one batch and zero in the other. No finite factor can satisfy the privacy inequality for such an event.
+| Information visible to one recipient | Maximum probability ratio | Explanation |
+| --- | --- | --- |
+| The five signals and the instruction | 4 | A signal reports a missing answer with probability 4/5 when it is missing and 1/5 when it is available. The service generates the instruction from the signals and independent randomness. |
+| The instruction alone | 17/8 | The service may select a request under either signal. The [selection rule](joint.md#privacy-of-the-decision-to-contact-a-second-site) makes a call to the affected request at most 2.125 times as likely in either batch as in the other. |
+| The instruction and the identity of the site used | No finite bound under the overall delay limit | A switch to the second site requires a timely reply. Delays can prevent every switch in one batch while allowing a switch in the other. |
+
+The last result depends on how the delay limit is specified. In the [synthetic example](joint.md#illustration-with-synthetic-evidence), the probability that all five answers are missing at the first site is (1/8)⁵, or 1 in 32,768 batches. The rule makes a call in about 48% of all batches. Even if every batch with five missing answers prompted a call, those calls would account for less than 0.01% of all calls. The 5% limit therefore permits every call from these batches to arrive late while every other call arrives on time.
+
+Under that pattern, the service never switches sites when all five answers are missing. If the first site has just one of those answers, a switch has positive probability. The observer can distinguish an event with zero probability in one batch and positive probability in the other. No finite factor can satisfy the privacy inequality. A requirement that every call arrive on time would instead give a factor of 4 for this observation, as shown in the [mathematical example](https://github.com/MohitKumarRostock/CertHead/blob/main/evaluation/2.2.0/solution.md#privacy-of-the-selection-instruction).
 
 The guarantee covers a single decision and the information the observer is assumed to receive. Case and agreement files, prompts, response text, logs, timing information and repeated decisions require separate analyses of disclosure.
 

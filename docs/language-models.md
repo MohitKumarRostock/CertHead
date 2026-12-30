@@ -15,15 +15,17 @@ Suppose a service stores the same judgment at two sites and requires the passage
 
 ## Recorded judgments and errors
 
-The study used 2,147 recorded judgments on the [Stanford Natural Language Inference corpus](https://aclanthology.org/D15-1075/). Two groups differed in how many words the passage and statement shared.
+The study used 2,147 passage and statement pairs from the validation set of the [Stanford Natural Language Inference corpus](https://aclanthology.org/D15-1075/) (SNLI). A quantized [DeBERTa-v3-small classifier](https://huggingface.co/Xenova/nli-deberta-v3-small/tree/6bc2a55c7c0f7e2bc68de60bb248e523e2612abb) judged whether the passage implied the statement. This binary task is called **entailment classification**. The reference answer was positive for entailment and negative for both contradiction and neutral cases.
 
-| Recorded observations | First group | Second group |
+The recorded decision rule, called **N0**, predicted entailment when the model assigned it a probability of at least one half. The study grouped the pairs by the fraction of distinct words in the statement that also occurred in the passage. Pairs with less than half of these words in common formed the low-overlap group. The remaining pairs formed the high-overlap group.
+
+| Recorded observations | Low overlap | High overlap |
 | --- | ---: | ---: |
 | Judgments | 1,127 | 1,020 |
 | Errors against the reference answers | 60 | 61 |
 | Observed error rate | 5.32% | 5.98% |
 
-The calculation uses the two fractions, 60/1,127 and 61/1,020, as fixed error probabilities. It does not estimate the error rate on a future stream of requests. The frequency of missing records, the delays and the charges are **assumptions about a hypothetical service**.
+The [archived study](https://github.com/MohitKumarRostock/CertHead/blob/main/research/12.26/ATTRIBUTION.txt) documents the model, case selection and procedure for reconstructing these counts from recorded scores. The calculation uses 60/1,127 and 61/1,020 as fixed error probabilities. The judgments provide no estimate of the quality of generated text or of performance on future requests. The frequency of missing records, the delays and the charges are **assumptions about a hypothetical service**.
 
 <a id="a-decision-that-can-reveal-information"></a>
 
@@ -33,9 +35,9 @@ The service handles five requests together. It may contact the second site for a
 
 The service switches to the second site only if the response arrives on time and the signal indicated that the first site lacked the record. An incorrect signal can therefore cause the service to replace an available answer with a missing one. A wrong or missing answer counts as a failure.
 
-The protected fact is whether the first site has the record for one request. An observer sees which request receives a call or that no call occurs. If two batches differ only in the protected fact, the probability of any visible event in either batch is at most 17/8 times its probability in the other. The **privacy factor** is therefore 2.125 for this observation. The guarantee concerns one decision about the five requests.
+The protected fact is whether the first site has the record for one request. The service uses the five signals internally. The observer sees only the instruction identifying the selected request or indicating that no call occurs. For two batches that differ only in the protected fact, the probability of any observable event in either batch is at most 17/8 times its probability in the other. This [privacy factor of 2.125](joint.md#privacy-of-the-decision-to-contact-a-second-site) applies to one instruction. An observer who also sees the signals would have a privacy factor of 4.
 
-If the observer also learns which site supplied the answer, a permitted pattern of delays can make an event possible in one batch and impossible in the other. No finite privacy factor then suffices. A guarantee for the call instruction alone leaves the answer text, logs, timing traces and repeated decisions outside its scope.
+If the observer sees the instruction and learns which site the service used, the result also depends on delays. The limit on the overall fraction of late calls allows delays to be concentrated on a rare type of batch. A switch to the second site can then be possible in one batch and impossible in the other. [No finite privacy factor](privacy.md#disclosure-when-a-service-consults-a-second-source) covers that observation under the stated assumptions. The guarantee for the instruction alone excludes answer text, logs, timing traces and repeated decisions.
 
 <a id="conditions-of-the-assessment"></a>
 
@@ -43,7 +45,7 @@ If the observer also learns which site supplied the answer, a permitted pattern 
 
 - Each site lacks a record with probability 12% in each group. The probability that both lack the same record is at most 2% in each group.
 - In each group and at each site, the probability of an error and a missing record together may differ from the product of their individual probabilities by at most 0.00025. This allows limited dependence between the two events.
-- Requests are independent given their groups. The share of requests from the second group can range from 25% to 75%. At most 5% of calls may arrive late overall.
+- Requests are independent given their groups. The share of requests with high word overlap can range from 25% to 75%. At most 5% of calls may arrive late overall.
 - The mean squared error in predicting failure at the first site must be at most 0.20. The failure probability after the decision must be below 20% overall and separately among requests without a call.
 - One unit represents the assigned cost of one failure. The [cost model](https://github.com/MohitKumarRostock/CertHead/blob/v2.2.0/src/certhead/joint/METHOD.md) assigns costs to failures and to using each site. The study includes additional charges of 0.0005 units per request and 0.005 units per call. The fees in the table are **in addition** to those charges.
 

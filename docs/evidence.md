@@ -20,9 +20,10 @@ The [introductory guide](guide.md) explains how to interpret a certificate. For 
 | Question | Evidence available |
 |---|---|
 | Can a reduction in cost coincide with a privacy violation? | The [language-model study](language-models.md) holds the rule and fees fixed and varies the information available to the recipient. |
+| How much could a service pay for additional evidence? | The [cost comparison](application.md#illustration-of-a-purchasing-decision) combines the modeled minimum saving with an illustrative annual volume and fixed integration cost. The prices and annual volume are hypothetical. |
 | Can another team reproduce the model choices? | The package contains the summaries used in the wind study. The [reproduction procedure](reproduce.md) also tests whether the verifier detects a deliberate change. |
 | Could a qualifying model miss most positive cases in one group or exceed review capacity? | [Synthetic examples](assurance.md#reproduce-the-illustration-with-python) specify group sizes and review probabilities. The **Review demand** panel in the [demonstration](https://mohitkumarrostock.github.io/CertHead/demo/) illustrates the effect of varying the composition of a batch and the available capacity. |
-| Would additional checks change the decision? | A separate prototype examined performance in specific groups and the probability of excess review demand. These checks fall outside the nine requirements for prediction. |
+| Would additional checks change the decision? | A [retrospective prototype](#retrospective-assessment-of-model-selection) would have withheld predictions in all five periods after adding criteria for individual groups and excess review demand. These checks fall outside the nine standard requirements. |
 | What have independent evaluators reported? | The [community register](dashboard.md#community-reports) lists reports after review and with the evaluator’s consent. |
 
 <a id="reproducibility-of-the-joint-assessment"></a>
@@ -32,6 +33,8 @@ The [introductory guide](guide.md) explains how to interpret a certificate. For 
 <a id="how-the-same-rule-can-pass-fail-or-remain-unresolved"></a>
 
 ## How joint failures and disclosure affect intervention decisions
+
+The [language-model calculation](language-models.md#recorded-judgments-and-errors) has two distinct stages. The [archived benchmark](https://github.com/MohitKumarRostock/CertHead/blob/main/research/12.26/ATTRIBUTION.txt) describes how to reconstruct the two error counts from model scores. The [evaluation kit](evaluate.md) uses the counts to assess a hypothetical service. Reproducing the second stage does not require running the model or collecting new judgments.
 
 The [public installation test](https://github.com/MohitKumarRostock/CertHead/actions/runs/52704182027) examined the v2.2.0 software from GitHub and PyPI. Both the ready-to-install Python package, called a *wheel*, and the source distribution matched their [published checksums](https://github.com/MohitKumarRostock/CertHead/blob/v2.2.0/release/2.2.0/SHA256SUMS).
 

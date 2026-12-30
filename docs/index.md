@@ -1,6 +1,6 @@
 ---
 title: Joint privacy and risk certification for trustworthy AI
-description: A mathematical framework for assessing privacy, prediction risk and operating costs, with a reproducible illustration using language-model judgments.
+description: CertHead assesses privacy, prediction risk and cost for the same decision. A language-model study shows when a second source of evidence justifies its cost.
 hide: [toc]
 ---
 
@@ -14,22 +14,24 @@ hide: [toc]
 
 # Joint privacy and risk certification for <span class="ch-name">trustworthy AI</span>
 
-CertHead is a mathematical framework for determining whether a prediction model or a decision rule satisfies specified requirements for privacy, risk and cost.
+CertHead is a mathematical framework and an open-source Python package for assessing privacy, risk and cost together for the same AI decision.
 
 <div class="ch-links" markdown="1">
 
-[How to read a certificate](guide.md) [Language-model example](language-models.md)
+[How to read a certificate](guide.md) [Language-model study](language-models.md)
 
 </div>
 </div>
 
-An organization selecting an AI system needs to know how often it may make an error, what information its decisions may reveal and whether it can operate within the resources available. These questions are closely related.
+An AI system may achieve high predictive accuracy while disclosing sensitive information, exceeding the available capacity for human review or incurring costs that outweigh the benefits of its predictions. Assessing the suitability of the system therefore requires a joint analysis of privacy, prediction risk and operating costs.
 
-Consider a service that refers a case to a human reviewer only when the model is uncertain. Review may prevent an error, but it requires staff time. A coordinator who sees the referral can also infer that the model was uncertain, even without access to the prediction.
+For example, a service may refer a case to a reviewer only when the model is uncertain. Review can prevent an error, but it requires staff time. A coordinator who sees the referral can also infer that the model was uncertain, even without access to the prediction.
 
-A joint assessment determines whether **the same decision rule** satisfies all applicable requirements. A rule that minimizes prediction error may require more reviews than a team can complete. A rule that reduces the number of referrals may leave too many errors undetected.
+CertHead supports the selection of prediction models and the assessment of rules for obtaining additional evidence. Each assessment asks whether **the same model or rule meets all applicable requirements**.
 
-In CertHead, **risk** is the expected loss associated with a decision. When an error incurs a loss of one and a correct decision a loss of zero, risk equals the probability of error. A **privacy guarantee** limits how much a change in protected information can affect the probability of an outcome visible to a specified observer. A **certificate** records the requirements, the supporting evidence and the conditions under which the conclusion holds.
+A **certificate** records the requirements, the evidence and the conditions under which the conclusion holds. A separate calculation checks that conclusion against the inputs. Researchers can examine the mathematical basis of a result. Service operators can identify which disclosure, cost or measurement would change a decision before committing to a new procedure.
+
+[Scientific foundations](foundations.md) · [Assessment of a proposed use](application.md) · [Installation and first prediction](quickstart.md#install-certhead)
 
 <a id="what-makes-a-prediction-eligible-for-use"></a>
 <a id="how-does-certhead-adapt-a-model-to-a-new-task"></a>
@@ -84,7 +86,7 @@ An intervention changes how a service handles a request. For example, a service 
 
 The value of a second source depends on whether it supplies the records that the first source lacks. Suppose a service processes 80 requests, each requiring one record. Each source lacks ten records. If both lack the same ten, the second source can recover none of them. If they lack entirely different records, it can recover all ten.
 
-The separate rates of missing records therefore leave the potential benefit undetermined. CertHead considers the patterns of missing records and errors consistent with the evidence. For a specified intervention, the assessment distinguishes three outcomes.
+Knowing how often each source fails leaves the benefit undetermined. The same problem arises when the data allow one pattern of errors and missing records to meet the risk limit and a different pattern to meet the cost limit. CertHead determines whether **the same pattern meets both limits** by considering all distributions consistent with the evidence. It also checks the privacy requirement for the information available to the observer.
 
 | Outcome | Interpretation |
 | --- | --- |
@@ -92,19 +94,23 @@ The separate rates of missing records therefore leave the potential benefit unde
 | **Unresolved** | The privacy requirement holds. The rule meets the risk and cost requirements for some patterns and fails for others. |
 | **Excluded** | The rule fails the privacy requirement, or no pattern consistent with the evidence satisfies all risk and cost requirements. |
 
-The [worked example](joint.md) shows how a measurement of the frequency of simultaneous missing records can resolve uncertainty about an intervention.
+The [worked example](joint.md) shows how measuring the frequency of simultaneous absences can resolve uncertainty about an intervention. The [mathematical analysis](foundations.md#dependence-between-failures-at-two-sources) explains how the verifier checks a reported bound without repeating the optimization.
 
 ## Illustration with a language-model service
 
-A language model assessed whether a passage supported a statement. The [study](language-models.md) uses 2,147 recorded judgments to examine a hypothetical service that can return a judgment only when it has the supporting passage. Both sites use the same judgment. A second site can supply a missing passage, but it cannot correct a model error shared by both sites.
+A language model, DeBERTa-v3-small, judged whether a passage supported a statement. The [study](language-models.md) uses 2,147 of these recorded judgments. In the hypothetical service, the same judgment is stored at two sites. A second site can supply a missing passage, but it cannot correct an error in the shared judgment. The study specifies assumptions about missing passages, response times and prices.
 
-The service processes requests in groups of five and may contact the second site for at most one request in each group. An observer sees which request the service selects or that it selects none. The protected fact is whether the first site has the passage for a particular request.
+For each batch of five requests, the service can contact the second site for at most one request. It uses randomized reports of passage availability to decide which request to select, if any. The protected fact is whether the first site has the passage for one request.
 
-Under the assumed conditions, the rule satisfies all requirements for this observation. If the observer also learns which site supplied the answer, the same rule fails the privacy requirement. The cost and failure rates remain unchanged. **The scope of the observation alone can determine whether the rule qualifies.**
+**What the observer sees can change the decision.** If the observer sees only the selection instruction, the rule meets all requirements at the original prices. If the observer also learns which site supplied the answer, the rule fails the privacy requirement under the assumed limits on delays. The failure rates and costs are identical in these two comparisons.
 
-The smallest expected saving relative to using either site alone is about 0.008461 units per 1,000 requests, where one unit represents the cost of one failed request. At an additional fee of 0.089 units per 1,000 contacts with the second site, the evidence permits both savings and losses. A commercial assessment therefore requires local estimates of fees, delays and the cost of failure.
+### Implications for a purchasing decision
 
-[Cost comparison](intervention/cost.html) · [Application assessment](application.md) · [Reproducible calculation](language-models.md#reproducible-assessment)
+At the original prices, the smallest expected saving relative to either site alone is about 0.008461 times the cost of a failure per 1,000 requests. At an additional fee of 0.089 such units per 1,000 calls, the evidence allows both savings and losses.
+
+For one million eligible requests and an assumed cost of $100 per failure, the original minimum saving amounts to about **$846**. An additional fixed cost of $1,000 would exceed that amount. A buyer who requires a positive minimum saving could therefore decline the offer even though the rule qualifies at the original prices. The figures illustrate a purchasing criterion. Actual returns require data from the intended service.
+
+[Cost comparison](intervention/cost.html) · [Purchasing calculation](application.md#illustration-of-a-purchasing-decision) · [Reproducible calculation](language-models.md#reproducible-assessment)
 
 <a id="from-research-to-software"></a>
 <a id="scientific-basis-of-the-risk-and-privacy-guarantees"></a>
@@ -116,9 +122,9 @@ The smallest expected saving relative to using either site alone is about 0.0084
 
 ## Guarantees and their scope
 
-**Mathematical guarantee.** In the language-model illustration, the privacy result concerns the instruction to contact the second site for one group of requests. It does not cover generated text, repeated decisions or service logs.
+**Mathematical guarantee.** A privacy bound limits how much a change in protected information can alter the probability of an event visible to the observer. In the language-model illustration, the privacy result concerns the instruction to contact the second site for one group of requests. It does not cover generated text, repeated decisions or service logs.
 
-**Statistical guarantee.** In the separate prediction assessment, the [seven performance bounds](foundations.md) hold simultaneously with probability at least 96% under the stated assumptions. The records remain fixed. The probability refers to the random noise used to protect them during screening and evaluation. Estimating performance on future cases requires additional evidence.
+**Statistical guarantee.** Risk is the expected loss associated with a decision. If a failure incurs a loss of one and a success a loss of zero, risk equals the probability of failure. In the separate assessment of scheduled predictions, the [seven performance bounds](foundations.md) hold simultaneously with probability at least 96% under the stated assumptions. The records remain fixed. The probability refers to the random noise used to protect them during screening and evaluation. Estimating performance on future cases requires additional evidence.
 
 **Operational authorization.** Verification establishes that the result follows from the supplied inputs. The operator must establish that the assumptions describe the service and determine when the model may issue predictions. The [monitoring guide](operations.md) specifies the conditions for suspending and renewing authorization.
 
@@ -150,6 +156,12 @@ Chance of more than 28 reviews
 </div>
 </div>
 
+### Evidence from a wind power simulation
+
+In a [simulation with historical turbine measurements](wind.md), a model met all nine requirements in each of five periods. The five evaluation sets contained 258,392 records in total. A [retrospective study](evidence.md#retrospective-assessment-of-model-selection) examined whether the model met performance requirements in each wind speed range and how often review demand could exceed capacity.
+
+The prototype would have withheld predictions in all five periods. Of 15 assessments by wind speed range, six failed and nine were inconclusive. The evidence also left the probability of excess demand unresolved in each period. These additional criteria illustrate how a change in operating requirements can change the decision. They fall outside the nine standard checks.
+
 <a id="earlier-research-and-illustrations"></a>
 <a id="how-does-a-workload-limit-affect-model-selection"></a>
 <a id="how-is-prediction-risk-evaluated-for-a-bounded-target"></a>
@@ -170,7 +182,7 @@ Chance of more than 28 reviews
 
 The [introductory guide](guide.md) explains how to interpret a certificate. The [assessment of a proposed use](application.md) identifies the evidence needed to [compare costs](intervention/cost.html) with those of the current procedure.
 
-Reproducible studies cover [language-model judgments](joint.md#illustration-with-language-model-judgments) and [model selection from turbine measurements](wind.md). The [independent evaluation protocol](evaluate.md) and [study directory](participate.md) specify the materials for each assessment.
+Reproducible studies cover [language-model judgments](joint.md#illustration-with-language-model-judgments) and [model selection from turbine measurements](wind.md). The [evaluation protocol](evaluate.md) and [study directory](participate.md) specify the materials for each assessment. The [results register](dashboard.md) distinguishes project tests from independent reports. A successful software test establishes reproducibility under the tested conditions. A claim of commercial benefit requires evidence from the intended service.
 
 The [Python package](https://pypi.org/project/certhead-ai/2.2.0/) requires Python 3.10 or later and has no third-party runtime dependencies. The following commands install the package in a fresh virtual environment and display its version.
 

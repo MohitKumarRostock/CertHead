@@ -2,23 +2,25 @@
 
 # CertHead · Joint privacy and risk certification for trustworthy AI
 
-CertHead is an open-source framework for determining whether an AI system can meet specified requirements for privacy, risk and cost. It provides a Python implementation for selecting a prediction model and for evaluating a rule that changes how a service responds to a request.
+CertHead is a mathematical framework and an open-source Python package for assessing whether **the same prediction model or decision rule** meets specified requirements for privacy, risk and cost.
 
-Consider a service that refers a case to a human reviewer only when the model is uncertain. Review may prevent an error, but it requires staff time. A coordinator who sees the referral can also infer that the model was uncertain, even without access to the prediction. A joint certificate evaluates the consequences of the **same decision rule** for all three requirements.
+A human reviewer can correct some of a model’s errors. Review requires staff time. If an AI service refers cases only when the model is uncertain, a coordinator who observes a referral can infer that the model was uncertain. The choice of a referral rule therefore affects accuracy, workload and disclosure together.
 
-[How to read a certificate](https://mohitkumarrostock.github.io/CertHead/guide.html) · [Interactive examples](https://huggingface.co/spaces/MohitKumarRostock/CertHead) · [Assess a proposed use](docs/application.md) · [All releases](docs/releases.md)
+[How to read a certificate](https://mohitkumarrostock.github.io/CertHead/guide.html) · [Python example](#reproducible-assessment-in-python) · [Interactive examples](https://huggingface.co/spaces/MohitKumarRostock/CertHead) · [Assessment of a proposed use](docs/application.md) · [Releases](docs/releases.md)
 
 ## Scientific basis
 
-A **loss** assigns a numerical consequence to each possible outcome. **Risk** is the expected loss under the conditions of the assessment. For example, assigning a loss of one to a failed request and zero to a successful request makes risk equal to the probability of failure.
+A loss measures the consequence of an outcome. **Risk** is its expected value. When failure incurs a loss of one and success a loss of zero, risk equals the failure probability. A privacy bound limits how much a specified change to the input can alter the probability of an event visible to an observer.
 
-The privacy analysis specifies which input may change and what a recipient can observe. It bounds the change in the probability of each observable event when the protected input changes. The cost analysis accounts for the consequences of errors and the resources required to implement the rule.
+**Private prediction.** A device sends a randomized message from which a recipient calculates a score. The same message probabilities determine how much the recipient can infer and how much error randomization introduces. CertHead uses protected summaries to compare prediction models. [The mathematical foundations](docs/foundations.md) relate the prediction results of Kumar and Kargaran to their implementation and distinguish guarantees for fixed records from those for future observations.
 
-A **certificate** states the assumptions, the evidence and the requirements that the model or rule satisfies. When the evidence leaves several patterns of errors and missing records possible, the intervention assessment determines whether the rule qualifies for all, some or none of them.
+**Decisions under incomplete evidence.** A service may consult a second source when a supporting record is missing. Knowing how often each source lacks a record gives only partial information about how often both lack the same record. A pattern of missing records and errors that meets the risk limit may fail the cost limit. The [intervention assessment](docs/joint.md) determines whether all, some or none of the compatible distributions meet all performance requirements together. It also checks what an observer can learn from the decision.
+
+**Verification.** The decision record includes exact numerical evidence for the calculated bounds. A [verifier](src/certhead/joint/METHOD.md#decisions-and-witnesses) checks those bounds against the inputs without repeating the optimization. Verification can therefore confirm that the rule qualifies, that the evidence leaves the decision unresolved or that the rule fails a requirement.
 
 ## Illustration with a language-model service
 
-The [worked example](https://mohitkumarrostock.github.io/CertHead/language-models.html) uses 2,147 recorded judgments about whether a passage supports a statement. In the hypothetical service, an answer requires both the judgment and its supporting passage. A second site can supply a passage missing at the first site. Both sites use the same judgment, so a change of site cannot correct a model error.
+The [worked example](https://mohitkumarrostock.github.io/CertHead/language-models.html) uses 2,147 [recorded judgments](research/12.26/ATTRIBUTION.txt) from a quantized DeBERTa-v3-small classifier on the Stanford Natural Language Inference validation set. Each judgment states whether a passage implies a statement. In the hypothetical service, an answer requires both the judgment and its supporting passage. A second site can supply a passage missing at the first site. Both sites use the same judgment, so a change of site cannot correct a model error.
 
 The service processes five requests at a time and may contact the second site for at most one of them. The instruction identifies the selected request or indicates that the service selected none. The protected fact is whether the first site has the passage for one request. The study uses assumed rates of missing passages and delays, together with illustrative prices.
 
@@ -30,7 +32,9 @@ One cost unit represents the assigned cost of one failed request. The rule must 
 | The fee increases by 0.089 units per 1,000 contacts with the second site. | **Unresolved.** Some patterns of missing records and errors still yield a saving. Others yield a loss. |
 | The original prices apply, but the observer also learns which site supplied the answer. | **Excluded.** The rule fails the privacy requirement even though the cost comparison remains unchanged. |
 
-The result identifies two design decisions for a service operator. The disclosure policy determines what an observer can learn. The fee schedule determines whether the expected reduction in failures justifies the cost of retrieval. Actual financial returns and the privacy of generated text require separate evidence.
+The result identifies two decisions for a service operator. Limiting which actions an observer sees can determine whether the service meets the privacy requirement. The supplier’s fee and the cost of integration determine whether a reduction in failures is worth purchasing.
+
+At one million eligible requests and an illustrative cost of $100 per failure, the smallest expected saving at the original prices is about $846. A $1,000 integration charge would exceed that amount. The [purchasing calculation](docs/application.md#illustration-of-a-purchasing-decision) shows how a buyer can assess an offer before a trial. Actual returns, privacy of generated text and decisions between models that generate different answers require separate evidence.
 
 <a id="scope-of-the-assessment"></a>
 
@@ -135,7 +139,11 @@ A bound on average workload leaves open how often a team will exceed its capacit
 
 **Language models.** The [study assumptions](docs/joint.md) specify the limits on missing records and delays. The [cost comparison](https://mohitkumarrostock.github.io/CertHead/intervention/cost.html) shows how the minimum saving changes with the fees per request and per call. The [reproducible example](docs/language-models.md) explains why a saving can coexist with a failure of privacy.
 
-**Wind power.** A [simulation](docs/wind.md) combined historical turbine measurements with delays in learning the actual power output. A model qualified at each of five assessments. The simulated service withheld 36 predictions over nine days because permission to predict had expired. The following commands check the evidence and write a local report. The filename must be unused.
+**Wind power.** A [simulation](docs/wind.md) combined historical turbine measurements with delays in learning the actual power output. A model qualified at each of five assessments. The simulated service withheld 36 predictions over nine days because permission to predict had expired.
+
+A [retrospective prototype study](docs/evidence.md#retrospective-assessment-of-model-selection) applied additional requirements to 258,392 evaluation records. It required evidence of performance within each wind speed range and sufficient review capacity for individual batches. The prototype would have withheld predictions in all five periods. The example illustrates the consequences of setting operational requirements beyond the nine standard checks.
+
+The following commands check the original simulation evidence in the installed package and write a local report. The filename must be unused.
 
 ~~~sh
 python -m certhead verify

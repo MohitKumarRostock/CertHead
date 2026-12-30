@@ -34,6 +34,9 @@ This local record documents a mathematical derivation, a software test or an ass
 | Where did you first encounter a discrepancy, interruption or important uncertainty? | |
 | What changed between attempts? How did each attempt end? What assistance did you receive? | |
 | Which assumptions about costs and evidence most affected the result? | |
+| For a proposed service, what is the current procedure? Which outcomes were measured on the same requests? | |
+| What minimum benefit would justify a change after operating and fixed costs? Which measurement or price could change the decision? | |
+| Which recipient observations did the privacy analysis cover? Which observations require separate study? | |
 | Which claims does the evidence support? Where do uncertainty and limits remain? | |
 
 A mathematical review identifies which conclusions the evaluator derived without prior knowledge of the results. A separate record documents the software output. For a proposed application, the local [study plan](field-plan.md) retains nonpublic details. The report distinguishes simulations from observations of an operating service.

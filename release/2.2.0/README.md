@@ -11,7 +11,7 @@ The [package guide](../../PACKAGE.md) introduces the software with an example. T
 
 ## Illustration with a language model
 
-A language-model service may require a supporting passage before returning a judgment. Two sites may hold the same judgment but differ in their access to the passage. If the first site lacks the passage, a timely response from the second site can prevent a failure. However, the request for evidence may reveal that the first site lacks the passage. The [worked example](https://mohitkumarrostock.github.io/CertHead/joint.html) shows how identifying the source of the answer can invalidate the privacy guarantee even when the reduction in failures justifies the cost.
+A language-model service may require a supporting passage before returning a judgment. Two sites may hold the same judgment but differ in their access to the passage. If the first site lacks the passage, a timely response from the second site can prevent a failure. However, the request for evidence may reveal that the first site lacks the passage. The [worked example](https://mohitkumarrostock.github.io/CertHead/language-models.html) shows how identifying the source of the answer can invalidate the privacy guarantee even when the reduction in failures justifies the cost.
 
 <a id="reconstruction-from-source"></a>
 
@@ -26,7 +26,7 @@ python -IB release/2.2.0/reconstruct.py . approved
 (cd approved && sha256sum -c --strict ../release/2.2.0/SHA256SUMS)
 ~~~
 
-The program compares 150 input files with the [source inventory](source.json). It builds a Python installation file, called a wheel, and an archive of the source code. Both files must match the [published checksums](SHA256SUMS). The package guide supplies the software description. A standard build from the full repository includes additional research material and therefore produces a different archive.
+The program compares 150 input files with the [source inventory](source.json). It builds a Python installation file, called a wheel, and an archive of the source code. Both files must match the [published checksums](SHA256SUMS). The [package guide at the release tag](https://github.com/MohitKumarRostock/CertHead/blob/v2.2.0/PACKAGE.md) supplies the exact software description embedded in the published distributions. The [current guide](../../PACKAGE.md) explains the same software with examples for new users. A standard build from the full repository includes additional research material and therefore produces a different archive.
 
 The [v2.1.0 tag](https://github.com/MohitKumarRostock/CertHead/tree/v2.1.0) identifies the source and citation for CertHead 2.1.0. Separate environments prevent conflicts between distributions that share the same Python import name. Reproducing a past decision requires the corresponding environment, evidence and record of privacy expenditure. Restoring the software environment cannot reverse an earlier disclosure.
 
