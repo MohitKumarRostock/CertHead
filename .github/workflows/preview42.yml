@@ -1,0 +1,50 @@
+name: Verify the publication site and historical downloads
+on:
+  push:
+    branches: ["qualification/phase-12.42"]
+    paths: [".github/workflows/preview42.yml", ".github/workflows/pages.yml","docs/**","mkdocs.yml"]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Select the original v2.1.0 predictor and manual
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          ref: 84dd7233e08665cf83180b860c857557f5608d69
+          path: historic-predictor
+      - name: Select the pre-integration evaluation kit and demonstration
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          ref: 750c3a9ebb0a2c078b4d53069f3347ba1d7758a3
+          path: historic-outreach
+          sparse-checkout: |
+            outreach
+            validation
+            LICENSES
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install ./historic-predictor -r requirements-docs.txt -r historic-predictor/requirements-manual.txt
+      - run: mkdocs build --strict
+      - run: python -I -m certhead report --out site/explorer.html
+      - name: Package the public evaluation kit and browser demonstration
+        run: python -I historic-outreach/outreach/assemble.py --out site
+      - name: Build the v2.1.0 HTML and PDF user guides
+        run: python -I historic-predictor/tools/manual.py --out site/downloads
+      - name: Validate the generated pages and preserved examples
+        run: |
+          set -euo pipefail
+          test -s site/downloads/CertHead_2.1.0_Manual.pdf
+          test -s site/downloads/CertHead_2.1.0_Manual.html
+          test -s site/explorer.html
+          test -s site/joint/index.html
+          grep -Fq 'CertHead v2.2.0' site/index.html
+          grep -Fq '17/8' site/joint/index.html
+          sha256sum site/downloads/CertHead_2.1.0_Manual.* site/index.html site/joint/index.html
