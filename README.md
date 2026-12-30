@@ -4,7 +4,9 @@
 
 CertHead assesses whether **one prediction model or decision rule** meets requirements for privacy, risk and cost together. The open-source Python package supports private prediction with a fixed feature extractor and the assessment of a rule for consulting a second source of evidence.
 
-A language-model service may need a supporting passage before it can return a judgment. A **call** to a second site can recover a missing passage. The call also costs money and can reveal which passage the first site lacks. CertHead 2.2.0 evaluates all three consequences of the same rule.
+A document review service uses a language model to decide whether a passage supports a claim. For example, a report that 120 people completed a study supports the claim that more than 100 completed it. Readers receive the judgment and the passage so they can check the evidence.
+
+If the first site loses access to the passage, a **call** to a second site may recover a copy. Every call incurs a charge. If the service called only for missing passages, the call would disclose which passage the first site lacked. CertHead 2.2.0 evaluates a rule that sometimes calls even when the passage is available.
 
 [Certificate guide](https://mohitkumarrostock.github.io/CertHead/guide.html) · [Python example](#reproducible-assessment-in-python) · [Hugging Face demonstrations](https://huggingface.co/spaces/MohitKumarRostock/CertHead) · [Intervention kit · 2.2.0](https://mohitkumarrostock.github.io/CertHead/evaluate.html) · [Releases](docs/releases.md)
 
@@ -16,7 +18,7 @@ A language-model service may need a supporting passage before it can return a ju
 
 A quantized [DeBERTa-v3-small classifier](https://huggingface.co/Xenova/nli-deberta-v3-small/tree/6bc2a55c7c0f7e2bc68de60bb248e523e2612abb) judged whether a passage implied a statement. The [archived study](research/12.26/ATTRIBUTION.txt) used 2,147 validation pairs from the [Stanford Natural Language Inference corpus](https://aclanthology.org/D15-1075/) (SNLI). Pairs with at least half the distinct words of the statement in the passage formed the high-overlap group. The classifier made 60 errors in 1,127 low-overlap pairs and 61 in 1,020 high-overlap pairs.
 
-The [worked assessment](docs/language-models.md) treats these fractions as fixed error probabilities. Both sites use the same judgment. A second site can supply a missing passage, but an error in the judgment persists at either site. A wrong judgment or an unavailable passage counts as one failure.
+The [worked assessment](docs/language-models.md) treats these two error fractions as fixed probabilities. Both sites store the same judgment. Retrieving the passage cannot correct an error in that judgment. A wrong judgment, an unavailable passage or both count as one failure.
 
 ### Assumptions about the service
 
@@ -28,9 +30,9 @@ The service switches sites only when the selected report indicates a missing pas
 
 ### Reliability, cost and disclosure
 
-The service uses each report to forecast failure at the first site. The maximum mean squared forecast error is 0.133146, below the limit of 0.20. After the decision, the maximum failure probabilities are 16.4462% overall and 16.1070% among requests without a call. Both are below the 20% limit.
+An availability report also provides a forecast of failure at the first site. The rule assigns a forecast of 0.5 to a report of absence and 0 to a report of availability. Under the stated assumptions, the maximum mean squared forecast error is 0.133146, below the limit of 0.20. After the decision, the maximum failure probabilities are 16.4462% overall and 16.1070% among requests without a call. Both are below the 20% limit.
 
-Relative to the first site alone, the minimum expected reduction is **6.887149 failures per 1,000 requests**. At the highest price, additional operating charges absorb 6.878688 cost units. One unit equals the assigned cost of one failure. The minimum expected saving is 0.008461 units against the first site and 1.516200 against the second site, each used alone.
+Relative to the first site alone, the minimum expected reduction is **6.887149 failures per 1,000 requests**. One cost unit equals the assigned cost of one failure. At the highest price, additional operating charges absorb 6.878688 units per 1,000 requests. On the same basis, the minimum expected saving is 0.008461 units against the first site and 1.516200 against the second site, each used alone.
 
 The rule must reduce expected cost relative to each site alone, so the table reports the smaller minimum. The service makes about **95.15 calls per 1,000 requests** in expectation. The fee applies to calls and the saving averages over all eligible requests.
 
@@ -47,7 +49,7 @@ The agreement limits the [privacy factor](#effect-of-the-evidence-and-the-observ
 
 ### Purchasing decision
 
-Suppose the buyer expects one million eligible requests in the first year, assigns USD 100 to each failure and pays USD 1,000 for integration. The observer sees only the instruction. The following offers all satisfy the operating requirements under their stated conditions.
+In this example, the buyer expects one million eligible requests in the first year, assigns USD 100 to each failure and pays USD 1,000 for integration. The observer sees only the instruction. The following offers all satisfy the operating requirements under their stated conditions.
 
 | Maximum fraction of late calls | Premium per 1,000 calls (USD) | Minimum expected operating saving (USD) | After integration (USD) |
 |---|---:|---:|---:|
@@ -55,7 +57,7 @@ Suppose the buyer expects one million eligible requests in the first year, assig
 | 4.99% | 8 | 1,036.41 | +36.41 |
 | 4.99% | 9 | 941.26 | −58.74 |
 
-At 4.99%, one extra dollar per 1,000 calls raises the expected annual cost by about USD 95.15. Only the USD 8 offer leaves a positive minimum after integration. A [purchasing assessment](docs/application.md#illustration-of-a-purchasing-decision) requires evidence about local costs, delays and access at both sites on the same requests. The recorded judgments alone establish neither a financial return nor the accuracy of generated text.
+At 4.99%, one extra dollar per 1,000 calls raises the expected annual cost by about USD 95.15. Only the USD 8 offer leaves a positive minimum after integration. A [purchasing assessment](docs/application.md#illustration-of-a-purchasing-decision) requires evidence about local costs, delays and access at both sites on the same requests. The figures describe a hypothetical purchase. The archived judgments measure classification of supplied text pairs. Evaluating generated answers requires separate evidence.
 
 [Operating cost calculator](https://mohitkumarrostock.github.io/CertHead/intervention/cost.html) · [Purchasing calculator](https://mohitkumarrostock.github.io/CertHead/intervention/purchasing.html) · [Evaluation materials](evaluation/2.2.0/README.md)
 
@@ -63,9 +65,11 @@ At 4.99%, one extra dollar per 1,000 calls raises the expected annual cost by ab
 
 **Risk** is expected loss. Assigning a loss of one to failure and zero to success makes the risk equal to the probability of failure. In numerical prediction, the loss can be the squared difference between the target and a randomized score.
 
-**Private prediction.** A device sends a randomized message that a recipient converts to a score. The message probabilities determine both the disclosure about the input and the contribution of randomization to expected squared error. Mohit Kumar and Somayeh Kargaran [characterized when a summary preserves optimal private prediction risk](https://arxiv.org/abs/2612.17990). Their [task adaptation preprint](https://arxiv.org/abs/2612.36569v1) studies how to select a prediction model from protected records and bound the improvement still attainable within a specified family.
+**Risk of a fitted model and of its alternatives.** A fitted model may miss an accuracy target that another model using the same features can meet. Kumar and Kargaran’s [hierarchy of risk certificates](https://arxiv.org/abs/2611.33333v1) compares the error of a fitted predictor with the best error achievable under a specified restriction on how rapidly predictions can change with the features.
 
-**Intervention under incomplete evidence.** The [subsequent intervention research](docs/research-integrated.md) addresses a fixed rule for accessing a second source. CertHead 2.2.0 represents errors and missing passages by one joint distribution for each of two groups. Several pairs of distributions may agree with the evidence. A pair qualifies only if it meets every risk and cost requirement across the permitted operating conditions. Separate examples of a low failure rate and a positive saving may concern different pairs.
+**Private prediction.** A device sends a randomized message that a recipient converts to a score. The message probabilities determine both the disclosure about the input and the contribution of randomization to expected squared error. Kumar and Kargaran [characterized when a summary preserves optimal private prediction risk](https://arxiv.org/abs/2612.17990). Their [task adaptation preprint](https://arxiv.org/abs/2612.36569v1) studies how to select a prediction model from protected records and bound the improvement still attainable within a specified family.
+
+**Intervention under incomplete evidence.** The [subsequent intervention research](docs/research-integrated.md) addresses a fixed rule for accessing a second source. The [release specification](https://github.com/MohitKumarRostock/CertHead/blob/v2.2.0/src/certhead/joint/METHOD.md) gives the assumptions and verification criteria for the distributed software. CertHead 2.2.0 represents errors and missing passages by one joint distribution for each of two groups. Several pairs of distributions may agree with the evidence. A pair qualifies only if it meets every risk and cost requirement across the permitted operating conditions. Separate examples of a low failure rate and a positive saving may concern different pairs.
 
 **Verification.** For each minimum, the [decision record](src/certhead/joint/METHOD.md#decisions-and-witnesses) gives a pair of distributions attaining it and a matching mathematical bound. The verifier checks both with exact fractions and recomputes the privacy factor. Verification establishes what follows from the supplied inputs. The operator remains responsible for their accuracy and for permission to operate.
 
@@ -76,7 +80,9 @@ At 4.99%, one extra dollar per 1,000 calls raises the expected annual cost by ab
 
 | Decision | Evidence and scope | Guide |
 |---|---|---|
-| Selection of a prediction model | Independent training and evaluation samples from the same population can support a claim about that population. A uniform sample without replacement can support a claim about a fixed pool. | [Scientific foundations](docs/foundations.md) |
+| Population risk | Independent training and assessment samples from the same population support bounds on that population’s risk. | [Scientific foundations](docs/foundations.md) |
+| Risk on fixed records | One sample can supply noisy counts for fitting and assessment. With a separate holdout, the risk describes the holdout alone. | [Sample and holdout functions](docs/api.md#population-and-fixed-pool-comparisons) |
+| Further training on a fixed pool | A uniform sample without replacement provides evidence about the improvement still possible across the pool. | [Fixed-pool comparison](docs/foundations.md#further-training-on-a-fixed-pool) |
 | Scheduled prediction | A single model must satisfy two privacy and seven performance requirements in the same evaluation. | [Nine requirements](docs/certificates.md) |
 | Intervention | The assessment covers a fixed call rule, the specified observer and the distributions consistent with the evidence. | [Mathematical model](docs/joint.md) |
 
@@ -173,8 +179,10 @@ python -m certhead report --out wind.html
 
 ## Independent evaluation and citation
 
-The [evaluation guide](docs/participate.md) describes how to repeat a calculation or plan a study. The [2.2.0 intervention register](https://mohitkumarrostock.github.io/CertHead/intervention-results.html) and the [2.1.0 prediction register](https://mohitkumarrostock.github.io/CertHead/dashboard.html) distinguish the two assessments. The [external evaluation form](https://certhead-evaluation.coyswordfish5.chatgpt.site/) covers the 2.1.0 prediction protocol. Suspected privacy or certification faults require [private reporting](SECURITY.md).
+The [evaluation guide](docs/participate.md) distinguishes an independent mathematical derivation, a software replay and a study of an operating service. A reproducible report identifies the date, software version, inputs and checks performed. A replay with supplied counts establishes a different result from running the classifier on the source texts.
 
-The [citation guide](docs/citation.md) identifies the scientific papers, software releases and research studies separately. Mohit Kumar’s original software is available under [Apache 2.0](LICENSE). Original documentation is available under [CC BY 4.0](LICENSES/CC-BY-4.0.txt). The [source and attribution record](THIRD_PARTY.md) identifies third-party material and its terms.
+The [2.2.0 intervention register](https://mohitkumarrostock.github.io/CertHead/intervention-results.html) and the [2.1.0 prediction register](https://mohitkumarrostock.github.io/CertHead/dashboard.html) record the two assessments separately. The [external evaluation form](https://certhead-evaluation.coyswordfish5.chatgpt.site/) covers the 2.1.0 prediction protocol. Suspected privacy or certification faults require [private reporting](SECURITY.md).
+
+The [citation guide](docs/citation.md) and [BibTeX entries](CITATION.bib) identify the scientific papers, software releases and research studies separately. Mohit Kumar’s original software is available under [Apache 2.0](LICENSE). Original documentation is available under [CC BY 4.0](LICENSES/CC-BY-4.0.txt). The [source and attribution record](THIRD_PARTY.md) identifies third-party material and its terms.
 
 [Contributions](CONTRIBUTING.md) · [Public discussions](https://github.com/MohitKumarRostock/CertHead/discussions) · [Software versions and compatibility](CHANGELOG.md)

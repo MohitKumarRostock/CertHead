@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: >-
-  Please cite this version of CertHead when reporting software results.
-  Cite Kumar and Kargaran (2026) for the underlying scientific framework.
+  A reproducible account identifies the software release and the work
+  supporting the specific prediction or intervention method used.
 type: software
 title: "CertHead: Joint privacy and risk certification for trustworthy AI systems"
 authors:
@@ -28,3 +28,46 @@ references:
     year: 2026
     url: "https://arxiv.org/abs/2612.36569v1"
     doi: "10.48550/arXiv.2612.36569"
+  - type: generic
+    notes: "arXiv preprint 2611.33333v1"
+    title: "A Hierarchy of Risk Certificates for Representation-Based Prediction"
+    authors:
+      - family-names: Kumar
+        given-names: Mohit
+      - family-names: Kargaran
+        given-names: Somayeh
+    year: 2026
+    url: "https://arxiv.org/abs/2611.33333v1"
+    doi: "10.48550/arXiv.2611.33333"
+  - type: generic
+    notes: "arXiv preprint 2612.17990v1"
+    title: "Optimal Private Learning and Prediction from Representations"
+    authors:
+      - family-names: Kumar
+        given-names: Mohit
+      - family-names: Kargaran
+        given-names: Somayeh
+    year: 2026
+    url: "https://arxiv.org/abs/2612.17990v1"
+    doi: "10.48550/arXiv.2612.17990"
+  - type: generic
+    title: "Joint assessment under uncertain dependence"
+    authors:
+      - name: CertHead project
+    year: 2026
+    notes: "Intervention specification distributed with CertHead 2.2.0"
+    url: "https://github.com/MohitKumarRostock/CertHead/blob/v2.2.0/src/certhead/joint/METHOD.md"
+  - type: report
+    title: "Qualification of joint privacy and risk assessments under incomplete evidence"
+    authors:
+      - name: CertHead project
+    year: 2026
+    notes: "Phase 12.26"
+    url: "https://mohitkumarrostock.github.io/CertHead/research/12.26/CertHead-Phase-12.26.pdf"
+  - type: software
+    title: "CertHead unified research software for joint privacy and risk assessment"
+    authors:
+      - name: CertHead project
+    version: "0.1.0rc3"
+    year: 2026
+    url: "https://github.com/MohitKumarRostock/CertHead/tree/c5c9cbdd162869eca9fb6e0b385e0c1605e429a7/research/12.26"
