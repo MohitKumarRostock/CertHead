@@ -22,17 +22,25 @@ The digital object identifier (DOI) above is specific to [CertHead 2.1.0](https:
 
 For the project as a whole, the [all-versions DOI](https://doi.org/10.5281/zenodo.25585258) leads to the most recent version on Zenodo.
 
-The repository provides [machine-readable citation metadata](https://github.com/MohitKumarRostock/CertHead/blob/main/CITATION.cff) and [BibTeX entries for the software and paper](https://github.com/MohitKumarRostock/CertHead/blob/main/CITATION.bib).
+The repository provides [machine-readable citation metadata](https://github.com/MohitKumarRostock/CertHead/blob/main/CITATION.cff) and [BibTeX entries for the software, preprints and intervention research](https://github.com/MohitKumarRostock/CertHead/blob/main/CITATION.bib).
 
 <a id="credit-the-scientific-work"></a>
 
 <a id="scientific-foundations"></a>
 
-## Original paper on private prediction
+<a id="original-paper-on-private-prediction"></a>
 
-**Mohit Kumar and Somayeh Kargaran (2026).** [*Certified Private Task Adaptation for Trustworthy AI: A Model-Agnostic Framework*](https://arxiv.org/abs/2612.36569v1). arXiv:2612.36569v1. [Preprint DOI](https://doi.org/10.48550/arXiv.2612.36569).
+## Scientific foundations of prediction
 
-The [research repository](https://github.com/MohitKumarRostock/certified-private-task-adaptation/tree/fe20e938ebb77215d01a4341c9e207f865d810cc) records the experiments in the paper. The [guide to the theory](foundations.md) explains when the paper’s risk bounds apply and what the software can establish for a fixed set of test cases.
+Three preprints by Mohit Kumar and Somayeh Kargaran address distinct questions.
+
+**Risk of a class of predictors.** [*A Hierarchy of Risk Certificates for Representation-Based Prediction*](https://arxiv.org/abs/2611.33333v1) (2026), [arXiv:2611.33333v1](https://doi.org/10.48550/arXiv.2611.33333). The authors bound the least attainable squared error when the decoder can change only at a specified rate as its input changes. The fitted predictor may have higher error.
+
+**Information retained by a summary.** [*Optimal Private Learning and Prediction from Representations*](https://arxiv.org/abs/2612.17990v1) (2026), [arXiv:2612.17990v1](https://doi.org/10.48550/arXiv.2612.17990). This study characterizes when a summary preserves the minimum prediction risk at a fixed local privacy budget.
+
+**Selection from protected records.** [*Certified Private Task Adaptation for Trustworthy AI: A Model-Agnostic Framework*](https://arxiv.org/abs/2612.36569v1) (2026), [arXiv:2612.36569v1](https://doi.org/10.48550/arXiv.2612.36569). This study derives a private selection procedure and bounds the improvement still possible within a specified family.
+
+The [task adaptation research repository](https://github.com/MohitKumarRostock/certified-private-task-adaptation/tree/fe20e938ebb77215d01a4341c9e207f865d810cc) records the experiments in the paper. The [guide to the theory](foundations.md) explains when the paper’s risk bounds apply and what the software can establish for a fixed set of test cases.
 
 <a id="joint-privacy-and-risk-certification"></a>
 
@@ -40,11 +48,13 @@ The [research repository](https://github.com/MohitKumarRostock/certified-private
 
 ## Intervention under incomplete evidence
 
+**Release method.** The [intervention specification in CertHead 2.2.0](https://github.com/MohitKumarRostock/CertHead/blob/v2.2.0/src/certhead/joint/METHOD.md) describes the evidence, observations, charges and checks used by the released verifier. A result computed with this version identifies the release and specification. The research reports below document earlier analyses and separate software candidates.
+
 The [language-model illustration](language-models.md) combines recorded classification errors with assumptions about a service. A reproducible account identifies the source of the judgments, the decision rule and the software used for the assessment.
 
 **Data and model.** Bowman, Angeli, Potts and Manning (2015) introduced the [Stanford Natural Language Inference corpus](https://aclanthology.org/D15-1075/). The study used 2,147 cases from its validation set. The [quantized DeBERTa-v3-small classifier](https://huggingface.co/Xenova/nli-deberta-v3-small/tree/6bc2a55c7c0f7e2bc68de60bb248e523e2612abb) produced the scores for the binary entailment rule N0. The [research archive](https://github.com/MohitKumarRostock/CertHead/blob/main/research/12.26/ATTRIBUTION.txt) documents the model revision, the threshold, the groups defined by word overlap and the procedure for reconstructing the error counts. Its `access` table gives the number of judgments and errors for each group.
 
-**Intervention assessment.** The [evaluation program](https://github.com/MohitKumarRostock/CertHead/blob/main/evaluation/2.2.0/check_cost.py) uses those counts as inputs to CertHead v2.2.0. The assumptions about missing records, delays and prices belong to the service example. Repeating this calculation checks the conclusion drawn from the counts. Recomputing the model scores requires the separate data and model files identified in the research archive.
+**Intervention assessment.** The [language-model evaluation](https://github.com/MohitKumarRostock/CertHead/blob/main/evaluation/2.2.0/check_language.py) uses those counts as inputs to CertHead v2.2.0. The [fee comparison](https://github.com/MohitKumarRostock/CertHead/blob/main/evaluation/2.2.0/check_cost.py) and [purchasing calculation](https://github.com/MohitKumarRostock/CertHead/blob/main/evaluation/2.2.0/check_commercial.py) have separate checks. The assumptions about missing records, delays and prices belong to the service example. Repeating this calculation checks the conclusion drawn from the counts. Recomputing the model scores requires the separate data and model files identified in the research archive.
 
 **CertHead project (2026).** [*Qualification of joint privacy and risk assessments under incomplete evidence*](https://mohitkumarrostock.github.io/CertHead/research/12.26/CertHead-Phase-12.26.pdf). Phase 12.26. [Joint certification for decision services](https://mohitkumarrostock.github.io/CertHead/research/12.26/CertHead-Phase-12.25.pdf) · [Research software 0.1.0rc3](https://github.com/MohitKumarRostock/CertHead/tree/main/research/12.26) · [Citation metadata](https://github.com/MohitKumarRostock/CertHead/blob/main/research/12.26/CITATION.cff)
 

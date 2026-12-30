@@ -1,5 +1,5 @@
 ---
-title: Nine requirements for a prediction model
+title: Nine requirements for scheduled prediction
 description: The assessment combines two privacy guarantees with seven performance bounds covering errors, improvements over a reference model, expected cost and demand for review.
 ---
 
@@ -7,11 +7,13 @@ description: The assessment combines two privacy guarantees with seven performan
 
 <a id="what-must-a-prediction-model-demonstrate"></a>
 
-# Nine requirements for a prediction model
+<a id="nine-requirements-for-a-prediction-model"></a>
+
+# Nine requirements for scheduled prediction
 
 Selecting a prediction model requires a definition of acceptable performance and a specification of the information that the model must protect. The assessment must also reflect the decisions that depend on the prediction. For example, an inspection system that refers parts for manual review must detect defects while limiting false alarms and the resulting workload.
 
-An **encoder** converts an input into numerical features. Its parameters remain fixed while a **prediction head** learns to predict an outcome from those features. CertHead v2.1.0 and v2.2.0 assess the head against seven performance requirements on fixed records with known outcomes. Two further requirements concern the privacy of study records and individual inputs. **A single model must meet all nine requirements in the same evaluation.** The [assessment of a decision to consult a second source](joint.md) has separate criteria and assumptions.
+An **encoder** converts an input into numerical features. Its parameters remain fixed while a **prediction head** learns to predict an outcome from those features. In the scheduled procedure, CertHead v2.1.0 and v2.2.0 assess the head against seven performance requirements on fixed records with known outcomes. Two further requirements concern the privacy of study records and individual inputs. **A single model must meet all nine requirements in the same evaluation.** The [population and fixed-record studies](guide.md#population-and-fixed-records) and the [assessment of a decision to consult a second source](joint.md) have separate criteria and assumptions.
 
 <a id="which-guarantees-are-being-combined"></a>
 
@@ -91,7 +93,7 @@ For three intervals, the family contains 37,611 descriptions. Training fits one 
 
 CertHead compares each candidate with the best rule in the full family. The result leaves open whether another encoder or different interval boundaries could improve performance.
 
-**Relative risk reduction.** Let *B* denote the public reference model’s risk and *R* the candidate’s risk. A reduction of at least 5% requires *B* > 0 and **0.95 × *B* − *R* ≥ 0**. CertHead assesses both models on the same cases. It requires a positive lower bound on *B* and a nonnegative lower bound on the paired difference 0.95 × *B* − *R*.
+**Relative risk reduction.** The public reference model has risk *B* and the candidate has risk *R*. A reduction of at least 5% requires *B* > 0 and **0.95 × *B* − *R* ≥ 0**. CertHead assesses both models on the same cases. It requires a positive lower bound on *B* and a nonnegative lower bound on the paired difference 0.95 × *B* − *R*.
 
 When the reference risk has a positive lower bound, the report also gives an interval for the percentage reduction. That interval combines separate bounds on the risk reduction and reference risk. It can include pairs of values that cannot occur together. The decision uses the paired comparison on the same records.
 

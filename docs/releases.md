@@ -8,7 +8,7 @@
 
 CertHead evaluates whether a specified decision rule meets privacy and risk requirements together. It also assesses the cost of obtaining additional evidence. Each result depends on the information visible to the recipient, the definition of failure and the operating conditions consistent with the evidence.
 
-The [language-model illustration](language-models.md) examines the effect of access to a supporting passage on the privacy, reliability and cost of a decision.
+In the [language-model illustration](language-models.md), a service returns a judgment together with the passage a reader needs to verify it. A second site may recover the passage. Both sites hold the same judgment, so a classification error persists. Version 2.2.0 assesses the retrieval rule under stated assumptions about the two sites.
 
 The current stable package is **v2.2.0**. The [installation guide](quickstart.md#install-certhead) covers both prediction and intervention. Reproduction of a published result requires the software version and inputs used in the corresponding study.
 
@@ -17,6 +17,8 @@ The current stable package is **v2.2.0**. The [installation guide](quickstart.md
 <a id="which-software-should-i-install"></a>
 
 ## Stable software and reproducibility
+
+The [interactive demonstration](https://huggingface.co/spaces/MohitKumarRostock/CertHead) presents stored intervention results from 2.2.0 and examples from the 2.1.0 prediction study. The [scientific foundations](foundations.md) distinguish the underlying prediction results from the subsequent intervention method. Each reported result belongs to the software and evidence used for that calculation.
 
 | Version | Scope of assessment | Downloads and supporting evidence |
 | --- | --- | --- |

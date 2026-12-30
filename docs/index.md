@@ -14,7 +14,7 @@ hide: [toc]
 
 # Joint privacy and risk certification for <span class="ch-name">trustworthy AI</span>
 
-CertHead assesses whether the same prediction model or decision rule meets the applicable privacy, risk and cost requirements. The mathematical framework and the open-source Python package support two kinds of assessment.
+CertHead assesses whether a prediction model or decision rule meets its privacy, risk and cost requirements together. The open-source Python package records the evidence, the assumptions and the conclusion in a certificate.
 
 <div class="ch-links" markdown="1">
 
@@ -23,9 +23,11 @@ CertHead assesses whether the same prediction model or decision rule meets the a
 </div>
 </div>
 
-A language-model service can return a judgment only when it can also supply the supporting passage. A second site stores the same judgment and may have the passage when the first site lacks it. Contacting the second site can restore a correct answer. It also incurs a charge and can reveal which passage the first site lacks.
+A document review service uses a language model to decide whether a passage supports a claim. For example, a report stating that 120 people completed a study supports the claim that more than 100 completed it. The service returns each judgment with the original passage so that readers can check the evidence.
 
-CertHead 2.2.0 assesses the rule for making that contact. The **certificate** identifies the evidence and records the agreement and conclusion. A verifier checks the calculation against the original case and agreement. An operator needs separate evidence that the assumptions describe the intended service.
+The service stores the same judgment at two sites. If the first site loses access to the passage, the second may still have a copy. Retrieving that copy can prevent a missing answer. An error in the model’s judgment persists at both sites.
+
+Each request to the second site incurs a charge. If the service contacted the second site only for missing passages, each contact would reveal that the first site lacked the passage. CertHead 2.2.0 assesses a rule that sometimes requests a passage even when it is available locally. The assessment measures the effect on disclosure, failures and expected cost.
 
 [How to read a certificate](guide.md) · [Intervention results](intervention-results.md) · [Prediction study · 2.1.0](evaluation.md)
 
@@ -50,9 +52,13 @@ CertHead 2.2.0 assesses the rule for making that contact. The **certificate** id
 
 <a id="can-a-model-meet-the-requirements"></a>
 
-### Selection of a prediction model
+<a id="selection-of-a-prediction-model"></a>
 
-CertHead compares candidate models with a reference model on the same evaluation records. A candidate qualifies only if it meets all nine requirements, including limits on prediction error, disclosure and expected review workload.
+### Scheduled prediction
+
+At each scheduled evaluation, CertHead compares candidate models with a reference model on the same records. A single candidate must meet all nine requirements, including limits on error, disclosure and expected review workload.
+
+Other [prediction studies](guide.md#selection-of-a-prediction-model) estimate how much a model could improve on a fixed set of records or in a population.
 
 [First prediction](tutorial.md) · [Nine requirements explained](certificates.md) · [How privacy works](privacy.md)
 
@@ -67,7 +73,7 @@ CertHead compares candidate models with a reference model on the same evaluation
 
 ### Evaluation of an intervention
 
-A request to the second site is a **call**. The rule specifies when to call and when to use the response. CertHead compares the rule with each site used alone and assesses what the observer can infer from the decision.
+A **call** is a request to the second site. The rule specifies when to call and when to use the response. CertHead compares the rule with each site used alone and assesses what an observer can infer from the decision.
 
 [Intervention criteria](joint.md) · [Interactive examples](https://huggingface.co/spaces/MohitKumarRostock/CertHead)
 
@@ -84,7 +90,7 @@ A request to the second site is a **call**. The rule specifies when to call and 
 
 Separate absence rates cannot determine how often the second site has a passage that the first site lacks. The [introductory example](guide.md#a-first-example) shows how the answer can differ even when each site lacks the same number of records.
 
-In the [joint assessment](joint.md#joint-feasibility-under-incomplete-evidence), two probability tables describe errors and missing passages, one for each group of requests. A pair of tables is compatible if it satisfies the evidence constraints. It qualifies if it meets all five risk and cost requirements across the permitted group shares, prices and delays. The privacy test applies to the declared observation.
+The [joint assessment](joint.md#joint-feasibility-under-incomplete-evidence) divides requests into two groups. In each group, a probability table describes which judgments are wrong and which passages each site lacks. Several pairs of tables may fit the evidence. A pair qualifies if it meets all five risk and cost requirements throughout the allowed ranges of group proportions, prices and delays. A separate privacy test covers the information visible to the specified observer.
 
 | Decision | Meaning for valid inputs |
 |---|---|
@@ -96,15 +102,15 @@ An inconsistent case file gives no decision. A verified record can report any of
 
 ## Illustration with a language-model service
 
-**Recorded judgments.** A quantized DeBERTa-v3-small classifier assessed whether a passage implied a statement. Among 2,147 validation pairs from the Stanford Natural Language Inference corpus, it made 60 errors in 1,127 pairs with low word overlap and 61 in 1,020 with high overlap. The [study](language-models.md#recorded-judgments-and-errors) treats these fractions as fixed error probabilities. Retrieving a passage cannot correct a shared judgment error.
+**Recorded judgments.** A quantized DeBERTa-v3-small classifier assessed 2,147 passage and statement pairs from the validation set of the Stanford Natural Language Inference corpus. A pair has high word overlap if the passage contains at least half of the distinct words in the statement. The classifier made 60 errors in 1,127 low-overlap pairs and 61 in 1,020 high-overlap pairs. The [study](language-models.md#recorded-judgments-and-errors) treats these two observed fractions as fixed error probabilities.
 
 **Hypothetical service.** Each site lacks the passage with probability 12% in each group. Both lack it with probability at most 2%. At most 5% of calls arrive late overall. With up to one call per five requests, the [full assessment](joint.md#illustration-with-language-model-judgments) gives a minimum expected reduction of 6.887149 failures per 1,000 requests against the first site. The model assigns one cost unit to a failure. At the highest price, additional charges absorb 6.878688 units per 1,000 requests.
 
-**Disclosure.** The protected fact is the availability of one passage at the first site. For one call instruction, including the possibility of no call, the privacy factor is 17/8. At the original prices the rule is supported. If the observer also learns which site supplied the result, the same costs and failure probabilities apply. The overall limit on delays then permits disclosures that violate the privacy requirement, so the rule is excluded.
+**Disclosure.** The observer sees which request triggers a call, if any. Changing the availability of one passage at the first site changes the probability of any such instruction by a factor of at most 17/8 in either direction. At the original prices the rule is supported. If the observer also learns which site supplied the result, the same costs and failure probabilities apply. The overall delay limit then permits disclosures that violate the privacy requirement, so the rule is excluded.
 
 ### Implications for a purchasing decision
 
-The smaller minimum expected saving against the two sites is **0.008461 cost units per 1,000 requests**. A supplier surcharge of 0.088 units per 1,000 calls preserves support. At 0.089, only some compatible distributions qualify and the result is unresolved.
+The rule must save money against each site used alone. The smaller of the two minimum expected savings is **0.008461 cost units per 1,000 requests**. A supplier surcharge of 0.088 units per 1,000 calls preserves support. At 0.089, only some compatible distributions qualify and the result is unresolved.
 
 At an illustrative $100 per failure, the original minimum operating saving is $846.11 for one million eligible requests. A one-time integration cost of $1,000 reduces the first-year minimum to **−$153.89**. At two million requests it rises to **+$692.23**, provided the service conditions remain unchanged. Evidence from the intended service is needed to estimate actual returns.
 
@@ -180,7 +186,7 @@ The [introductory guide](guide.md) explains how to interpret a certificate. The 
 
 Reproducible studies cover [language-model judgments](joint.md#illustration-with-language-model-judgments) and [model selection from turbine measurements](wind.md). The [evaluation protocol](evaluate.md) and [study directory](participate.md) specify the materials for each assessment. The [intervention register](intervention-results.md) and the [prediction register](dashboard.md) distinguish project tests from independent reports. A successful software test establishes reproducibility under the tested conditions. A claim of commercial benefit requires evidence from the intended service.
 
-The [Python package](https://pypi.org/project/certhead-ai/2.2.0/) requires Python 3.10 or later and has no third-party runtime dependencies. The following commands install the package in a fresh virtual environment and display its version.
+The [Python package](https://pypi.org/project/certhead-ai/2.2.0/) requires Python 3.10 or later and has no third-party runtime dependencies. The following commands assume a fresh virtual environment. They install the package and display its version.
 
 ~~~sh
 python -m pip install certhead-ai==2.2.0
