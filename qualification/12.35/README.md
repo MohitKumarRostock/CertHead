@@ -24,3 +24,13 @@ certhead-unified recheck study.json verified.json
 ```
 
 The trial program follows the repository code license. The original software and data retain their notices and terms.
+
+## Separate instructions for the installed preview
+
+The following command creates a standalone copy of the Workbench with revised instructions. The packaged calculation scripts are compared byte for byte. The original archives and version identifiers are preserved. The command exercises the installed review and recheck commands on a public example.
+
+~~~sh
+python -IB workbench35.py --kit ../12.34/CertHead-Phase-12.34-Migration.zip --archive ../12.32/CertHead-0.1.0rc5.zip --page CertHead-Workbench-12.35.html --out workbench.json
+~~~
+
+Adding the optional flag `--chrome` also tests the local HTML page with Chrome and a compatible ChromeDriver on the command search path. This checks download, comparison of a saved result, refusal after a schedule change and restoration of the original study. The browser test is automated. No first-time user is observed.
