@@ -1,0 +1,76 @@
+name: "Phase 12.36 research distribution"
+on:
+  push:
+    branches: ["qualification/phase-12.36"]
+permissions:
+  contents: read
+jobs:
+  migration:
+    if: github.repository == 'MohitKumarRostock/CertHead'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm, windows-2025, macos-15-intel, macos-15, macos-26]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: qualification/12.36
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - name: Check and extract the development kit
+        run: |
+          python -ISB -c "import hashlib,pathlib,sys,zipfile; p=pathlib.Path('CertHead-Research-12.36.zip'); hashlib.sha256(p.read_bytes()).hexdigest()=='0c6272ef63defa8bd4078d2a628cc9012be1e137f9a9742b9d7fc5fd11bddef5' or sys.exit('Different kit'); zipfile.ZipFile(p).extractall()"
+      - name: Install and reproduce both operating schedules on CPython 3.12
+        run: |
+          python -IB CertHead-Research-12.36/start.py trial312
+          python -ISB -c "from pathlib import Path as P; import json,sys,subprocess; p=P('trial312/verification.json'); r=json.loads(p.read_bytes()); assert r['studies']['access']['cost']['qualifying']=='all' and r['studies']['blocks']['cost']['qualifying']=='none'; assert r['machine']!='arm64' or sys.platform!='darwin' or subprocess.check_output(['/usr/sbin/sysctl','-n','hw.optional.arm64']).strip()==b'1'; P('result312-start.json').write_bytes(p.read_bytes())"
+      - name: Verify migration on CPython 3.12
+        run: python -IB CertHead-Research-12.36/qualify.py --archive ../12.32/CertHead-0.1.0rc5.zip --out result312.json
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.13"
+      - name: Install and reproduce both operating schedules on CPython 3.13
+        run: |
+          python -IB CertHead-Research-12.36/start.py trial313
+          python -ISB -c "from pathlib import Path as P; import json,sys,subprocess; p=P('trial313/verification.json'); r=json.loads(p.read_bytes()); assert r['studies']['access']['cost']['qualifying']=='all' and r['studies']['blocks']['cost']['qualifying']=='none'; assert r['machine']!='arm64' or sys.platform!='darwin' or subprocess.check_output(['/usr/sbin/sysctl','-n','hw.optional.arm64']).strip()==b'1'; P('result313-start.json').write_bytes(p.read_bytes())"
+      - name: Verify migration on CPython 3.13
+        run: python -IB CertHead-Research-12.36/qualify.py --archive ../12.32/CertHead-0.1.0rc5.zip --out result313.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: research-${{ matrix.os }}
+          path: qualification/12.36/result*.json
+          if-no-files-found: error
+          retention-days: 14
+  interface:
+    if: github.repository == 'MohitKumarRostock/CertHead'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: qualification/12.36
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - name: Check the offline export, installed commands and result comparison
+        run: |
+          python -ISB -c "import pathlib,hashlib; assert hashlib.sha256(pathlib.Path('CertHead-Research-12.36.zip').read_bytes()).hexdigest()=='0c6272ef63defa8bd4078d2a628cc9012be1e137f9a9742b9d7fc5fd11bddef5'"
+          google-chrome --version
+          chromedriver --version
+          python -IB check.py --kit CertHead-Research-12.36.zip --chrome --out workbench.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: browser-36
+          path: qualification/12.36/workbench.json
+          if-no-files-found: error
+          retention-days: 14
