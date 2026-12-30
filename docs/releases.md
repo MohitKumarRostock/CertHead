@@ -11,6 +11,8 @@ The stable software supports reproducible assessments. The research releases exa
 
 The package name on PyPI is `certhead-ai`. Both versions use `import certhead`. Separate environments preserve the software used for each comparison. Reinstalling a package cannot restore a privacy allowance that an earlier disclosure consumed.
 
+The [evaluation kit for v2.2.0](evaluate.md) covers joint assessment. The [prediction kit for v2.1.0](evaluation.md) covers the historical model selection protocol. Each uses its own inputs and reporting criteria.
+
 ## Joint assessment of prediction and intervention
 
 **Incomplete evidence.** The [integrated research study](research-integrated.md) examines failure, disclosure, call capacity and cost when the evidence is incomplete. Its [software and review materials](https://github.com/MohitKumarRostock/CertHead/releases/tag/research-12.25-rc3) identify research version 0.1.0rc3. The [independent evaluation protocol](integrated-evaluation.md) separates prospective judgments from worked examples.

@@ -6,6 +6,8 @@ A service may call a second procedure when the first cannot supply an answer. A 
 
 [Scientific foundations](https://mohitkumarrostock.github.io/CertHead/foundations.html) · [Interactive examples](https://huggingface.co/spaces/MohitKumarRostock/CertHead) · [Application assessment](docs/application.md) · [Software and research releases](docs/releases.md)
 
+[Evaluation kit for researchers and service teams](https://mohitkumarrostock.github.io/CertHead/evaluate.html) · [Interactive cost comparison](https://mohitkumarrostock.github.io/CertHead/intervention/cost.html)
+
 ## Scope of the assessment
 
 | Decision | Evidence | Result |

@@ -2,6 +2,8 @@
 
 CertHead v2.2.0 assesses a fixed rule for seeking assistance. A primary procedure and an alternative can supply the same underlying answer. A timely call can recover a missing answer when the alternative is available. It can also turn a correct answer into a failure if the alternative is unavailable. The benefit therefore depends on how often errors and absences coincide.
 
+The [evaluation kit](evaluate.md) provides three software comparisons, tests with altered evidence and a separate mathematical exercise. The [cost comparison](intervention/cost.html) examines the effect of additional charges.
+
 ## Evidence and protected observation
 
 The case file describes a population with two groups. It gives the probability of an incorrect answer in each group, the common absence rate and bounds on how the three events overlap. Positions are independent conditional on group membership. The share of the second group may range from one quarter to three quarters. Each candidate distribution specifies one conditional law per group. It qualifies only if the same pair of laws meets the requirements throughout this range.

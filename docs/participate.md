@@ -12,7 +12,7 @@ A reproducibility test asks whether software reconstructs a recorded decision. A
 
 | Question | Evaluation |
 |---|---|
-| Does a fixed intervention meet the stated risk, privacy and cost requirements? | The [v2.2.0 joint assessment](joint.md) compares three synthetic cases. An independent review requires a separate derivation of the risk and disclosure limits. |
+| Does a fixed intervention meet the stated risk, privacy and cost requirements? | The [v2.2.0 evaluation kit](evaluate.md) supports software reproduction, independent derivation and the design of an application study. |
 | Does a prediction head meet its requirements, and when may it issue a prediction? | The [v2.1.0 protocol](validation.md) covers installation, recorded decisions, mathematical review, privacy accounting and application trials. |
 | How do earlier research models compare? | The [research candidate RC3 protocol](integrated-evaluation.md) covers eight artificial cases. The [RC2 protocol](research-evaluation.md) specifies its own evidence and test conditions. |
 

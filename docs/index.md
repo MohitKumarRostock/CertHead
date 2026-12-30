@@ -28,6 +28,8 @@ A service can make accurate predictions yet reveal sensitive information through
 <a id="how-does-certhead-train-a-task-specific-model"></a>
 <a id="what-do-the-nine-certificates-establish"></a>
 
+[Research and industry evaluation](evaluate.md) · [Interactive cost comparison](intervention/cost.html)
+
 ## Two decisions a certificate can support
 
 <div class="ch-lessons ch-tracks" markdown="1">

@@ -37,6 +37,7 @@ markdown_extensions:
   - pymdownx.superfences
 nav:
   - Trustworthy AI: index.md
+  - Research and industry evaluation: evaluate.md
   - Application assessment: application.md
   - Software and research releases: releases.md
   - Privacy and risk:
