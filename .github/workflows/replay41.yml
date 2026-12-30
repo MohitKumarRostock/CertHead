@@ -1,0 +1,91 @@
+name: "CertHead staged build comparison with the repository suite"
+on:
+  push:
+    branches: ["qualification/phase-12.41"]
+permissions:
+  contents: read
+jobs:
+  regression:
+    if: github.repository == 'MohitKumarRostock/CertHead'
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.12", "3.13"]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "${{ matrix.python }}"
+      - name: Run the repository suite with two release literals adjusted
+        run: |
+          python -IB - <<'PY'
+          from pathlib import Path
+          from hashlib import sha256
+          import zipfile, os
+          directory = Path("qualification/12.41")
+          archive = directory/"checks.zip"
+          if sha256(archive.read_bytes()).hexdigest() != "4895ccaff7143ef82f3f86bad24207435c214a7e7390518f9bac1b57e922cbe6":
+              raise SystemExit("Wrong test inputs")
+          zipfile.ZipFile(archive).extractall(directory)
+          wheel = next(Path('qualification/12.41/checks/dist').glob('*2.2.0-*.whl'))
+          if sha256(wheel.read_bytes()).hexdigest()!='b28d55fb3e0a864bc277df3992f6e2a32ae112d9941d16e3ffb922172f7414e9':
+              raise SystemExit('Unrecognized staged build')
+          p = Path("tests/test_release.py")
+          source = p.read_bytes()
+          if sha256(source).hexdigest() != "c974d661483cdf3ecab70bf375a07af0dff285ec65d2dd7a03bfec18750450f9" or source.count(b"2.1.0") != 2:
+              raise SystemExit("Different release identity tests")
+          data = source.replace(b"2.1.0",b"2.2.0")
+          if data != (directory/"checks/tests/test_release.py").read_bytes():
+              raise SystemExit("Inconsistent version-specific tests")
+          p.write_bytes(data)
+          PY
+          python -IB -m pip install --no-index --no-deps qualification/12.41/checks/dist/*2.2.0-*.whl
+          python -B - <<'PY'
+          import certhead, json, sys, unittest
+          from pathlib import Path
+          from importlib.metadata import distribution
+          pkg = distribution("certhead-ai")
+          root = Path(pkg.locate_file("certhead")).resolve()
+          if pkg.version != "2.2.0" or Path(certhead.__file__).resolve().parent != root:
+              raise SystemExit("Staged distribution is not selected")
+          suite = unittest.defaultTestLoader.discover("tests")
+          result = unittest.TextTestRunner(verbosity=2).run(suite)
+          files = {p for name,m in list(sys.modules.items()) if name=="certhead" or name.startswith("certhead.") if (p:=getattr(m,"__file__",None))}
+          if any(not Path(p).resolve().is_relative_to(root) for p in files):
+              raise SystemExit("Mixed package imports")
+          report=dict(version=pkg.version,python=sys.version.split()[0],modules=len(files),tests=result.testsRun,
+              failures=[t.id() for t,_ in result.failures],errors=[t.id() for t,_ in result.errors],
+              skips=[(t.id(),s) for t,s in result.skipped])
+          print("Repository suite result",json.dumps(report))
+          if result.testsRun!=219 or not result.wasSuccessful():
+              raise SystemExit(1)
+          PY
+      - name: Exercise all optional adapters on Python 3.12
+        if: matrix.python == '3.12'
+        run: |
+          python -m pip install --only-binary=:all: scikit-learn==1.6.1
+          python -m pip install --only-binary=:all: torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          python -B - <<'PY'
+          import certhead, unittest, sys
+          import sklearn, torch
+          print("Adapter versions",certhead.__version__,sys.version.split()[0],sklearn.__version__,torch.__version__)
+          result=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.discover("tests", pattern="test_adapters.py"))
+          if not result.wasSuccessful() or result.skipped or result.testsRun < 3:
+              raise SystemExit(1)
+          PY
+      - name: Check source and wheel metadata without publishing
+        if: matrix.python == '3.12'
+        run: |
+          python -IB - <<'PY'
+          from pathlib import Path
+          import hashlib
+          p=Path('qualification/12.41/source/certhead_ai-2.2.0.tar.gz')
+          if hashlib.sha256(p.read_bytes()).hexdigest()!='b51c7b6de2acad0acd07c30e55ce88fa30002411fd0aff91b4ff21ca709c32dc':
+              raise SystemExit('Wrong source archive')
+          PY
+          python -m pip install twine
+          python -m twine check --strict qualification/12.41/source/*.tar.gz qualification/12.41/checks/dist/*2.2.0-*.whl

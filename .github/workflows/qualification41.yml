@@ -1,0 +1,55 @@
+name: "CertHead 2.2.0 distribution qualification"
+on:
+  push:
+    branches: ["qualification/phase-12.41"]
+permissions:
+  contents: read
+jobs:
+  compare:
+    if: github.repository == 'MohitKumarRostock/CertHead'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-24.04, label: ubuntu-24.04, first: "3.12", second: "3.13"}
+          - {os: ubuntu-24.04-arm, label: ubuntu-24.04-arm, first: "3.12", second: "3.13"}
+          - {os: windows-2025, label: windows-2025, first: "3.12", second: "3.13"}
+          - {os: macos-15-intel, label: macos-15-intel, first: "3.12", second: "3.13"}
+          - {os: macos-15, label: macos-15, first: "3.12", second: "3.13"}
+          - {os: macos-26, label: macos-26, first: "3.12", second: "3.13"}
+          - {os: ubuntu-24.04, label: ubuntu-24.04-min, first: "3.10", second: "3.11"}
+    name: "Compare ${{ matrix.label }}"
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: qualification/12.41
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: qualification/12.41
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "${{ matrix.first }}"
+      - name: Check fixture identity
+        run: |
+          python -ISB -c "import hashlib,pathlib,zipfile,sys; p=pathlib.Path('checks.zip'); hashlib.sha256(p.read_bytes()).hexdigest()=='4895ccaff7143ef82f3f86bad24207435c214a7e7390518f9bac1b57e922cbe6' or sys.exit('Wrong tests'); zipfile.ZipFile(p).extractall('.')"
+      - name: Qualify both installations on CPython ${{ matrix.first }}
+        run: |
+          python -IB checks/qualify.py run-first
+          python -ISB -c "from pathlib import Path; import json,sys; b=Path('run-first/qualification.json').read_bytes(); d=json.loads(b); d['python'].startswith('${{ matrix.first }}.') and d['rollback_checked'] and d['compatibility']['matched'] or sys.exit('Unconfirmed result'); Path('result-first.json').write_bytes(b)"
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "${{ matrix.second }}"
+      - name: Qualify both installations on CPython ${{ matrix.second }}
+        run: |
+          python -IB checks/qualify.py run-second
+          python -ISB -c "from pathlib import Path; import json,sys; b=Path('run-second/qualification.json').read_bytes(); d=json.loads(b); d['python'].startswith('${{ matrix.second }}.') and d['rollback_checked'] and d['compatibility']['matched'] or sys.exit('Unconfirmed result'); Path('result-second.json').write_bytes(b)"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: qualification-${{ matrix.label }}
+          path: qualification/12.41/result-*.json
+          if-no-files-found: error
+          retention-days: 21
