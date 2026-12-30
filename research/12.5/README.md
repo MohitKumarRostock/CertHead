@@ -2,16 +2,22 @@
 
 # Can a service automate decisions when reference judgments may be wrong?
 
+**CertHead · Joint privacy and risk certification for trustworthy AI**
+
 **[Research Release 12.5](https://mohitkumarrostock.github.io/CertHead/research/12.5/) · 29 December 2026**
 
-A service must handle a minimum share of cases automatically. It can also ask for human review. In this study the service knows only which group a case belongs to. For each case, it makes a fresh random choice using a probability set for that group. The recipient sees only the instruction to act or request review.
+A service must handle a minimum share of requests automatically. It may refer the others for human review. In this study the rule knows only the group to which a request belongs. For each request, the service makes a fresh random choice using the probability of automatic handling set for that group. The recipient sees only the instruction to act or seek review.
 
-Risk is the probability of a defect among cases handled automatically. The rule must limit how much more likely either instruction is in one group than in another. A reference check flags possible defects, but some judgments may be wrong. The analysis considers every pattern of defects consistent with the evidence and the allowed number of errors.
+Risk is the probability of a defect among requests handled automatically. The privacy requirement limits how much more likely an instruction can be in one group than in another. A reference check flags possible defects. Because that check can be wrong, the analysis considers every pattern of actual defects consistent with the evidence and the allowed number of mistakes.
 
-- The **favorable risk** is the lowest risk attainable by any permitted rule under the most favourable possible pattern. If even this risk exceeds the limit, no permitted rule works.
-- The **robust risk** is the smallest worst-case risk a single rule can achieve. If it meets the limit, one rule works for every possible pattern.
+- The **favorable risk** is the lowest risk attainable when both the rule and the pattern of defects are as favorable as the evidence allows. If even this risk exceeds the limit, no permitted rule works.
+- The **robust risk** is the lowest worst-case risk attainable by a single rule. If this risk meets the limit, one rule works for every compatible pattern.
 
 If the favorable risk meets the limit but the robust risk exceeds it, the decision remains open. To assess how a fixed service will perform on new cases, the report gives a separate statistical test. A privacy guarantee for the instruction does not cover an answer sent to a user.
+
+## What could an operator decide?
+
+Before paying to train a new review rule, an operator can ask whether any rule using the permitted information could meet the requirements. Ruling them all out could avoid expenditure only if the training would change the review rule alone and the operator can still cancel it. The value of the assessment depends on the cost of obtaining reliable evidence.
 
 | Resource | Scope |
 |---|---|
@@ -40,6 +46,8 @@ Opening `index.html` in the extracted folder displays both examples. When Node.j
 The online study starts with two groups of 100 cases. The known counts of flagged cases leave the decision open. The example in `evidence/pool/example.json` uses counts with added random noise for three groups of 50 cases. Here all permitted rules fail. Neither result authorizes operation.
 
 ## Illustration with language-model services
+
+A language model ranked sections of a manual for a stated task. On 1,733 combinations of tasks and manuals, the five highest-ranked headings from MiniLM yielded 1,539 complete responses. Direct lookup in an index of required sections yielded 1,620. The index had access to the task identifier and no limit on the number of headings. The comparison measures the presence of required sections. It cannot establish that advice written from those sections would be correct.
 
 In the [three simulations](../language-services/README.md), the service that retrieved publication dates received approval. A service that retrieved sections of a manual received no approval in either assessment. The demonstration repeats the original statistical test, which multiplies terms from the observations. Section 9 explains why this test may often withhold approval even when a service qualifies. It presents an alternative that can detect a qualifying service more reliably as the sample grows under the stated conditions.
 

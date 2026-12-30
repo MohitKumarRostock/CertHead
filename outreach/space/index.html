@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="CertHead evaluates privacy and prediction risk for a fixed encoder. Nine requirements guide model selection and authorization in a historical simulation.">
+<meta name="description" content="CertHead assesses privacy, prediction errors, review workload and cost. A historical simulation shows when a prediction model can be used.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>CertHead · Private prediction with a fixed encoder</title>
+<title>CertHead · Joint privacy and risk certification for trustworthy AI</title>
 <style>
 :root{--ink:#103340;--teal:#086555;--sea:#157a69;--soft:#e4f6ef;--muted:#48646c;--line:#d2e1df;--fog:#f2f7f6;--mint:#9bead4;--gold:#8c4b0e;--sand:#fff2d9}
 *{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--fog);font:15px/1.52 system-ui,sans-serif;font-variant-numeric:tabular-nums}
@@ -386,10 +386,10 @@ input[type=range]{min-height:30px}
 </g>
 </svg>
 <div><div class="label">Binary classification &nbsp; / &nbsp; Bounded regression</div>
-<h1>How can a model predict from <em>private data?</em></h1>
-<p>A prediction can reveal something about the input even if the original record stays on the device. CertHead checks how much the message can disclose, how large the errors are, what they cost and how much work reviewers can expect.</p>
+<h1>Joint privacy and risk certification for <em>trustworthy AI</em></h1>
+<p>A prediction can reveal sensitive information even when the original record stays on a device. CertHead assesses what a message reveals, how large the prediction errors are and how much review the model requires.</p>
 <p>In this v2.1.0 example an encoder turns each input into numbers called features. It stays fixed while a model, the prediction head, learns to distinguish two classes or predict a value within a given range.</p>
-<p><a href="https://mohitkumarrostock.github.io/CertHead/joint.html" target="_blank" rel="noopener noreferrer">Private intervention in v2.2.0</a> · <a href="https://mohitkumarrostock.github.io/CertHead/application.html" target="_blank" rel="noopener noreferrer">Application assessment</a> · <a href="https://mohitkumarrostock.github.io/CertHead/releases.html" target="_blank" rel="noopener noreferrer">Software and studies</a></p>
+<p><a href="https://mohitkumarrostock.github.io/CertHead/joint.html" target="_blank" rel="noopener noreferrer">Decisions about seeking help</a> · <a href="https://mohitkumarrostock.github.io/CertHead/language-models.html" target="_blank" rel="noopener noreferrer">Language-model study</a> · <a href="https://mohitkumarrostock.github.io/CertHead/application.html" target="_blank" rel="noopener noreferrer">Application assessment</a> · <a href="https://mohitkumarrostock.github.io/CertHead/releases.html" target="_blank" rel="noopener noreferrer">Software and studies</a></p>
 <details class="riskDetail"><summary>When might a service ask for help?</summary><p>The <a href="https://mohitkumarrostock.github.io/CertHead/research/12.26/" target="_blank" rel="noopener noreferrer">integrated research software</a> compares two sites that can supply the same answer. One site may have evidence the other lacks. The study assumes how often evidence is missing and how long a call takes.</p>
 <p><a href="https://mohitkumarrostock.github.io/CertHead/research/12.5/" target="_blank" rel="noopener noreferrer">The study of imperfect reference judgments</a> asks which rules can meet the requirements when the answers used for comparison may themselves be wrong.</p></details>
 <details class="riskDetail"><summary>What does a limit on prediction error mean?</summary>

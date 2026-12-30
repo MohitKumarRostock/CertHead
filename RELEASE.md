@@ -1,27 +1,35 @@
 <a id="distribution-integrity-and-reproducibility"></a>
 
-# How to verify a download and repeat a study
+<a id="how-to-verify-a-download-and-repeat-a-study"></a>
 
-To repeat an assessment, you need the same software, the same evidence and the same requirements. A checksum is a short identifier calculated from a file. Comparing it with a trusted value lets you check that the downloaded file is the intended one. It tells you nothing about whether an assumption suits your application.
+# Software integrity and reproducible assessment
+
+A reproducible assessment needs the same software, evidence and requirements. A checksum is an identifier calculated from a file. A match with an independently trusted value helps confirm that the intended file arrived intact. Whether the assumptions fit a proposed application requires a separate assessment.
 
 <a id="joint-privacy-and-risk-assessment"></a>
 
-## Which files do I need for version 2.2.0?
+<a id="which-files-do-i-need-for-version-220"></a>
 
-[GitHub](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.2.0) and [PyPI](https://pypi.org/project/certhead-ai/2.2.0/#files) distribute the same two version 2.2.0 files. GitHub also generates snapshots of the entire repository. The checksums below apply to the Python distributions.
+## Software distributions for version 2.2.0
+
+[GitHub](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.2.0) and [PyPI](https://pypi.org/project/certhead-ai/2.2.0/#files) provide the same two Python distributions for version 2.2.0. The wheel (`.whl`) is ready to install. The source archive (`.tar.gz`) contains the files used to build the package. The checksums below apply to those distributions. GitHub’s automatic snapshots of the repository have separate contents.
 
 | Published file | SHA-256 |
 | --- | --- |
 | `certhead_ai-2.2.0-py3-none-any.whl` | `34b877b0195fbff6ab6b25bb210a21af5b30a1d0162ea59bc5a801474e7446e3` |
 | `certhead_ai-2.2.0.tar.gz` | `5e5fbb65790039c8b19399f815db572dee9bd39165df0e93d17d5056ad011e81` |
 
-The [reconstruction guide](release/2.2.0/README.md) specifies the 150 source inputs and build environment. The [public installation check](https://github.com/MohitKumarRostock/CertHead/actions/runs/52704182027) verified the downloaded files and reproduced supported, unresolved and excluded decisions. [Native software tests](https://github.com/MohitKumarRostock/CertHead/actions/runs/52701237347) covered 14 combinations of operating system, processor and Python version. The tests included restoration of the original 2.1.0 installation. These checks establish software behavior in the tested environments. Independent service evaluation remains a separate question.
+The [reconstruction guide](release/2.2.0/README.md) identifies the 150 source inputs and the build environment. A [public installation test](https://github.com/MohitKumarRostock/CertHead/actions/runs/52704182027) checked the downloads and reproduced examples of supported, unresolved and excluded decisions.
 
-To reproduce the [example of a service asking for help](docs/joint.md), keep three files together. The case describes the evidence. The agreement says what the observer sees and what the rule must achieve. The record contains the result. A verified record can explain why a rule fails. Only a verified `supported` result establishes that the rule passes in every case covered by the evidence.
+[Native software tests](https://github.com/MohitKumarRostock/CertHead/actions/runs/52701237347) covered 14 combinations of operating system, processor and Python version, including tests of restoring version 2.1.0. The results describe software behavior on the tested systems. Assessing a service requires evidence from its operating environment.
+
+The [example of a service asking for help](docs/joint.md) needs three files. The **case** describes the evidence. The **agreement** specifies what the observer can see and which requirements apply. The **record** contains the result. All three are needed for verification. A reviewer can verify a negative finding. Only a verified `supported` decision establishes that the rule qualifies for every distribution allowed by the case, under the stated agreement.
 
 <a id="private-prediction-with-a-fixed-encoder"></a>
 
-## Which files reproduce the original prediction study?
+<a id="which-files-reproduce-the-original-prediction-study"></a>
+
+## Software for the original prediction study
 
 The [original GitHub distribution](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.1.0) and [archived manual](https://mohitkumarrostock.github.io/CertHead/downloads/CertHead_2.1.0_Manual.pdf) describe version 2.1.0. The [PyPI distribution](https://pypi.org/project/certhead-ai/2.1.0/#files) uses the name `certhead-ai`. Its 109 installed package files match the source at [the original tag](https://github.com/MohitKumarRostock/CertHead/tree/v2.1.0). The import name is `certhead`.
 
@@ -32,9 +40,11 @@ The [original GitHub distribution](https://github.com/MohitKumarRostock/CertHead
 
 <a id="verification-of-a-historical-decision"></a>
 
-## How can I check the five recorded decisions?
+<a id="how-can-i-check-the-five-recorded-decisions"></a>
 
-The following example uses an installed distribution and new output paths. The identifier applies only to the [historical simulation](docs/verification.md).
+## Verification of the five model choices
+
+The [historical simulation](docs/verification.md) recorded which model qualified and when it had permission to predict. These commands require an installed distribution and unused output paths. The evidence identifier applies only to that simulation.
 
 ~~~sh
 python -m pip check
@@ -49,7 +59,9 @@ The verifier reconstructs five decisions from 60 candidate reports and 3,461 eve
 
 <a id="reproduction-of-research-studies"></a>
 
-## Can I use the same software for the earlier studies?
+<a id="can-i-use-the-same-software-for-the-earlier-studies"></a>
+
+## Reproducing the research studies
 
 The [release directory](docs/releases.md) identifies each study, the associated software and the scope of the empirical evidence. The research candidates use their own calculators. Separate environments protect the reproducibility of earlier calculations. Reinstallation cannot undo a disclosure or restore a privacy budget.
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="How do errors in reference judgments change the risk of handling a case automatically? A CertHead study lets readers test the effect of mistakes on 200 cases.">
-<title>CertHead · When reference judgments may be wrong</title>
+<title>Risk when reference judgments may be wrong | CertHead · Joint privacy and risk certification for trustworthy AI</title>
 <style>
 :root{
   --ink:#102e3f;--secondary:#415f6e;--teal:#006858;--mint:#e0f3ed;
@@ -206,9 +206,10 @@ footer strong{color:#fff}
 <main id="main">
 <section class="wrap hero" aria-labelledby="title">
 <div>
+<p class="eyebrow">CertHead · Joint privacy and risk certification for trustworthy AI</p>
 <p class="eyebrow">Research Release 12.5 &nbsp;<b>/</b>&nbsp; 29 December 2026</p>
 <h1 id="title">Can a service act automatically when some labels are wrong?</h1>
-<p class="summary">Suppose an AI service must handle most requests without human review. It also needs to limit what its requests for review reveal. If the labels used to check its decisions contain errors, can the service still keep the risk of a defect low enough?</p>
+<p class="summary">Suppose an AI service must handle most requests without human review. The judgments used to check its decisions can contain errors. CertHead asks when a single rule can keep the risk of a defect low enough and limit what a request for review reveals.</p>
 <div class="links">
 <a class="button" href="CertHead-Research-12.5.pdf">Research report
 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M3 13 13 3M3 3h10v10"/></svg></a>
@@ -296,19 +297,19 @@ footer strong{color:#fff}
 </section>
 <section class="wrap evidence" id="evidence" aria-labelledby="evidence-title">
 <p class="eyebrow">Illustrations &nbsp;/&nbsp; Evidence and cost</p>
-<h2 id="evidence-title">What can the comparison establish?</h2>
+<h2 id="evidence-title">Which evidence could change a decision?</h2>
 <div class="records">
 <article>
 <p class="folio">01 &nbsp; Language-model illustration</p>
 <h3>Can a model find every required section of a manual?</h3>
-<p>Each of 1,733 equally likely requests identified a task and a manual. An index listed the required sections. Direct lookup used that index without limiting the number of headings. The two ranking methods each returned at most five headings. Direct lookup gave 81 more complete responses than MiniLM, which ranked headings by similarity to the task.</p>
+<p>A service searched for the sections of a manual needed to complete a task. All 1,733 combinations of a task and a manual had equal weight. MiniLM ranked headings by similarity to the task. Each ranking method could return at most five headings. Direct lookup used an index of required sections with no such limit.</p>
 <table>
 <thead><tr><th scope="col">Procedure</th><th scope="col">Complete responses</th></tr></thead>
 <tbody><tr><th scope="row">MiniLM sentence encoder</th><td>1,539</td></tr>
 <tr><th scope="row">Ranking by matching words and text fragments</th><td>1,556</td></tr>
 <tr><th scope="row">Direct lookup</th><td>1,620</td></tr></tbody>
 </table>
-<p class="small">Both assessments of the MiniLM service withheld approval. The comparison checks whether an answer contains every required section. It cannot tell whether advice generated from those sections is correct.</p>
+<p class="small">Direct lookup returned 81 more complete responses than MiniLM. Both assessments of the MiniLM service withheld approval. An operator considering a ranking model would need to compare its cost and coverage with the existing index. Completeness alone cannot establish the correctness of generated advice.</p>
 <a class="action" href="../../language-services/demo/">Interactive study of review workload <span aria-hidden="true">→</span></a>
 </article>
 <article>
@@ -321,7 +322,7 @@ footer strong{color:#fff}
 <tr><th scope="row">Direct count of failures</th><td>53.00%</td></tr>
 <tr><th scope="row">Direct counts by group</th><td>98.82%</td></tr></tbody>
 </table>
-<p class="small">The first design also used 120 initial judgments. For a record in both samples, the combined privacy ratio was at most 16. Each direct design used a ratio of 4. Section 10 compares these specific plans. Ruling out every rule can help an operator avoid unnecessary expenditure. Its value depends on how much spending can still be avoided and what the evidence costs.</p>
+<p class="small">The first design also used 120 initial judgments. For a record in both samples, the combined privacy ratio was at most 16. Each direct design used a ratio of 4. Section 10 compares these specific plans. Ruling out all options before training could avoid expenditure if training would change only the review rule. The value depends on how much spending the operator can still cancel and what the evidence costs.</p>
 <a class="action" href="CertHead-Research-12.5-Pilot.pdf">Proposed pilot study <span aria-hidden="true">↗</span></a>
 </article>
 </div>

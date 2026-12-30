@@ -4,15 +4,19 @@
 
 <a id="fixed-encoders-and-local-data"></a>
 
-# How to prepare your data for prediction
+<a id="how-to-prepare-your-data-for-prediction"></a>
 
-A model can use only the information available when someone requests a prediction. The outcome may arrive much later. This guide separates what the model sees from what the evaluator uses to check its answer.
+# Preparing local data for a prediction study
+
+A valid evaluation uses only the information that would be available at the time of prediction. For example, a later inspection can establish whether a part was defective. Including that inspection result among the model’s inputs would make the test misleading.
 
 An **encoder** converts an input into a list of numbers, called features. A **prediction head** uses one of these features to estimate the outcome. Training changes the head while the encoder stays fixed. Versions 2.1.0 and 2.2.0 support this approach. The [assessment of a decision to seek assistance](joint.md) in v2.2.0 uses a different interface for the evidence and the conditions of use.
 
-**Illustration with sensor readings.** Two readings are available when a machine’s power output must be estimated. A meter later supplies the measured power, called the **target**. A shorter illustration shows how to obtain a feature from an image classifier. It makes no claim about that classifier’s accuracy.
+**Illustration with sensor readings.** Two readings are available when a machine’s power output must be estimated. A meter later supplies the measured power, called the **target**. The example uses these readings to distinguish the information available at prediction time from the evidence needed to judge accuracy.
 
-## Choose an encoder
+<a id="choose-an-encoder"></a>
+
+## Choosing a function to extract features
 
 The right adapter depends on how the application obtains features. An **adapter** connects an existing function or model to CertHead. For each record, the encoder must return the same number of finite values in the same order. The weights, preprocessing, order, selected feature and interval boundaries must be chosen independently of protected records.
 
@@ -26,7 +30,7 @@ The right adapter depends on how the application obtains features. An **adapter*
 
 External models need local copies of their weights and the libraries that read them. The [adapter source](https://github.com/MohitKumarRostock/CertHead/blob/v2.1.0/src/certhead/adapters.py) defines each interface.
 
-**Illustration with image classification.** The application supplies a trained two-class model, `fitted_classifier`, and one input, `sample`. The model returns a probability for each class.
+**Illustration with image classification.** The application supplies a trained two-class model, `fitted_classifier`, and one input, `sample`. The model returns a probability for each class. The example shows how to obtain a feature from the classifier. It makes no claim about its accuracy.
 
 ```python
 from certhead import SklearnEncoder
@@ -42,7 +46,9 @@ If the second class denotes a defect, `score_index=1` selects its probability. T
 
 <a id="define-the-task-before-accessing-protected-records"></a>
 
-## Which decisions must precede access to protected records?
+<a id="which-decisions-must-precede-access-to-protected-records"></a>
+
+## Defining the study before access to protected records
 
 The power example treats one record about one item as the **privacy unit**. Central differential privacy limits how much replacing that record can change the distribution of the released results.
 
@@ -50,7 +56,7 @@ The example limits measured power to the range from 0 to 1,000 kW. Values outsid
 
 The range and review threshold should reflect the intended use. The public reference model provides a point of comparison for the new models. Each item needs a stable identifier that reveals no sensitive information. Giving one item two identifiers can hide repeated use.
 
-This example uses five sets with no records in common. Which set receives a record must be independent of its protected values.
+Which records enter each set must be independent of protected values. In the power example, five sets serve different purposes and have no records in common.
 
 | Dataset | When CertHead reads it | Purpose |
 |---|---|---|
@@ -66,9 +72,11 @@ Each screening, training and evaluation set needs its own ordered list of identi
 
 <a id="read-each-dataset-only-when-needed"></a>
 
-## How to arrange the files and read them only when needed
+<a id="how-to-arrange-the-files-and-read-them-only-when-needed"></a>
 
-The example uses `csv_rows` from `examples/first_task.py` in the [v2.1.0 source archive](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.1.0). These two synthetic rows illustrate the required header and column order. The public reference file needs at least 18 records, including both positive and negative cases.
+## File layout and the timing of data access
+
+The script needs a list of cases before it reads their measurements. It uses `csv_rows` from `examples/first_task.py` in the [v2.1.0 source archive](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.1.0). The two synthetic rows below illustrate the required header and column order. The public reference set needs at least 18 records, including both positive and negative cases.
 
 ```csv
 id,ambient,signal,target
@@ -125,7 +133,9 @@ If the input is an embedding, a fixed local encoder must return its numerical fe
 
 <a id="start-the-run-and-wait-for-labels"></a>
 
-## When can evaluation begin?
+<a id="when-can-evaluation-begin"></a>
+
+## Starting the study and waiting for measured outcomes
 
 Before access to protected records, the site saves `task.plan` and keeps `task.plan_id` separately as `approved_id`. The example assumes that a trusted administrator has created the privacy database `authority.sqlite`. The study needs an unused account identifier (`cohort_id`) and a new directory (`trial`).
 
@@ -160,7 +170,9 @@ The new identifier `current_tip` needs its own trusted copy outside the export. 
 
 <a id="interpret-the-evaluation-results"></a>
 
-## Which model does the report describe?
+<a id="which-model-does-the-report-describe"></a>
+
+## Identifying the model in an evaluation report
 
 The next code block applies only if `task.observe` returned an event. An evaluation can finish without selecting a model. In that case `focus` equals `None`. Otherwise `focus` identifies the candidate whose checks appear below. Verification requires the exact lower and upper bounds.
 
@@ -177,7 +189,9 @@ A saved result can outlive the permission it records. The [prediction interface]
 
 <a id="decide-what-to-do-next"></a>
 
-## When may the model issue a prediction?
+<a id="when-may-the-model-issue-a-prediction"></a>
+
+## Conditions for issuing a prediction
 
 - **Active.** The application can obtain a prediction client using the latest trusted event identifier. The device may send one randomized message per authorized input. The receiver derives the score and review decision from that message.
 - **Inconclusive.** The report identifies a requirement that the evidence could not resolve. The next evaluation must use fresh records. If the plan has no remaining evaluation, a new study is necessary.

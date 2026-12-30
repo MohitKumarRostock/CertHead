@@ -5,13 +5,13 @@ description: A first example explains what changes a privacy or risk decision, h
 
 # How to read a CertHead certificate
 
-A certificate answers a question about **one decision under stated conditions**. A model that performs well on a test set can still disclose information through a message. A service that keeps messages private can still make too many mistakes. CertHead asks whether the same decision meets both requirements.
+CertHead evaluates privacy and risk together. Its certificate describes **one decision under stated conditions**. A model that performs well on a test set can still disclose information through a message. A service that keeps messages private can still make too many mistakes. CertHead asks whether the same decision meets both requirements.
 
 ## A first example
 
 A service has to check a supporting record before it can answer a request. Two sites hold copies of the same information. The first site sometimes lacks the record. A rule decides when to ask the second site for help. CertHead calls that change to the usual way of answering an **intervention**.
 
-Imagine that 80 requests arrive. The first site lacks ten records and the second also lacks ten. How many gaps could the second site fill?
+Suppose that 80 requests arrive. The first site lacks ten records and the second also lacks ten. How many gaps could the second site fill?
 
 | Which ten records are missing at the second site? | How many of the first site's gaps could it fill? |
 | --- | --- |
@@ -59,5 +59,9 @@ The three outcomes above belong to the assessment of a rule for seeking help. Th
 - A **statistical guarantee** states what could vary in repeated assessments and how often a bound can fail. The prediction example concerns random noise applied to fixed records.
 - A **recorded result** describes what happened in a particular study. The [language-model illustration](joint.md#illustration-with-language-model-judgments) combines archived judgments with assumptions about a service.
 - A **service study** requires evidence from the proposed setting. A [study plan](application.md) identifies the comparison, the permitted observations and who is responsible for the decision.
+
+## Illustration with a language-model service
+
+If both sites rely on the same model judgment, a second site may have the missing passage but share the same error. The [language-model example](language-models.md) uses recorded judgments to show why a rule can reduce expected cost under stated assumptions and still disclose too much. The example concerns the request for help. The privacy of generated text requires separate evidence.
 
 [Try the interactive examples](https://huggingface.co/spaces/MohitKumarRostock/CertHead) · [Install the software](quickstart.md) · [Find the relevant release](releases.md)

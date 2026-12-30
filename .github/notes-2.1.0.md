@@ -2,11 +2,13 @@
 
 <a id="risk-and-privacy-certificates-for-fixed-encoder-prediction"></a>
 
-# Which prediction model can a service use?
+# CertHead · Joint privacy and risk certification for trustworthy AI
 
-A service may need to choose between two labels or predict a number in a known range. CertHead v2.1.0 checks whether a model meets the privacy and performance requirements for either task.
+## Which prediction model can a service use?
 
-An existing model, the **encoder**, converts each input into numbers. Its parameters stay fixed. A second model, the **prediction head**, learns to predict the target from those numbers. CertHead records why it selected a particular head. It also checks whether the service still has permission to use it for the current request.
+CertHead v2.1.0 evaluates prediction models for two tasks. A model can choose between two labels or predict a number within a specified range. For either task, a single model must meet the privacy and performance requirements together.
+
+An existing model, the **encoder**, converts each input into numbers. Its parameters stay fixed. A smaller model, the **prediction head**, learns to predict the target from those numbers. A certificate records the evidence for selecting a head. A separate check determines whether the service may use that head for a particular request.
 
 [User guide](https://mohitkumarrostock.github.io/CertHead/) · [Model selection and authorization](https://mohitkumarrostock.github.io/CertHead/explorer.html) · [Scientific foundations](https://mohitkumarrostock.github.io/CertHead/foundations.html)
 
@@ -27,6 +29,12 @@ The other two checks concern privacy. They limit how much more likely a recipien
 
 A model that passed all nine checks can later lose permission to issue predictions. Each request requires current authorization and enough unused privacy allowance. Checking a past decision uses no additional allowance and grants no new permission.
 
+## Illustration with a language model
+
+A service could use a language model to represent a support request numerically. A prediction head could then estimate whether the request needs specialist review. An operator could compare the estimate with expert judgments. A separate capacity assessment would ask whether staff can handle the expected number of referrals.
+
+This example describes a possible application. A privacy bound for the randomized prediction message does not protect the text if the service also sends the original request. Performance on new requests and staffing needs would require evidence from the intended service.
+
 <a id="try-the-verifier"></a>
 
 <a id="verify-model-selection-and-authorization"></a>
@@ -43,7 +51,7 @@ python -m certhead report --out report.html
 
 ## Illustration with historical wind measurements
 
-The selected model met all nine requirements in each of five simulated periods. When authorization expired before the third decision, the service withheld 36 predictions. The third evaluation in `report.html` explains why the service changed models even though the previous one still met the requirements.
+In each of five simulated periods, the selected model met all nine requirements. When authorization expired before the third decision, the service withheld 36 predictions. The third evaluation in `report.html` explains why the service changed models even though the previous one still met the requirements.
 
 The study used historical wind measurements, assumed costs and simulated delays before measured power values became available. It provides no authorization for equipment control. The source repository at the v2.1.0 tag also includes [synthetic examples](https://github.com/MohitKumarRostock/CertHead/tree/v2.1.0/examples/).
 

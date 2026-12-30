@@ -1,6 +1,6 @@
 ---
-title: How CertHead assesses privacy and risk in AI systems
-description: What can an AI decision reveal? Explore the evidence for a prediction or a request for help, the limits of a certificate and a worked example.
+title: Joint privacy and risk certification for trustworthy AI
+description: CertHead assesses privacy, errors and cost for the same AI decision. A language-model study illustrates when a second source can help and what a call reveals.
 hide: [toc]
 ---
 
@@ -10,28 +10,27 @@ hide: [toc]
 
 <div class="ch-label">CertHead v2.2.0 &nbsp; / &nbsp; Python 3.10+</div>
 
-<a id="joint-privacy-and-risk-certification-for-trustworthy-ai"></a>
+<a id="how-much-can-an-ai-decision-reveal"></a>
 
-# How much can an <span class="ch-name">AI decision</span> reveal?
+# Joint privacy and risk certification for <span class="ch-name">trustworthy AI</span>
 
-CertHead is a framework for trustworthy AI. It assesses prediction errors, privacy and cost together. Each certificate explains which requirements a system meets and what evidence supports that conclusion.
+CertHead assesses whether an AI system can meet its performance requirements while limiting what its decisions reveal. Each certificate identifies the evidence, assumptions and limits of the conclusion.
 
 <div class="ch-links" markdown="1">
 
-[Read a first example](guide.md) [Try the software](tutorial.md)
+[How to read a certificate](guide.md) [Language-model example](language-models.md)
 
 </div>
 </div>
 
-Suppose a service needs a supporting record before it can answer a request. A second site may have the missing record. Even if the service keeps the text private, asking for help can reveal that the first site lacks the record. Is the improvement worth the cost? What can the second site infer?
+An AI service may reduce errors by asking for help. Even when the request text stays private, the call can reveal that the service lacks a record. An accurate prediction can also send more cases to reviewers than they can handle.
 
-CertHead is a framework for assessing questions like these before an organization decides whether to use an AI system. The assessment starts with the decision, the people or systems that can observe it and the consequences of an error.
+**Joint certification** asks whether the same model or decision rule meets the requirements for privacy and performance together. The assessment specifies what an observer can see, how errors affect the people using the service and which costs enter the comparison.
 
 <a id="what-makes-a-prediction-eligible-for-use"></a>
 <a id="how-does-certhead-adapt-a-model-to-a-new-task"></a>
 <a id="how-does-certhead-train-a-task-specific-model"></a>
 <a id="what-do-the-nine-certificates-establish"></a>
-
 <a id="two-decisions-a-certificate-can-support"></a>
 
 ## Which decision are you assessing?
@@ -47,7 +46,7 @@ CertHead is a framework for assessing questions like these before an organizatio
 
 A model might flag a case for human review or estimate a quantity such as power output. CertHead checks how well the model performs, how much review it needs and what information it discloses.
 
-[Nine requirements explained](certificates.md) · [How privacy works](privacy.md)
+[First prediction](tutorial.md) · [Nine requirements explained](certificates.md) · [How privacy works](privacy.md)
 
 </div>
 <div markdown="1">
@@ -71,7 +70,7 @@ A rule that changes how a service responds is called an intervention. CertHead c
 
 ## Why two sources can fail together
 
-Imagine that each site lacks an answer for 10 of the same 80 requests. If the two lists of missing answers are identical, the second site cannot fill a single gap. If the lists do not overlap, it has all 10 answers the first site lacks. The individual rates are the same in both examples.
+Consider 80 requests. Each of two sites lacks ten records. If the two lists of missing answers are identical, the second site cannot fill a single gap. If the lists do not overlap, it has all 10 answers the first site lacks. Knowing each site’s rate of missing records cannot distinguish these two situations.
 
 In the [worked example](joint.md), the service can make at most one call for every five requests. The **instruction** identifies which request receives help or says that no call is made. A study can reach three conclusions.
 
@@ -83,6 +82,18 @@ In the [worked example](joint.md), the service can make at most one call for eve
 
 A reviewer can verify the calculation in all three cases. A verified record can therefore explain why a rule failed.
 
+## Illustration with a language-model service
+
+A model judged whether a passage supported a statement. The service needed the passage before it could return the judgment. A second site could supply a missing passage. It could not correct an error in the judgment itself.
+
+The [study of 2,147 recorded judgments](language-models.md) combines observed errors with assumptions about missing passages, delays and costs. When the observer sees only the call instruction, the rule meets all requirements under those assumptions. Revealing which site supplied the answer makes the same rule fail the privacy test.
+
+**What is the call worth?** The smallest expected saving is about 0.008461 units per 1,000 requests. One unit is the cost assigned to one failure. An extra charge of 0.089 units per 1,000 calls removes the assurance of a saving. The result identifies a price worth investigating before a service team commits to a second source.
+
+[Compare charges](intervention/cost.html) · [Assess a proposed use](application.md) · [Reproduce the study](language-models.md#reproducible-assessment)
+
+The example concerns a decision to seek help. Claims about generated text or financial returns in a working service require separate evidence.
+
 <a id="from-research-to-software"></a>
 <a id="scientific-basis-of-the-risk-and-privacy-guarantees"></a>
 <a id="when-may-a-model-issue-a-prediction"></a>
@@ -93,7 +104,7 @@ A reviewer can verify the calculation in all three cases. A verified record can 
 
 **Privacy.** A mathematical guarantee names the information being protected and everything the observer can see. A guarantee about a single call instruction leaves answer text, repeated messages and service logs outside its scope.
 
-**Performance.** For the separate prediction assessment, [seven performance bounds](foundations.md) hold together with probability at least 96% under the stated assumptions. The evaluation records stay fixed. The probability refers to the random noise added to protect those records during screening and evaluation. It tells us nothing by itself about accuracy on new requests.
+**Performance.** For the separate prediction assessment, [seven performance bounds](foundations.md) hold together with probability at least 96% under the stated assumptions. The evaluation records stay fixed. The probability refers to the random noise added to protect those records during screening and evaluation. Accuracy on future requests requires separate evidence.
 
 **Permission to operate.** An organization still has to check whether the system in use matches the assessment. The [monitoring guide](operations.md) explains when to withhold a prediction or repeat an assessment.
 

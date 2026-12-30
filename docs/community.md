@@ -1,6 +1,6 @@
 ---
-title: Three ways to test a prediction service
-description: Three notebooks explore review workload, permission to predict and the checks a reviewer can repeat from recorded evidence.
+title: Practical studies of prediction, workload and reliability
+description: Three Python notebooks show how review capacity affects model selection, when permission to predict expires and how to verify a recorded decision.
 hide: [toc]
 ---
 
@@ -8,9 +8,11 @@ hide: [toc]
 
 <a id="reproducible-examples-and-independent-evaluation"></a>
 
-# Three ways to test a prediction service
+<a id="three-ways-to-test-a-prediction-service"></a>
 
-Can a model find enough faults with only a few people available to review them? When must the service stop predicting? Can someone else reconstruct the decisions later? Each notebook examines one of these questions using [CertHead v2.1.0](https://pypi.org/project/certhead-ai/2.1.0/).
+# Prediction, review workload and reliability
+
+A service can meet an accuracy target and still require more reviews than a team can provide. It can also lose permission to predict while waiting for new evidence. Three notebooks use [CertHead v2.1.0](https://pypi.org/project/certhead-ai/2.1.0/) to explore these limits and show how another team can check the results.
 
 For a check without a notebook, the [evaluation kit](evaluation.md) reproduces the historical model choices. A separate [v2.2.0 study](joint.md) asks when a service should seek assistance. Its results depend on how often both sources lack an answer and what a recipient can see.
 
@@ -18,7 +20,9 @@ Two examples run in a browser. The [prediction demonstration](https://mohitkumar
 
 <a id="choose-a-notebook"></a>
 
-## Which notebook fits your question?
+<a id="which-notebook-fits-your-question"></a>
+
+## Choosing a notebook
 
 Each notebook runs on a CPU in a separate Python 3.10 or later session. Its first code cell installs the package. The examples need no repository copy, API keys, cloud storage or data uploads. A hosted session should use only the public or synthetic data provided.
 
@@ -31,7 +35,9 @@ In Colab, **Runtime → Run all** executes the cells in order after you review t
 
 <a id="fit-a-privacy-preserving-classifier"></a>
 
-### How many inspections are enough?
+<a id="how-many-inspections-are-enough"></a>
+
+### Fault detection under a review limit
 
 A classifier uses synthetic temperatures to flag bearings for inspection. The notebook compares two limits on the fraction flagged on average, 45% and 10%. It then asks whether 50 records provide enough evidence to justify training.
 
@@ -44,9 +50,11 @@ A classifier uses synthetic temperatures to flag bearings for inspection. The no
 
 <a id="monitor-and-recertify"></a>
 
-### When can predictions resume?
+<a id="when-can-predictions-resume"></a>
 
-A model estimates power from synthetic measurements. Four evaluations apply review limits of 45%, 45%, 10% and 45%. After each decision, the notebook checks that the previous permission has ended, even when the same model qualifies again.
+### Suspension and renewed permission
+
+The candidate models estimate power from synthetic measurements. Their parameters stay fixed during the four evaluations. The review limit starts at 45% for two periods, falls to 10% and returns to 45%. The notebook checks that each new decision ends the previous permission, even when the same model qualifies again.
 
 [Open in Colab](https://colab.research.google.com/github/MohitKumarRostock/CertHead/blob/main/notebooks/03-monitor-renew.ipynb) · [View on GitHub](https://github.com/MohitKumarRostock/CertHead/blob/main/notebooks/03-monitor-renew.ipynb)
 
@@ -59,7 +67,9 @@ A model estimates power from synthetic measurements. Four evaluations apply revi
 
 <a id="verify-model-selection-decisions"></a>
 
-### Can a reviewer reproduce the decisions?
+<a id="can-a-reviewer-reproduce-the-decisions"></a>
+
+### Reproducing a model choice
 
 A simulation uses historical turbine measurements. The notebook reconstructs five decisions, converts a bound on prediction error into kilowatts and tests whether changing one count in the record causes verification to fail.
 
@@ -74,7 +84,9 @@ For a formal evaluation, the [installation procedure](validation.md#v1-install-f
 
 <a id="contribute-an-evaluation"></a>
 
-## What makes an evaluation useful to another team?
+<a id="what-makes-an-evaluation-useful-to-another-team"></a>
+
+## Evidence another team can check
 
 1. **A question chosen in advance.** The [validation protocol](validation.md) identifies testable claims. An evaluator records the method and expected outcome before testing. An independent mathematical review requires a derivation before the reviewer sees the reference solution.
 2. **A record of every attempt.** The [local report template](https://raw.githubusercontent.com/MohitKumarRostock/CertHead/main/validation/REPORT_TEMPLATE.md) covers obstacles and unexpected results. A test can succeed when the service withholds a prediction. For example, that is the required outcome after authorization expires.
@@ -86,7 +98,9 @@ Suspected privacy leaks, incorrect certificates and unauthorized predictions req
 
 <a id="applications-of-fixed-encoders"></a>
 
-## Which applications have been studied?
+<a id="which-applications-have-been-studied"></a>
+
+## Completed examples and proposed applications
 
 Each example starts with an **encoder**, a function that turns an input into numerical features. A candidate model uses one feature divided into two to four intervals. The encoder, input preparation, feature and interval boundaries must all be chosen independently of protected records. CertHead supports several [types of encoder](own-data.md#choose-an-encoder).
 
@@ -102,7 +116,9 @@ The table separates completed examples from proposals for a new application stud
 
 <a id="ask-report-or-contribute"></a>
 
-## Where to ask questions and share work
+<a id="where-to-ask-questions-and-share-work"></a>
+
+## Questions, contributions and reporting
 
 | Purpose | Destination |
 |---|---|

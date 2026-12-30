@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="description" content="How often can two sources make the same mistake before asking for help becomes ineffective? A CertHead study examines privacy, errors, costs and limits on calls.">
-<title>CertHead · When shared mistakes rule out a second opinion</title>
+<title>The cost of shared errors | CertHead · Joint privacy and risk certification for trustworthy AI</title>
 <style>
 :root{--ink:#142f41;--muted:#466171;--green:#00685c;--line:#ccdcd9;--pale:#e6f3ef;--rust:#973811}
 *{box-sizing:border-box}
@@ -97,15 +97,15 @@ header .brand a{text-decoration:none}
 <main>
 <div class="lead">
 <div>
-<div class="label">Trustworthy AI</div>
+<div class="label">CertHead · Joint privacy and risk certification for trustworthy AI</div>
 <h1>When do shared mistakes rule out a second opinion?</h1>
-<p class="intro">A service can ask a second source for help. If both sources are wrong, choosing between their answers cannot correct the mistake. Can any rule for making calls keep errors and costs low enough while limiting what each call reveals?</p>
+<p class="intro">A service can ask a second source for help on at most one in five requests. When both answers are wrong, choosing between them cannot prevent a failure. CertHead determines when that limit rules out every option under the specified privacy, error and cost requirements.</p>
 </div>
 <figure aria-labelledby="example">
 <h2 id="example">One more shared error changes the decision</h2>
 <p>In a set of 1,801 artificial cases, both sources give a wrong answer 342 times. One rule still meets all the requirements. At 343 shared errors, every allowed rule fails.</p>
 <table>
-<thead><tr><th scope="col">Shared errors</th><th scope="col">Best safety margin</th></tr></thead>
+<thead><tr><th scope="col">Shared errors</th><th scope="col">Best margin across tests</th></tr></thead>
 <tbody><tr><th scope="row">342</th><td>1/966500</td></tr>
 <tr><th scope="row">343</th><td>−9589/17406665</td></tr></tbody>
 </table>
@@ -125,15 +125,17 @@ header .brand a{text-decoration:none}
 <section>
 <div class="label">Mathematical result</div>
 <h2>How often can both sources be wrong?</h2>
-<p>With fixed reference answers and at most 5,000 cases, the largest share of shared errors that still allows a solution is <strong>342/1,801</strong> under the study assumptions. A preliminary test ruled out all options in 79 of 120 artificial examples. The full calculation confirmed those exclusions and found six more.</p>
+<p>With fixed reference answers and at most 5,000 cases, the highest rate of joint errors compatible with a solution is <strong>342/1,801</strong> under the study assumptions. A preliminary test ruled out all options in 79 of 120 artificial examples. The full calculation confirmed those exclusions and found six more.</p>
 </section>
 <section>
 <div class="label">Illustration with language models</div>
 <h2>Could choosing another answer help?</h2>
-<p>Two language models ranked three prepared responses for each of 15 artificial requests. Both models were wrong five times in one presentation order and four in the other. Even four errors in 15 cases exceed the 20% limit.</p><p>The recipient saw five randomized messages and the resulting instruction. Changing one assigned binary value could make any observed result at most four times as likely. The guarantee excludes prompts, returned text and logs.</p>
+<p>Two FLAN-T5 language models ranked three prepared responses for each of 15 artificial requests. Both models were wrong five times in one presentation order and four in the other. Even four errors in 15 cases exceed the 20% limit.</p><p>The recipient saw five randomized messages and the resulting instruction. Changing one assigned binary value could make any observed result at most four times as likely. The guarantee excludes prompts, returned text and logs.</p>
 </section>
 </div>
 <section class="publication">
+<h2>What would a comparison of suppliers require?</h2>
+<p>An operator comparing two suppliers needs paired results on the same requests. Their individual accuracy scores cannot establish how often both fail together. If that overlap alone breaches the error limit, changing which supplier receives a call cannot solve the problem. The operator would need a different source of evidence or a different way to answer.</p>
 <h2>How can another team check a new case?</h2>
 <p>The <a href="https://mohitkumarrostock.github.io/CertHead/research-evaluation.html">review protocol</a> begins with a new artificial case. Reviewers record their calculations before running the software. The <a href="plan.html">registration form</a> prepares a local file and sends no data.</p>
 <p>The experiment uses CertHead v2.1.0 to predict the chance that the first answer is wrong. The <a href="https://github.com/MohitKumarRostock/CertHead/tree/main/research/12.19">source and evidence</a> include the test results and <a href="CITATION.cff">software citation</a>.</p>

@@ -36,6 +36,8 @@ The [research repository](https://github.com/MohitKumarRostock/certified-private
 
 ## Research on when to ask for help
 
+The [language-model illustration](language-models.md) uses summary counts from recorded judgments. The [Stanford Natural Language Inference corpus](https://aclanthology.org/D15-1075/) supplies the language task. The [evaluation program](https://github.com/MohitKumarRostock/CertHead/blob/main/evaluation/2.2.0/check_cost.py) specifies the group counts and the separate assumptions about service availability, timing and cost. A report of this calculation should identify both the study and the version of the software.
+
 **CertHead project (2026).** [*Qualification of joint privacy and risk assessments under incomplete evidence*](https://mohitkumarrostock.github.io/CertHead/research/12.26/CertHead-Phase-12.26.pdf). Phase 12.26. [Joint certification for decision services](https://mohitkumarrostock.github.io/CertHead/research/12.26/CertHead-Phase-12.25.pdf) · [Research software 0.1.0rc3](https://github.com/MohitKumarRostock/CertHead/tree/main/research/12.26) · [Citation metadata](https://github.com/MohitKumarRostock/CertHead/blob/main/research/12.26/CITATION.cff)
 
 **CertHead project (2026).** [*Joint privacy and risk certification for trustworthy AI. Necessary conditions for private intervention and verification of a consolidated research implementation*](https://mohitkumarrostock.github.io/CertHead/research/12.19/CertHead-Phase-12.19.pdf). [Research software 0.1.0rc2](https://github.com/MohitKumarRostock/CertHead/tree/main/research/12.19) · [Citation metadata](https://github.com/MohitKumarRostock/CertHead/blob/main/research/12.19/CITATION.cff)

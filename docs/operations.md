@@ -2,23 +2,29 @@
 
 <a id="monitoring-recertification-and-recovery"></a>
 
-# When must a service stop or resume predictions?
+<a id="when-must-a-service-stop-or-resume-predictions"></a>
 
-A model can meet all nine requirements today and lose permission to predict tomorrow. The **evaluation result** describes how the model performed on a particular set of records. **Authorization** determines whether the service may issue a prediction now. CertHead checks authorization on each request.
+# Monitoring a model’s permission to predict
 
-These rules apply to **shadow evaluation** in versions 2.1.0 and 2.2.0. Trial predictions run alongside the existing process while operators retain control. The separate [assessment of a decision to request help](joint.md) in v2.2.0 grants no permission to operate a service.
+A service may have strong evidence that a model performed well last month but no evidence about recent requests. CertHead therefore distinguishes an **evaluation result**, which applies to a specified set of records, from **authorization**, which determines whether the service may issue a prediction now.
+
+Versions 2.1.0 and 2.2.0 check authorization on every request during **shadow evaluation**. The model runs alongside the existing process. Its predictions cannot influence actual decisions. The separate [assessment of a decision to request help](joint.md) in v2.2.0 grants no permission to operate a service.
 
 <a id="what-recertification-checks"></a>
 
-## Why repeat the evaluation?
+<a id="why-repeat-the-evaluation"></a>
 
-Later records may yield different results for the same model. Each scheduled evaluation uses a new set of records with known outcomes, called labels. These records must be separate from those used earlier. The function that extracts features (the encoder) and all candidate models stay fixed.
+## Evidence for continued use
+
+The same model may perform differently as the mix of requests changes. Each scheduled evaluation uses fresh records with known outcomes, called labels. None of these records may have appeared in an earlier set. The function that extracts features (the encoder) and the candidate models stay fixed.
 
 The plan allows one to five evaluations. Each time, CertHead checks all nine requirements for every candidate. It can renew permission for the current model, select a qualifying replacement or withhold predictions. The application must schedule checks for incoming labels. A delay can leave a model without permission to predict even though a reviewer can still verify its earlier results.
 
 <a id="before-the-first-request"></a>
 
-## What must be in place before the first request?
+<a id="what-must-be-in-place-before-the-first-request"></a>
+
+## Responsibilities before the first request
 
 1. The encoder and task must match the approved plan. Screening, training and evaluation must use separate records. The [privacy ledger](privacy.md) records the budget used. It belongs in trusted local storage with the registry of record identifiers.
 2. Each evaluation set needs a delivery window and an ordered list of record identifiers. The plan and delivery schedule each have an identifier. Both identifiers need trusted copies separate from the files they verify. After the run starts, the operator also saves the initial history identifier (`tip`).
@@ -29,11 +35,13 @@ The plan allows one to five evaluations. Each time, CertHead checks all nine req
 
 <a id="label-delivery-and-authorization-expiry"></a>
 
-## What happens if the next results arrive late?
+<a id="what-happens-if-the-next-results-arrive-late"></a>
 
-Two time limits matter. The **delivery window** specifies when an evaluation may begin. The **authorization lifetime** specifies how long the service may predict after a qualifying decision. If authorization expires before the next decision, predictions must stop.
+## Late results and expiry of permission
 
-Starting an evaluation also interrupts permission to predict, even if time remains. Once the run enters `CHECKING`, the software object that issued earlier predictions can no longer supply them.
+The **delivery window** sets the earliest and latest times at which an evaluation may begin. The **authorization lifetime** limits how long the service may predict after a qualifying decision. If authorization expires before the next decision, predictions must stop.
+
+The next evaluation can also interrupt predictions before the expiry time. As soon as the run enters `CHECKING`, the previous prediction client loses permission to issue predictions.
 
 **Illustration with historical measurements.** In the [wind power simulation](wind.md), an authorization issued at 00:00 UTC on 3 March 2015 lasted 95 days. It expired at 00:00 UTC on 6 June. The next decision occurred on 15 June. During the intervening nine days, the simulated service withheld 36 predictions.
 
@@ -41,7 +49,9 @@ Starting an evaluation also interrupts permission to predict, even if time remai
 
 <a id="additional-stopping-conditions"></a>
 
-## Does a missed deadline always stop predictions?
+<a id="does-a-missed-deadline-always-stop-predictions"></a>
+
+## Site policy after a missed deadline
 
 A deadline can pass while the current model still has permission to predict. If site policy requires an immediate stop, the application must enforce that rule on every request, alongside CertHead’s authorization check.
 
@@ -51,7 +61,11 @@ A [separate prototype](evidence.md#two-synthetic-tasks) blocked predictions afte
 
 <a id="register-delivery-windows"></a>
 
-## How to register the times and records for each evaluation
+<a id="how-to-register-the-times-and-records-for-each-evaluation"></a>
+
+## Registering the evaluation schedule
+
+The application records which cases it expects and when their outcomes should arrive. This prevents a late or incomplete delivery from silently changing the group of cases under review.
 
 ```text
 commit(plan, windows, *, expected_plan)
@@ -81,7 +95,9 @@ The manifest stores a checksum of each ordered list. The lists and manifest must
 
 <a id="check-whether-the-next-batch-is-ready"></a>
 
-## How to check whether the next batch is ready
+<a id="how-to-check-whether-the-next-batch-is-ready"></a>
+
+## Checking whether a batch is complete
 
 The application calls `poll` once for each check. CertHead installs no background service. Depending on the time and the state of the run, `poll` may call the three functions below. The application supplies each function. Its argument, `name`, identifies the scheduled evaluation.
 
@@ -120,7 +136,9 @@ A direct call to `task.observe` or `track.observe` bypasses delivery checks. If 
 
 <a id="read-the-live-dashboard"></a>
 
-## How to check current permission on the dashboard
+<a id="how-to-check-current-permission-on-the-dashboard"></a>
+
+## Current and historical results on the dashboard
 
 The live dashboard runs on the trusted computer. `TRACK` is the run directory, `LEDGER` is the matching SQLite database path and `PLAN_ID` is the independently retained plan identifier. That identifier contains 64 lowercase hexadecimal characters.
 
@@ -148,7 +166,9 @@ The upper panel checks current authorization every five seconds while the dashbo
 
 <a id="model-selection-renewal-and-recertification"></a>
 
-## When does CertHead change models?
+<a id="when-does-certhead-change-models"></a>
+
+## Evidence required to replace a model
 
 At the first evaluation, CertHead considers only models that meet all nine requirements. It selects the one with the lowest upper bound on expected cost. A tie goes to the model with the smaller upper bound on prediction risk. If a tie remains, the smaller candidate index wins.
 
@@ -160,9 +180,11 @@ Two other decisions keep the same model. `RENEW` means it passed consecutive eva
 
 <a id="restoring-a-run-after-an-upgrade"></a>
 
-### Does restarting restore an expired authorization?
+<a id="does-restarting-restore-an-expired-authorization"></a>
 
-A restart cannot restore expired permission. Before an upgrade, the operator stops the processes that issue predictions. The run then resumes with the same database and trusted plan identifier. CertHead retains the latest time it has ever observed (`high_water`), even across restarts.
+### Restoring a run after a restart
+
+A restart cannot restore expired permission. For a controlled restart, the operator stops all processes that issue predictions. The run then resumes with the same database and trusted plan identifier. CertHead retains the latest time it has ever observed (`high_water`), even across restarts.
 
 | Expiry reason | Meaning |
 |---|---|

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="When one site lacks a record, could another site help? CertHead tests when a rule for requesting help controls failures, disclosure and cost.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>CertHead · Asking a second source for missing evidence</title>
+<title>The value of a second source | CertHead · Joint privacy and risk certification for trustworthy AI</title>
 <style>
 *{box-sizing:border-box}
 html{color:#142f41;background:#f7f9f8;font:16px/1.54 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
@@ -26,21 +26,21 @@ footer{margin-top:22px}footer .bar{font-size:13px;color:#dcebea}details{margin-t
 <header><div class="bar"><div class="brand"><span>◫</span> CertHead</div><nav aria-label="Contents"><a href="../../">Documentation</a><a href="#method">Method</a><a href="#review">Evaluation</a><a href="#files">Downloads</a></nav></div></header>
 <main>
 <div class="hero">
-<div><div class="tag">Research 12.26 · 0.1.0rc3</div>
+<div><div class="tag">CertHead · Joint privacy and risk certification for trustworthy AI</div>
 <h1>Can a second source help when evidence is missing?</h1>
-<p class="lead">One site might have a record that another lacks. Calling the second site can prevent a failure, but the call takes time, costs money and can reveal information. CertHead checks these trade-offs for a rule chosen in advance.</p>
+<p class="lead">A second site may have a record the first site lacks. Asking for it can prevent a failure, but each call costs money and can reveal information. CertHead tests whether the same rule meets the privacy, risk and cost requirements even when some replies arrive late.</p>
 <div class="links"><a class="primary" href="CertHead-Phase-12.25-Demonstration.html">Explore eight examples →</a><a href="CertHead-Phase-12.26.pdf">Software test results</a></div></div>
 <aside><div class="tag">Illustration with language models</div><h3>When a missing record counts as a failure</h3>
-<p>Both sites use the same model to judge whether a passage supports a statement. A wrong answer or a missing record counts as a failure. Each site has a 12% chance of missing the record. The chance that both lack it is at most 2%. At most 5% of all calls may arrive late.</p>
+<p>Both sites use the same language model to decide whether a passage supports a statement. The service must supply the judgment and the passage. A wrong judgment or a missing passage counts as a failure. The study assumes that each site lacks the passage on 12% of requests, that both lack it on at most 2% and that at most 5% of calls arrive late.</p>
 <div class="chart" role="img" aria-label="Worst expected failure on 2,147 SNLI cases. First site alone 17.118 percent. With the rule for calling the second site 16.410 percent. Common scale from zero to twenty percent.">
 <div class="line">First site alone <b>17.118%</b></div><div class="strip"><div style="width:85.59%"></div></div>
 <div class="line">With the rule for calls <b>16.410%</b></div><div class="strip"><div class="accent" style="width:82.05%"></div></div>
 <div class="line"><span>0%</span><span>Failure limit 20%</span></div></div>
-<p class="note">The bars show the highest expected failure rate on 2,147 Stanford Natural Language Inference (SNLI) cases under the assumed conditions. On 1,000 cases from another dataset, SciTail, the rule failed at least one requirement. These results cannot predict performance in a working service.</p></aside>
+<p class="note">The bars show the highest expected failure rates on 2,147 Stanford Natural Language Inference (SNLI) cases under the assumed conditions. On 1,000 cases from another dataset, SciTail, the rule failed at least one requirement. These results cannot predict performance in a working service.</p></aside>
 </div>
 <section id="method"><div class="tag">Framework</div><h2>What does the evidence establish?</h2>
 <div class="cols"><article><h3>What can the recipient learn?</h3><p>The recipient sees messages that include random variation and the instruction they produce. Changing a single binary input can make any visible event at most four times as likely, in either direction. The limit covers one decision. It excludes prompts, answers, logs and repeated use.</p></article>
-<article><h3>What counts as an improvement?</h3><p>The study checks prediction errors, failures overall and failures among cases without a call. The service must have capacity for the calls. The rule must cost less than using either site alone. Costs use one failure as the unit. The study measured no financial return.</p></article>
+<article><h3>When is the call worth its cost?</h3><p>The rule must limit prediction error and failures, both overall and among requests without a call. It must stay within the call budget and cost less than using either site alone. A late call can incur the full charge without preventing a failure. Costs use units of one failure. Financial returns require separate evidence.</p></article>
 <article><h3>What if the evidence is incomplete?</h3><p>The evidence can support the rule, show a violation or leave the question open. In a restricted model, a separate calculation checks whether any one distribution of cases fits the evidence and meets all five requirements at once.</p></article></div></section>
 <section id="review"><div class="grid"><div><div class="tag">Independent review</div><h2>Can you predict the decisions?</h2><p>The review package includes eight artificial cases without solutions. Reviewers record any answers they have already seen. They give their predictions to another person for safekeeping before opening the worked examples and report every disagreement.</p>
 <div class="links"><a href="CertHead-Phase-12.26-Review.zip">Reviewer package</a><a href="CertHead-Phase-12.26-Methods.zip">Reproduction methods</a><a href="../../integrated-evaluation.html">How to participate</a></div></div>
@@ -57,5 +57,5 @@ python -ISB run.py demo science --summary
 python -ISB check.py --full</pre>
 <details><summary>What does verification establish?</summary><p>The verifier checks that the decision follows from the recorded inputs. A correct calculation can show that the rule fails.</p></details></div></div></section>
 </main>
-<footer><div class="bar"><span>CertHead · Research software RC3 · Study 12.26</span><a href="https://github.com/MohitKumarRostock/CertHead">Project repository</a></div></footer>
+<footer><div class="bar"><span>CertHead · Research software 0.1.0rc3 · Studies 12.25 and 12.26</span><a href="https://github.com/MohitKumarRostock/CertHead">Project repository</a></div></footer>
 </body></html>

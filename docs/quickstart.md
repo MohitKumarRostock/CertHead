@@ -2,19 +2,23 @@
 
 <a id="binary-classification-and-bounded-regression"></a>
 
-# How to predict a category or a numerical value
+<a id="how-to-predict-a-category-or-a-numerical-value"></a>
 
-The same measurements can answer two questions. Is output high or low? How much power is the machine producing? **Binary classification** assigns a score to one of two categories. **Bounded regression** estimates a numerical value within a specified range.
+# Classification and prediction of numerical values
 
-**Illustration with synthetic measurements.** Sensor readings arrive before the meter reports power in kilowatts. Both tasks use a fixed **encoder**, a function that turns readings into numerical features. CertHead trains several models on those features and checks each model against [nine requirements](certificates.md).
+A service may need a category, an estimate or both. **Binary classification** assigns a score to one of two categories. **Bounded regression** estimates a numerical value within a specified range.
 
-A model needs current authorization for every prediction. The example runs in **shadow mode**. The trial records what the model predicts while the existing process retains control of the machine.
+**Illustration with synthetic measurements.** Sensor readings arrive before a meter reports a machine’s power output. A classifier distinguishes high from low output. A regression model estimates the output in kilowatts. Both use a fixed **encoder**, a function that turns readings into numerical features. CertHead trains several models on those features and checks each against [nine requirements](certificates.md).
 
-## Install CertHead
+In both tasks, meeting all nine requirements allows a model to qualify for a trial. Each prediction also needs current authorization. In this **shadow evaluation**, the application records predictions while the existing process retains control of the machine.
+
+<a id="install-certhead"></a>
+
+## Python environment and installation
 
 The commands reproduce the example with [certhead-ai v2.1.0](https://pypi.org/project/certhead-ai/2.1.0/) in a separate Python 3.10 or later environment. Version 2.2.0 supports the same prediction commands and also [evaluates decisions to request assistance](joint.md).
 
-The package to install from PyPI is `certhead-ai`. Python imports it as `certhead`. The package listed on PyPI as `certhead` belongs to a different project.
+The package name for installation from PyPI is `certhead-ai`. The import name in Python is `certhead`. A different project uses `certhead` as its package name on PyPI.
 
 In Windows PowerShell, replace the `source` command with `.venv\Scripts\Activate.ps1`.
 
@@ -31,7 +35,9 @@ The final command [checks the published results of a historical simulation](veri
 
 <a id="train-and-evaluate-both-models"></a>
 
-## Run the two prediction examples
+<a id="run-the-two-prediction-examples"></a>
+
+## Running both prediction tasks
 
 The example script comes with the [v2.1.0 source archive](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.1.0). After extraction, the command below runs from the directory containing `examples/`, with the virtual environment active. The script generates its own data. It needs no external model or credentials.
 
@@ -47,9 +53,11 @@ The script normally deletes its temporary files on exit. A study with protected 
 
 <a id="interpret-screening-evaluation-and-authorization-results"></a>
 
-## Did the model qualify, and may it predict now?
+<a id="did-the-model-qualify-and-may-it-predict-now"></a>
 
-The regression example might print the following lines.
+## Model selection and permission to predict
+
+A successful evaluation and an active authorization answer different questions. The regression example might report the following result.
 
 ```text
 Screen PROCEED
@@ -59,7 +67,7 @@ batch1 CERTIFY selected head 0
 
 A **prediction head** is the model that turns a selected feature into a prediction. The message `selected head 0` identifies the first model in the list of trained candidates.
 
-In this example, one in five records represents high output. The reference model provides a comparison using the first feature. Each candidate uses the second feature, which helps distinguish high output from low output.
+In this example, one in five records represents high output. The reference model uses the first feature. Each candidate uses the second feature, which helps distinguish high output from low output. The difference in features matters when interpreting any improvement.
 
 | Output | Interpretation | Next step |
 |---|---|---|
@@ -77,7 +85,9 @@ Noise added to protect the data can change which models qualify. Randomization i
 
 <a id="save-and-verify-the-evaluation-results"></a>
 
-## How to save and check the results
+<a id="how-to-save-and-check-the-results"></a>
+
+## Saving and verifying the evidence
 
 The following command saves a regression run in a new directory named `tutorial-run`. It requires a directory name that is still unused.
 
@@ -105,7 +115,9 @@ The option `--kind binary` selects classification and requires a different outpu
 
 <a id="how-certhead-uses-the-data-at-each-stage"></a>
 
-## Which data does each step use?
+<a id="which-data-does-each-step-use"></a>
+
+## How each stage uses the records
 
 1. **Design.** `Task.design` reads 1,000 public synthetic records. The encoder returns the features in a fixed order. A threshold of 12 divides the second feature into two intervals. The plan reserves three separate sets of 12,000 records for screening, training and evaluation.
 2. **Training.** `task.start` checks the plan identifier and reserves the privacy budget. Screening determines whether training can proceed. If it can, CertHead fits the candidate models and holds them fixed during evaluation.

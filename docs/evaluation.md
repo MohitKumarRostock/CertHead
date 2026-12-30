@@ -1,5 +1,5 @@
 ---
-title: How to check a prediction study
+title: Evaluating prediction decisions in CertHead 2.1.0
 description: Repeat five model choices, check a mathematical result or see whether a verifier detects a change to the evidence.
 hide: [toc]
 ---
@@ -12,9 +12,11 @@ hide: [toc]
 
 <a id="evaluation-of-privacy-and-prediction-risk"></a>
 
-# How can I check a prediction study?
+<a id="how-can-i-check-a-prediction-study"></a>
 
-Did the same evidence lead to the same model choice? Did the calculation account for what a message reveals? The kit lets you explore both questions without a GitHub account.
+# Evaluating prediction decisions and privacy
+
+Can another team reproduce a model choice from the same evidence? How much could one prediction reveal about an input? The kit offers a software test and an independent mathematical exercise. Neither requires a GitHub account.
 
 <div class="ch-links" markdown="1">
 
@@ -23,11 +25,13 @@ Did the same evidence lead to the same model choice? Did the calculation account
 </div>
 </div>
 
-The v2.1.0 study uses a model that makes predictions from a fixed set of features. If you want to assess a rule for calling a second source, the [v2.2.0 guide](joint.md) and [evaluation kit](evaluate.md) cover that decision.
+In the v2.1.0 study, each model uses a fixed set of input features. The [v2.2.0 guide](joint.md) and [evaluation kit](evaluate.md) address a different decision, whether to ask a second source for help.
 
 [Submit an evaluation without GitHub](https://certhead-evaluation.coyswordfish5.chatgpt.site/) or [open a public GitHub issue](https://github.com/MohitKumarRostock/CertHead/issues/new?template=validation.yml).
 
-## Choose a starting point
+<a id="choose-a-starting-point"></a>
+
+## Three ways to examine the evidence
 
 <div class="ch-lessons" markdown="1">
 <div markdown="1">
@@ -40,11 +44,13 @@ The v2.1.0 study uses a model that makes predictions from a fixed set of feature
 
 <a id="explore-risk-workload-and-delayed-labels"></a>
 
-### How do errors and delays affect a decision?
+<a id="how-do-errors-and-delays-affect-a-decision"></a>
+
+### Error, workload and delays
 
 The **Nine certificates** view shows what each check measures and what a model needs to pass it.
 
-The **Experiments** view shows why averaging scores before measuring error can hide variation. It also asks how many review slots keep the chance of excess demand at or below 5% and why a delay in learning the correct answers can interrupt predictions.
+The **Experiments** view shows how averaging scores before measuring error can hide variation. It also examines the number of review slots needed to keep the chance of excess demand at or below 5%. A final example shows how a delay in learning the true outcomes can interrupt predictions.
 
 [Explore the framework and examples](https://mohitkumarrostock.github.io/CertHead/demo/)
 
@@ -57,7 +63,9 @@ The **Experiments** view shows why averaging scores before measuring error can h
 
 <a id="reproduce-model-selection-decisions"></a>
 
-### Can the software detect a changed result?
+<a id="can-the-software-detect-a-changed-result"></a>
+
+### Detection of a changed result
 
 The evaluation kit installs CertHead in a temporary Python environment and reconstructs the recorded decisions. It changes the number of candidate reports from 60 to 61 in a copy of the evidence and checks whether the verifier detects the discrepancy.
 
@@ -72,7 +80,9 @@ The evaluation kit installs CertHead in a temporary Python environment and recon
 
 <a id="review-risk-and-privacy-guarantees"></a>
 
-### Can I check the mathematics?
+<a id="can-i-check-the-mathematics"></a>
+
+### Calculation of error and privacy limits
 
 In the mathematical exercise (V3), reviewers find the lowest mean squared error for a small decision tree. They also compare how likely a message is for different inputs. Reviewers record both answers before viewing the study results or code. A separate exercise (V5) checks how privacy loss is counted.
 
@@ -81,15 +91,19 @@ In the mathematical exercise (V3), reviewers find the lowest mean squared error 
 </div>
 </div>
 
-**Illustration with historical measurements.** A [wind power simulation](wind.md) uses historical measurements with specified request times, label delays and costs. The demonstration displays the decisions. Reproduction requires an installation, reconstruction of the five decisions and verification of a deliberately altered copy.
+**Illustration with historical measurements.** A [wind power simulation](wind.md) combines historical measurements with assumed request times, delays in receiving measured power and costs. The browser displays the decisions. Reproducing them requires installation, reconstruction of the five decisions and a check that the verifier rejects an altered copy for the correct reason.
 
-## Which results does this kit cover?
+<a id="which-results-does-this-kit-cover"></a>
 
-The kit checks the model choices and whether the published wind study records agree. The [synthetic examples](assurance.md) cover different questions. How many positive cases receive a review in each group? How often does the team run out of slots? These [prototype checks](evidence.md) are separate from the kit.
+## Scope of the evidence
+
+The kit checks whether the model choices agree with the wind study records. The [synthetic examples](assurance.md) ask what fraction of positive cases in each group receive a review and how often the review team runs out of places. These [prototype checks](evidence.md) are separate from the kit.
 
 <a id="run-the-kit"></a>
 
-## How do I run the kit?
+<a id="how-do-i-run-the-kit"></a>
+
+## Running the evaluation locally
 
 [Step-by-step instructions, offline installation and reporting](reproduce.md)
 
@@ -101,7 +115,7 @@ The kit checks the model choices and whether the published wind study records ag
 python -I reproduce.py
 ```
 
-The program writes a local file named `attempt-01.json`. It includes a separate calculation from the published lower and upper bounds and the event log. One report records three results.
+The program saves the results in `attempt-01.json` on the local computer. This file includes a separate calculation using the published bounds and event log. A single report records three outcomes.
 
 - **V1** checks the package installation.
 - **V2** reconstructs the five model selection decisions.
@@ -113,7 +127,9 @@ For a trial on another task, complete `APPLICATION_PLAN.md` privately before acc
 
 <a id="report-a-finding"></a>
 
-## Who will see my results?
+<a id="who-will-see-my-results"></a>
+
+## Confidentiality and public reporting
 
 The [report form](https://certhead-evaluation.coyswordfish5.chatgpt.site/) accepts summaries for all eight experiments. A maintainer receives the submission. Keep the receipt and full report locally. A redacted summary may appear on GitHub and the [dashboard](dashboard.md) only with separate consent. For an application trial (V8), a further consent option covers the application and encoder registration numbers and whether the trial observed a real industrial process. Public counts exclude reports without permission for publication.
 

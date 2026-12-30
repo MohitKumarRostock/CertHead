@@ -1,8 +1,14 @@
 # CertHead 2.2.0
 
-When a service lacks evidence, would a call to a second source reduce failures at an acceptable cost? What could the recipient of that call infer? The `certhead-ai` package checks both questions for a specified rule. It also retains the prediction tools for models that use an existing feature extractor.
+**CertHead · Joint privacy and risk certification for trustworthy AI**
+
+CertHead evaluates a prediction model and a rule for seeking assistance. The `certhead-ai` package supports both assessments. The prediction tools use a fixed feature extractor. The joint assessment asks whether one specified rule limits disclosure, controls failures and costs less than relying on either source alone.
 
 The [package guide](../../PACKAGE.md) gives a first example. The [guide to the results](notes.md) explains why the evidence can support the rule, exclude it or leave the decision open. The [scientific specification](../../src/certhead/joint/METHOD.md) defines how the study counts errors, treats delays and determines what each recipient can see.
+
+## Illustration with a language model
+
+A service may need to supply both an answer and the passage that supports it. Two sites can use the same recorded judgment but have different access to the passage. A second site can recover missing evidence when it has the passage and replies in time. Paying for the call helps only if the expected benefit covers that cost. The [worked example](https://mohitkumarrostock.github.io/CertHead/joint.html) shows how the conclusion changes when the recipient can identify which site supplied the answer.
 
 <a id="reconstruction-from-source"></a>
 

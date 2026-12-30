@@ -1,24 +1,31 @@
 <a id="python-api"></a>
 
-# How to use CertHead from Python
+<a id="how-to-use-certhead-from-python"></a>
 
-**Should a service ask for help?** The `certhead.joint` functions check a proposed rule for seeking assistance. They assess privacy, risk and cost under the stated assumptions. They run offline and grant no permission to operate a service.
+# Privacy and risk assessment in Python
 
-**May a model issue a prediction?** The `Task`, `Renewal` and `Inference` interfaces train and evaluate models, keep a history of decisions and check current permission to predict. In this **shadow evaluation**, the model runs alongside the existing process. The existing process retains control.
+CertHead supports two decisions. A team evaluating a service can test whether a rule for seeking assistance meets its privacy, risk and cost limits. A team evaluating a model can check whether it qualifies to make predictions on a trial basis.
+
+| Decision | Python interface | Scope |
+| --- | --- | --- |
+| When to ask for assistance | `certhead.joint` | An offline assessment of a specified rule. The calculation grants no permission to operate a service. |
+| Whether a model may predict | `Task`, `Renewal` and `Inference` | Training, evaluation and checks of current authorization. During this **shadow evaluation**, trial predictions cannot influence the existing decision process. |
 
 <a id="joint-assessment-of-an-intervention"></a>
 
-## Does the rule for requesting help meet the requirements?
+<a id="does-the-rule-for-requesting-help-meet-the-requirements"></a>
 
-Suppose a service sometimes lacks the evidence it needs to answer a request. It can ask another source for help. The request for help may itself reveal that evidence was missing. The result therefore depends both on what can go wrong and on what a recipient can see.
+## Assessment of a rule for requesting help
 
-Version 2.2.0 uses two inputs for this assessment.
+Two sources may each have a low failure rate and still fail on exactly the same requests. A call helps only when the alternative can supply a useful answer in time. Even when the request text stays local, the call can reveal that evidence was missing.
 
-- The **case** describes the population, when errors and missing answers can occur together, how the service chooses a request for assistance and how often assistance can arrive late.
+The `certhead.joint` module in v2.2.0 separates evidence about the service from the requirements it must meet.
 
-- The **agreement** describes what the recipient can observe, the largest permitted change in the probability of an observation and the additional charges per request and per call.
+- The **case** describes the population, how often errors and missing answers can coincide, how the service selects a request for assistance and how often assistance can arrive late.
 
-In this synthetic example, `joint.issue` produces a decision and the evidence behind it. The function `joint.verify` checks the record against both original inputs.
+- The **agreement** specifies what the recipient observes, the largest permitted ratio between observation probabilities, and additional charges per request and per call.
+
+**Illustration with synthetic evidence.** In a batch of five requests, the rule can call for help with at most one. The example uses `joint.issue` to produce a decision and a record of the calculation. The function `joint.verify` checks that record against both original inputs.
 
 ```python
 from certhead import joint
@@ -30,17 +37,19 @@ receipt = joint.verify(case, terms, record)
 print(receipt["verified"], receipt["status"], receipt["factor"])
 ```
 
-The program prints `True supported 17/8`. Each part answers a different question.
+The program prints `True supported 17/8`. These three values describe verification, the decision and the calculated privacy factor respectively.
 
 - `True` means the verifier reproduced the calculation from these inputs.
 
 - `supported` means the proposed rule meets the stated requirements for every distribution consistent with the evidence.
 
-- `17/8` is the largest ratio between the probabilities of the same observable instruction when only one request changes from having a primary answer to lacking one, or vice versa.
+- `17/8` is the largest factor by which an instruction can become more likely when the primary answer to one request changes from available to missing, or vice versa.
 
-Here the recipient sees which request the service selects for assistance or that it skips the call. The ratio does not cover prompt text, answer text or repeated disclosures.
+The recipient sees only which request is selected or that the service makes no call. The bound does not cover prompt text, answer text or repeated disclosures.
 
-### Which functions read and check the evidence?
+<a id="which-functions-read-and-check-the-evidence"></a>
+
+### Evidence, assumptions and verification functions
 
 | Function | Inputs and result |
 |---|---|
@@ -52,11 +61,13 @@ Here the recipient sees which request the service selects for assistance or that
 | `joint.dependence_limit(case, terms)` | Finds how far a common limit on absolute covariance can increase while the evidence still supports the rule. The case must allow zero covariance between the error and each absence indicator in both groups. The field `inclusive` tells whether a finite boundary qualifies. The chosen conditions need a new verified record. |
 | `joint.verify_prior(request, term, record)` | Checks a previous comparison of aggregate data under its original assumptions. This requires the original request, agreement and record. |
 
-Here covariance equals the probability of both an error and a missing answer minus the product of their separate probabilities. A limit on its absolute value permits deviations in either direction.
+**Interpreting covariance.** If errors and missing answers were independent, their joint probability would equal the product of their individual probabilities. Covariance is the actual joint probability minus that product. A bound on absolute covariance limits deviations in either direction.
 
-### What does a verified decision mean?
+<a id="what-does-a-verified-decision-mean"></a>
 
-A correct calculation can rule out the proposed intervention. The `status` field distinguishes three outcomes.
+### Interpretation of a verified decision
+
+A record can verify even when it rules out the proposed intervention. The `status` field distinguishes three outcomes.
 
 - **Supported** means the privacy condition holds and every distribution consistent with the evidence meets the risk and cost requirements.
 - **Unresolved** means privacy holds, but some distributions meet the other requirements and some do not.
@@ -68,7 +79,9 @@ Verification checks consistency. It cannot establish that the inputs are genuine
 
 <a id="prediction-with-a-fixed-encoder"></a>
 
-## How to train and evaluate a prediction model
+<a id="how-to-train-and-evaluate-a-prediction-model"></a>
+
+## Training and evaluation of a prediction model
 
 In versions 2.1.0 and 2.2.0, a fixed **encoder** converts an input into numbers called features. A **prediction head** is a model trained to predict an outcome using one selected feature. The [worked example](quickstart.md) predicts either a category or a numerical value within a specified range.
 
@@ -87,9 +100,11 @@ from certhead.monitor20 import commit, poll
 
 <a id="which-identifier-goes-where"></a>
 
-## Which identifier does each function require?
+<a id="which-identifier-does-each-function-require"></a>
 
-A task can have several evaluations. The **plan** defines the task and the schedule. The **history** records what happened, so its identifier changes after each evaluation. The **delivery manifest** specifies which records belong to each batch and when its evaluation may start.
+## Identifiers for plans, results and data deliveries
+
+A reviewer needs to know which plan governed the run, which results were current and which records belonged to each evaluation. The **plan** defines the task and schedule. The **history** records each decision, so its identifier changes after every evaluation. The **delivery manifest** identifies the records in each batch and the time window for starting its evaluation.
 
 | Identifier | Source | Use |
 |---|---|---|
@@ -103,7 +118,11 @@ The application needs trusted copies of the identifiers outside the files they v
 
 <a id="define-or-restore-a-prediction-task"></a>
 
-## How to define a task or restore a saved plan
+<a id="how-to-define-a-task-or-restore-a-saved-plan"></a>
+
+## Defining and restoring a prediction task
+
+The task design sets the reference model, the features available to each candidate and the conditions for evaluation. These choices must precede access to protected records.
 
 ```text
 Task.design(encoder, reference, *, kind, name, ambient, score_index, cuts,
@@ -143,7 +162,11 @@ periods = [dict(name="initial", n=12000, policy=policy),
 
 <a id="screening-training-and-evaluation"></a>
 
-## When does the software read the data?
+<a id="when-does-the-software-read-the-data"></a>
+
+## Access to training and evaluation records
+
+The initial check, called **screening**, asks whether the potential gain justifies training. CertHead leaves the training records unread if the evidence does not justify proceeding.
 
 ```text
 task.start(reference, screen, training, *, screen_keys, train_keys, ledger,
@@ -166,7 +189,11 @@ In an evaluation event, `focus` is either a candidate index or `None`. With an i
 
 <a id="resume-a-run-and-verify-its-recorded-decisions"></a>
 
-## How to resume a run and check its history
+<a id="how-to-resume-a-run-and-check-its-history"></a>
+
+## Restoring a run and checking its history
+
+A saved history allows a reviewer to reconstruct earlier decisions. Resuming a run also requires the database that records privacy use and current authorization.
 
 ```text
 Renewal.resume(*, out, ledger, plan_id)
@@ -193,7 +220,9 @@ verified = verify_renewal(export_path, expected_id=trusted_tip)
 
 `verify_renewal` repeats the recorded decisions from an export or run directory. Even a verified history has `deployable=False`. Only the active service can check current authorization. The [verification guide](verification.md) describes the calculations.
 
-### When the application manages its own data checks
+<a id="when-the-application-manages-its-own-data-checks"></a>
+
+### Data checks performed by the application
 
 The lower-level methods below require the application to validate readers and enforce binary labels of 0 or 1. `Task` checks those labels automatically. Neither `track.observe` nor `task.observe` checks when a batch arrived. The `poll` function handles that check.
 
@@ -209,9 +238,11 @@ track.client(encoder, *, expected_id)
 
 <a id="generate-and-decode-one-randomized-message"></a>
 
-## How one message produces a score and a review decision
+<a id="how-one-message-produces-a-score-and-a-review-decision"></a>
 
-The application supplies one input (`local_input`) and a stable identifier (`stable_input_token`) for that input. The client converts the input to a randomized integer. The receiver uses that single message for both outputs.
+## One message for both prediction and review
+
+A second randomized message could disclose more about the same input. Instead, the receiver obtains both the score and the decision to request review from a single message. The application supplies one input (`local_input`) and a stable identifier for it (`stable_input_token`).
 
 ```text
 Inference(track, encoder, *, expected_id)
@@ -235,7 +266,9 @@ The integer `symbol` selects a possible score, counting from zero. The receiver 
 
 <a id="handling-errors"></a>
 
-## What to check after an error
+<a id="what-to-check-after-an-error"></a>
+
+## Recovery after an error
 
 | Exception | Response |
 |---|---|

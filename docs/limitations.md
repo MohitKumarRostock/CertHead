@@ -1,31 +1,46 @@
+---
+title: The scope of a CertHead certificate
+description: Evidence for a pilot, the difference between uncertain findings and failed requirements, and the limits of conclusions about new cases.
+---
+
 <a id="scope-and-limitations"></a>
 
-# What does a certificate leave open?
+<a id="what-does-a-certificate-leave-open"></a>
 
-A model can meet the study’s requirements and still miss most cases in a small group. A decision to seek help can reduce expected cost under one set of assumptions and increase it under another. A certificate identifies the decision, the cases, the evidence and the privacy assumptions that support its conclusion. Applying that conclusion elsewhere requires a reason to believe the same conditions hold.
+# The scope of a CertHead certificate
+
+A certificate records which decision was assessed, which cases the evidence covers and what the observer could learn. These details determine how a team may use the result. A model can meet the overall requirements and miss most cases in one group. A rule for requesting help can reduce expected cost at one price and increase it at another.
 
 | Assessment | What a positive result establishes | What still needs evidence |
 |---|---|---|
 | [Scheduled prediction](certificates.md) | One prediction model meets all nine requirements on a specified set of records under the stated privacy mechanisms. | Future performance, outcomes in each group, peak review demand and protection of data used to train the encoder |
 | [Decision to seek help](joint.md) | A fixed rule satisfies risk and cost limits across all distributions consistent with the evidence. It also limits what the specified recipient can learn. | Accuracy of the inputs, actual delays, privacy of text and repeated disclosures, and financial return |
 
-Neither assessment establishes fairness across groups, resilience to changes outside the model, safety in autonomous operation or regulatory compliance. In a supervised pilot, people remain responsible for decisions. The plan identifies who handles a case when the service withholds a prediction, what other evidence is available and how reviewers check it.
+Neither assessment establishes fairness across groups, resilience to changes outside the model, safety in autonomous operation or regulatory compliance. In a supervised pilot, people remain responsible for decisions. The study plan identifies who handles a case when the service withholds a prediction, what other evidence is available and how reviewers check it.
 
 <a id="what-does-an-unresolved-result-mean"></a>
 
 <a id="inconclusive-and-unresolved-results"></a>
 
-## Why might the evidence leave a question open?
+<a id="why-might-the-evidence-leave-a-question-open"></a>
 
-**Inconclusive prediction requirement.** Suppose a model must have a risk of at most 0.10. An interval from 0.08 to 0.12 includes acceptable and unacceptable values. The evidence cannot settle the question. The model cannot qualify in that evaluation. The operator records the result and uses the planned alternative.
+## When the evidence cannot settle a decision
 
-**Unresolved intervention.** Suppose the privacy requirement holds, but the evidence permits several patterns of missing answers and errors. The proposed rule meets every risk and cost condition for some patterns and fails for others. A verified calculation can establish this uncertainty exactly. Better information about how often events coincide or how long calls take may narrow the possibilities. Inconsistent inputs yield no decision.
+**Uncertainty in a measured quantity.** Suppose a prediction model must have risk at most 0.10. An interval from 0.08 to 0.12 includes both acceptable and unacceptable values. The result is **inconclusive** and the model cannot qualify in that evaluation. The operator records the finding and follows the planned alternative.
 
-**Missing information.** If records omit defect type, grouping parts by predicted score cannot establish the fraction of defects of a particular type that the model finds. The [experimental safeguards](assurance.md) and [retrospective results](evidence.md#five-completed-industrial-cohorts) show which groups a study can assess from the available summaries.
+**Uncertainty about which events occur together.** A rule for seeking help can meet the privacy limit while its benefit depends on how often both sources lack an answer. If some patterns consistent with the evidence pass the risk and cost tests while others fail, the decision is **unresolved**. A verified calculation can establish this conclusion exactly.
+
+In this situation, collecting more counts for each source separately may leave the key question unanswered. Observations of both sources on the same requests, or better evidence about delays, may narrow the possibilities. Inconsistent inputs yield no decision.
+
+**A missing attribute.** If records omit defect type, grouping parts by predicted score cannot establish what fraction of defects of a particular type the model finds. The [experimental safeguards](assurance.md) and [retrospective results](evidence.md#five-completed-industrial-cohorts) show which groups a study can assess from the available summaries.
 
 <a id="questions-to-settle-before-a-pilot"></a>
 
-## What should a team settle before a pilot?
+<a id="what-should-a-team-settle-before-a-pilot"></a>
+
+## Evidence required before a pilot
+
+The first question is whether the proposed service fits the assessment. For example, the rule for requesting help assumes that two sources can supply the same underlying answer. Two language models that independently generate different answers may violate that assumption even if their measured error rates are equal.
 
 | Question | Why it matters |
 |---|---|
@@ -40,11 +55,13 @@ Neither assessment establishes fairness across groups, resilience to changes out
 
 <a id="interpretation-of-risk"></a>
 
-## Does low average risk mean every prediction is accurate?
+<a id="does-low-average-risk-mean-every-prediction-is-accurate"></a>
+
+## Average risk, individual errors and future performance
 
 The seven performance bounds for scheduled prediction describe fixed evaluation sets. Prediction risk averages squared errors across records and possible random messages. The squared error for one prediction can exceed the bound on the average. Results for the whole set leave other periods, sites and individual groups undetermined.
 
-An improvement is also relative to a particular comparison. If the reference model gets better while the candidate stays the same, the percentage reduction in risk can fall.
+The size of an improvement also depends on the reference. A candidate with risk 0.08 improves by 20% on a model with risk 0.10. If the reference risk falls to 0.08, the relative improvement disappears even though the candidate is unchanged.
 
 The expected workload is the average fraction of cases flagged for review. To estimate peak queue size or the chance of missing a deadline, a site also needs arrival times, review durations and unfinished work.
 
@@ -52,7 +69,9 @@ The mathematical framework separately considers independent samples from a popul
 
 <a id="integration-boundaries"></a>
 
-## Which conditions must the operator maintain?
+<a id="which-conditions-must-the-operator-maintain"></a>
+
+## Conditions for operating a service
 
 The scheduled evaluations in v2.1.0 and v2.2.0 divide one encoder feature into two to four intervals. A normalized score of at least 0.5 triggers review. For numerical prediction within a specified range, a true value at or above the midpoint defines a positive case. The guarantee that all performance bounds hold together covers at most five evaluation periods. A sixth period, different intervals or a new threshold requires a fresh assessment of the rules and their bounds.
 

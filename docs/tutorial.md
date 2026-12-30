@@ -5,9 +5,11 @@
 
 <a id="training-and-evaluation-of-a-private-classifier"></a>
 
-# Can a classifier find faults without overwhelming reviewers?
+<a id="can-a-classifier-find-faults-without-overwhelming-reviewers"></a>
 
-A classifier assigns a score to each item. A high score sends the item for inspection. A useful system must find enough faults and keep the expected workload within the review team’s capacity. What happens if the team can inspect only one item in ten?
+# Balancing fault detection and review workload
+
+A classifier assigns a score to each item. A high score sends the item for inspection. Reviewing more items can help find faults, but review teams have limited time. A useful test must ask both how many faults the model finds and how many inspections it requests.
 
 **Illustration with synthetic measurements.** A bearing reaches 35 °C in a room at 21 °C. A device uses the temperature difference to generate one randomized message. This limits what the recipient can infer about the input. The recipient uses the message to compute a score and decide whether to request inspection. The exercise provides no basis for an equipment safety policy.
 
@@ -19,7 +21,9 @@ The script uses Python 3.10 or later and [CertHead v2.1.0](https://pypi.org/proj
 
 <a id="1-create-a-virtual-environment"></a>
 
-## 1. Install CertHead in a separate environment
+<a id="1-install-certhead-in-a-separate-environment"></a>
+
+## 1. A separate environment for the example
 
 A virtual environment keeps the example’s packages separate from other Python projects. In Windows PowerShell, `.venv\Scripts\Activate.ps1` replaces the `source` command.
 
@@ -33,15 +37,17 @@ python -m pip install certhead-ai==2.1.0
 
 <a id="2-train-and-evaluate-the-classifier"></a>
 
-## 2. Compare a new classifier with a reference model
+<a id="2-compare-a-new-classifier-with-a-reference-model"></a>
+
+## 2. Comparison with a reference model
 
 An **encoder** turns measurements into the numbers a model uses, called features. This encoder returns the room temperature and the rise in temperature above the room reading. It stays fixed throughout the study.
 
 The **reference model** gives a point of comparison. It uses room temperature alone. Each candidate classifier, called a **prediction head**, uses the temperature rise alone. The rise falls into one of two intervals, below 12 °C or at least 12 °C.
 
-One in five synthetic bearings has a fault. The rise is 14 °C for every faulty bearing and 10 °C for the others. The interval therefore identifies the fault perfectly. Randomization means the recipient can still miss a fault or request an unnecessary review. A score of at least 0.5 triggers review.
+One in five synthetic bearings has a fault. The rise is 14 °C for a faulty bearing and 10 °C otherwise. The two intervals therefore separate the classes perfectly. A device sends a randomized message to limit what it reveals about the bearing. As a result, the recipient can still miss a fault or request an unnecessary inspection. A score of at least 0.5 triggers review.
 
-The plan limits the expected fraction of bearings flagged to 9/20 (45%). This fraction averages over the records and the random choices that generate messages. A particular batch may exceed 45%. A [separate calculation](assurance.md) examines the probability of exceeding the available capacity.
+The plan limits the expected fraction of bearings flagged to 9/20 (45%). The calculation averages over both the records and the possible messages. A particular batch can exceed 45%. A [separate calculation](assurance.md) examines the probability of exceeding review capacity.
 
 The script defines the task with 500 public records. It then uses three separate sets of 12,000 synthetic records each. **Screening** checks whether the evidence justifies training. If it does, the second set supplies training data. The third tests the resulting classifiers against the same requirements.
 
@@ -130,7 +136,9 @@ python bearing.py
 
 <a id="3-interpret-the-certificates-and-check-authorization"></a>
 
-## 3. What do the results allow?
+<a id="3-what-do-the-results-allow"></a>
+
+## 3. Interpreting the decision
 
 One possible run begins with these lines.
 
@@ -159,9 +167,11 @@ In the illustration, 35 − 21 = 14 °C puts the bearing in the upper interval. 
 
 <a id="4-test-how-the-workload-limit-and-sample-size-affect-the-decision"></a>
 
-## 4. What changes if fewer reviews or records are available?
+<a id="4-what-changes-if-fewer-reviews-or-records-are-available"></a>
 
-The two experiments change one setting at a time. Each starts from the original script and uses synthetic data.
+## 4. Effects of workload limits and sample size
+
+A team with less time for inspections faces a different problem from a team with too few examples to evaluate the model. Each of the following experiments starts from the original script and changes one setting on synthetic data.
 
 | Edit near the top of `bearing.py` | What to inspect |
 |---|---|

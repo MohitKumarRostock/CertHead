@@ -4,7 +4,7 @@ repo_url: https://github.com/MohitKumarRostock/CertHead
 repo_name: MohitKumarRostock/CertHead
 edit_uri: ""
 site_author: Mohit Kumar
-site_description: CertHead checks how well an AI system makes predictions, what its decisions reveal and when asking for help is worth the cost.
+site_description: Joint privacy and risk certification for trustworthy AI. CertHead assesses what a decision reveals, how often it may fail and whether its benefit justifies the cost.
 copyright: "CertHead 2.2.0 · Documentation © 2026 Mohit Kumar · CC BY 4.0"
 use_directory_urls: false
 theme:
@@ -38,13 +38,14 @@ markdown_extensions:
 nav:
   - Trustworthy AI: index.md
   - How to read a certificate: guide.md
+  - Language-model illustration: language-models.md
   - Assess a proposed use: application.md
   - Compare software and research releases: releases.md
   - Privacy and risk:
-    - When should a service ask for help?: joint.md
+    - Decisions about seeking help: joint.md
     - How the guarantees work: foundations.md
     - Nine checks for a prediction model: certificates.md
-    - Who gets flagged for review?: assurance.md
+    - Accuracy and review workload: assurance.md
     - How information moves through the system: architecture.md
     - How CertHead protects information: privacy.md
     - What a certificate cannot establish: limitations.md
@@ -58,7 +59,7 @@ nav:
   - Research and evidence:
     - What the studies show: evidence.md
     - When evidence is missing: research-integrated.md
-    - What if both sources are wrong?: research-candidate.md
+    - Errors shared by two sources: research-candidate.md
     - When reference answers may be wrong: research-12.5.md
     - How a model was selected: wind.md
     - Check a recorded decision: verification.md

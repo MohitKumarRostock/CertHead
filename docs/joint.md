@@ -4,7 +4,7 @@
 
 A service can sometimes recover a missing answer by contacting a second site. It can also lose a correct answer by switching to a site that has no answer. Asking for help may itself reveal sensitive information. CertHead v2.2.0 tests whether **one rule** limits disclosure, keeps failures low and costs less than using either site alone.
 
-The general question is whether changing how a service responds improves the outcome. CertHead calls this change an **intervention**. The model studied here assumes that two sources can provide the same underlying answer. If that answer is wrong, both sources would give the same wrong answer when available. A second source can restore access. It cannot correct a shared error.
+An improvement in access to evidence can reduce failures even when the model stays fixed. CertHead calls this change an **intervention**. The model studied here assumes that two sources can provide the same underlying answer. If that answer is wrong, both sources would give the same wrong answer when available. A second source can restore access. It cannot correct a shared error.
 
 [First example without code](guide.md) · [Evaluation kit](evaluate.md) · [Compare costs](intervention/cost.html)
 
@@ -114,7 +114,7 @@ The [nine checks for a prediction model](certificates.md) address a different qu
 
 ## Illustration with language-model judgments
 
-A language model judged whether a passage supported a statement. The study used 2,147 recorded judgments on the [Stanford Natural Language Inference corpus](https://aclanthology.org/D15-1075/). The two groups differed in how many words the passage and statement shared. The model made 60 errors in 1,127 cases in one group and 61 in 1,020 in the other.
+The [language-model example](language-models.md) follows one rule from the evidence to its privacy and cost conclusions. A language model judged whether a passage supported a statement. The study used 2,147 recorded judgments on the [Stanford Natural Language Inference corpus](https://aclanthology.org/D15-1075/). The two groups differed in how many words the passage and statement shared. The model made 60 errors in 1,127 cases in one group and 61 in 1,020 in the other.
 
 The study used those two fractions as fixed error rates. It did not estimate a confidence interval for future requests. The following conditions were **assumed** for the service.
 
@@ -129,6 +129,6 @@ The study used those two fractions as fixed error rates. It did not estimate a c
 | Up to one per five requests | Instruction and source | +0.00846 | Excluded |
 | Exactly one per ten requests | Instruction and source | −0.35547 | Excluded |
 
-The table rounds the amounts. The small positive saving can disappear with [additional charges](application.md). These results concern a rule for requesting help under hypothetical conditions. They give no guarantee about generated text or actual financial returns.
+The table shows the comparison with the first site. A rule must also cost less than the second site used alone. The software tests both comparisons before rounding the amounts for display. The small positive saving can disappear with [additional charges](application.md). These results concern a rule for requesting help under hypothetical conditions. They give no guarantee about generated text or actual financial returns.
 
 [Software and study versions](releases.md) · [Earlier intervention study](research-integrated.md) · [Citation and reuse](citation.md)

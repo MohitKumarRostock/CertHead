@@ -1,10 +1,14 @@
 <a id="independent-evaluation-of-joint-privacy-and-risk-certification"></a>
 
-# How to check whether any rule for seeking help can work
+<a id="how-to-check-whether-any-rule-for-seeking-help-can-work"></a>
+
+# Can any rule for requesting help meet all the requirements?
 
 **Review protocol for research software `certhead-unified 0.1.0rc2`**
 
-When should a service ask a second source for help? In this study, the service has room for at most one call per five cases. It must limit disclosure, keep errors below a threshold and cost less than relying on either source alone. A reviewer designs a new example, predicts whether a rule can meet all these conditions and checks that prediction against the software.
+Two sources can make mistakes on the same cases. When those shared mistakes are frequent, even a well-chosen call may not reduce errors enough. The RC2 study asks whether any permitted rule can satisfy the requirements.
+
+The service can make at most one call for every five cases. A qualifying rule limits what the instruction reveals, keeps the error rate below 20% both overall and among cases without a call, respects capacity and costs less than either source used alone. A reviewer designs an example, derives a conclusion in advance and checks that conclusion against the software.
 
 This exercise uses the [v2.1.0 predictor](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.1.0). The [RC3 evaluation](integrated-evaluation.md) and [v2.2.0 assessment](joint.md) use different assumptions.
 
@@ -12,7 +16,9 @@ This exercise uses the [v2.1.0 predictor](https://github.com/MohitKumarRostock/C
 
 <a id="before-examining-the-results"></a>
 
-## Which files and data can a reviewer use?
+<a id="which-files-and-data-can-a-reviewer-use"></a>
+
+## Evidence and software for an independent check
 
 The review uses only public, artificial counts. Reviewers note any answers they have already seen and agree with the coordinator on a private way to return results. The exercise excludes personal information, confidential records, passwords and service data.
 
@@ -27,12 +33,14 @@ The form requires the checksum of the **wheel**, the Python installation file in
 
 <a id="registration-and-assessment"></a>
 
-## How does a reviewer record a prediction in advance?
+<a id="how-does-a-reviewer-record-a-prediction-in-advance"></a>
+
+## Recording the expected decision before testing
 
 The calculation runs offline with Python 3.12 or 3.13 and its standard library. No service account, model files or installation are needed. The starting folder contains the extracted `run.py`. Each attempt uses new output filenames so earlier records remain intact.
 
 1. The reviewer uses `evaluation/README.md` and `evaluation/METHOD.md` to construct a table of artificial cases. The table specifies which changes to the answers used for comparison are allowed.
-2. Before running the program, the reviewer predicts the result. The explanation includes either the inequalities that rule out every option or a rule that meets all the requirements. A reviewer who calculates the best margin above the limits can report that value as an exact fraction.
+2. The reviewer explains the predicted outcome before running the program. To establish feasibility, the reviewer gives a rule meeting every requirement. To rule out all choices, the reviewer gives the inequalities that make them impossible. An optional calculation gives the largest margin by which a rule clears the limits, as an exact fraction.
 3. The reviewer saves the plan as `plan.json` beside `run.py`. The offline form `evaluation/plan.html` creates this file. A completed copy of `evaluation/plan-template.json` also works.
 
 The first command records the plan and prints its checksum.
@@ -53,9 +61,11 @@ An exit code of 0 means the two decisions agree. An exit code of 1 preserves a d
 
 <a id="scientific-assessment-and-return"></a>
 
-## What should the report explain?
+<a id="what-should-the-report-explain"></a>
 
-A separate copy of `evaluation/STATEMENT.md` records how the preliminary screening and full calculation compare. For the privacy check, the reviewer specifies what a recipient sees. They compare the probability of the same observation for two inputs differing only in the protected detail and derive the ratio.
+## Comparing the mathematical argument with the software
+
+A preliminary check can rule out choices that cannot meet the requirements. A separate copy of `evaluation/STATEMENT.md` records how this check compares with the full calculation. For privacy, the reviewer identifies what the recipient sees and compares the probability of the same observation for two inputs differing only in the protected detail. The report gives the ratio and its derivation.
 
 The statement also lists what the guarantee leaves out, any checks the reviewer omitted and whether the assessment used saved scores or new model predictions.
 

@@ -1,12 +1,19 @@
+---
+title: Verification of a recorded prediction decision
+description: How to reproduce model selection, check when a service had permission to answer and distinguish a verified result from permission to operate.
+---
+
 <a id="verify-an-outcome-independently"></a>
 
 <a id="verification-of-model-selection-and-authorization"></a>
 
-# How to check why a service issued or withheld a prediction
+<a id="how-to-check-why-a-service-issued-or-withheld-a-prediction"></a>
 
-A reviewer can ask two questions about a recorded decision. Did the selected model meet the requirements? Did it still have permission to predict when the request arrived? CertHead can repeat both checks using the statistics and event log included with v2.2.0. The example comes from a [simulation with historical wind measurements](wind.md).
+# Verification of a recorded prediction decision
 
-This check needs no raw turbine measurements, database of privacy charges or running prediction service. It applies to the prediction study. A [separate check](joint.md) evaluates a rule for seeking assistance against the evidence and the recipient’s permitted observations.
+A model can meet its performance requirements and still lack permission to answer a new request. A reviewer therefore needs two kinds of evidence. The evaluation results show which models qualified. The event log shows whether the chosen model still had permission when each request arrived.
+
+CertHead v2.2.0 includes both forms of evidence from a [simulation with historical wind measurements](wind.md). A reviewer can reconstruct the decisions without raw turbine measurements, a database of privacy charges or a running prediction service. A [separate check](joint.md) assesses a rule for seeking help against the evidence and what the recipient can observe.
 
 The commands below assume `certhead-ai==2.2.0` is installed. The working directory must be writable and the output filenames unused.
 
@@ -18,13 +25,15 @@ python -m certhead report --out wind.html
 
 The first command repeats the decisions and prints a JSON summary. The second saves the evidence in `evidence.json`. The third creates `wind.html`, an interactive report that opens offline.
 
-A successful check should show both `"verified": true` and `"deployable": false`. The calculations agree with the record. A historical report cannot authorize new predictions.
+A successful check shows both `"verified": true` and `"deployable": false`. The first result means the calculations agree with the record. The second means the report grants no permission to issue new predictions.
 
 <a id="check-the-expected-outcome"></a>
 
 <a id="expected-verification-results"></a>
 
-## What should the results show?
+<a id="what-should-the-results-show"></a>
+
+## Interpreting a successful verification
 
 | Field | Expected value | Interpretation |
 |---|---|---|
@@ -40,11 +49,13 @@ A successful check should show both `"verified": true` and `"deployable": false`
 | `expired` | 36 | The service withheld 36 predictions after authorization expired. |
 | `replay_privacy_spend` | 0 | Verification consumes no additional privacy budget. |
 
-The service issued 1,525 predictions and withheld 406. Together these account for all 1,931 requests. The 36 requests after expiry are already included in the 406.
+The counts let a reviewer check that the study accounted for every request. The 1,525 predictions issued and the 406 withheld sum to all 1,931 requests. The 36 requests after expiry are already part of the 406.
 
-### How to check the exported file
+<a id="how-to-check-the-exported-file"></a>
 
-The following command compares the export with a published identifier for this body of evidence. A reviewer needs a trusted verifier and an expected identifier obtained independently of the file under review.
+### Checking the identity of an exported file
+
+The following command compares the exported evidence with its published identifier. A reviewer needs a trusted verifier and an expected identifier obtained independently of the file under review. Otherwise, a person changing the file could also supply a new identifier for the altered contents.
 
 ```sh
 python -m certhead verify --file evidence.json --id 3f91a281078ae67ec1ed8dbdd86ab96762f103fd59e68bf92f80bbf6d630eb29
@@ -54,11 +65,13 @@ CertHead computes the identifier from a standard representation of the evidence.
 
 <a id="what-is-reconstructed"></a>
 
-## Which calculations does the verifier repeat?
+<a id="which-calculations-does-the-verifier-repeat"></a>
+
+## Reconstructing model choices and individual requests
 
 The verifier checks the software and study protocol against the versions named in the evidence. It rebuilds the candidate models from released statistics and repeats the calculations for each period. It compares all 60 candidate reports and five decisions with the recorded results.
 
-For each request, the verifier finds the decision in force at the time and checks whether permission had expired. It checks whether the selected model could have produced the recorded random message. It also checks the order in which the service recorded predictions and matched them to measured power.
+For each request, the verifier identifies the decision in force at that time and checks whether authorization had expired. It tests whether the selected model could have produced the recorded message. It also checks that the service recorded predictions and matched them to measured power in the required order. A possible message alone cannot establish that a device drew it with the prescribed probability.
 
 **Why later releases can check the v2.0 study.** The evidence includes a checksum of the file that initializes the v2.0 package. When checking that file, the v2.1.0 and v2.2.0 verifiers temporarily substitute the v2.0 version string in memory. Every other byte in that file and all other source files listed in the study must match the recorded versions. Agreement cannot establish where an executable came from or the state of the computer used in the original study.
 
@@ -68,9 +81,11 @@ For each request, the verifier finds the decision in force at the time and check
 
 <a id="verification-for-another-application"></a>
 
-## How to check a different prediction study
+<a id="how-to-check-a-different-prediction-study"></a>
 
-The function `verify_renewal` checks the saved sequence of evaluations and decisions. Here `export_path` points to the exported history. The value `trusted_event_id` identifies the latest event and comes from a separately retained copy. Before the first evaluation, `track.status()["tip"]` provides the initial identifier. The object `track` manages the study’s evaluation history.
+## Verification in another application
+
+The function `verify_renewal` checks a saved sequence of decisions. Here `track` manages the evaluation history and `export_path` points to the exported copy. The value `trusted_event_id` identifies the latest event. It must come from a separately retained record. Before the first evaluation, `track.status()["tip"]` provides the initial identifier.
 
 ```python
 from certhead import verify_renewal
@@ -86,18 +101,20 @@ The verifier reconstructs the decisions from the export. The site must still che
 
 <a id="minimum-prediction-risk-and-screening-before-training"></a>
 
-## When is further training justified?
+<a id="when-is-further-training-justified"></a>
 
-Two short examples examine the best possible error and the potential benefit of training. They require an installed copy of CertHead. The commands run from the root of the [v2.2.0 repository](https://github.com/MohitKumarRostock/CertHead/tree/v2.2.0), which contains both programs.
+## Evidence for deciding whether to train
+
+A team can sometimes rule out a worthwhile improvement before it reads the training records. Two examples illustrate the difference between finding the best permitted rule and deciding whether training is justified. They require an installed copy of CertHead and run from the root of the [v2.2.0 repository](https://github.com/MohitKumarRostock/CertHead/tree/v2.2.0).
 
 ```sh
 python -m examples.finite_law
 python -m examples.covertype
 ```
 
-The first example asks how small the average squared error can be when only a finite list of outcomes is possible. The predictors use a decision tree with at most four leaves. The smallest expected squared error in this family is 4/25.
+**Minimum attainable error.** The first example has a finite list of possible outcomes. The predictors use a decision tree with at most four endpoints, called leaves. The smallest expected squared error among the permitted rules is 4/25.
 
-The second example asks how much training could improve on a public predictor in the Covertype study. Training required a potential reduction in expected squared error of at least 0.01. For the full data pool, the upper bound was only 0.00603608. Screening therefore stopped the study before it used any of the 61,012 records reserved for training.
+**A decision to stop before training.** In the Covertype example, the study required a potential reduction in expected squared error of at least 0.01 relative to a public predictor. Even the upper bound for the full data pool was only 0.00603608. Screening therefore ended the study without using any of the 61,012 records reserved for training.
 
 Both examples use public inputs and require no additional random noise. The [scientific references](citation.md) identify the paper and experimental code.
 
