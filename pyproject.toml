@@ -3,15 +3,15 @@ requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "certhead"
-version = "2.1.0"
-description = "Private prediction and verifiable risk certificates for a fixed encoder"
+name = "certhead-ai"
+version = "2.2.0"
+description = "Private prediction, joint privacy and risk certificates, and intervention assessment under uncertain dependence"
 requires-python = ">=3.10"
 authors = [{name = "Mohit Kumar"}]
-license = "Apache-2.0"
-license-files = ["LICENSE", "LICENSES/*.txt", "NOTICE", "THIRD_PARTY.md"]
+license = "Apache-2.0 AND CC-BY-4.0 AND etalab-2.0"
+license-files = ["LICENSE", "LICENSES/*.txt", "NOTICE", "NOTICE.aggregate", "THIRD_PARTY.md"]
 dependencies = []
-readme = "README.md"
+readme = "PACKAGE.md"
 keywords = ["differential privacy", "risk bounds", "fixed encoders", "model evaluation"]
 classifiers = [
   "Intended Audience :: Science/Research",
@@ -27,13 +27,16 @@ Changelog = "https://github.com/MohitKumarRostock/CertHead/blob/main/CHANGELOG.m
 Research = "https://arxiv.org/abs/2612.36569v1"
 
 [project.scripts]
+certhead-joint = "certhead.joint.__main__:main"
 certhead = "certhead.__main__:main"
 certhead-monitor = "certhead.live20:main"
 
 [tool.setuptools]
 package-dir = {"" = "src"}
-packages = ["certhead"]
+packages = ["certhead", "certhead.joint", "certhead.joint.aggregate"]
 include-package-data = false
 
 [tool.setuptools.package-data]
 certhead = ["ui/borne20.html", "borne_run/*.json", "borne_run/journal.txt", "borne_run/track/*.json", "borne_run/track/period-*/*.json"]
+
+"certhead.joint" = ["examples/*.json", "METHOD.md"]

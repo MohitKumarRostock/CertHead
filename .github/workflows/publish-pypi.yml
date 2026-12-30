@@ -1,152 +1,128 @@
-name: CertHead AI v2.1.0 on PyPI
-
+name: Release CertHead 2.2.0
 on:
   push:
-    branches: [main]
-    paths:
-      - .github/workflows/publish-pypi.yml
-      - tools/pypi_build.py
+    branches: ["release/v2.2.0"]
+    paths: [".github/workflows/publish-pypi.yml","release/2.2.0/**"]
   workflow_dispatch:
     inputs:
-      publish:
-        description: "Publish certhead-ai 2.1.0 to PyPI after verification (leave unchecked for preflight only)"
+      revision:
+        description: "Approved main commit (full Git SHA)"
+        required: true
+        type: string
+      github_release:
+        description: "Create v2.2.0 with both verified distributions on GitHub"
         required: true
         type: boolean
         default: false
-
+      publish:
+        description: "Publish those same files to PyPI as certhead-ai 2.2.0"
+        required: true
+        type: boolean
+        default: false
 permissions: {}
-
 concurrency:
-  group: certhead-ai-pypi-2-1-0
+  group: certhead-2-2-0-publication
   cancel-in-progress: false
-
 jobs:
   preflight:
-    if: github.repository == 'MohitKumarRostock/CertHead' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    if: github.repository == 'MohitKumarRostock/CertHead' && (github.event_name == 'push' || (github.ref == 'refs/heads/main' && inputs.revision == github.sha))
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
     outputs:
-      artifact_id: ${{ steps.bundle.outputs.artifact-id }}
-      wheel_sha256: ${{ steps.hashes.outputs.wheel_sha256 }}
-      sdist_sha256: ${{ steps.hashes.outputs.sdist_sha256 }}
+      bundle: ${{ steps.save.outputs.artifact-id }}
     steps:
-      - name: Check out the packaging helper from the dispatched revision
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - name: Check out the original v2.1.0 source independently
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
-          ref: 84dd7233e08665cf83180b860c857557f5608d69
-          path: upstream
-          persist-credentials: false
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: "3.12"
-      - name: Build the separate certhead-ai distribution
+          python-version: "3.12.16"
+      - name: Reproduce and verify both distributions
         run: |
           set -euo pipefail
-          test "$(git -C upstream rev-parse HEAD)" = 84dd7233e08665cf83180b860c857557f5608d69
-          test -z "$(git -C upstream status --porcelain)"
-          export SOURCE_DATE_EPOCH="$(git -C upstream show -s --format=%ct HEAD)"
-          python -m pip install build==1.6.1 twine==7.0.0 setuptools==84.2.1 wheel==0.48.0
-          python tools/pypi_build.py --source upstream --out dist
-          python -m twine check --strict dist/*.whl dist/*.tar.gz
-      - name: Verify both distributions against the original package and evidence
-        run: |
-          python - <<'PY'
-          from email.parser import BytesParser
-          from pathlib import Path
-          from subprocess import check_output
-          from tarfile import open as open_tar
-          from zipfile import ZipFile
-
-          dist = Path("dist")
-          wheel = "certhead_ai-2.1.0-py3-none-any.whl"
-          sdist = "certhead_ai-2.1.0.tar.gz"
-          if {p.name for p in dist.iterdir()} != {wheel, sdist}:
-              raise SystemExit("Unexpected distribution filenames")
-
-          def upstream(*args):
-              return check_output(["git", "-C", "upstream", *args])
-
-          commit = "84dd7233e08665cf83180b860c857557f5608d69"
-          files = upstream("ls-tree", "-r", "--name-only", commit, "src/certhead").decode().splitlines()
-          expected = {p[4:]: upstream("show", f"{commit}:{p}") for p in files}
-
-          def check(metadata, entries):
-              msg = BytesParser().parsebytes(metadata)
-              if msg["Name"] != "certhead-ai" or msg["Version"] != "2.1.0":
-                  raise SystemExit("Wrong distribution name or version")
-              if not expected or len(entries) != len(expected) or dict(entries) != expected:
-                  raise SystemExit("Package or evidence differs from the pinned source")
-              print(f"Verified {len(expected)} original files in {msg['Name']} {msg['Version']}")
-
-          with ZipFile(dist / wheel) as z:
-              check(z.read("certhead_ai-2.1.0.dist-info/METADATA"),
-                    [(p.filename, z.read(p)) for p in z.infolist()
-                     if p.filename.startswith("certhead/") and not p.is_dir()])
-          with open_tar(dist / sdist) as t:
-              root = "certhead_ai-2.1.0/"
-              check(t.extractfile(root + "PKG-INFO").read(),
-                    [(p.name.removeprefix(root + "src/"), t.extractfile(p).read())
-                     for p in t if p.name.startswith(root + "src/certhead/") and not p.isdir()])
-          PY
-      - name: Install offline in a fresh environment and replay the evidence
-        run: |
-          set -euo pipefail
-          python -m venv "$RUNNER_TEMP/verify"
-          source "$RUNNER_TEMP/verify/bin/activate"
-          python -m pip install --no-index dist/*.whl
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python -m pip install setuptools==84.2.1 wheel==0.48.0 twine==7.0.0
+          python -IB release/2.2.0/reconstruct.py . dist
+          (cd dist && sha256sum -c --strict ../release/2.2.0/SHA256SUMS)
+          python -m twine check --strict dist/*
+          python -m venv "$RUNNER_TEMP/isolated"
+          source "$RUNNER_TEMP/isolated/bin/activate"
+          python -m pip install --no-index --no-deps dist/*.whl
           python -m pip check
-          cd "$RUNNER_TEMP"
-          python -I -c 'import certhead, importlib.metadata as m; assert certhead.__version__ == m.version("certhead-ai") == "2.1.0"'
-          test "$(certhead --version)" = "CertHead 2.1.0"
+          test "$(certhead --version)" = "CertHead 2.2.0"
           certhead verify --id 3f91a281078ae67ec1ed8dbdd86ab96762f103fd59e68bf92f80bbf6d630eb29
-      - name: Record the checked file digests
-        id: hashes
-        working-directory: dist
+          python -B -m unittest discover -s tests
+          cd "$RUNNER_TEMP"
+          certhead joint example tighter --out case.json
+          certhead joint example terms --out terms.json
+          certhead joint issue case.json terms.json --out record.json
+          certhead joint verify case.json terms.json record.json --require-supported
+      - name: Retain only the qualified pair
+        id: save
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: certhead-ai-2.2.0-dist
+          path: |
+            dist/certhead_ai-2.2.0-py3-none-any.whl
+            dist/certhead_ai-2.2.0.tar.gz
+          if-no-files-found: error
+          retention-days: 7
+
+  github_release:
+    needs: preflight
+    if: github.event_name == 'workflow_dispatch' && inputs.github_release && github.repository == 'MohitKumarRostock/CertHead' && github.ref == 'refs/heads/main' && inputs.revision == github.sha
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: release/2.2.0
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          artifact-ids: ${{ needs.preflight.outputs.bundle }}
+          merge-multiple: true
+          path: dist
+      - name: Create a new release at the approved commit
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          sha256sum *.whl *.tar.gz
-          echo "wheel_sha256=$(sha256sum *.whl | cut -d ' ' -f1)" >> "$GITHUB_OUTPUT"
-          echo "sdist_sha256=$(sha256sum *.tar.gz | cut -d ' ' -f1)" >> "$GITHUB_OUTPUT"
-      - name: Retain only the verified distributions
-        id: bundle
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: certhead-ai-pypi-2-1-0
-          path: |
-            dist/certhead_ai-2.1.0-py3-none-any.whl
-            dist/certhead_ai-2.1.0.tar.gz
-          if-no-files-found: error
-          retention-days: 1
-
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
+          test "$(find dist -mindepth 1 -printf x)" = xx
+          (cd dist && sha256sum -c --strict ../release/2.2.0/SHA256SUMS)
+          test -z "$(git ls-remote --tags https://github.com/MohitKumarRostock/CertHead.git refs/tags/v2.2.0)"
+          gh release create v2.2.0 dist/*.whl dist/*.tar.gz release/2.2.0/SHA256SUMS \
+            --target "$GITHUB_SHA" --latest --title 'CertHead v2.2.0 · Joint privacy and risk certification' \
+            --notes-file release/2.2.0/notes.md
+          gh release download v2.2.0 --dir received
+          (cd received && sha256sum -c --strict ../release/2.2.0/SHA256SUMS)
+          cmp release/2.2.0/SHA256SUMS received/SHA256SUMS
   publish:
-    needs: preflight
-    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.repository == 'MohitKumarRostock/CertHead' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    needs: [preflight, github_release]
+    if: always() && needs.preflight.result == 'success' && (needs.github_release.result == 'success' || needs.github_release.result == 'skipped') && github.event_name == 'workflow_dispatch' && inputs.publish && github.repository == 'MohitKumarRostock/CertHead' && github.ref == 'refs/heads/main' && inputs.revision == github.sha
+    runs-on: ubuntu-24.04
     environment:
       name: pypi
-      url: https://pypi.org/project/certhead-ai/2.1.0/
+      url: https://pypi.org/project/certhead-ai/2.2.0/
     permissions:
       id-token: write
     steps:
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
-          artifact-ids: ${{ needs.preflight.outputs.artifact_id }}
+          artifact-ids: ${{ needs.preflight.outputs.bundle }}
           merge-multiple: true
           path: dist
-      - name: Recheck the exact file set and contents
+      - name: Verify the published GitHub tag and exact contents
         working-directory: dist
-        env:
-          WHEEL_SHA256: ${{ needs.preflight.outputs.wheel_sha256 }}
-          SDIST_SHA256: ${{ needs.preflight.outputs.sdist_sha256 }}
         run: |
           set -euo pipefail
+          test "$(git ls-remote --tags https://github.com/MohitKumarRostock/CertHead.git refs/tags/v2.2.0 | cut -f1)" = "$GITHUB_SHA"
           test "$(find . -mindepth 1 -printf x)" = xx
-          printf '%s  %s\n' "$WHEEL_SHA256" certhead_ai-2.1.0-py3-none-any.whl \
-            "$SDIST_SHA256" certhead_ai-2.1.0.tar.gz | sha256sum -c --strict -
+          printf '%s  %s\n' 34b877b0195fbff6ab6b25bb210a21af5b30a1d0162ea59bc5a801474e7446e3 certhead_ai-2.2.0-py3-none-any.whl \
+            5e5fbb65790039c8b19399f815db572dee9bd39165df0e93d17d5056ad011e81 certhead_ai-2.2.0.tar.gz | sha256sum -c --strict -
       - name: Publish through PyPI Trusted Publishing
-        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086

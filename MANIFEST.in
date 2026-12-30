@@ -5,3 +5,5 @@ recursive-include docs *.md *.svg *.css
 recursive-include tests *.py
 recursive-include tools *.py *.css
 global-exclude *.pyc *.pyo *.sqlite *.db .DS_Store
+include PACKAGE.md LEGACY.md NOTICE.aggregate
+recursive-include src/certhead/joint *.md *.json

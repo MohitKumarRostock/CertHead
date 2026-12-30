@@ -4,6 +4,10 @@ The software citation identifies the implementation used to obtain a result. The
 
 ## Credit the software
 
+**Mohit Kumar (2026).** *CertHead: Joint privacy and risk certification for trustworthy AI systems* (Version 2.2.0) [Computer software]. [Project repository](https://github.com/MohitKumarRostock/CertHead).
+
+A [joint assessment](joint.md) should identify the version, the distribution file used, the case, the observation agreement, the resulting record and the verification outcome. The v2.1.0 DOI applies only to the earlier version.
+
 **Mohit Kumar (2026).** *CertHead: Private prediction and risk certificates for fixed encoders* (Version 2.1.0) [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.25585259](https://doi.org/10.5281/zenodo.25585259).
 
 The digital object identifier (DOI) above identifies [CertHead 2.1.0](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.1.0). Cite this DOI for results obtained with version 2.1.0. The [Zenodo archive](https://zenodo.org/records/25585259) preserves the code and the evidence released on 23 December 2026.
@@ -24,7 +28,7 @@ The [research repository](https://github.com/MohitKumarRostock/certified-private
 
 **CertHead project (2026).** [*Joint privacy and risk certification for trustworthy AI. Necessary conditions for private intervention and verification of a consolidated research implementation*](https://mohitkumarrostock.github.io/CertHead/research/12.19/CertHead-Phase-12.19.pdf). Phase 12.19, public evaluation in Phase 12.20. [Research software 0.1.0rc2](https://github.com/MohitKumarRostock/CertHead/tree/main/research/12.19) · [Citation metadata](https://github.com/MohitKumarRostock/CertHead/blob/main/research/12.19/CITATION.cff)
 
-The candidate has its own version. The stable software DOI identifies version 2.1.0. The manuscript and kit retain the designation of Phase 12.19, when the experiment was conducted.
+The candidate has its own version. The software DOI for the earlier prediction tools identifies version 2.1.0. The manuscript and kit retain the designation of Phase 12.19, when the experiment was conducted.
 
 **CertHead project (2026).** [*Joint Privacy and Risk Certification for Trustworthy AI*](https://mohitkumarrostock.github.io/CertHead/research/12.5/). Research Release 12.5, Revision 1, 29 December 2026. [Research kit](https://github.com/MohitKumarRostock/CertHead/tree/main/research/12.5) · [BibTeX](https://github.com/MohitKumarRostock/CertHead/blob/main/research/12.5/CITATION.bib) · [Original 12.5 release](https://github.com/MohitKumarRostock/CertHead/releases/tag/research-12.5)
 
@@ -52,5 +56,7 @@ The following example describes the included wind study.
 ## Licensing
 
 The [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) covers the original code. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) covers the original documentation. When reusing the documentation, credit Mohit Kumar, identify the version and indicate any changes. The distributed license texts, `NOTICE` and `THIRD_PARTY.md` specify the sources and exclusions.
+
+The simulation uses [ENGIE La Haute Borne records archived by OpenOA](https://github.com/NatLabRockies/OpenOA/blob/9bfc7a3dc542b17bbfc06b692dbfb8b23c754975/examples/data/la_haute_borne.zip). The [attribution record](https://github.com/MohitKumarRostock/CertHead/blob/main/THIRD_PARTY.md) documents the reported Etalab terms and the transformations.
 
 The distribution excludes raw wind measurements, third-party encoder weights and image benchmark packages from other experiments. The paper has its own authorship and publication terms.

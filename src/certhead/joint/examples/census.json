@@ -1,0 +1,30 @@
+{
+  "data": {
+    "counts": [
+      [
+        40,
+        2
+      ],
+      [
+        50,
+        3
+      ]
+    ],
+    "decoder": {
+      "ticks": [
+        1,
+        2
+      ]
+    },
+    "delay": "1/20",
+    "form": "census",
+    "parameters": {
+      "common_max": "1/48",
+      "miss": "1/8"
+    },
+    "public": true,
+    "schedule": "expected",
+    "source": "public_aggregate"
+  },
+  "format": "certhead.aggregate.request/1"
+}

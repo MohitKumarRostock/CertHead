@@ -27,4 +27,4 @@ python -ISB check.py --full
 
 The complete ZIP includes all three wheels needed for offline work. Use a fresh environment for an installation. The aggregate export flag applies to the 15 registered service studies. The custom example is already an aggregate. Fresh inference requires separately obtained models and source files. The wheel and source archive are included for technical review.
 
-The stable package remains [certhead-ai v2.1.0](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.1.0). The [preceding research candidate](https://github.com/MohitKumarRostock/CertHead/releases/tag/research-12.19-rc2) remains available for comparison.
+This research candidate uses [certhead-ai v2.1.0](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.1.0). The [preceding research candidate](https://github.com/MohitKumarRostock/CertHead/releases/tag/research-12.19-rc2) remains available for comparison.

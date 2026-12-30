@@ -36,4 +36,4 @@ A second illustration uses only the recorded month of a historical semiconductor
 
 If planned training would change only the review rule, a valid exclusion could affect a pending investment. The [proposed pilot](https://mohitkumarrostock.github.io/CertHead/research/12.5/CertHead-Research-12.5-Pilot.pdf) compares alternatives, including the direct use of expert judgments, and accounts for expenditure still avoidable. Costs are hypothetical. Independent review, industrial validation and evidence of realized savings remain open.
 
-[Original 12.5 release](https://github.com/MohitKumarRostock/CertHead/releases/tag/research-12.5) · [Phase 12.0 archive](https://mohitkumarrostock.github.io/CertHead/language-services/) · [Nine requirements of stable software v2.1.0](certificates.md)
+[Original 12.5 release](https://github.com/MohitKumarRostock/CertHead/releases/tag/research-12.5) · [Phase 12.0 archive](https://mohitkumarrostock.github.io/CertHead/language-services/) · [Nine requirements of software v2.1.0](certificates.md)

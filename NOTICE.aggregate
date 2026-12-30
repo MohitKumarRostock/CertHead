@@ -1,0 +1,33 @@
+CertHead Aggregate 0.2.0rc1, Phase 12.37, 30 December 2026
+Copyright 2026 Mohit Kumar. CertHead project. Prepared with AI assistance.
+https://github.com/MohitKumarRostock/CertHead
+Code including the extracted optimizer is licensed under Apache 2.0
+(LICENSE). Original documentation is licensed under Creative Commons
+Attribution 4.0 (CC-BY-4.0.txt). These terms apply separately.
+
+The bundled _optimizer.py is an exact copy of certhead/optimizer.py
+from certhead-ai 2.1.0, renamed for private imports. Its SHA-256 is
+489c7b92473ccd535d1d2ff1dd246b78b858510d87cafe8a23140513bd70bde0.
+NOTICE.stable is the original unmodified notice. Its references to an
+industrial trial, wind evidence and THIRD_PARTY.md concern the upstream
+distribution. Those materials are absent here.
+
+The Phase 12.36 CertHead research preview 0.2.0.dev36 provides the
+_direct, _envelope, _frontier and _interval modules unchanged. Modified
+excerpts of _service, _margins, evaluation, costs and disclosure limit
+the inputs to public aggregates, isolate the optimizer, evaluate fixed
+Phase 12.22 probabilities without a design search and use separate
+aggregate records. The command line, verification wrapper and artificial
+example were prepared for this distribution. No claim of optimality for
+a new population is made. The scientific framework is attributed in
+NOTICE.stable.
+
+Reference distribution
+https://github.com/MohitKumarRostock/CertHead/tree/ee44b5a9195cc05a344b6f477a2828687b3a876f/qualification/12.36
+Wheel SHA-256, certhead-ai 2.1.0
+f6603785354450a4e7bf313f1a5f2f3f836e662ce86c1ccfa8549db9f7b86d90
+Wheel SHA-256, certhead-unified 0.2.0.dev36
+35c92c95f9647b21be2334e5439fec8afc479d54d5ff334c37e4e2cffd99f45f
+
+This private assessment grants no additional rights to third-party
+materials, permission to operate or approval for commercial release.
