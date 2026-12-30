@@ -1,0 +1,53 @@
+name: Reproduce the public CertHead 2.2.0 evaluation kit
+on:
+  push:
+    branches: [qualification/v2.2.0-evaluation-kit]
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    name: ${{ matrix.os }} with Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-15
+            python: "3.13"
+          - os: macos-15-intel
+            python: "3.12"
+          - os: windows-2025
+            python: "3.12"
+          - os: ubuntu-24.04
+            python: "3.10"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Check the published archive and reproduce the decisions in a fresh environment
+        shell: python {0}
+        run: |
+          import hashlib, os, pathlib, platform, subprocess, sys, tempfile, venv, zipfile
+          print(platform.platform(), platform.machine(), sys.version, flush=True)
+          name = "CertHead-2.2.0-Evaluation"
+          path = pathlib.Path("docs/intervention") / (name + ".zip")
+          digest = hashlib.sha256(path.read_bytes()).hexdigest()
+          print(path.name, digest, flush=True)
+          if digest != "1c2aaf67ad7847bf0b44f09b507c1ea8a660ff5d2b3350e02119a651d791fa91":
+              raise ValueError("The archive differs from the published evaluation kit.")
+          with tempfile.TemporaryDirectory() as d:
+              root = pathlib.Path(d)
+              with zipfile.ZipFile(path) as z:
+                  z.extractall(root)
+              venv.create(root / "env", with_pip=True)
+              exe = root / "env" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+              def run(*args):
+                  subprocess.run([str(exe), "-I", *args], check=True, cwd=root / name)
+              run("-m", "pip", "install", "--only-binary=:all:", "--no-deps", "--require-hashes", "-r", "requirements.txt")
+              run("run_study.py")
+              run("check_math.py", "--compare")
+              run("check_cost.py")
