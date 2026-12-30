@@ -1,0 +1,746 @@
+{
+  "calculation": {
+    "commercial_clearance": false,
+    "cost": {
+      "charges": {
+        "per_call": "1/100",
+        "per_request": "0"
+      },
+      "commercial_clearance": false,
+      "external_replication": false,
+      "field_validation": false,
+      "format": "certhead.aggregate.cost/1",
+      "operating_permission": false,
+      "original": "all",
+      "points": {
+        "high": {
+          "call_limit": "408750840192769/8811842950952800",
+          "fixed_failures": [],
+          "passes": true,
+          "request_limit": "23406165979876593/6753668300800000000",
+          "saving_failures": [],
+          "signed_savings": {
+            "alternative": "36271456688267681/6753668300800000000",
+            "primary": "23406165979876593/6753668300800000000"
+          }
+        },
+        "low": {
+          "call_limit": "408750840192769/8811842950952800",
+          "fixed_failures": [],
+          "passes": true,
+          "request_limit": "23406165979876593/6753668300800000000",
+          "saving_failures": [],
+          "signed_savings": {
+            "alternative": "36271456688267681/6753668300800000000",
+            "primary": "23406165979876593/6753668300800000000"
+          }
+        }
+      },
+      "qualifying": "all",
+      "release_authorized": false,
+      "scope": "Fixed rule, evidence and operating set. The other charge stays fixed at its supplied value. Limits are strict. Null means no nonnegative value qualifies for that coordinate. No monetary, prospective or operating claim.",
+      "units": "Failure units. Additional charges apply to intervention only."
+    },
+    "decision": {
+      "explanation": "All five requirements hold within the declared evidence and operating assumptions.",
+      "status": "supported"
+    },
+    "disclosure": {
+      "adjacency": "One assigned signal changes, except instruction_given_reports where one randomized report changes.",
+      "commercial_clearance": false,
+      "convention": "Witnesses show five focal positions. For blocks the other five inputs are fixed. Calls are one-based. A final _0 or _1 denotes the selected report.",
+      "external_replication": false,
+      "field_validation": false,
+      "format": "certhead.aggregate.disclosure/1",
+      "laws": {
+        "all_reports_and_instruction": {
+          "factor": "4",
+          "witness": {
+            "event": "first_report_is_one",
+            "left": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "left_probability": "4/5",
+            "right": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "right_probability": "1/5"
+          }
+        },
+        "instruction_and_selected_report": {
+          "factor": "4",
+          "witness": {
+            "event": "call_1_0",
+            "left": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "left_probability": "1441/31250",
+            "right": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "right_probability": "1441/125000"
+          }
+        },
+        "instruction_given_reports": {
+          "factor": "4",
+          "witness": {
+            "event": "call_5",
+            "left": [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "left_probability": "781/2560",
+            "right": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "right_probability": "781/10240"
+          }
+        },
+        "instruction_only": {
+          "factor": "17/8",
+          "witness": {
+            "event": "call_5",
+            "left": [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "left_probability": "24497/125000",
+            "right": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "right_probability": "1441/15625"
+          }
+        }
+      },
+      "operating_permission": false,
+      "positions": 5,
+      "release_authorized": false,
+      "scope": "One fixed rule and one decision. No guarantee for text, counts, fitting, answers, logs, timing or repeated queries."
+    },
+    "external_replication": false,
+    "field_validation": false,
+    "format": "certhead.aggregate.report/1",
+    "frontier": {
+      "best": {
+        "binding": "primary",
+        "call": "99873390793/1048576000000",
+        "coefficient": "128315417110749/1055260672000000",
+        "common_limit": "42670353045147037/821218669508793600",
+        "counts": [
+          2,
+          3
+        ],
+        "delay_limit": "171030233102511/2202960737738200",
+        "equal_increase_limit": "29838811334072137/1464483204928348000",
+        "error_max": "941/32204",
+        "error_min": "831/32204",
+        "fixed_blockers": [],
+        "loss": "110519/1288160",
+        "required": "309588590793/52428800000000",
+        "slack": "29838811334072137/6753668300800000000",
+        "supported": true,
+        "uncalled": "1154432106923481/21105213440000000"
+      },
+      "classification": "all",
+      "operating_permission": false,
+      "worst": {
+        "binding": "primary",
+        "call": "99873390793/1048576000000",
+        "coefficient": "128315417110749/1055260672000000",
+        "common_limit": "42670353045147037/821218669508793600",
+        "counts": [
+          2,
+          3
+        ],
+        "delay_limit": "171030233102511/2202960737738200",
+        "equal_increase_limit": "29838811334072137/1464483204928348000",
+        "error_max": "941/32204",
+        "error_min": "831/32204",
+        "fixed_blockers": [],
+        "loss": "110519/1288160",
+        "required": "309588590793/52428800000000",
+        "slack": "29838811334072137/6753668300800000000",
+        "supported": true,
+        "uncalled": "1154432106923481/21105213440000000"
+      }
+    },
+    "operating_permission": false,
+    "projection": {
+      "high": {
+        "alternative": "1708164081698529/270146732032000000",
+        "call": "99873390793/1048576000000",
+        "gross": "2788751009826529/270146732032000000",
+        "loss": "110519/1288160",
+        "overall": "16142785800226529/270146732032000000",
+        "primary": "29838811334072137/6753668300800000000",
+        "uncalled": "1154432106923481/21105213440000000"
+      },
+      "low": {
+        "alternative": "1708164081698529/270146732032000000",
+        "call": "99873390793/1048576000000",
+        "gross": "2788751009826529/270146732032000000",
+        "loss": "110519/1288160",
+        "overall": "16142785800226529/270146732032000000",
+        "primary": "29838811334072137/6753668300800000000",
+        "uncalled": "1154432106923481/21105213440000000"
+      },
+      "regions": [
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "status": "all"
+    },
+    "release_authorized": false,
+    "report_sha256": "bfe16aa9b3867e74482dd22e26935cadc402bf02668a42939531afabf1620575",
+    "result": {
+      "bounds": {
+        "alternative": [
+          "1708164081698529/270146732032000000",
+          "1708164081698529/270146732032000000"
+        ],
+        "gross": [
+          "2788751009826529/270146732032000000",
+          "2788751009826529/270146732032000000"
+        ],
+        "loss": [
+          "110519/1288160",
+          "110519/1288160"
+        ],
+        "overall": [
+          "16142785800226529/270146732032000000",
+          "16142785800226529/270146732032000000"
+        ],
+        "primary": [
+          "29838811334072137/6753668300800000000",
+          "29838811334072137/6753668300800000000"
+        ],
+        "uncalled": [
+          "1154432106923481/21105213440000000",
+          "1154432106923481/21105213440000000"
+        ]
+      },
+      "call_rate": [
+        "99873390793/1048576000000",
+        "99873390793/1048576000000"
+      ],
+      "capacity": "At most one call per five, at most one tenth in expectation.",
+      "counts": [
+        [
+          83,
+          2
+        ],
+        [
+          97,
+          3
+        ]
+      ],
+      "decoder": {
+        "origin": "supplied",
+        "ticks": [
+          0,
+          2
+        ]
+      },
+      "delay": "1/32",
+      "error_regions": [
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "fixed_rule_sha256": "19837626ff23abe1254f6f39be3c5d1f2ed2c4e321005c0c3d71cc906e1dac4a",
+      "form": "census",
+      "inference": "exact register",
+      "lower_rates": {
+        "alternative": {
+          "C": "299402639925081/16884170752000000",
+          "D": "0",
+          "H": "299402639925081/67536683008000000",
+          "L": "147113/1288160",
+          "P": "38791/257632",
+          "X": "1065828098575719/8442085376000000",
+          "c": "99873390793/1048576000000"
+        },
+        "gross": {
+          "C": "299402639925081/16884170752000000",
+          "D": "0",
+          "H": "299402639925081/67536683008000000",
+          "L": "147113/1288160",
+          "P": "38791/257632",
+          "X": "1065828098575719/8442085376000000",
+          "c": "99873390793/1048576000000"
+        },
+        "loss": {
+          "C": "42771805703583/2110521344000000",
+          "D": "0",
+          "H": "42771805703583/8442085376000000",
+          "L": "147113/1288160",
+          "P": "38791/257632",
+          "X": "1065828098575719/8442085376000000",
+          "c": "99873390793/1048576000000"
+        },
+        "overall": {
+          "C": "299402639925081/16884170752000000",
+          "D": "0",
+          "H": "299402639925081/67536683008000000",
+          "L": "147113/1288160",
+          "P": "38791/257632",
+          "X": "1065828098575719/8442085376000000",
+          "c": "99873390793/1048576000000"
+        },
+        "primary": {
+          "C": "299402639925081/16884170752000000",
+          "D": "0",
+          "H": "299402639925081/67536683008000000",
+          "L": "147113/1288160",
+          "P": "38791/257632",
+          "X": "1065828098575719/8442085376000000",
+          "c": "99873390793/1048576000000"
+        },
+        "uncalled": {
+          "C": "42771805703583/2110521344000000",
+          "D": "0",
+          "H": "42771805703583/8442085376000000",
+          "L": "147113/1288160",
+          "P": "38791/257632",
+          "X": "1065828098575719/8442085376000000",
+          "c": "99873390793/1048576000000"
+        }
+      },
+      "parameters": {
+        "common_max": "1/64",
+        "miss": "1/8"
+      },
+      "privacy": {
+        "actions": 6,
+        "adjacency": "One assigned binary input changes.",
+        "eligibility_vectors": 32,
+        "epsilon": "log(4)",
+        "factor": "4",
+        "instruction_checks": 960,
+        "instruction_factor": "4",
+        "joint_checks": 1920,
+        "observed": "All randomized bits and the resulting position or skip.",
+        "positions": 5
+      },
+      "relaxation": false,
+      "rule": {
+        "bits": [
+          0,
+          1
+        ],
+        "mask": [
+          0,
+          1
+        ],
+        "p": [
+          "0",
+          "781/2560",
+          "499/2560",
+          "47/320",
+          "19/160",
+          "1/10"
+        ],
+        "q": [
+          "781/10240",
+          "499/10240",
+          "47/1280",
+          "19/640",
+          "1/40",
+          "0"
+        ],
+        "ticks": [
+          0,
+          2
+        ]
+      },
+      "schedule": "expected",
+      "share": [
+        "1/4",
+        "3/4"
+      ],
+      "vertices": 8,
+      "witnesses": {
+        "alternative": {
+          "first": {
+            "common": [
+              "1/64",
+              "1/64"
+            ],
+            "paired": [
+              [
+                81,
+                2,
+                0,
+                0
+              ],
+              [
+                94,
+                3,
+                0,
+                0
+              ]
+            ],
+            "share": "3/4"
+          },
+          "first_arm_weight": "1",
+          "second": {
+            "common": [
+              "1/64",
+              "1/64"
+            ],
+            "paired": [
+              [
+                81,
+                2,
+                0,
+                0
+              ],
+              [
+                94,
+                3,
+                0,
+                0
+              ]
+            ],
+            "share": "3/4"
+          },
+          "second_weight": "0"
+        },
+        "gross": {
+          "first": {
+            "common": [
+              "1/64",
+              "1/64"
+            ],
+            "paired": [
+              [
+                81,
+                2,
+                0,
+                0
+              ],
+              [
+                94,
+                3,
+                0,
+                0
+              ]
+            ],
+            "share": "3/4"
+          },
+          "first_arm_weight": "1",
+          "second": {
+            "common": [
+              "1/64",
+              "1/64"
+            ],
+            "paired": [
+              [
+                81,
+                2,
+                0,
+                0
+              ],
+              [
+                94,
+                3,
+                0,
+                0
+              ]
+            ],
+            "share": "3/4"
+          },
+          "second_weight": "0"
+        },
+        "loss": {
+          "first": {
+            "common": [
+              "0",
+              "0"
+            ],
+            "paired": [
+              [
+                81,
+                2,
+                0,
+                0
+              ],
+              [
+                94,
+                3,
+                0,
+                0
+              ]
+            ],
+            "share": "3/4"
+          },
+          "first_arm_weight": "0",
+          "second": {
+            "common": [
+              "0",
+              "0"
+            ],
+            "paired": [
+              [
+                81,
+                2,
+                0,
+                0
+              ],
+              [
+                94,
+                3,
+                0,
+                0
+              ]
+            ],
+            "share": "3/4"
+          },
+          "second_weight": "0"
+        },
+        "overall": {
+          "first": {
+            "common": [
+              "1/64",
+              "1/64"
+            ],
+            "paired": [
+              [
+                81,
+                2,
+                0,
+                0
+              ],
+              [
+                94,
+                3,
+                0,
+                0
+              ]
+            ],
+            "share": "3/4"
+          },
+          "first_arm_weight": "1",
+          "second": {
+            "common": [
+              "1/64",
+              "1/64"
+            ],
+            "paired": [
+              [
+                81,
+                2,
+                0,
+                0
+              ],
+              [
+                94,
+                3,
+                0,
+                0
+              ]
+            ],
+            "share": "3/4"
+          },
+          "second_weight": "0"
+        },
+        "primary": {
+          "first": {
+            "common": [
+              "1/64",
+              "1/64"
+            ],
+            "paired": [
+              [
+                81,
+                2,
+                0,
+                0
+              ],
+              [
+                94,
+                3,
+                0,
+                0
+              ]
+            ],
+            "share": "3/4"
+          },
+          "first_arm_weight": "1",
+          "second": {
+            "common": [
+              "1/64",
+              "1/64"
+            ],
+            "paired": [
+              [
+                81,
+                2,
+                0,
+                0
+              ],
+              [
+                94,
+                3,
+                0,
+                0
+              ]
+            ],
+            "share": "3/4"
+          },
+          "second_weight": "0"
+        },
+        "uncalled": {
+          "first": {
+            "common": [
+              "0",
+              "0"
+            ],
+            "paired": [
+              [
+                81,
+                2,
+                0,
+                0
+              ],
+              [
+                94,
+                3,
+                0,
+                0
+              ]
+            ],
+            "share": "3/4"
+          },
+          "first_arm_weight": "0",
+          "second": {
+            "common": [
+              "0",
+              "0"
+            ],
+            "paired": [
+              [
+                81,
+                2,
+                0,
+                0
+              ],
+              [
+                94,
+                3,
+                0,
+                0
+              ]
+            ],
+            "share": "3/4"
+          },
+          "second_weight": "0"
+        }
+      }
+    },
+    "scope": "One fixed rule and one decision. No authority to deploy or distribute.",
+    "source_sha256": "1e54a2f3226967267d06d04e9d49d75f15ce1ec2a69425a607a91de94d91325a",
+    "version": "0.2.0rc1"
+  },
+  "commercial_clearance": false,
+  "comparison": {
+    "base": "supported",
+    "charges": {
+      "per_call": "1/100",
+      "per_request": "0"
+    },
+    "commercial_clearance": false,
+    "external_replication": false,
+    "factor": "17/8",
+    "field_validation": false,
+    "format": "certhead.aggregate.joint/1",
+    "joint": "all",
+    "max_factor": "17/8",
+    "observer": "instruction_only",
+    "operating_permission": false,
+    "privacy_pass": true,
+    "qualifying": "all",
+    "receipt": {
+      "commercial_clearance": false,
+      "external_replication": false,
+      "field_validation": false,
+      "format": "certhead.aggregate.receipt/1",
+      "operating_permission": false,
+      "release_authorized": false,
+      "report_sha256": "bfe16aa9b3867e74482dd22e26935cadc402bf02668a42939531afabf1620575",
+      "source_sha256": "1e54a2f3226967267d06d04e9d49d75f15ce1ec2a69425a607a91de94d91325a",
+      "verified": true,
+      "version": "0.2.0rc1"
+    },
+    "release_authorized": false,
+    "scope": "Conditional on the specified observation, one fixed decision and declared evidence.",
+    "status": "supported"
+  },
+  "external_replication": false,
+  "factor": "17/8",
+  "field_validation": false,
+  "format": "certhead.aggregate.contract/1",
+  "inventory": {
+    "compared_files": 20,
+    "modules": 12,
+    "version": "0.2.0rc1",
+    "wheel": "e7eb6d99382404df81e2f11d42050d7d895638db28c329f23f3d5ede30a730f1"
+  },
+  "operating_permission": false,
+  "privacy_met": true,
+  "profile": "12.38",
+  "qualifying": "all",
+  "record_sha256": "d645194d5e9e6deb949d1bee1295b41bb32b877f92746c779759f8dfe6b6755a",
+  "release_authorized": false,
+  "scope": "One decision, one assigned signal change, one prespecified view. No text privacy or permission to operate.",
+  "source_sha256": "1e54a2f3226967267d06d04e9d49d75f15ce1ec2a69425a607a91de94d91325a",
+  "status": "supported",
+  "terms": {
+    "max_factor": "17/8",
+    "observer": "instruction_only",
+    "per_call": "1/100",
+    "per_request": "0"
+  },
+  "terms_sha256": "e6cce977df78157523fe235f1f36421dd82ca610600b1b96241514789d8ebc76"
+}

@@ -1,3 +1,9 @@
+# Release preparation for 2.2.0
+
+The reviewed Python distribution is certhead-ai. Its package description is in PACKAGE.md. The 2.1.0 workflow and tools/pypi_build.py remain historical and version-specific. They must not be used to upload a different version. The qualification archive identifies a separate minimal source distribution. A development checkout includes extra repository documentation. Only files verified against the approved release digests belong in a release upload.
+
+The following material documents the previous publication and its original references.
+
 # Release checklist
 
 Use this checklist for each public release. Local validation, public source publication, website deployment, software archiving and package-index uploads are separate actions. Running the checks below publishes nothing.

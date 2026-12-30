@@ -1,0 +1,22 @@
+{
+  "commercial_clearance": false,
+  "external_replication": false,
+  "factor": "17/8",
+  "field_validation": false,
+  "format": "certhead.aggregate.contract.receipt/1",
+  "operating_permission": false,
+  "privacy_met": true,
+  "qualifying": "all",
+  "record_sha256": "d645194d5e9e6deb949d1bee1295b41bb32b877f92746c779759f8dfe6b6755a",
+  "release_authorized": false,
+  "source_sha256": "1e54a2f3226967267d06d04e9d49d75f15ce1ec2a69425a607a91de94d91325a",
+  "status": "supported",
+  "terms": {
+    "max_factor": "17/8",
+    "observer": "instruction_only",
+    "per_call": "1/100",
+    "per_request": "0"
+  },
+  "terms_sha256": "e6cce977df78157523fe235f1f36421dd82ca610600b1b96241514789d8ebc76",
+  "verified": true
+}

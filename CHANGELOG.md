@@ -1,5 +1,9 @@
 # Release history
 
+## 2.2.0
+
+CertHead adds a joint assessment for a fixed intervention under uncertain dependence. It checks outcome and cost limits over a declared class of joint distributions and evaluates the observation visible to one recipient. Exact witnesses support record verification. A public census may supply fixed scores or a fitting table. The original fixed-encoder interfaces and historical verifier remain available. See [the package guide](PACKAGE.md). The optional research companion retains separate benchmark records and its original software versions.
+
 ## 2.1.0 · 23 December 2026
 
 CertHead 2.1.0 is the first standalone public distribution. The installed package can reconstruct model selection and authorization decisions from recorded evidence. The included example uses a simulation based on historical wind turbine measurements.
