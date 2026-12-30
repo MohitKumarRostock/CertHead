@@ -123,7 +123,7 @@ The wind study simulated a 14-day delay for the third evaluation. All other dela
 
 ## Illustration with language-model services
 
-**Separate research on language services.** Phase 12.0 studies how a language service requests human review and assesses failures among requests that receive no review. The coordinator observes a randomized instruction at a scheduled time. The request and the proposed answer remain local. The privacy guarantee limits how much the probability of either instruction can change when the local information changes.
+**Review decisions.** The study examines how a language service requests human review and assesses failures among requests that receive no review. The coordinator observes a randomized instruction at a scheduled time. The request and the proposed answer remain local. The privacy guarantee limits how much the probability of either instruction can change when the local information changes.
 
 For a specified distribution of requests, the expected fraction sent for review must be at most 20%. Among unreviewed requests, the probability of an incorrect, incomplete or withheld answer must be at most 5%. A separate assessment limits what its decision reveals about any one assessment record. These requirements are separate from the nine certificates in v2.1.0.
 

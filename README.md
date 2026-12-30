@@ -27,7 +27,7 @@ python -m pip install certhead-ai==2.2.0
 python -m certhead --version
 ~~~
 
-The following example uses synthetic evidence. Each of two procedures lacks the same underlying answer with probability 1/8. A randomized report of primary absence guides the decision to call the alternative. The procedure may make at most one call among five positions. At most 5% of calls may be late in aggregate. A wrong or missing answer counts as a failure.
+The following example uses synthetic evidence. Two procedures can supply the same underlying answer. Each lacks that answer with probability 1/8. A randomized report of primary absence guides the decision to call the alternative. The procedure may make at most one call among five positions. At most 5% of calls may be late in aggregate. A wrong or missing answer counts as a failure.
 
 ~~~python
 from certhead import joint
@@ -48,7 +48,7 @@ for name, agreement in (("tighter", "terms"), ("separate", "terms"), ("tighter",
 
 In the first case, every compatible distribution meets the performance requirements. In the second, the higher limit on simultaneous absence admits both passing and failing distributions. In the third, disclosing the supplier allows an event that is possible for one input and impossible for a neighboring input. The cost and risk calculations are the same as in the first case.
 
-The privacy comparison changes one primary absence indicator in one decision. The ratio bounds the change in the probability of any event the recipient can observe. It does not cover answer text, logs, repeated observations or the evidence files. All three records verify and all three return `operating_permission=false`.
+The privacy comparison changes one primary absence indicator in one decision. For either ordering of two neighboring inputs, the probability of any observed event under the first input cannot exceed the stated factor times its probability under the second. It does not cover answer text, logs, repeated observations or the evidence files. All three records verify and all three return `operating_permission=false`.
 
 [Command-line example](docs/joint.md) · [Input format and mathematical specification](src/certhead/joint/METHOD.md) · [Distribution checksums](release/2.2.0/SHA256SUMS)
 

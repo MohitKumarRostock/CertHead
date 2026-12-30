@@ -4,7 +4,7 @@ CertHead v2.2.0 assesses a fixed rule for seeking assistance. A primary procedur
 
 ## Evidence and protected observation
 
-The case file describes a population with two groups. It gives the probability of an incorrect answer in each group, the common absence rate and bounds on how the three events overlap. Positions are independent conditional on group membership. The share of the second group may range from one quarter to three quarters. One pair of conditional distributions must meet the requirements throughout this range.
+The case file describes a population with two groups. It gives the probability of an incorrect answer in each group, the common absence rate and bounds on how the three events overlap. Positions are independent conditional on group membership. The share of the second group may range from one quarter to three quarters. Each candidate distribution specifies one conditional law per group. It qualifies only if the same pair of laws meets the requirements throughout this range.
 
 A randomized report indicates whether the primary answer is absent. It is truthful with probability 4/5. A rule selects a position to call or skips the call. Only a timely call following a positive report can substitute the alternative. A wrong or missing answer counts as a failure.
 

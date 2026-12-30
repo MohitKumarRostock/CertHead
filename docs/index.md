@@ -4,6 +4,8 @@ description: CertHead assesses privacy, prediction risk and the cost of seeking 
 hide: [toc]
 ---
 
+<a id="certhead-risk-and-privacy-certificates-for-trustworthy-ai"></a>
+
 <div class="ch-hero ch-home" markdown="1">
 
 <div class="ch-label">CertHead v2.2.0 &nbsp; / &nbsp; Python 3.10+</div>
@@ -105,6 +107,9 @@ Probability of more than 28 reviews
 </div>
 </div>
 
+<a id="earlier-research-and-illustrations"></a>
+<a id="how-does-a-workload-limit-affect-model-selection"></a>
+<a id="how-is-prediction-risk-evaluated-for-a-bounded-target"></a>
 <a id="try-a-task"></a>
 <a id="evaluation-of-classification-and-regression-models"></a>
 <a id="when-should-a-case-go-to-review"></a>
