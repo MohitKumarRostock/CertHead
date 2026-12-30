@@ -129,8 +129,6 @@ At an illustrative $100 per failure, the original minimum operating saving is $8
 <a id="would-28-review-slots-be-enough"></a>
 <a id="how-likely-is-review-demand-to-exceed-capacity"></a>
 
-<a id="illustration-of-review-capacity"></a>
-
 <a id="illustration-of-demand-for-human-review"></a>
 
 ## Illustration of review capacity

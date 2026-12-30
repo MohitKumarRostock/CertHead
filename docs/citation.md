@@ -1,5 +1,3 @@
-<a id="citation-and-reuse"></a>
-
 <a id="how-to-cite-certhead-and-reuse-its-materials"></a>
 
 # Citation and reuse
@@ -7,8 +5,6 @@
 A reproducible account of a CertHead result identifies the software version used for the calculation and the scientific work that establishes its assumptions and scope.
 
 <a id="credit-the-software"></a>
-
-<a id="software-versions"></a>
 
 <a id="which-version-produced-the-result"></a>
 
