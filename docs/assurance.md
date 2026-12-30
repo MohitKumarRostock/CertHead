@@ -1,23 +1,25 @@
 ---
-title: Subgroup performance and review capacity
-description: Two examples show how overall recall can hide low recall in a subgroup and why the expected number of reviews differs from the probability of exceeding capacity.
+title: When a model misses a group or overwhelms reviewers
+description: Two examples show how an inspection model can miss most defects in one group and why staffing for the average number of reviews can leave cases waiting.
 ---
 
 <a id="when-should-a-qualified-model-stay-on-hold"></a>
 
 <a id="what-can-average-performance-conceal"></a>
 
-# Subgroup recall and human review capacity
+<a id="subgroup-recall-and-human-review-capacity"></a>
 
-**Recall** is the fraction of positive cases flagged for review. The **review workload** is the fraction of all cases flagged. For a fixed evaluation set, CertHead [bounds the expected values of both quantities](certificates.md) over randomized predictions. A review capacity specifies how many cases reviewers can process in a given period.
+# What can average performance hide?
 
-A model may satisfy the overall recall requirement while missing most positive cases in one subgroup. Review requests may exceed capacity in an individual batch even when the expected workload is below the limit.
+An inspection model flags 84% of defective parts on average. Can it still miss most defective parts in one group? If the model sends about 27 parts in every 100 for review, will a team with 28 places have enough capacity? Both questions require more information than the averages alone provide.
+
+**Recall** is the fraction of positive cases flagged for review. In an inspection, a defective part is a positive case. **Review workload** is the fraction of *all* cases flagged. For a fixed set of records, CertHead [bounds the expected values of both quantities](certificates.md) over the possible randomized predictions. **Capacity** is the number of cases the team can process in a given period.
 
 <div class="ch-scope" markdown="1">
 
-**Scope of the examples**
+**What the examples establish**
 
-The following calculations use synthetic data and known review probabilities. A separate prototype tested five safeguards using synthetic tasks and statistics released in the wind study. These safeguards lie outside the nine prediction requirements in v2.1.0 and v2.2.0. The experiments confer no permission to operate a service.
+The calculations use synthetic records with known probabilities of review. A separate laboratory prototype tested five safeguards on synthetic tasks and on statistics from a wind study. These additional tests fall outside the nine requirements in v2.1.0 and v2.2.0. The experiments grant no permission to operate a service.
 
 </div>
 
@@ -27,11 +29,13 @@ The following calculations use synthetic data and known review probabilities. A 
 
 <a id="does-high-overall-recall-imply-high-recall-in-each-subgroup"></a>
 
-## Illustration of subgroup recall
+<a id="illustration-of-subgroup-recall"></a>
 
-In a simulated inspection, a positive case is a defective part. A prediction head divides the range of a sensor feature into two intervals and assigns one index to each. The device applies randomized response to the assigned index. It sends that index with probability 369/419 and the alternative with probability 50/419. The recipient requests review only upon receiving the index for the upper interval.
+## How can a model miss most defects in one group?
 
-Of the 4,200 defective parts, 4,000 fall in the upper interval and 200 in the lower interval. The probability of review is 369/419 for each part in the upper interval and 50/419 for each part in the lower interval.
+In the simulated inspection a sensor reading places each part in a lower or upper interval. To protect the reading, the device sometimes sends the other interval’s number. This method is called *randomized response*. It sends the assigned number with probability 369/419 and the other with probability 50/419. The recipient requests review only when the message indicates the upper interval.
+
+Of 4,200 defective parts, 4,000 fall in the upper interval. Their probability of review is 369/419 each. The remaining 200 fall in the lower interval. Their probability of review is only 50/419 each.
 
 <div class="ch-compare" markdown="1">
 <div markdown="1">
@@ -50,27 +54,31 @@ Expected recall among the 200 defective parts in the lower interval
 </div>
 </div>
 
-Expected overall recall is a weighted average of the two review probabilities. The weights are the fractions of defective parts in each interval.
+The expected number found in each group is its size times its review probability. Adding these counts and dividing by the total number of defective parts gives
 
 **Expected recall = (4,000 × 369 + 200 × 50) / (4,200 × 419) ≈ 84.44%.**
 
-The upper interval contains most defective parts, so its review probability dominates overall recall. Increasing the evaluation sample cannot change the fixed model’s probability of flagging a defective part in the lower interval, which remains 50/419.
+Most defective parts are in the upper interval, so that group has much more influence on the average. A larger evaluation sample alone cannot raise the fixed model’s probability of finding a defect in the lower interval. It remains 50/419.
 
-The intervals define groups by sensor value. Measuring recall for a particular defect type would require labels identifying that type. The sensor intervals alone cannot supply the missing labels.
+Here the sensor reading defines the groups. To measure recall for a particular type of defect, the study would also need labels that identify that type.
 
 <a id="why-a-mean-cannot-size-a-queue"></a>
 
 <a id="how-often-will-review-demand-exceed-capacity"></a>
 
-## Probability of exceeding review capacity
+<a id="probability-of-exceeding-review-capacity"></a>
+
+## How often could the review team run out of places?
 
 In a separate batch of 100 parts, 20 fall in the upper interval and 80 in the lower interval. The device randomizes each response independently. The expected number of reviews is (20 × 369 + 80 × 50) / 419, or **27.16** to two decimal places.
 
-The number of reviews in the upper interval has a binomial distribution with 20 trials and probability 369/419 per trial. The corresponding count in the lower interval has a binomial distribution with 80 trials and probability 50/419 per trial. Demand exceeds 28 available slots when the sum of these independent counts is at least 29. The probability of that event is **33.17%**.
+A team with 28 places runs out of capacity when 29 or more cases require review. The probability is **33.17%**, about one batch in three under these assumptions.
 
-For this mix of parts, 33 is the smallest number of slots that keeps the probability of excess demand at or below 5%. The table also shows the result when all parts fall in the upper interval.
+The count in the upper interval follows a binomial distribution with 20 independent trials and a review probability of 369/419 per trial. The lower interval gives another independent count with 80 trials and probability 50/419. Adding the probabilities of all pairs of counts that sum to at least 29 gives the result.
 
-| Inputs in the upper and lower intervals | Available slots | Probability of exceeding capacity |
+For this mix of parts, 33 is the smallest number of places that keeps the probability of excess demand at or below 5%. A different mix can require more places.
+
+| Parts in each interval | Available review places | Probability of exceeding capacity |
 |---|---:|---:|
 | 20 upper, 80 lower | 28 | 33.17% |
 | 20 upper, 80 lower | 32 | 5.30% |
@@ -78,17 +86,19 @@ For this mix of parts, 33 is the smallest number of slots that keeps the probabi
 | 100 upper, 0 lower | 92 | 7.90% |
 | 100 upper, 0 lower | 93 | 3.83% |
 
-Moving a part from the lower interval to the upper interval increases its probability of review. For a fixed number of slots, the probability of excess demand is therefore greatest when all 100 parts fall in the upper interval. With 93 slots, this probability stays below 5% for every mix of 100 parts. To estimate waiting times, a team also needs the arrival times, service times and number of unfinished reviews from earlier batches.
+Changing one part from the lower to the upper interval increases its review probability. Demand is therefore most likely to exceed any fixed capacity when all 100 parts fall in the upper interval. With 93 places this probability stays below 5% for every mix of 100 parts. Estimating waiting times also requires arrival times, review durations and unfinished work from earlier batches.
 
-The **Review demand** panel in the [interactive demonstration](https://mohitkumarrostock.github.io/CertHead/demo/) starts with 22 inputs in the upper interval and 33 review slots. The **20 upper inputs and 28 slots** option reproduces the first row of the table. The two controls vary the input mix and the number of available slots.
+The **Review demand** panel in the [interactive demonstration](https://mohitkumarrostock.github.io/CertHead/demo/) starts with 22 inputs in the upper interval and 33 review slots. The option **20 upper inputs and 28 slots** reproduces the first row of the table. Two controls change the mix of inputs and the number of places.
 
 <a id="reproduce-the-illustration-with-python"></a>
 
 <a id="calculate-recall-and-the-probability-of-exceeding-capacity-in-python"></a>
 
-### Reproducible calculation in Python
+<a id="reproducible-calculation-in-python"></a>
 
-The function `window(high, slots)` returns the probability that demand exceeds `slots` when `high` of 100 parts fall in the upper interval. After the first *n* parts, the probability of exactly *j* reviews is `weights[j]` divided by 419<sup><i>n</i></sup>. At each step the program adds the contributions from a review and from no review to the corresponding counts. This calculation uses the Python standard library and issues no certificate.
+### How does Python calculate the probabilities?
+
+The function `window(high, slots)` returns the probability of needing more than `slots` reviews when `high` of 100 parts fall in the upper interval. After *n* parts, the probability of exactly *j* reviews is `weights[j]` divided by 419<sup><i>n</i></sup>. Each new part either leaves the review count unchanged or increases it by one. The program updates both possibilities and adds the probabilities above capacity. It uses the Python standard library and issues no certificate.
 
 ```python
 from fractions import Fraction
@@ -110,32 +120,36 @@ for high, slots in [(20, 28), (20, 32), (20, 33), (100, 92), (100, 93)]:
     print(high, slots, f"{float(window(high, slots)):.2%}")
 ```
 
-The 5% limit concerns the random number of review requests in one batch. The 96% coverage guarantee concerns the noise added to summary statistics for the fixed evaluation sets. The two percentages refer to different random events.
+The 5% limit concerns how many requests arrive for review in one batch. The 96% coverage guarantee concerns noise in the summaries of fixed evaluation records. The two percentages refer to different random events.
 
 <a id="five-questions-before-a-shadow-trial"></a>
 
 <a id="what-else-should-a-site-evaluate"></a>
 
-## Which safeguards require separate evaluation at the site?
+<a id="which-safeguards-require-separate-evaluation-at-the-site"></a>
 
-In a supervised trial the model runs alongside the existing process. Staff record its predictions and retain responsibility for decisions. Five prototype tests illustrate what can be checked in a laboratory and what requires evidence from the site.
+## What should a service check before a trial?
 
-| Question | What the prototype tested | What the site would need to establish |
+In a supervised trial, a model runs alongside the existing process. Staff record its predictions and retain responsibility for decisions. The prototype examined five questions that also need evidence at the site.
+
+| Question | Laboratory test | Evidence needed at the site |
 |---|---|---|
-| Which groups have high prediction error or low recall? | Bounds on risk and recall for groups consisting of one or more whole feature intervals. | A prespecified definition of each group and enough labeled examples, including positive cases. |
-| How often will demand exceed capacity? | The probability of exceeding a specified number of review slots in a batch, assuming independent responses. | Deadlines, service times, outstanding work and a procedure for handling excess demand. |
-| Is the encoder unchanged? | A comparison of weights, preprocessing, feature order, selected feature and outputs on public examples for a deterministic linear encoder. | Evidence that the actual model, loading procedure and hardware match an independently stored configuration. |
-| Does suspension persist after a restart? | The service blocked predictions after a monitoring failure and remained suspended after restart. A separate check compared the decoder with the evaluated model. | Evidence that all processes respect the suspension, including the procedure for unfinished requests. |
-| Has a record already been used? | A local registry linked known identifiers to each record and blocked reuse across data splits and inference requests. | A definition of the protected unit, a method for resolving duplicate identities and a current registry after recovery. |
+| Which groups have high error or low recall? | The prototype bounded risk and recall in groups made up of whole intervals of a feature. | Groups defined in advance and enough labeled examples, including positive cases |
+| How often could demand exceed capacity? | The prototype calculated the chance of needing more reviews than available places, assuming independent responses. | Deadlines, review durations, outstanding work and a plan for excess demand |
+| Has the encoder changed? | An encoder turns inputs into features. For a fixed linear encoder, the test compared weights, preprocessing, feature order, the selected feature and outputs on public examples. | Evidence that the model, loading procedure and hardware match an independently stored configuration |
+| Does a suspension survive a restart? | After monitoring failed, the service blocked predictions even after restart. A separate test checked whether the table for converting messages into scores matched the evaluated model. | Evidence that every process respects the suspension, including the handling of unfinished requests |
+| Has the same record been used twice? | A local registry linked known identifiers to records and blocked reuse across study sets and prediction requests. | A definition of what counts as one record, a way to resolve duplicate identities and a current registry after recovery |
 
-A failed or inconclusive safeguard calls for withholding the prediction. A failure requires investigation of the model or procedure. An inconclusive result identifies a need for further evidence.
+Under these additional safeguards, a failed or inconclusive check calls for withholding the prediction. Failure calls for an investigation of the model or process. An inconclusive finding shows where further evidence is needed.
 
 <a id="which-guarantees-stay-the-same"></a>
 
-## Which privacy guarantees apply to the analysis?
+<a id="which-privacy-guarantees-apply-to-the-analysis"></a>
 
-For the scheduled prediction procedure, central differential privacy limits the effect of replacing one record at a fixed position in one of the disjoint datasets (ε ≤ 1, δ = 0). Local differential privacy covers one authorized randomized message for an input under a fixed model (ε ≤ 2, δ = 0).
+## Did the extra checks use more private information?
 
-The retrospective analysis used the statistics released in the wind study. It required no further access to protected records or additional randomized messages. Collecting an additional attribute from protected records would require a separate privacy analysis.
+The analysis of the wind study reused summaries that had already been released. It needed no further access to protected records or new randomized messages. Collecting another attribute from protected records would require a separate privacy analysis.
 
-[See the evaluation results](evidence.md) · [Review privacy assumptions](privacy.md) · [Plan an independent evaluation](participate.md)
+For scheduled prediction, central differential privacy limits the effect of replacing one record at a fixed position in one of the disjoint datasets. Local differential privacy covers one authorized randomized message for a new input under a fixed model. The privacy budget ε is at most 1 for the first comparison and at most 2 for the second. The additive allowance δ is zero for both.
+
+[Evaluation results](evidence.md) · [Privacy assumptions](privacy.md) · [Independent evaluation options](participate.md)

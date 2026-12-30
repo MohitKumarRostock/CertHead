@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
-<title>CertHead · Intervention under incomplete evidence · Research 12.25</title>
+<title>CertHead · When can a second site help? · Research 12.25</title>
 <style>
 :root{--ink:#142f41;--muted:#485f71;--teal:#00685d;--sea:#00776a;--pale:#e3f3ed;--blue:#eaf2f6;--line:#cddad9;--rust:#97391c;--rose:#fcebe4;--amber:#785300;--wheat:#fff1cc;--paper:#f7f8f4;--font:Cambria,Georgia,"Times New Roman",serif;--shadow:0 2px 4px #172f4010}
 *{box-sizing:border-box;min-width:0}
@@ -223,8 +223,8 @@ footer p{max-width:80ch}
 </header>
 <main class="wrap">
  <div class="intro">
-  <h1 id="title">When is intervention justified?</h1>
-  <p id="subtitle">Can a private decision to consult a second site reduce failures and costs? Eight assessments illustrate the question with language models that judge whether a passage supports a statement.</p>
+  <h1 id="title">When is it worth asking a second site for help?</h1>
+  <p id="subtitle">A language model judges whether a passage supports a statement. The passage is the premise. A second site may have evidence that the first site lacks. These eight studies ask when a call can prevent failures, lower costs and limit what the request reveals.</p>
  </div>
  <div id="review" class="grid">
   <aside class="side">
@@ -243,27 +243,27 @@ footer p{max-width:80ch}
      </div>
      <div class="metrics">
       <div><small>Calls per 1,000 requests</small><b id="calls"></b></div>
-      <div><small>Minimum error reduction¹</small><b id="gross"></b></div>
-      <div><small>Minimum primary saving¹</small><b id="saving"></b></div>
+      <div><small>Smallest reduction in errors¹</small><b id="gross"></b></div>
+      <div><small>Minimum saving vs first site¹</small><b id="saving"></b></div>
      </div>
-     <p class="note">¹ Per 1,000 requests. A negative reduction means more failures. A saving includes computation and overhead in units of one failure.</p>
-     <h3 class="top">Which numerical requirements hold?</h3>
-     <p class="note">Each margin is minimized over the stated conditions and scaled by 1,000. An interval reflects uncertainty about the judgments. Larger values favor intervention.</p>
+     <p class="note">¹ Per 1,000 requests. A negative reduction means more failures. The first site is called the primary site. The second is its peer. Savings include computing and other operating costs, expressed in units of one failure.</p>
+     <h3 class="top">Does the rule meet each requirement?</h3>
+     <p class="note">A margin measures how far a result lies on the favourable side of a limit. Each row shows the smallest margin allowed by the conditions, multiplied by 1,000. A range means the reference judgments leave uncertainty. Larger values favour a call.</p>
      <table aria-label="Numerical requirements and minimum margins multiplied by one thousand">
       <thead><tr><th scope="col">Requirement</th><th scope="col">Margin × 1,000</th><th scope="col" class="margin" style="text-align:center">Relative to zero</th><th scope="col">Result</th></tr></thead>
       <tbody id="assessmentRows"></tbody>
      </table>
-     <p class="note">Only the prediction margin may equal zero. The sign tests use exact values before rounding. An open result means the bounds do not settle the requirement.</p>
-     <details class="top"><summary>Interpret the margins</summary>
-      <p>Prediction margin is 0.2 minus the squared loss for estimating primary failure. Overall margin is 0.2 minus the final failure probability. Uncalled margin is 0.2 minus the conditional failure probability for requests with no call, multiplied by the fraction of requests without a call.</p>
-      <p>A failure costs one unit. Primary and peer computation cost 0.01 and 0.02 times the same multiplier between zero and one. Intervention adds 0.004 per request. Both savings must be strictly positive for every allowed multiplier. Each margin may attain its minimum under a different operating law.</p>
+     <p class="note">Only the prediction test allows a margin of zero. Every other margin must be positive. The test compares exact values before rounding. An open result means the evidence cannot settle that requirement.</p>
+     <details class="top"><summary>How are the five margins calculated?</summary>
+      <p><b>Prediction.</b> The first margin is 0.2 minus the mean squared error in predicting whether the first site fails. <b>Overall.</b> The second is 0.2 minus the final probability of failure. <b>Uncalled.</b> The third subtracts the failure rate among requests without a call from 0.2, then multiplies the difference by the share of requests without a call.</p>
+      <p><b>Savings.</b> The last two rows compare cost against each site used alone. One failure costs one unit. Processing at the two sites costs 0.01 and 0.02 units respectively, each scaled by the same multiplier from zero to one. The rule adds 0.004 per request. Both savings must exceed zero for every allowed multiplier. Different conditions can give the smallest value for each margin.</p>
      </details>
-     <details><summary>Prediction and intervention</summary><p id="decoder"></p><p id="capacity"></p><p id="design"></p></details>
-     <details><summary>Evidence and assessment conditions</summary><p id="caseEvidence"></p><p id="caseLaw"></p><p id="caseLimit"></p></details>
-     <details><summary>Privacy of the observation</summary><p id="privacy"></p><p>Changing one assigned bit multiplies the probability of any observed event by at most four, in either direction. Changing one eligibility indicator gives a separate factor-four bound for the instruction. The comparison uses a fixed rule and fresh independent randomization of the reports.</p><p>These statements exclude documents, final answers, model fitting, reference releases, access logs, timing and repeated use.</p></details>
+     <details><summary>How does the service decide to call?</summary><p id="decoder"></p><p id="capacity"></p><p id="design"></p></details>
+     <details><summary>Which evidence and assumptions are used?</summary><p id="caseEvidence"></p><p id="caseLaw"></p><p id="caseLimit"></p></details>
+     <details><summary>What can a recipient see?</summary><p id="privacy"></p><p>The rule stays fixed and uses independent random draws for the reports. Changing one assigned binary value can make any observed event at most four times as likely, in either direction. A separate comparison concerns the instruction alone. The same limit applies when the eligibility of one request changes.</p><p>These limits exclude documents, final answers, model training, published reference data, access logs, timing and repeated use.</p></details>
      <div class="toolbar top">
       <button class="btn action" id="evidenceBtn">Review and export evidence</button>
-      <button class="btn" id="scenarioBtn">Vary operating conditions</button>
+      <button class="btn" id="scenarioBtn">Change the assumptions</button>
      </div>
     </article>
    </section>
@@ -273,34 +273,34 @@ footer p{max-width:80ch}
       <div class="hrow"><div class="kicker" id="verifyMeta"></div><span id="verifyState" class="flag"></span></div>
       <h2 id="verifyCase"></h2>
      </div>
-     <p class="lead">Save the original request and full report to the same directory. They describe the recorded assessment. Adjustments in the Conditions view are excluded.</p>
+     <p class="lead">The original input and the full report belong in the same folder. These files describe the recorded study. Changing the assumptions in the Conditions view leaves the files unchanged.</p>
      <div class="toolbar top">
-      <button class="btn action" id="getRequest">Request JSON</button>
-      <button class="btn action" id="getReport">Full report JSON</button>
-      <button class="btn" id="getReceipt">Receipt JSON</button>
+      <button class="btn action" id="getRequest">Input file (JSON)</button>
+      <button class="btn action" id="getReport">Full report (JSON)</button>
+      <button class="btn" id="getReceipt">Verification receipt (JSON)</button>
      </div>
      <p id="download" aria-live="polite" class="space note"></p>
-     <h3 class="top">Recompute the assessment</h3>
-     <p class="note">Verification uses CPython 3.12 or 3.13 and the extracted RC3 research kit. The command below assumes that the two files are in the directory containing <code>run.py</code> and that this directory is the working directory.</p>
+     <h3 class="top">How to repeat the calculation</h3>
+     <p class="note">The command below uses CPython 3.12 or 3.13 and the extracted RC3 research kit. It runs in the folder containing <code>run.py</code> and both downloaded files.</p>
      <pre class="command space" tabindex="0"><code id="launch"></code></pre>
      <details class="top"><summary>Use the installed research package</summary>
-      <p>In the environment containing <code>certhead-unified 0.1.0rc3</code>, run this from the directory with the downloaded files.</p>
+      <p>With <code>certhead-unified 0.1.0rc3</code> installed, the following command runs in the folder containing the downloaded files.</p>
       <pre tabindex="0" class="command space"><code id="installed"></code></pre>
      </details>
-     <details><summary>Compare a saved receipt</summary>
-      <p>Download all three files and place them alongside <code>run.py</code>. The extra comparison checks the receipt against the result of verification.</p>
+     <details><summary>Does the previous check agree?</summary>
+      <p>The receipt records the earlier check. When all three files are in the folder containing <code>run.py</code>, the next command compares that receipt with the new result.</p>
       <pre tabindex="0" class="command space"><code id="receiptCmd"></code></pre>
      </details>
-     <p class="space">Successful verification reproduces the calculation, including a violation or an unresolved decision. It cannot establish reference quality, independent validation or permission to operate.</p>
-     <h3 class="top">Record identity</h3>
+     <p class="space">A successful check can confirm that the rule failed or that the question remains open. It cannot establish whether the reference answers are correct, provide independent validation or grant permission to operate.</p>
+     <h3 class="top">Which files and software were used?</h3>
      <dl>
       <div><dt>Prediction software</dt><dd id="stable"></dd></div>
       <div><dt>Research software</dt><dd id="candidate"></dd></div>
-      <div><dt>Input digest</dt><dd><code class="hash" id="inputHash"></code></dd></div>
-      <div><dt>Report digest</dt><dd><code class="hash" id="reportHash"></code></dd></div>
+      <div><dt>Input checksum</dt><dd><code class="hash" id="inputHash"></code></dd></div>
+      <div><dt>Report checksum</dt><dd><code class="hash" id="reportHash"></code></dd></div>
      </dl>
-     <p class="note space">The SHA-256 values identify canonical JSON records. The report digest excludes its own field. Verify the source of the kit separately.</p>
-     <details class="top"><summary>Inspect the request</summary><pre id="requestJSON" tabindex="0"></pre></details>
+     <p class="note space">The SHA-256 checksums identify records converted to a standard JSON format. The report checksum omits its own field. Checking where the kit came from requires a separate step.</p>
+     <details class="top"><summary>Inspect the input</summary><pre id="requestJSON" tabindex="0"></pre></details>
      <details><summary>Inspect the report</summary><pre id="reportJSON" tabindex="0"></pre></details>
      <details><summary>Inspect the receipt</summary><pre id="receiptJSON" tabindex="0"></pre></details>
      <button id="returnBtn" class="btn top">Return to the result</button>
@@ -311,11 +311,11 @@ footer p{max-width:80ch}
  <section id="conditions" aria-label="Change access and delay conditions" hidden>
   <div class="cols">
    <article class="panel">
-    <div class="kicker">SNLI · 2,147 fixed cases</div><h2>Access and delivery</h2>
-    <p class="note">Two sites run the same DeBERTa-v3-small model. Each site lacks the required premise on 12% of requests. Missing evidence counts as a service failure.</p>
-    <div class="segment top" role="group" aria-label="Peer call limit">
-     <button id="expected" aria-pressed="true">Expected limit</button>
-     <button id="blocks" aria-pressed="false">Fixed blocks</button>
+    <div class="kicker">SNLI · 2,147 fixed cases</div><h2>Can help arrive in time?</h2>
+    <p class="note">Both sites use the same DeBERTa-v3-small model. Each lacks the supporting passage on 12% of requests. A missing passage counts as a failure. This example uses the Stanford Natural Language Inference dataset (SNLI).</p>
+    <div class="segment top" role="group" aria-label="Limit on calls to the second site">
+     <button id="expected" aria-pressed="true">Average limit</button>
+     <button id="blocks" aria-pressed="false">One call per ten</button>
     </div>
     <p class="note space" id="schedule"></p>
     <div class="sliders">
@@ -327,19 +327,19 @@ footer p{max-width:80ch}
      <div class="slider">
       <div class="hrow"><label for="d">Late calls allowed</label><output for="d" id="dv"></output></div>
       <input type="range" id="d" min="0" max="100" step="1" value="50" aria-describedby="dd">
-      <p class="note" id="dd">Late calls can concentrate on potential corrections. All calls incur their full charge.</p>
+      <p class="note" id="dd">Late replies may occur precisely when help would have corrected an error. Every call costs the same, even if it arrives late.</p>
      </div>
      <div class="slider">
-      <div class="hrow"><label for="w">High-overlap share</label><output for="w" id="wv"></output></div>
+      <div class="hrow"><label for="w">Share with many words in common</label><output for="w" id="wv"></output></div>
       <input type="range" id="w" min="250" max="750" step="10" value="750" aria-describedby="wd">
-      <p class="note" id="wd">At least half the distinct words of the proposed statement occur in the premise for this group.</p>
+      <p class="note" id="wd">For these cases, the passage contains at least half the distinct words in the statement. This is the high-overlap group.</p>
      </div>
     </div>
     <div class="toolbar top">
-     <div class="hrow" style="flex-basis:100%"><span class="note">Primary saving per 1,000</span><b id="quickResult"></b></div>
-     <button class="btn action" id="reset">Study boundary</button>
-     <button class="btn" id="identical">Identical access</button>
-     <button class="btn" id="onTime">Timely calls</button>
+     <div class="hrow" style="flex-basis:100%"><span class="note">Saving vs first site per 1,000 requests</span><b id="quickResult"></b></div>
+     <button class="btn action" id="reset">Reset to study limits</button>
+     <button class="btn" id="identical">Same access</button>
+     <button class="btn" id="onTime">No delays</button>
     </div>
    </article>
    <article class="panel">
@@ -348,16 +348,16 @@ footer p{max-width:80ch}
      <h2 id="condStatus"></h2><p class="note" id="condWhy"></p>
     </div>
     <div class="metrics">
-     <div><small>Primary failure</small><b id="primary"></b></div>
-     <div><small>Final failure</small><b id="final"></b></div>
+     <div><small>First site alone</small><b id="primary"></b></div>
+     <div><small>Failure with calls</small><b id="final"></b></div>
      <div><small>Call probability</small><b id="use"></b></div>
     </div>
-    <h3 class="top">Effect of adverse delay</h3>
-    <figure><div id="chart"></div><figcaption class="note">Minimum saving against the primary in units of one failure per 1,000 requests. The point marks the chosen delay. A saving of zero fails the comparison.</figcaption></figure>
+    <h3 class="top">What if the most useful calls arrive late?</h3>
+    <figure><div id="chart"></div><figcaption class="note">The chart shows the minimum saving against using the first site alone. Costs use units of one failure per 1,000 requests. The point marks the chosen share of late calls. Breaking even fails the test.</figcaption></figure>
     <p id="boundary" class="space note"></p>
     <div class="items top" id="sensitivityRows"></div>
     <details class="top"><summary>How the calculation works</summary>
-     <p>Within each overlap group, access is independent of the full-record error. Access states are independent across positions conditional on groups. This illustration sets the probability of a shared miss to the same value in each group.</p>
+     <p>Within each group of cases, access to a passage is independent of whether the model would err with full information. Once the groups are known, access is independent across requests. The example assumes the same probability in both groups that neither site has the passage.</p>
      <p id="observed"></p>
      <p id="mechanics"></p>
      <p id="events"></p>
@@ -367,11 +367,11 @@ footer p{max-width:80ch}
   </div>
  </section>
  <div class="scope">
-  <div><h3>Privacy</h3><p>The comparison covers the randomized messages and the resulting instruction for one decision under a fixed rule. It excludes prompts, answers, timing and logs.</p></div>
-  <div><h3>Evidence</h3><p>The examples use recorded scores and benchmark judgments. Availability and delivery times follow the study assumptions. The calculations run locally.</p></div>
-  <div><h3>Scope</h3><p>Each decision depends on the specified evidence and assumptions. An assessment of a live service requires separate evidence and authorization.</p></div>
+  <div><h3>Privacy</h3><p>The rule stays fixed. The comparison covers the randomized messages and resulting instruction for one decision. It excludes prompts, answers, timing and logs.</p></div>
+  <div><h3>Evidence</h3><p>The model scores and reference judgments come from saved tests. Availability and delay are assumptions. The calculations run on your device.</p></div>
+  <div><h3>Scope</h3><p>Each result applies only to the evidence and assumptions shown. A live service needs separate evidence and authorization.</p></div>
  </div>
- <footer><div><a href="https://mohitkumarrostock.github.io/CertHead/research-integrated.html" target="_blank" rel="noopener noreferrer">CertHead · Intervention study</a></div><div>Prediction software v2.1.0 &nbsp; / &nbsp; Research software 0.1.0rc3</div></footer>
+ <footer><div><a href="https://mohitkumarrostock.github.io/CertHead/research-integrated.html" target="_blank" rel="noopener noreferrer">CertHead · Study of requests for help</a></div><div>Prediction software v2.1.0 &nbsp; / &nbsp; Research software 0.1.0rc3</div></footer>
 </main>
 <script>
 'use strict';

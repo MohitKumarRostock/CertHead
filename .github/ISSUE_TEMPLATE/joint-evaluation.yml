@@ -1,5 +1,5 @@
-name: CertHead 2.2.0 evaluation or application enquiry
-description: Report a reproducibility result, a mathematical assessment or a nonconfidential application question.
+name: CertHead 2.2.0 study or application enquiry
+description: Share a test result, check the mathematics or ask about a possible use.
 title: "[CertHead 2.2.0] "
 body:
   - type: markdown
@@ -22,8 +22,8 @@ body:
   - type: dropdown
     id: relation
     attributes:
-      label: What was your involvement?
-      description: This declaration provides context. It does not establish independence.
+      label: Did you help develop CertHead or prepare this study?
+      description: Your answer helps readers interpret the result. Independence requires a separate review.
       options:
         - No involvement in developing CertHead or preparing this evaluation
         - Involved in developing CertHead or preparing this evaluation
@@ -52,8 +52,8 @@ body:
   - type: textarea
     id: evidence
     attributes:
-      label: Reproducibility and prior knowledge
-      description: If relevant, give the kit digest, platform family and Python version, any prior access to solutions, assistance used, disagreements and changes between attempts.
+      label: What would another reader need to repeat your work?
+      description: If relevant, include the kit checksum, operating system and Python version. Did you see the solution first or receive help? Describe any disagreements or changes between attempts.
   - type: checkboxes
     id: public
     attributes:

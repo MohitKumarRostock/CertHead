@@ -19,19 +19,25 @@ tags:
   - regression
 ---
 
-# Private prediction with a fixed encoder
+<a id="private-prediction-with-a-fixed-encoder"></a>
 
-This offline demonstration illustrates how CertHead 2.1.0 evaluates a task-specific prediction model. It uses synthetic cases and recorded evidence. The [current interactive demonstration](https://huggingface.co/spaces/MohitKumarRostock/CertHead) also covers the joint assessment of privacy, risk and cost in [version 2.2.0](https://mohitkumarrostock.github.io/CertHead/joint.html).
+# How can a model make a prediction while limiting disclosure?
+
+A device can keep the original input to itself and send a partly randomized message. A recipient uses that message to calculate a score and decide whether to ask for a human review. The offline demonstration uses synthetic cases and recorded results from CertHead 2.1.0. The [current interactive demonstration](https://huggingface.co/spaces/MohitKumarRostock/CertHead) also covers the joint assessment of privacy, risk and cost in [version 2.2.0](https://mohitkumarrostock.github.io/CertHead/joint.html).
 
 The [scientific framework](https://arxiv.org/abs/2612.36569v1) covers private task adaptation. The [release directory](https://mohitkumarrostock.github.io/CertHead/releases.html) identifies the software, research reports and assumptions for each study.
 
-## Requirements for private prediction
+<a id="requirements-for-private-prediction"></a>
 
-A prediction head qualifies only if it meets all nine requirements in a single evaluation. Seven certificates give confidence bounds on expected performance on the same labeled records. Two establish differential privacy under the assumptions below. An inconclusive result prevents qualification.
+## Which checks must a prediction model pass?
+
+An encoder converts the input into numbers called features. A smaller model, the prediction head, learns to make a prediction from those features. The encoder stays fixed while the head learns.
+
+A prediction head qualifies only if it meets all nine requirements in a single evaluation. Seven checks use the same records with known answers. They give lower or upper limits on the model’s expected performance while accounting for the noise used to protect records. Two establish differential privacy under the assumptions below. An inconclusive result prevents qualification.
 
 The **Nine certificates** view opens with prediction risk. The **Assumptions and limits** view explains what the guarantees cover. The service checks authorization separately for each prediction request. Reproducing a decision cannot authorize a prediction.
 
-The privacy parameter ε limits the change in output probabilities. The additive allowance δ is zero for both mechanisms. For each permitted comparison of records or inputs, the probability of any output event can increase by at most a factor of exp(ε).
+A privacy guarantee compares two inputs that differ in a specified way. The privacy parameter ε limits how much the chance of an output can change. The additive allowance δ is zero for both mechanisms. For each permitted comparison of records or inputs, the probability of any output event can increase by at most a factor of exp(ε).
 
 | Certificate | Qualification requirement |
 |---|---|
@@ -53,7 +59,9 @@ A normalized score of at least 0.5 triggers a review request. A positive case ha
 
 <a id="which-assumptions-matter"></a>
 
-## Assumptions and scope
+<a id="assumptions-and-scope"></a>
+
+## Which records and messages do the guarantees cover?
 
 **Study design.** The encoder converts each input into numerical features. The team chooses the encoder, preprocessing steps, features, interval boundaries, public reference model and study plan independently of the protected records. In the scheduled evaluation protocol, each candidate uses one feature. The team divides its range into two, three or four intervals.
 
@@ -71,7 +79,9 @@ A normalized score of at least 0.5 triggers a review request. A positive case ha
 
 [Scientific foundations](https://mohitkumarrostock.github.io/CertHead/foundations.html) · [Certificate definitions and calculations](https://mohitkumarrostock.github.io/CertHead/certificates.html) · [Subgroup performance and review capacity](https://mohitkumarrostock.github.io/CertHead/assurance.html) · [Limitations](https://mohitkumarrostock.github.io/CertHead/limitations.html)
 
-## Model selection and authorization
+<a id="model-selection-and-authorization"></a>
+
+## Which model can the service use?
 
 The evaluation determines which candidates qualify. A separate selection rule determines which qualifying model the service authorizes. The **Model selection** view shows how these two decisions differ.
 
@@ -95,17 +105,23 @@ The **Authorization expiry** view shows the simulated requests before, during an
 
 <a id="three-interactive-experiments"></a>
 
-## Prediction error, review capacity and delayed labels
+<a id="prediction-error-review-capacity-and-delayed-labels"></a>
+
+## What happens when scores vary, staff are busy or answers arrive late?
 
 The **Experiments** view presents three questions. The first two use synthetic examples. The third uses a simulation based on historical measurements. Each calculation appears after the reader selects an answer. The examples run in the browser. The Space accepts no data uploads, sends no answers to a server and cannot authorize predictions.
 
-### 1. Prediction error
+<a id="1-prediction-error"></a>
+
+### 1. Does it matter when the scores are averaged?
 
 For one input, different randomized messages can produce different scores. Is the expected squared error the same as the squared error of the mean score? The experiment shows both calculations for a fixed input and a binary label.
 
 <a id="what-can-nine-passes-leave-unresolved"></a>
 
-### 2. Human review capacity
+<a id="2-human-review-capacity"></a>
+
+### 2. How often will the review team run out of slots?
 
 Certificate 9 bounds the expected fraction flagged for review. A separate staffing calculation gives the probability that review requests exceed the available slots in a batch. In this example, a team has 33 review slots for a batch of 100 inputs. Each slot allows the team to review one case. Would one additional slot reduce the probability of exceeding capacity to 5% or less?
 
@@ -113,7 +129,9 @@ The model divides the range of one feature into two intervals. The probability o
 
 The **Workload limit** view illustrates the upper confidence bound in Certificate 9. The **Review demand** view illustrates the separate staffing target.
 
-### 3. Delayed labels
+<a id="3-delayed-labels"></a>
+
+### 3. What if the correct answer arrives after permission expires?
 
 If authorization expires before the next evaluation, the service must withhold predictions until it can authorize a model. In this example, a model uses wind speed to estimate a turbine’s active power. The label is the power measured for the same turbine during the same ten-minute interval. How many predictions must the service withhold if authorization expires before the labels arrive?
 
@@ -131,7 +149,9 @@ The [research report and replay](https://github.com/MohitKumarRostock/CertHead/t
 
 The [interactive study](https://mohitkumarrostock.github.io/CertHead/language-services/demo/) shows how the mix of requests affects expected review workload. It specifies no staffing level. The [standalone demonstration](https://huggingface.co/spaces/MohitKumarRostock/CertHead/resolve/main/language-services.html?download=true) also runs offline.
 
-## Independent evaluation of the prediction model
+<a id="independent-evaluation-of-the-prediction-model"></a>
+
+## What can another team check?
 
 The [reproduction guide](https://mohitkumarrostock.github.io/CertHead/reproduce.html) explains how to verify the installation, reconstruct five model decisions and test whether the verifier detects a change to a copy of the evidence. The [evaluation kit](https://mohitkumarrostock.github.io/CertHead/evaluation.html) requires Python 3.10 or later. The [report form](https://certhead-evaluation.coyswordfish5.chatgpt.site/) accepts successful, unsuccessful and incomplete attempts.
 
@@ -148,7 +168,9 @@ The expected evidence identifier is `3f91a281078ae67ec1ed8dbdd86ab96762f103fd59e
 
 [Independent evaluation opportunities](https://mohitkumarrostock.github.io/CertHead/participate.html) · [Evaluation results](https://mohitkumarrostock.github.io/CertHead/dashboard.html) · [Guide to the evidence](https://mohitkumarrostock.github.io/CertHead/evidence.html)
 
-## Discussion and confidential reporting
+<a id="discussion-and-confidential-reporting"></a>
+
+## Where can I ask a question or report a concern?
 
 The [Space discussion](https://huggingface.co/spaces/MohitKumarRostock/CertHead/discussions/1) welcomes questions about the examples. The [Community Calls invitation](https://discuss.huggingface.co/t/when-should-a-trustworthy-ai-system-withhold-a-prediction/194550) asks reviewers to explain a gap in authorization. Public comments should exclude records, credentials, logs and personal details. The [private reporting procedure](https://github.com/MohitKumarRostock/CertHead/security/policy) covers suspected privacy violations, incorrect certificates and unauthorized predictions.
 

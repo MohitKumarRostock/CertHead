@@ -1,39 +1,51 @@
 <a id="privacy-and-transport"></a>
 
-# Data privacy and communication
+<a id="data-privacy-and-communication"></a>
 
-A privacy claim identifies the unit that may change and the information an observer can see. For [scheduled prediction](certificates.md), **central differential privacy** protects individual records used in model development and evaluation. **Local differential privacy** protects one input when a device sends one authorized randomized message.
+# What information does CertHead protect?
 
-Both mechanisms provide pure differential privacy (δ = 0). For every observable event, its probability under either choice of the protected data is at most exp(ε) times its probability under the other choice. The privacy budget ε controls this factor. A smaller ε imposes a tighter limit on the same comparison.
+The same sensitive fact can appear in a training record and in a new request. Different recipients can learn about it in different ways. A researcher may see a summary of many records. A recipient may see one message about a new input. CertHead analyzes these disclosures separately.
 
-| Mechanism | What changes in the comparison? | Privacy bound |
+For [scheduled prediction](certificates.md), both routes use **differential privacy**. This guarantee limits how much a change in the protected information can affect the probability of anything the observer can see. It allows some information to pass through.
+
+Let ε denote the **privacy budget**. For any observable event, its probability under either of two permitted inputs is at most exp(ε) times its probability under the other. Smaller budgets give tighter limits for the same comparison. Here the additive allowance δ is zero, a condition called *pure* differential privacy.
+
+| Where the protection applies | What changes in the comparison? | Privacy bound |
 |---|---|---|
-| Central differential privacy | One record is replaced at a fixed position in a prespecified screening, training or evaluation set. The sets are disjoint. | ε ≤ 1, δ = 0 |
-| Local differential privacy | One admissible input is replaced by another under the same prediction head. The device sends one authorized randomized message. | ε ≤ 2, δ = 0 |
+| Central differential privacy for summaries of many records | One record at a fixed position is replaced. The sets for screening, training and evaluation are fixed in advance and share no records. | ε ≤ 1, δ = 0 |
+| Local differential privacy for a message from one device | One admissible input replaces another. The model stays fixed and sends one authorized randomized message. | ε ≤ 2, δ = 0 |
 
-For fixed screening and evaluation records, the seven performance bounds hold simultaneously with probability at least 96% over the noise added to the summary statistics. The privacy guarantees follow directly from the mechanisms and their assumptions. A record-level guarantee for one turbine reading covers that reading alone. Protecting the entire history of a machine or person requires separate accounting.
+Protecting one turbine measurement covers that reading alone. Protecting every reading from a machine or every record of a person requires separate accounting.
 
-## Privacy of a decision to seek assistance
+A different guarantee concerns the accuracy of the published performance bounds. With the screening and evaluation sets held fixed, the seven performance bounds hold together with probability at least 96% over the random noise in the summaries. The privacy limits above follow from the mechanisms under their assumptions. The 96% figure measures neither the chance of privacy nor the accuracy of a particular prediction.
 
-In the [joint assessment](joint.md), the protected change concerns one primary absence indicator in one decision. The recipient may see only an instruction, or may also learn which procedure supplied the answer. The likelihood ratio bound must hold for every permitted delay mechanism. In the five-position example, at most one call is made and at most 1/20 of calls may be late in aggregate. For the instruction alone, the largest probability ratio is 17/8. Revealing the supplier can violate every finite bound.
+<a id="privacy-of-a-decision-to-seek-assistance"></a>
 
-The claim applies only to the observation in the agreement. The case and agreement files, prompt text, response text, logs, timing and repeated decisions all require separate analysis.
+## What can a request for help reveal?
+
+A call to a second source may suggest that the first source lacks an answer. In the [joint assessment](joint.md), two situations differ only in whether the primary answer is missing at one position. CertHead compares the probabilities of visible events in these two situations for every pattern of delays permitted by the agreement.
+
+In one example, a service can make at most one call for five requests. Across calls, at most 1/20 may be late. If the recipient sees only the instruction, the largest probability ratio is 17/8. If the recipient also sees which source supplied the answer, an event can be possible in one situation and impossible in the other. No finite ratio then suffices.
+
+The comparison covers one decision and the observation named in the agreement. The case and agreement files, prompts, response text, logs, timing and repeated decisions require separate analysis.
 
 <a id="central-records"></a>
 
 <a id="privacy-of-the-training-and-evaluation-data"></a>
 
-## Central differential privacy for screening, training and evaluation
+<a id="central-differential-privacy-for-screening-training-and-evaluation"></a>
 
-The encoder, public reference data and study design must be fixed independently of the protected values. A trusted process computes summary statistics and adds independent Laplace noise for screening, training and each scheduled evaluation. Only a positive screening decision permits the process to read training records.
+## How does the study protect the records it uses?
 
-Each protected record contributes to at most one release. Conditional on the earlier releases, each new mechanism reads a disjoint set of records. By parallel composition, the largest budget for a single release bounds the overall central privacy loss, giving ε ≤ 1.
+The study fixes its design, public reference data and encoder independently of the protected values. The encoder converts each input into numerical features. A trusted process computes summaries and adds independent random amounts drawn from a Laplace distribution. It does so for the initial decision to train, called *screening*, for training itself and for each scheduled evaluation. Only a positive screening result permits access to training records.
 
-Comparing candidates, selecting a prediction head and verifying results use only released statistics and public information. These calculations incur no further privacy loss. Reusing records, tuning the encoder on protected data or disclosing membership based on protected values can invalidate the analysis.
+A **release** makes one set of noisy summaries available for further calculation. Each protected record contributes to at most one release. Even when the next step depends on an earlier result, the next release uses a disjoint set of records. As a result, the largest budget for any one release bounds the total central privacy loss. This rule, called *parallel composition*, gives ε ≤ 1.
 
-Each record needs a stable, unique identifier assigned independently of its values. Studies that may share records need a common registry of identifiers. The option `disjoint=True` records the operator’s assertion that the sets are disjoint. The privacy ledger can detect repeated identifiers, but it cannot infer that two different identifiers refer to the same specimen.
+CertHead compares candidates, selects a model and verifies results using only public information and released summaries. These steps spend no further privacy budget. Reusing records, adjusting the encoder on protected data or revealing membership based on protected values can invalidate the analysis.
 
-Even a checksum of a record list or source file may reveal membership if an observer can guess the file’s contents. The site must restrict access to those checksums.
+Each record needs a stable, unique identifier assigned independently of its values. Studies that may share records need a common registry of identifiers. The setting `disjoint=True` records the operator’s assertion that the sets share no records. The software can detect a repeated identifier. It cannot tell that two different identifiers refer to the same specimen.
+
+A checksum is a short value calculated from a file. Someone who can guess the contents of a record list or source file may use its checksum to confirm membership. The site must restrict access to these checksums.
 
 <a id="one-new-input"></a>
 
@@ -41,25 +53,29 @@ Even a checksum of a record list or source file may reveal membership if an obse
 
 <a id="privacy-of-an-input-at-inference"></a>
 
-## Local differential privacy for an input at inference
+<a id="local-differential-privacy-for-an-input-at-inference"></a>
 
-The input, encoder, feature values and assigned index remain on the trusted device. The prediction head maps the selected feature value to an index. The device applies **randomized response** and sends only the resulting output index, called a *symbol*.
+## How does the device protect a new input?
 
-With *k* possible symbols, the device sends the assigned index with probability 369/(319 + 50*k*) and each alternative with probability 50/(319 + 50*k*). For example, when *k* = 2, these probabilities are 369/419 and 50/419. For any given symbol, the ratio of its probabilities under two inputs is at most 369/50. This ratio is below exp(2), giving ε ≤ 2 for one authorized message.
+The model assigns a number, called an *index*, to the selected feature value. The device keeps the input, encoder, features and assigned index local. It sometimes substitutes a different number before sending its message. This is **randomized response**. The transmitted number is called a *symbol*.
 
-The receiver derives the prediction score and the review decision from that message. Decoding the same symbol again incurs no additional privacy expenditure. A separate decoder has no access to the ledger. The receiver must therefore associate each message with the correct model and withdraw obsolete decoders.
+With *k* possible symbols, the probability of sending the assigned index is 369/(319 + 50*k*). Each alternative has probability 50/(319 + 50*k*). For example, when *k* = 2, the probabilities are 369/419 and 50/419. Either input can produce either symbol. For any symbol the ratio of its probabilities under two inputs is at most 369/50. This is below exp(2), giving ε ≤ 2 for one authorized message.
 
-The trusted application assigns each input an identifier that does not disclose the identity of the person or device supplying the input. That identifier must remain the same across retries, devices, model versions and restarts. If a client can choose arbitrary identifiers, the ledger cannot reliably detect repeated requests for the same input. The identifier, timestamps, operator identity, local errors and labels stay within the trusted environment.
+The receiver uses a table called a *decoder* to derive the score and review decision from the symbol. Reading the same symbol again spends no further budget. A separate decoder cannot check the device’s record of permissions. The receiver must pair each message with the correct model and withdraw obsolete decoders.
 
-CertHead accounts for inference and model development separately. If the same record contributes to both, the two accounts alone cannot establish a combined privacy guarantee. The wind simulation used separate records for inference, training and evaluation.
+The trusted application assigns an identifier that conceals the identity of the person or device supplying the input. It must stay the same across retries, devices, model versions and restarts. If clients can choose new identifiers, the software cannot reliably detect repeated requests for the same input. Identifiers, timestamps, operator identities, local errors and true outcomes stay within the trusted environment.
+
+CertHead accounts separately for model development and prediction on new inputs. If a record contributes to both, these accounts alone cannot establish a combined guarantee. The wind simulation used different records for prediction, training and evaluation.
 
 <a id="provision-and-inspect-the-ledger"></a>
 
 <a id="record-and-check-privacy-expenditure-in-the-ledger"></a>
 
-## Privacy expenditure and the ledger
+<a id="privacy-expenditure-and-the-ledger"></a>
 
-The **privacy ledger** is a persistent database of privacy budgets and their use. CertHead reserves the central budget before screening. In the example, `ledger_path` identifies the database, `cohort_alias` the study and `input_token` one input at inference. The first call creates the ledger. Subsequent sessions open the existing file with `create=False`.
+## How much privacy budget remains?
+
+The **privacy ledger** is a database that retains budgets and records how much each account has used. CertHead reserves the central budget before screening. In these examples, `ledger_path` identifies the database, `cohort_alias` the study and `input_token` one input. The first call creates the ledger.
 
 ```python
 from certhead import PrivacyLedger
@@ -67,7 +83,7 @@ from certhead import PrivacyLedger
 ledger = PrivacyLedger(ledger_path)
 ```
 
-The following example checks a previously created ledger.
+Subsequent sessions open the existing ledger with `create=False`. This prevents the application from silently creating an empty ledger if the file goes missing. The example retrieves the status and both account balances.
 
 ```python
 from certhead import PrivacyLedger
@@ -78,28 +94,30 @@ central = ledger.balance("training", cohort_alias)
 local = ledger.balance("query", input_token)
 ```
 
-All processes involved in the study must use the same SQLite database. The database must be a regular file in protected local storage, outside source control and export directories. After initial setup, `create=False` prevents the application from silently creating an empty database if the original file is missing.
+All processes in the study must use the same SQLite database. It must be a regular file in protected local storage, outside source control and export directories.
 
-The study identifier, called a *cohort alias* in the API, must be unused when `Task.start` runs. This call creates the training account and reserves the budget. Creating the account in advance would make the study appear to be registered already.
+The study identifier, called a *cohort alias* in the API, must be unused when `Task.start` runs. This call creates the training account and reserves its budget. Creating the account in advance would make the study appear to be registered already.
 
-Study identifiers and input tokens are case-sensitive strings of 1 to 256 characters. The permitted characters are ASCII letters, digits, underscores, periods, colons and hyphens. The site must store the mapping to original identities separately. The ledger stores pseudonyms together with the key used to derive them. Access to the database and its backups must be restricted.
+Study identifiers and input tokens are case-sensitive strings of 1 to 256 characters. They permit ASCII letters, digits, underscores, periods, colons and hyphens. The ledger stores pseudonyms together with the key used to derive them. The site must restrict access to the database and backups and store the mapping to original identities separately.
 
-For an unknown account, `balance` returns `None`. Otherwise, `spent`, `limit` and `remaining` are strings representing exact numbers. The training account records an additive privacy budget. The input account records a likelihood ratio, so the remaining allowance is the limit divided by the ratio already spent.
+For an unknown account, `balance` returns `None`. Otherwise, `spent`, `limit` and `remaining` are strings representing exact numbers. The training budget uses addition, so the remaining allowance is the limit minus expenditure. The input budget uses probability ratios, which multiply. Its remaining allowance is the limit divided by the ratio already spent.
 
 | After one authorized charge | Spent | Limit | Remaining |
 |---|---:|---:|---:|
 | Training account, additive ε | 1 | 1 | 0 |
 | Input account, multiplicative likelihood ratio | 369/50 | 369/50 | 1 |
 
-A remaining ratio of **1** permits no additional informative response. The device reserves the budget before encoding the input. If the input is invalid, authorization expires during processing or the response is lost, the reservation may already have consumed the budget.
+A remaining ratio of **1** allows no further informative response. The device reserves the budget before it processes the input. An invalid input, an expired permission during processing or a lost response can therefore leave the budget exhausted.
 
-After an error, the ledger and evidence must remain available for [operator review](operations.md). Restoring an outdated database, creating a second account or changing the identifier to retry the same input can invalidate the privacy accounting.
+After an error, the ledger and evidence must remain available for [operator review](operations.md). Restoring an outdated database, opening a second account or changing an identifier to retry the same input can invalidate the accounting.
 
-## Optional HTTP adapter
+<a id="optional-http-adapter"></a>
 
-The [Python interface](api.md) allows a single trusted application to request a prediction directly. Two trusted processes on the same device can communicate over local HTTP. A server instance is tied to one authorization decision. A new decision requires a separate server instance.
+## Can two applications on one computer exchange a prediction?
 
-The example uses a configured task (`task`), its evaluation history (`track`) and the independently stored identifier of the current decision (`trusted_tip`). The server chooses an available port and uses a randomly generated token to authenticate the local client.
+A trusted application can request a prediction directly through the [Python interface](api.md). Two trusted processes on the same device can instead communicate over local HTTP. Both see the raw input. A server instance serves one authorization decision. A new decision requires a separate instance.
+
+The example uses a configured task (`task`), its evaluation history (`track`) and the independently stored identifier of the current decision (`trusted_tip`). The server chooses an available port. A random token authenticates the local client.
 
 ```python
 from secrets import token_hex
@@ -111,7 +129,7 @@ with loopback(api, token=token, port=0) as server:
     server.serve_forever()
 ```
 
-The server accepts HTTP/1.1 `POST /message` requests only on `127.0.0.1`. A separate trusted local client receives `server.server_port` as `port` and the secret `token` through a private channel. In the example, `feature_list` contains the raw numeric input in the order expected by the encoder.
+The server accepts HTTP/1.1 `POST /message` requests only on `127.0.0.1`. The separate local client receives `server.server_port` as `port` and the secret `token` through a private channel. The variable `feature_list` holds the raw numeric input in the order expected by the encoder.
 
 ```python
 from http.client import HTTPConnection
@@ -133,8 +151,8 @@ finally:
     conn.close()
 ```
 
-The request body contains exactly two fields. The `subject` field holds the input identifier. The `input` field holds a nonempty, flat list of finite numbers. The maximum body size is 65,536 bytes. The adapter checks the host, header names, content length and token. The example client supplies the host and content length automatically.
+The request contains exactly two fields. The `subject` field holds the input identifier. The `input` field holds a nonempty, flat list of finite numbers. The maximum body size is 65,536 bytes. The adapter checks the host, header names, content length and token. The example client supplies the host and content length automatically.
 
-A successful response contains one integer representing the randomized symbol. An empty HTTP 403 response withholds the reason for rejection. After a timeout or denial, the application must follow the site’s alternative procedure without automatically retrying the request.
+A successful response contains one integer, the randomized symbol. An empty HTTP 403 response withholds the reason for refusal. After a timeout or denial, the application must follow the site’s alternative procedure without an automatic retry.
 
-Both local processes see the raw input. The adapter requires a local connection with no public proxy, external network listener or request logging. Credentials must remain outside URLs and command lines. The message guarantee excludes timing, service availability and failure logs. The site must control access to the execution environment, preserve stable identifiers, maintain a reliable clock and prevent rollback of the ledger.
+The local connection must exclude public proxies, external network listeners and request logging. Credentials must stay out of URLs and command lines. The privacy guarantee for the message excludes timing, service availability and failure logs. The site must control access to the computing environment, preserve stable identifiers, maintain a reliable clock and prevent rollback of the ledger.

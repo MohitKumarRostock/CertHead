@@ -1,5 +1,5 @@
-name: Validation report
-description: Report an independent check, reproduction attempt or blocked experiment.
+name: CertHead 2.1.0 prediction study
+description: Share the outcome of a prediction check, even if you could not finish it.
 title: "[Validation] "
 body:
   - type: markdown
@@ -23,7 +23,7 @@ body:
   - type: dropdown
     id: check
     attributes:
-      label: Primary experiment
+      label: Which check did you focus on?
       options:
         - V1 · Installation
         - V2 · Model selection
@@ -38,7 +38,7 @@ body:
   - type: dropdown
     id: outcome
     attributes:
-      label: Experiment outcome
+      label: What happened?
       description: A correct refusal can pass the experiment. The model decision and the review status are separate.
       options:
         - Not run
@@ -60,7 +60,7 @@ body:
     id: method
     attributes:
       label: Method and expected result
-      description: State the acceptance criterion and steps someone else could repeat. Identify any assistance or deviations. For a new application, describe the frozen encoder and design at a public, non-sensitive level.
+      description: Explain what would count as a pass and how someone else could repeat the check. Identify any assistance or deviations. For a new application, describe the frozen encoder and design at a public, non-sensitive level.
       placeholder: "V2. I used the published evidence identifier and checked the number of historical decisions and whether replay granted permission to serve."
     validations:
       required: true

@@ -8,9 +8,9 @@ Describe the use case and change. Link a public issue if applicable.
 
 List the commands or steps, expected behavior, observed result and what remains untested. Use public or synthetic examples only.
 
-## Impact on guarantees
+## Does this change what CertHead can guarantee?
 
-Describe any changes to the fixed encoder assumptions, risk bounds, privacy accounting, evidence verification or authorization. For changes that affect a decision, include a refusal case.
+Explain whether the change affects the input features, error limits, privacy spending, verification or permission to predict. If it changes a decision, include an example in which the software must withhold a prediction.
 
 ## Before requesting review
 

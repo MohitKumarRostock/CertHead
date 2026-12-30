@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>CertHead · Cost sensitivity of a private intervention</title>
+<title>CertHead · What is a second call worth?</title>
 <meta name="description" content="When do additional charges remove a cost advantage? Examine two fixed examples from CertHead 2.2.0 with exact arithmetic and no data upload.">
 <style>
 :root{color-scheme:light;--ink:#103340;--sea:#00685e;--line:#c0d5d2;--muted:#3b5661;--bg:#f1f6f5}
@@ -24,9 +24,9 @@ input[type=range]{width:100%;accent-color:var(--sea);height:27px;margin:5px 0 17
 <body>
 <header><div><b>CertHead &nbsp;·&nbsp; 2.2.0</b><a href="https://mohitkumarrostock.github.io/CertHead/evaluate.html">Research and industry evaluation</a></div></header>
 <main>
-<p class="eyebrow">Cost sensitivity under uncertain dependence</p>
-<h1>When does a second procedure cease to save cost?</h1>
-<p class="intro">A service can request help when an answer is missing. A small charge for each request or call can remove the cost advantage. These examples measure cost in failure units. One unit represents the cost assigned to one failed request.</p>
+<p class="eyebrow">The cost of asking for help</p>
+<h1>When does asking for help cost more than it saves?</h1>
+<p class="intro">A service can call a second site when an answer may be missing. Could a small fee wipe out the saving from fewer failures? These examples use the cost of one failed request as the unit. They do not use a currency.</p>
 <noscript><p>The interactive comparison requires JavaScript. The <a href="https://mohitkumarrostock.github.io/CertHead/joint.html">study guide</a> gives both examples and the assumptions behind them.</p></noscript>
 <section class="panel" id="panel" hidden aria-label="Cost comparison">
 <div class="top">
@@ -39,7 +39,7 @@ input[type=range]{width:100%;accent-color:var(--sea);height:27px;margin:5px 0 17
 <div class="grid">
 <div>
 <h2>Additional charges</h2>
-<p class="minor">The sliders add costs to the intervention alone. The two reference procedures retain their original costs.</p>
+<p class="minor">The first slider adds a fee to each request handled by the new rule. The second adds a fee only when the rule makes a call. Neither changes the cost of using either site alone.</p>
 <label for="request">Per 1,000 requests <output id="u" for="request">0.000</output></label>
 <input type="range" id="request" min="0" max="50" value="0" step="1" aria-label="Extra failure units per 1,000 requests">
 <label for="call">Per 1,000 calls <output id="v" for="call">0.000</output></label>
@@ -57,14 +57,14 @@ input[type=range]{width:100%;accent-color:var(--sea);height:27px;margin:5px 0 17
 </div>
 </div>
 </section>
-<h2>What the comparison establishes</h2>
-<p>The two procedures can supply the same answer. At most one call occurs in five positions. The recipient observes only the instruction. Each example holds the rule, delay model, evidence and privacy condition fixed. A charge of 0.100 failure units per 1,000 calls preserves the minimum cost advantage in the synthetic case and removes it in the language-model illustration when the additional charge per request is zero.</p>
-<p>A nonpositive minimum rules out a uniform saving. Some conditions could still favor intervention. This calculation alone cannot determine whether a service qualifies, justify a financial return or authorize operation.</p>
+<h2>Why can the two examples give different answers?</h2>
+<p>Both sites can supply the same answer. The service makes at most one call for every five requests. The observer sees only the call instruction. Each example starts with a different saving. Moving a slider changes only the added fee. A charge of 0.100 failure units per 1,000 calls preserves the minimum cost advantage in the synthetic case and removes it in the language-model illustration when the additional charge per request is zero.</p>
+<p>If the minimum falls to zero or below, at least one allowed situation gives no saving. Other situations may still benefit. The calculation alone cannot establish a financial return or authorize use.</p>
 <details>
-<summary>Calculation and exact inputs</summary>
-<p>Let <i>M</i> be the smaller of the two minimum savings relative to each procedure used alone, in failure units per 1,000 requests. Let <i>c</i> denote the fixed call probability per request. For an added charge <i>u</i> per 1,000 requests and <i>v</i> per 1,000 calls, the minimum becomes <b><i>M</i> − <i>u</i> − <i>cv</i></b>. The same deduction applies to every compatible distribution, so it also applies to each minimum. The remaining margin must be strictly positive.</p>
+<summary>How the minimum saving is calculated</summary>
+<p>Let <i>M</i> be the smaller of the two minimum savings relative to each procedure used alone, in failure units per 1,000 requests. Let <i>c</i> denote the fixed call probability per request. For an added charge <i>u</i> per 1,000 requests and <i>v</i> per 1,000 calls, the minimum becomes <b><i>M</i> − <i>u</i> − <i>cv</i></b>. The deduction is the same in every situation allowed by the evidence. It therefore reduces the smallest saving by the same amount. The result must stay above zero.</p>
 <p id="exact"></p>
-<p>The display rounds values for reading. The sign test uses exact fractions. A full assessment requires the underlying evidence and observation agreement. The <a href="https://mohitkumarrostock.github.io/CertHead/joint.html">joint assessment guide</a> identifies the group error rates, assumptions on dependence and timing, and the charges already included.</p>
+<p>The display rounds values for reading. The calculation uses exact fractions to check whether a saving is positive. A full assessment also needs evidence about the service and a description of what the observer sees. The <a href="https://mohitkumarrostock.github.io/CertHead/joint.html">joint assessment guide</a> identifies the group error rates, assumptions on dependence and timing, and the charges already included.</p>
 </details>
 <p class="minor">This page works locally without uploads. The language-model illustration uses summary results from 2,147 archived judgments on the <a href="https://aclanthology.org/D15-1075/">Stanford Natural Language Inference corpus</a>. Service availability and prices are assumptions. No live model runs here.</p>
 </main>
@@ -73,9 +73,9 @@ input[type=range]{width:100%;accent-color:var(--sea);height:27px;margin:5px 0 17
 'use strict';
 const cases = {
  synthetic: {m:108821516423n, d:2852126720000n, a:99873390793n, b:1048576000000n,
- description:'Each procedure lacks an answer with probability 1/8. The probability that both lack an answer is at most 1/51 in each group.'},
+ description:'Each site lacks the answer to one request in eight on average. The probability that both lack an answer is at most 1/51 in each group.'},
  language:{m:50658347582257n, d:5987187500000000n, a:29733601887407n, b:312500000000000n,
- description:'The procedures use the same archived language-model judgment. Each lacks supporting evidence with probability 3/25. The probability that both lack it is at most 1/50 in each group.'}
+ description:'Both sites use the same recorded language-model judgment. Each lacks supporting evidence with probability 3/25. The probability that both lack it is at most 1/50 in each group.'}
 };
 const el=id=>document.getElementById(id);
 let selected='synthetic';
@@ -105,8 +105,8 @@ function draw(){
  el('extra').textContent=amount(x.extra,1000n*o.b);
  el('remaining').textContent=amount(x.num,x.den);
  el('result').classList.toggle('lost',x.num<=0n);
- el('verdict').textContent=x.num>0n?'Positive minimum saving':'No uniform saving';
- el('explain').textContent=x.num>0n?'The modeled intervention costs less than either reference procedure for every compatible distribution.':'At least one permitted comparison fails the strict cost requirement.';
+ el('verdict').textContent=x.num>0n?'Positive minimum saving':'A saving is no longer assured';
+ el('explain').textContent=x.num>0n?'The rule costs less than using either site alone in every situation allowed by the evidence.':'In at least one situation the rule costs as much as, or more than, using one site alone.';
 }
 for(const id of Object.keys(cases))el(id).addEventListener('click',()=>{
  selected=id;

@@ -1,26 +1,36 @@
-# Joint privacy and risk certification for private intervention
+<a id="joint-privacy-and-risk-certification-for-private-intervention"></a>
+
+# When do shared mistakes rule out a second opinion?
 
 **CertHead Research 12.19 · Research software `certhead-unified 0.1.0rc2`**
 
-The experiment combines the [CertHead v2.1.0 predictor](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.1.0) with a private decision about seeking assistance. On 120 artificial registers, a preliminary test ruled out the entire family of permitted interventions in 79 cases. Exact optimization confirmed all 79 exclusions. Among the other 41 registers, 35 admitted a feasible rule and six did not. These counts describe the test cases. They cannot estimate how often a service will benefit from intervention.
+A service can ask a second source for help. If both sources often make the same mistakes, even the best rule for choosing between their answers can fail. This study combines the [CertHead v2.1.0 predictor](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.1.0) with a rule that limits what the request for help reveals.
+
+A preliminary test considered 120 artificial lists of cases. It ruled out all permitted rules for 79 lists. The full calculation confirmed those exclusions. It found a working rule for 35 of the remaining 41 lists and ruled out every option for the other six. These counts cannot predict how often a service would benefit from help.
 
 [Review protocol](https://mohitkumarrostock.github.io/CertHead/research-evaluation.html) · [Manuscript](https://mohitkumarrostock.github.io/CertHead/research/12.19/CertHead-Phase-12.19.pdf) · [Interactive evidence](https://mohitkumarrostock.github.io/CertHead/research/12.19/CertHead-Phase-12.19-Explorer.html) · [Offline research kit](https://mohitkumarrostock.github.io/CertHead/research/12.19/CertHead-Phase-12.19-RC2.zip) · [Source and checksums](https://github.com/MohitKumarRostock/CertHead/tree/main/research/12.19)
 
-## What the calculation establishes
+<a id="what-the-calculation-establishes"></a>
 
-A service draws five cases independently with replacement from a finite register. A randomized instruction selects at most one position for intervention. Changing one eligibility indicator may increase the probability of each instruction by at most a factor of four in either direction.
+## What must a rule achieve?
 
-The service must meet its capacity limits, keep error below 20% both overall and among cases without a call, and cost less than each procedure used alone. The requirements apply to every permitted change to the reference answers. A rule that passes the preliminary test still requires a full assessment.
+Each case on a fixed list has two proposed answers. The service draws five cases independently, returning each case to the list before the next draw. An indicator marks each case as eligible or ineligible for help. A rule uses randomness to select one of the five positions for a call or to skip the call.
+
+The recipient sees only the instruction. Consider changing the eligibility of just one position. Each possible instruction must be at most four times as likely after that change as before. The same limit applies in reverse.
+
+A rule must keep the error rate below 20% both overall and among cases without a call. It must stay within the limits on calls and cost less than using either source alone. These requirements must hold for every correction to the reference answers that the study allows. Passing the preliminary test alone cannot establish that a rule meets all these requirements.
 
 ## Illustration with language models
 
-Two quantized FLAN-T5 models ranked three fixed responses to each of 15 artificial requests. Both models were wrong on five requests in one presentation order and four in the other. Selecting between their answers cannot remove these shared errors. Either count rules out the proposed error limit.
+Two FLAN-T5 models ranked three prepared responses to each of 15 artificial requests. Both models used reduced numerical precision. The models were both wrong on five requests in one presentation order and four in the other. Choosing between the answers leaves at least four errors in 15 cases. This exceeds the 20% limit.
 
-With the fitted predictor and rule fixed, the privacy factor of four covers five randomized messages and the instruction derived from them when one assigned bit changes. The comparison excludes prompts, returned text, model fitting and logs.
+Here the recipient sees five randomized messages and the resulting instruction. With the predictor and rule fixed, the factor of four applies to this combined observation when one assigned binary value changes. It does not cover prompts, returned text, model training or logs.
 
-## Reproduction
+<a id="reproduction"></a>
 
-The archive `CertHead-Phase-12.19-RC2.zip` includes three versioned wheels, source code, tests, the manuscript, the interactive study and the evaluation materials. The following commands use CPython 3.12 or 3.13 in the top-level directory of the extracted kit.
+## How can readers repeat the calculation?
+
+The archive `CertHead-Phase-12.19-RC2.zip` includes three Python installation files called wheels, source code, tests, the manuscript, the interactive study and the evaluation materials. The following commands use CPython 3.12 or 3.13 in the top-level directory of the extracted kit.
 
 ```sh
 python -ISB check.py --quick
@@ -28,11 +38,13 @@ python -ISB run.py pipeline
 python -ISB check.py
 ```
 
-The commands recompute decisions from stored scores. The language-model guide describes how to run inference locally with six separately obtained files. The complete kit supports an offline installation. The standalone wheel and source archive allow inspection of the implementation.
+The commands recalculate decisions from saved scores. To run the models again, the language-model guide identifies six additional files to obtain separately. The full kit supports installation without an internet connection. Readers can inspect the implementation in the separate wheel and source archive.
 
-## Evidence and limitations
+<a id="evidence-and-limitations"></a>
 
-The project tested two Python versions on one Linux x86-64 host, checked upgrades and restoration of the previous version, and compared complete verification receipts. An independent evaluator can register a new artificial case before execution using `evaluation/README.md`. The [source and proofs](https://github.com/MohitKumarRostock/CertHead/tree/research-12.19-rc2/research/12.19/kit) and [registration materials](https://github.com/MohitKumarRostock/CertHead/tree/research-12.19-rc2/research/12.19/evaluation) accompany the [archived study](https://mohitkumarrostock.github.io/CertHead/research/12.19/). The reported tests establish neither independent replication nor service validation. No assessment authorizes operation.
+## Which results has the project checked?
+
+The project tested two Python versions on a single Linux x86-64 computer. It compared the full records produced by the verifier and checked whether the previous version could be restored after an upgrade. An independent evaluator can register a new artificial case before execution using `evaluation/README.md`. The [source and proofs](https://github.com/MohitKumarRostock/CertHead/tree/research-12.19-rc2/research/12.19/kit) and [registration materials](https://github.com/MohitKumarRostock/CertHead/tree/research-12.19-rc2/research/12.19/evaluation) accompany the [archived study](https://mohitkumarrostock.github.io/CertHead/research/12.19/). An external review and a study in a working service require separate evidence. The calculation grants no permission to operate.
 
 The [research software](https://github.com/MohitKumarRostock/CertHead/blob/main/research/12.19/CITATION.cff), [scientific paper](https://arxiv.org/abs/2612.36569v1) and [v2.1.0 predictor](https://doi.org/10.5281/zenodo.25585259) have separate citations. The Apache License 2.0 covers project code. CC BY 4.0 covers original documentation and teaching materials. Third-party notices apply to their respective components.
 

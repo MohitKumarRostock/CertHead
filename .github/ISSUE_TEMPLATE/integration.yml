@@ -1,5 +1,5 @@
 name: Installation, integration or documentation problem
-description: Identify a reproducible obstacle in the package, a notebook, an encoder adapter or a guide.
+description: Describe a problem with installation, a notebook, a data connection or the instructions.
 title: "[Help] "
 body:
   - type: markdown
@@ -30,7 +30,7 @@ body:
   - type: textarea
     id: steps
     attributes:
-      label: Smallest reproducible example
+      label: How can someone else reproduce the problem?
       description: List the public tutorial steps or a minimal example with invented data. Avoid machine paths, private links, screenshots and logs.
     validations:
       required: true

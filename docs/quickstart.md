@@ -1,16 +1,20 @@
 <a id="run-your-first-certified-task"></a>
 
-# Binary classification and bounded regression
+<a id="binary-classification-and-bounded-regression"></a>
 
-CertHead evaluates two types of prediction with a fixed encoder. A binary classifier returns a score for the positive class. A regression model estimates a target within a specified range. Each model must meet the [nine requirements for prediction](certificates.md).
+# How to predict a category or a numerical value
 
-**Illustration with synthetic measurements.** Sensor readings arrive before a meter reports a machine’s power output. The classifier distinguishes high from low output. The regression model estimates power in kilowatts.
+The same measurements can answer two questions. Is output high or low? How much power is the machine producing? **Binary classification** assigns a score to one of two categories. **Bounded regression** estimates a numerical value within a specified range.
 
-Each prediction also requires current authorization. In **shadow mode**, the existing process controls the machine and the trial predictions cannot influence operational decisions.
+**Illustration with synthetic measurements.** Sensor readings arrive before the meter reports power in kilowatts. Both tasks use a fixed **encoder**, a function that turns readings into numerical features. CertHead trains several models on those features and checks each model against [nine requirements](certificates.md).
+
+A model needs current authorization for every prediction. The example runs in **shadow mode**. The trial records what the model predicts while the existing process retains control of the machine.
 
 ## Install CertHead
 
-The example uses [certhead-ai v2.1.0](https://pypi.org/project/certhead-ai/2.1.0/) in a separate virtual environment with Python 3.10 or later. Version 2.2.0 retains the prediction interfaces and adds a [joint assessment of intervention](joint.md). The Python import name is `certhead`. On PyPI, the distribution named `certhead` belongs to another project.
+The commands reproduce the example with [certhead-ai v2.1.0](https://pypi.org/project/certhead-ai/2.1.0/) in a separate Python 3.10 or later environment. Version 2.2.0 supports the same prediction commands and also [evaluates decisions to request assistance](joint.md).
+
+The package to install from PyPI is `certhead-ai`. Python imports it as `certhead`. The package listed on PyPI as `certhead` belongs to a different project.
 
 In Windows PowerShell, replace the `source` command with `.venv\Scripts\Activate.ps1`.
 
@@ -21,27 +25,31 @@ python -m pip install certhead-ai==2.1.0
 python -m certhead verify
 ```
 
-The final command [verifies the historical simulation](verification.md) using the published evidence. For offline installation, download the [PyPI wheel](https://pypi.org/project/certhead-ai/2.1.0/#files) in advance. From the directory containing the wheel, replace the installation command with `python -m pip install --no-index certhead_ai-2.1.0-py3-none-any.whl`.
+The final command [checks the published results of a historical simulation](verification.md). An offline installation requires the [PyPI wheel](https://pypi.org/project/certhead-ai/2.1.0/#files), a file containing the Python package. With that file in the working directory, `python -m pip install --no-index certhead_ai-2.1.0-py3-none-any.whl` replaces the installation command.
 
 <a id="run-the-example"></a>
 
-## Train and evaluate both models
+<a id="train-and-evaluate-both-models"></a>
 
-The [v2.1.0 source archive](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.1.0) contains the example script. Extract it and open the directory containing `examples/` with the virtual environment active. The script generates synthetic data and requires no external model or credentials.
+## Run the two prediction examples
+
+The example script comes with the [v2.1.0 source archive](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.1.0). After extraction, the command below runs from the directory containing `examples/`, with the virtual environment active. The script generates its own data. It needs no external model or credentials.
 
 ```sh
 python examples/first_task.py
 ```
 
-For a source installation, run `python -m pip install .` in a separate virtual environment from the directory containing `pyproject.toml`. The distribution names in the tagged source and on PyPI differ. Both provide the same Python package files.
+To install from source, the command `python -m pip install .` runs in a separate virtual environment from the directory containing `pyproject.toml`. The tagged source and PyPI distributions have different names but contain the same Python package files.
 
-By default, the script deletes its temporary directory on exit. A study with protected records requires a persistent database of privacy charges and authorizations.
+The script normally deletes its temporary files on exit. A study with protected records needs a permanent database that keeps track of privacy use and permission to predict.
 
 <a id="read-the-output"></a>
 
-## Interpret screening, evaluation and authorization results
+<a id="interpret-screening-evaluation-and-authorization-results"></a>
 
-A successful regression run may include the following lines.
+## Did the model qualify, and may it predict now?
+
+The regression example might print the following lines.
 
 ```text
 Screen PROCEED
@@ -49,51 +57,59 @@ batch1 CERTIFY selected head 0
 9/9 checks passed
 ```
 
-An **encoder** maps an input to features. A **prediction head** uses those features to make a task-specific prediction. In `selected head 0`, the index `0` identifies the first candidate in the list of trained models.
+A **prediction head** is the model that turns a selected feature into a prediction. The message `selected head 0` identifies the first model in the list of trained candidates.
 
-One in five synthetic records represents high power output. The reference model uses only the first feature. The candidate prediction heads use the second feature, which helps distinguish high output from low output in this example.
+In this example, one in five records represents high output. The reference model provides a comparison using the first feature. Each candidate uses the second feature, which helps distinguish high output from low output.
 
 | Output | Interpretation | Next step |
 |---|---|---|
-| `PROCEED` | Screening permits training. | Wait for evaluation on a separate labeled dataset before requesting predictions. |
-| `STOPPED` | Screening stopped the run before training. | Inspect the screening result and leave the training records unread. |
-| `CERTIFY` | The selected model met all nine requirements in this evaluation. | Check current authorization before requesting a prediction. |
-| `INCONCLUSIVE` | The evidence cannot establish whether a requirement holds. | Withhold predictions and follow the evaluation plan. |
-| `SUSPENDED` or `EXPIRED` | The model lacks authorization to issue predictions. | Continue human review. |
+| `PROCEED` | Screening found enough evidence to begin training. | The trained models still need a separate evaluation on records with known outcomes. |
+| `STOPPED` | The run ended before training. | Check why screening stopped. The training data should remain unread. |
+| `CERTIFY` | The selected model met all nine requirements in this evaluation. | Check that its authorization is still active before requesting a prediction. |
+| `INCONCLUSIVE` | The available evidence cannot settle at least one requirement. | Withhold predictions and follow the evaluation plan. |
+| `SUSPENDED` or `EXPIRED` | Permission to predict has ended. | Continue human review. |
 
-The script reports all nine results. If the model has authorization, it also measures the local time to generate and decode one randomized message. The result is a single timing observation. Privacy noise can change which models qualify, and randomization can change the score for an individual input.
+If the evaluation identifies a model, the script prints its nine results. If predictions are authorized, a device uses randomization to limit what one message reveals about its input. The software converts that message into a score and a decision about review. The reported time covers one local attempt to generate and decode a message.
+
+Noise added to protect the data can change which models qualify. Randomization in the message can also change the score for one input.
 
 <a id="keep-and-verify-an-example"></a>
 
-## Save and verify the evaluation results
+<a id="save-and-verify-the-evaluation-results"></a>
 
-Choose a directory that does not yet exist. The following command saves a regression run in `tutorial-run`.
+## How to save and check the results
+
+The following command saves a regression run in a new directory named `tutorial-run`. It requires a directory name that is still unused.
 
 ```sh
 python examples/first_task.py --kind regression --out tutorial-run
 ```
 
-The value after `Trusted tip` identifies the saved run history. Record the identifier separately from the exported file. Replace `YOUR_SAVED_TIP` with this value in the verification command.
+The value after `Trusted tip` identifies the history of decisions at the end of this run. A copy kept separately lets a reviewer check that the exported file matches that history. In the verification command, `YOUR_SAVED_TIP` stands for that independently stored value.
 
 ```sh
 python examples/first_task.py --verify tutorial-run/regression.json --tip YOUR_SAVED_TIP
 ```
 
-The verifier reconstructs the recorded decisions. It reads no raw observations, adds no noise and consumes no additional privacy budget. Only the current authorization state can permit a prediction.
+The verifier repeats the recorded calculations. It needs no raw observations, adds no noise and uses no further privacy budget. A successful check establishes that the calculations agree. Permission to predict still depends on the current authorization.
 
-- `regression.json` contains the exported results needed for verification.
-- `regression-track/` contains the plan, the candidate models if training took place, and the recorded decisions.
-- `synthetic.sqlite` records privacy expenditure and authorization. Never publish a site’s database.
+The saved directory contains three items of interest.
 
-For binary classification, use `--kind binary` with a different output directory. Omitting `--kind` runs both tasks.
+- `regression.json` holds the results needed to repeat the check.
+- `regression-track/` contains the plan, the recorded decisions and any trained models.
+- `synthetic.sqlite` records privacy use and authorization. A site’s own database must remain confidential.
+
+The option `--kind binary` selects classification and requires a different output directory. Without `--kind`, the script runs both tasks.
 
 <a id="what-the-script-does"></a>
 
-## How CertHead uses the data at each stage
+<a id="how-certhead-uses-the-data-at-each-stage"></a>
 
-1. `Task.design` reads 1,000 public synthetic records. The encoder returns features in a fixed order. The value 12 divides the second feature into two intervals. The plan assigns 12,000 records each to screening, training and evaluation. These three sets are disjoint.
-2. `task.start` checks the plan identifier and reserves the privacy budget before screening. If screening permits training, CertHead fits the candidate prediction heads. Their parameters remain fixed during evaluation.
-3. `task.observe` reads the labeled evaluation set once and evaluates the candidates on the same records. The script exports the results and verifies them against the saved history identifier.
-4. `task.inference` checks the current authorization. For each authorized input, one randomized message determines both the score and the review flag. The classifier reports a score between 0 and 1. The regression model reports power in kilowatts.
+## Which data does each step use?
+
+1. **Design.** `Task.design` reads 1,000 public synthetic records. The encoder returns the features in a fixed order. A threshold of 12 divides the second feature into two intervals. The plan reserves three separate sets of 12,000 records for screening, training and evaluation.
+2. **Training.** `task.start` checks the plan identifier and reserves the privacy budget. Screening determines whether training can proceed. If it can, CertHead fits the candidate models and holds them fixed during evaluation.
+3. **Evaluation.** `task.observe` reads the evaluation set once. Each record includes its observed outcome, called the label. All candidates face the same test. The script exports the results and checks them against the saved history identifier.
+4. **Prediction.** `task.inference` checks current authorization. For each authorized input, one randomized message determines both the score and the review flag. The classification score lies between 0 and 1. The regression estimate is in kilowatts.
 
 See [how to use your own data](own-data.md), [the nine checks](certificates.md) and [verification](verification.md).

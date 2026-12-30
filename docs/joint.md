@@ -1,22 +1,52 @@
-# Joint privacy and risk certification under uncertain dependence
+<a id="joint-privacy-and-risk-certification-under-uncertain-dependence"></a>
 
-CertHead v2.2.0 assesses a fixed rule for seeking assistance. A primary procedure and an alternative can supply the same underlying answer. A timely call can recover a missing answer when the alternative is available. It can also turn a correct answer into a failure if the alternative is unavailable. The benefit therefore depends on how often errors and absences coincide.
+# When does asking for help improve an AI decision?
 
-The [evaluation kit](evaluate.md) provides three software comparisons, tests with altered evidence and a separate mathematical exercise. The [cost comparison](intervention/cost.html) examines the effect of additional charges.
+A service can sometimes recover a missing answer by contacting a second site. It can also lose a correct answer by switching to a site that has no answer. Asking for help may itself reveal sensitive information. CertHead v2.2.0 tests whether **one rule** limits disclosure, keeps failures low and costs less than using either site alone.
 
-## Evidence and protected observation
+The general question is whether changing how a service responds improves the outcome. CertHead calls this change an **intervention**. The model studied here assumes that two sources can provide the same underlying answer. If that answer is wrong, both sources would give the same wrong answer when available. A second source can restore access. It cannot correct a shared error.
 
-The case file describes a population with two groups. It gives the probability of an incorrect answer in each group, the common absence rate and bounds on how the three events overlap. Positions are independent conditional on group membership. The share of the second group may range from one quarter to three quarters. Each candidate distribution specifies one conditional law per group. It qualifies only if the same pair of laws meets the requirements throughout this range.
+[First example without code](guide.md) · [Evaluation kit](evaluate.md) · [Compare costs](intervention/cost.html)
 
-A randomized report indicates whether the primary answer is absent. It is truthful with probability 4/5. A rule selects a position to call or skips the call. Only a timely call following a positive report can substitute the alternative. A wrong or missing answer counts as a failure.
+## How does the service decide when to call?
 
-The agreement specifies who receives the instruction and what else that recipient can see. For any two assignments that differ in one primary absence indicator, the probability of every observable event under either assignment must be at most a specified factor times its probability under the other. The comparison covers all delay mechanisms permitted by the agreement. The example sets the maximum factor at 17/8. This is a pure privacy bound with parameter ln(17/8) for a single decision.
+In the main example, the service processes five requests together. It can call the second site for one request or skip the call.
 
-## Reproducible calculation
+1. For each request, the first site signals whether it lacks the answer. The signal is correct with probability 4/5. Otherwise it reports the opposite. The random choices are independent.
+2. The service uses these signals to choose whether to call and which request to select. Even a request whose signal indicates an available answer can receive a call.
+3. The service uses the second site only when a call arrives in time and the selected signal indicated a missing answer. In that case it uses the second site even if the answer there is missing. All other requests retain the first site’s result.
 
-The [GitHub release](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.2.0) and [PyPI](https://pypi.org/project/certhead-ai/2.2.0/) provide the distributions. The [versioned build guide and checksums](https://github.com/MohitKumarRostock/CertHead/tree/v2.2.0/release/2.2.0) identify the Python distribution and explain how to reconstruct the reviewed files.
+An incorrect or missing answer counts as a failure. The signal can occasionally be misleading by design. This randomness limits what a call can reveal, but it can also cause an unnecessary switch.
 
-The following example uses Python 3.10 or later in a fresh virtual environment with unused output filenames. The distribution is `certhead-ai`. The import name is `certhead`. For an offline installation, the first command becomes `python -m pip install --no-index --no-deps certhead_ai-2.2.0-py3-none-any.whl` in the directory containing the verified wheel.
+<a id="evidence-and-protected-observation"></a>
+
+## Why does it matter when the two sites fail together?
+
+The **case file** describes two groups of requests. For each group it gives the error probability and a common rate of missing answers at the two sites. It also limits how often the following three events overlap.
+
+- The underlying answer is incorrect.
+- The first site lacks the answer.
+- The second site lacks the answer.
+
+Different patterns of overlap can fit the same evidence. Each pattern assigns probabilities to every combination of the three events in each group. The technical term for one such pair of probability tables is a **compatible distribution**.
+
+Requests are independent once their group memberships are specified. The proportion from the second group can vary from one quarter to three quarters. To pass, the same pair of tables must satisfy the requirements at every permitted proportion.
+
+## Which fact does the privacy guarantee protect?
+
+The **agreement file** describes what an observer sees, the largest permitted privacy factor and the added charges. In the first example, the observer sees only which request receives a call, or that the service skipped the call.
+
+Consider two batches that differ only in whether the first site has the answer to one request. For every event visible to the observer, its probability in either batch must be at most 17/8 times its probability in the other. The test covers every pattern of delay allowed by the agreement. The factor 17/8 corresponds to a pure differential privacy parameter of ln(17/8) for this single decision.
+
+The guarantee covers the stated observation. Answer text, repeated decisions, logs and the input files need separate analysis.
+
+<a id="reproducible-calculation"></a>
+
+## How can I reproduce a decision?
+
+The [GitHub release](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.2.0) and [PyPI](https://pypi.org/project/certhead-ai/2.2.0/) provide the Python package. The [build guide and checksums](https://github.com/MohitKumarRostock/CertHead/tree/v2.2.0/release/2.2.0) identify the files and explain how to rebuild them.
+
+The commands below use Python 3.10 or later in a fresh virtual environment. The three output filenames must be unused. The first two commands install the software and show its version. The next two create the example evidence and requirements. The final pair calculates the decision and checks it against both input files.
 
 ```sh
 python -m pip install certhead-ai==2.2.0
@@ -27,11 +57,21 @@ python -m certhead joint issue case.json terms.json --out record.json
 python -m certhead joint verify case.json terms.json record.json --require-supported
 ```
 
-The case and agreement are separate inputs to verification. The receipt reports `verified=true`, `status=supported` and `operating_permission=false`. Verification establishes that the result follows from the supplied inputs. It cannot establish their origin or accuracy.
+For offline installation, the first command becomes `python -m pip install --no-index --no-deps certhead_ai-2.2.0-py3-none-any.whl` in the directory containing the verified package file.
+
+The output answers three different questions.
+
+| Field | What it tells you |
+| --- | --- |
+| `verified=true` | The calculation agrees with the two supplied inputs. The check cannot establish whether the inputs are accurate or where they came from. |
+| `status=supported` | The rule meets the requirements under all conditions allowed by these inputs. |
+| `operating_permission=false` | The calculation grants no permission to use the rule in a service. |
 
 ## Illustration with synthetic evidence
 
-In the five-position example, each procedure lacks an answer with probability 1/8. At most one call is made. The fraction of calls that may be late is at most 1/20 in aggregate. Each procedure's absence is separately independent of the underlying error in each group. The overlap of the two absences is uncertain.
+Each site lacks the answer with probability 1/8. Within each group, whether a site lacks an answer is independent of whether the underlying answer is wrong. This holds for each site separately. It still leaves uncertainty about whether **both** sites lack the answer together. At most 5% of calls may be late overall.
+
+The code below changes one assumption at a time. The names `tighter` and `separate` select two limits on how often both sites lack the answer. The agreements `terms` and `supplier` differ in what the observer sees.
 
 ```python
 from certhead import joint
@@ -44,39 +84,51 @@ for data, agreement in [("tighter", "terms"), ("separate", "terms"), ("tighter",
     print(data, agreement, receipt["verified"], receipt["status"], receipt["factor"])
 ```
 
-| Joint absence limit in each group | Recipient sees | Largest probability ratio | Verified decision |
+| Maximum probability that both sites lack the answer in each group | Observer sees | Privacy factor | Decision |
 | --- | --- | --- | --- |
-| 1/51 | Instruction | 17/8 | Supported |
-| 1/48 | Instruction | 17/8 | Unresolved |
-| 1/51 | Instruction and supplier | No finite bound | Excluded |
+| 1/51 | Call instruction | 17/8 | Supported |
+| 1/48 | Call instruction | 17/8 | Unresolved |
+| 1/51 | Instruction and source of the answer | No finite bound | Excluded |
 
-**Supported.** With the limit at 1/51, the risk and cost requirements hold for all compatible distributions. The minimum saving relative to the primary procedure is approximately 0.03815 failure units per 1,000 requests.
+**Supported.** With the limit at 1/51, all permitted patterns of overlap meet the risk and cost requirements. Compared with the first site alone, the smallest expected saving is about 0.03815 failure units per 1,000 requests. One unit is the cost assigned to one failure.
 
-**Unresolved.** At 1/48, some compatible distributions meet the requirements and others fail. The minimum saving relative to the primary procedure falls to approximately −0.11535 failure units per 1,000 requests.
+**Unresolved.** Raising the limit to 1/48 allows enough overlap for the rule to fail in some cases. It still passes in others. The minimum saving against the first site falls to about −0.11535 units per 1,000 requests. A negative saving means an increase in cost.
 
-**Excluded.** With the original limit of 1/51, revealing the identity of the supplier changes the privacy conclusion. A permitted delay pattern can suppress a substitution for one input and allow it for an adjacent input. An event with positive probability on one input then has probability zero on the other. No finite ratio suffices. The performance calculation is unchanged.
+**Excluded.** Restoring the limit to 1/51 restores the original performance result. But now the observer also knows which site supplied the answer. A permitted pattern of delays can prevent a switch in one batch and allow it in the other. An observable event can then have positive probability in one batch and zero probability in the other. No finite privacy factor suffices.
 
-## Interpretation and limits
+<a id="interpretation-and-limits"></a>
 
-The expected squared error in predicting primary failure must be at most 1/5. Overall intervention failure and failure conditional on receiving no call must each be strictly below 1/5. Savings must be strictly positive relative to each procedure used alone for every permitted price multiplier. Costs use one failure as the unit. Their values do not measure financial return.
+## Which requirements must hold together?
 
-All three records verify. With `--require-supported`, an unresolved or excluded result returns exit code 3. Invalid assessment input returns 2. Neither an error nor an inconsistent case supports a decision. The [mathematical specification](https://github.com/MohitKumarRostock/CertHead/blob/v2.2.0/src/certhead/joint/METHOD.md) specifies the costs, rational input format, timing assumptions and proof checks.
+| Requirement | Test |
+| --- | --- |
+| Predicting failure at the first site | The mean squared difference between the predicted probability of failure and the actual failure indicator must be at most 1/5. The indicator is one for failure and zero otherwise. |
+| Avoiding failure after the decision | The probability of a wrong or missing answer across all requests must be strictly below 1/5. |
+| Protecting requests that receive no call | Among these requests, the failure probability must also be strictly below 1/5. |
+| Reducing cost | The rule must cost strictly less on average than each site used alone for every allowed price multiplier. Breaking even fails this test. |
+| Limiting disclosure | The privacy factor must stay within the limit in the agreement. |
 
-The probability comparison covers one decision and one protected indicator. It cannot establish privacy for answer text, repeated decisions, logs or input files. The [nine prediction requirements](certificates.md) apply to a separate assessment. Their statistical coverage does not transfer to this example.
+All three examples verify. With `--require-supported`, an unresolved or excluded result returns exit code 3. Invalid input returns 2. Inconsistent evidence cannot support a decision. The [mathematical specification](https://github.com/MohitKumarRostock/CertHead/blob/v2.2.0/src/certhead/joint/METHOD.md) gives the exact costs, file format, timing assumptions and proof checks.
+
+The [nine checks for a prediction model](certificates.md) address a different question. Their statistical guarantee does not apply to this intervention.
 
 ## Illustration with language-model judgments
 
-The [Stanford Natural Language Inference corpus](https://aclanthology.org/D15-1075/) contains pairs of passages and statements. A study used 2,147 archived model judgments about whether the passage supported the statement. Grouping by word overlap yielded 60 errors among 1,127 cases and 61 among 1,020. These proportions enter the calculation as fixed inputs. They do not estimate future risk with a specified confidence level.
+A language model judged whether a passage supported a statement. The study used 2,147 recorded judgments on the [Stanford Natural Language Inference corpus](https://aclanthology.org/D15-1075/). The two groups differed in how many words the passage and statement shared. The model made 60 errors in 1,127 cases in one group and 61 in 1,020 in the other.
 
-Each procedure was assumed to lack an answer with probability 3/25. The probability of simultaneous absence was at most 1/50 in each group. Within each group, the absolute covariance between the error indicator and each absence indicator was at most 1/4,000. At most 5% of calls could be late in aggregate. The additional charges were 1/2,000 failure units per request and 1/200 per call.
+The study used those two fractions as fixed error rates. It did not estimate a confidence interval for future requests. The following conditions were **assumed** for the service.
 
-| Rule | Observation | Minimum saving against the primary procedure per 1,000 requests | Decision |
+- Each site lacked an answer with probability 3/25. In each group, the probability that both sites lacked it was at most 1/50.
+- In each group and for each site, the probability of an error and a missing answer together could differ from the product of their individual probabilities by at most 1/4,000. This limits the absolute covariance of the two indicators.
+- At most 5% of calls could be late overall. The additional charges were 1/2,000 failure units per request and 1/200 per call.
+
+| Calls allowed | Observer sees | Minimum saving against the first site per 1,000 requests | Decision |
 | --- | --- | --- | --- |
-| At most one call in five positions | Instruction | +0.00846 | Supported |
-| One call in ten positions | Instruction | −0.35547 | Unresolved |
-| At most one call in five positions | Instruction and supplier | +0.00846 | Excluded |
-| One call in ten positions | Instruction and supplier | −0.35547 | Excluded |
+| Up to one per five requests | Instruction | +0.00846 | Supported |
+| Exactly one per ten requests | Instruction | −0.35547 | Unresolved |
+| Up to one per five requests | Instruction and source | +0.00846 | Excluded |
+| Exactly one per ten requests | Instruction and source | −0.35547 | Excluded |
 
-The figures are rounded for presentation. The small positive margin is sensitive to [additional charges](application.md). The comparison uses stored judgments and hypothetical service conditions. It establishes neither a financial return nor privacy for generated text.
+The table rounds the amounts. The small positive saving can disappear with [additional charges](application.md). These results concern a rule for requesting help under hypothetical conditions. They give no guarantee about generated text or actual financial returns.
 
 [Software and study versions](releases.md) · [Earlier intervention study](research-integrated.md) · [Citation and reuse](citation.md)

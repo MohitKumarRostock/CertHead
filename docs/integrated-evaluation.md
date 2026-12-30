@@ -1,27 +1,39 @@
-# Evaluating joint privacy and risk certification
+<a id="evaluating-joint-privacy-and-risk-certification"></a>
+
+# How to check a rule for requesting help
 
 **Review protocol for research software `certhead-unified 0.1.0rc3`**
 
-Researchers and practitioners can evaluate the numerical decision and its privacy interpretation without access to a live service. The protocol compares an evaluator’s predictions with the software output and a separate calculation. It applies to the [RC3 study](research-integrated.md). The [v2.2.0 assessment](joint.md) has its own specification.
+A service may call a second source when evidence is missing. Can it do so at an acceptable cost, with few enough failures and limited disclosure? The [RC3 study](research-integrated.md) gives reviewers eight artificial cases. They can predict the outcomes, compare them with the software and check selected calculations by hand. The [v2.2.0 assessment](joint.md) has different assumptions.
 
-## Participation
+<a id="participation"></a>
 
-Volunteers can express interest in the RC3 evaluation through [GitHub Discussions](https://github.com/MohitKumarRostock/CertHead/discussions/categories/q-a). A public message need only identify the study. The coordinator and evaluator agree on a private return channel before the assessment. Predictions, receipts, results, contact details and service data must remain outside public discussions.
+## How can a reviewer take part?
 
-## Before inspecting the answers
+A short message in [GitHub Discussions](https://github.com/MohitKumarRostock/CertHead/discussions/categories/q-a) can identify the RC3 study and express interest. The reviewer and coordinator agree privately on how to return the results before the assessment. Predictions, confirmation records, results, contact details and service data stay out of public discussions.
 
-The [review package](https://mohitkumarrostock.github.io/CertHead/research/12.26/CertHead-Phase-12.26-Review.zip) contains eight artificial cases, a mathematical specification, a prediction form and instructions for preparing a return locally. The evaluator records any prior exposure to the answers, describes the calculation and predicts a decision for each case.
+<a id="before-inspecting-the-answers"></a>
 
-A custodian receives these predictions before the evaluator opens the software or worked examples. The submission excludes personal and operational information. A file digest helps detect changes. It cannot establish when a prediction was made.
+## How are predictions recorded before the answers are known?
 
-## Technical assessment
+The [review package](https://mohitkumarrostock.github.io/CertHead/research/12.26/CertHead-Phase-12.26-Review.zip) contains the cases, the mathematical rules, a prediction form and instructions for preparing a report locally. The reviewer identifies any answers already seen, describes the calculation and predicts an outcome for each case.
 
-The [software kit](https://mohitkumarrostock.github.io/CertHead/research/12.26/CertHead-Phase-12.25-RC3.zip) runs offline with Python 3.12 or 3.13. The evaluator compares each prediction with the decision recorded by the software. Verification can reproduce support for a rule, a violation or an unresolved finding. Any discrepancy remains in the assessment record.
+Another person receives the predictions for safekeeping before the reviewer opens the software or the worked examples. The submission excludes personal and operational information. A checksum helps detect later changes to a file. It cannot prove when someone made the prediction.
 
-## Independent calculation
+<a id="technical-assessment"></a>
 
-A separate calculation covers at least one case in each of the three categories. The evaluator checks a privacy ratio and a cost inequality directly. The [methods archive](https://mohitkumarrostock.github.io/CertHead/research/12.26/CertHead-Phase-12.26-Methods.zip) includes a second implementation. It also provides an exact test of whether a single distribution consistent with the evidence can satisfy all five performance requirements in a restricted sample model.
+## What does agreement with the software mean?
 
-## Evidence for subsequent claims
+The [software kit](https://mohitkumarrostock.github.io/CertHead/research/12.26/CertHead-Phase-12.25-RC3.zip) runs offline with Python 3.12 or 3.13. A reviewer compares each prediction with the recorded decision. The two can agree that the evidence supports the rule, that the rule fails a requirement or that the question remains open. The report retains every disagreement.
 
-The scientific statement describes the comparisons, discrepancies and conflicts of interest separately from the command output. The [qualification study](https://mohitkumarrostock.github.io/CertHead/research/12.26/CertHead-Phase-12.26.pdf) documents the project’s own checks. Independent replication requires a separately documented external assessment. A claim about service performance requires evidence from the intended setting. No software result authorizes deployment.
+<a id="independent-calculation"></a>
+
+## How can the reviewer check the calculation independently?
+
+For at least one case in each of the three categories, the reviewer calculates how much a change in the input can affect the probability of an observation. They also check a cost comparison directly. The [methods archive](https://mohitkumarrostock.github.io/CertHead/research/12.26/CertHead-Phase-12.26-Methods.zip) provides a second program. For a restricted model of the sample, it can also answer a further question exactly. Is there a single distribution of cases that fits the evidence and satisfies all five performance requirements at once?
+
+<a id="evidence-for-subsequent-claims"></a>
+
+## Which claims can a reviewer make?
+
+The reviewer describes the comparisons, disagreements and any conflicts of interest separately from the program output. The [qualification study](https://mohitkumarrostock.github.io/CertHead/research/12.26/CertHead-Phase-12.26.pdf) reports the project’s own checks. Independent replication needs an external assessment with its own records. An operating service needs evidence from its intended setting and separate permission to deploy.

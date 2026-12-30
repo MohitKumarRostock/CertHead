@@ -1,45 +1,62 @@
-# Joint privacy and risk certification for trustworthy AI
+<a id="joint-privacy-and-risk-certification-for-trustworthy-ai"></a>
+
+# Can a service automate decisions when reference judgments may be wrong?
 
 **Research Release 12.5 · 29 December 2026**
 
-Can a service handle a required share of cases automatically, limit disclosure and keep the probability of a defect among those cases at or below a specified limit? When reference judgments can be wrong, two exact bounds identify which conclusions the evidence supports.
+Suppose a service must handle a minimum share of cases automatically. A reviewer has flagged possible defects, but some judgments could be wrong. Can the service limit what its request for review reveals and still keep the defect rate among automatic decisions low enough?
 
 [Research report](https://mohitkumarrostock.github.io/CertHead/research/12.5/CertHead-Research-12.5.pdf) · [Interactive study](https://mohitkumarrostock.github.io/CertHead/research/12.5/) · [Reproducibility kit](https://mohitkumarrostock.github.io/CertHead/research/12.5/CertHead-Research-12.5-Kit.zip) · [Proposed pilot](https://mohitkumarrostock.github.io/CertHead/research/12.5/CertHead-Research-12.5-Pilot.pdf)
 
-## Feasibility before training
+<a id="feasibility-before-training"></a>
 
-The study considers a fixed population partitioned into known groups. A rule uses only the group of each case and fresh randomness to choose between automatic action and review. The recipient sees only the instruction. Each permitted rule limits the probability ratio for either instruction across groups and meets a minimum expected share of automatic actions. Risk is the probability of a defect conditional on automatic action.
+## Can the evidence rule out every option before training?
 
-The evidence specifies intervals for the number of cases flagged in each group and an upper bound on disagreements between reference judgments and true labels. An assignment of true labels is compatible if it satisfies these constraints.
+The population is a fixed list of cases in known groups. A rule assigns each group a probability of automatic handling. For each case, a fresh random draw determines whether the service acts or asks for review. The recipient sees only this instruction.
 
-The **favorable risk** is the minimum risk over all permitted rules and compatible assignments. The **robust risk** is the minimum, over permitted rules, of the largest risk across compatible assignments. Theorems 2 and 3 give exact expressions for these quantities.
+To qualify for consideration, the rule must meet two conditions. The expected share of automatic actions must reach the required minimum. For either instruction, the ratio of its probabilities in any two groups must stay within the privacy limit.
 
-| Finding | Comparison with the risk limit | Interpretation |
+**Risk** is the probability of a defect among cases handled automatically. To estimate what is possible, the study uses a range for the number of flagged cases in each group. It also sets a limit on how many reference judgments may be wrong. Any pattern of actual defects that fits this evidence is called a *compatible assignment*.
+
+The following two questions can have different answers when the true defects are unknown.
+
+- **Favorable risk.** How low could the risk be if both the rule and the pattern of defects were as favorable as the evidence allows?
+- **Robust risk.** If the service must choose one rule now, what is the lowest upper limit on risk it can guarantee across every compatible pattern?
+
+Theorems 2 and 3 give exact formulas for these two quantities.
+
+| Finding | Test against the risk limit | Meaning |
 |---|---|---|
-| Family excluded | The favorable risk exceeds the limit. | Every permitted rule fails under every compatible assignment. |
-| One rule supported | The robust risk is at or below the limit. | At least one rule meets the requirements under every compatible assignment. |
-| Unresolved | The favorable risk is at or below the limit and the robust risk exceeds it. | Some assignment admits a qualifying rule. No single rule qualifies across all assignments. |
+| All rules excluded | Even the favorable risk exceeds the limit. | Every permitted rule fails under every compatible pattern of defects. |
+| A rule supported | The robust risk meets the limit. | At least one rule works across all compatible patterns. |
+| Unresolved | The favorable risk meets the limit but the robust risk exceeds it. | A rule works under some conditions. No single rule works under all of them. |
 
-The distinction matters even when every assignment admits a rule. In the two-case example in Section 6, the location of a possible defect determines which rule qualifies. If that location is known, the minimum risk is at most 20%. If one rule must cover both possible locations, its worst-case risk is at least 50%. A 30% limit therefore leaves the decision unresolved.
+Consider the two cases in Section 6 of the report. If the service knows which case may be defective, it can choose a rule with risk at most 20%. A rule that must cover both possible locations has worst-case risk of at least 50%. A limit of 30% therefore leaves the question open. Each possible situation allows a solution, but the service cannot tell which solution to use.
 
-The [interactive study](https://mohitkumarrostock.github.io/CertHead/research/12.5/#study) starts with known reference counts in two groups of 100 hypothetical cases. At an 8% limit, the favorable risk of 6.8% and robust risk of 11.1% leave the decision unresolved. The [reproduction guide](https://github.com/MohitKumarRostock/CertHead/tree/main/research/12.5) gives a separate example in which noisy counts for three groups of 50 cases exclude the family.
+The [interactive study](https://mohitkumarrostock.github.io/CertHead/research/12.5/#study) starts with two groups of 100 hypothetical cases. The numbers flagged are known. At an 8% limit, the favorable risk of 6.8% and robust risk of 11.1% leave the decision unresolved. The [reproduction guide](https://github.com/MohitKumarRostock/CertHead/tree/main/research/12.5) uses a different example. Random noise affects the counts for three groups of 50 cases. Here the evidence rules out every permitted option.
 
-## Independent assessment of a fixed service
+<a id="independent-assessment-of-a-fixed-service"></a>
 
-A claim about future cases requires a specified population and a service fixed before independent assessment. Section 8 assumes independent, identically distributed cases, independent random audits and bounds on the sensitivity and false alarm rate of the reference judgments among automatic cases. Under these conditions, a finite-sample test controls the probability of false approval. Its published binary decision satisfies pure differential privacy under replacement of one complete assessment record.
+## What would a claim about future requests require?
 
-Operational authorization requires separate evidence that the service implements the specified privacy mechanism and satisfies the conditions of use. An expected review rate alone cannot establish that enough reviewers will be available.
+The assessment of future requests starts by specifying which users and cases the service will handle. The service must be fixed before an independent assessment begins. Section 8 assumes that cases are independent draws from the same population and that audits are random and independent. Among cases handled automatically, the study also requires bounds on how often the reference check detects a real defect and how often it raises a false alarm.
+
+Under these conditions, a test based on a finite sample limits the chance of approving a service that fails a requirement. The published decision has two outcomes. Replacing one complete assessment record can change the probability of either outcome only by a bounded factor. This property is called pure differential privacy.
+
+An operator still needs evidence that the service follows the specified privacy rule and meets the conditions of use. Average demand for review cannot establish that enough reviewers will be available at a busy time.
 
 ## Illustrations with language models and industrial records
 
-A coordinator who sees only a randomized instruction learns different information from a recipient who receives a generated answer. The privacy result for the instruction does not extend to the answer.
+The privacy analysis concerns what a coordinator learns from a randomized instruction. A recipient who reads a generated answer can learn more. The answer requires its own privacy analysis.
 
-On 1,733 equally weighted pairs of manuals and tasks with a known task key, direct lookup returned 1,620 structurally complete responses. The MiniLM sentence encoder ranked headings and returned 1,539 complete responses when limited to five headings. The comparison measures coverage of required source sections. It leaves the correctness of free-form advice open.
+In 1,733 equally weighted combinations of a manual and a task, an index identified the sections each answer should include. Looking up the task directly returned every required section in 1,620 cases. MiniLM, a model that represents sentences numerically, ranked the headings. Keeping its top five returned every required section in 1,539 cases. This test measures completeness. It leaves open whether advice written in new words would be correct.
 
-A second illustration uses only the month of a historical semiconductor test. A service that also observes sensor measurements belongs to a different family and requires its own assessment.
+A second example uses historical semiconductor tests. The rule knows only the month of each test. A rule that can also use sensor measurements would have different information and would need its own assessment.
 
-## Prospective evaluation of decision value
+<a id="prospective-evaluation-of-decision-value"></a>
 
-An exclusion can inform a training decision if the proposed change affects only the review rule and the operator can still cancel the expenditure. The [proposed pilot](https://mohitkumarrostock.github.io/CertHead/research/12.5/CertHead-Research-12.5-Pilot.pdf) compares the cost of obtaining evidence under alternative designs, including direct expert assessment. Costs are hypothetical. The study establishes neither realized savings nor industrial performance.
+## When could this evidence change a spending decision?
 
-[Research archive](https://github.com/MohitKumarRostock/CertHead/releases/tag/research-12.5) · [Review instructions and service risk](https://mohitkumarrostock.github.io/CertHead/language-services/) · [Fixed-encoder prediction](certificates.md) · [Joint assessment in v2.2.0](joint.md)
+An operator may be able to cancel training if every possible review rule fails. That reasoning applies only when training would change the review rule alone. The [proposed pilot](https://mohitkumarrostock.github.io/CertHead/research/12.5/CertHead-Research-12.5-Pilot.pdf) compares ways to obtain evidence, including direct assessment by experts. The prices are hypothetical. Actual savings and performance in industry remain unmeasured.
+
+[Research archive](https://github.com/MohitKumarRostock/CertHead/releases/tag/research-12.5) · [Review instructions and service risk](https://mohitkumarrostock.github.io/CertHead/language-services/) · [Prediction with an existing feature extractor](certificates.md) · [Joint assessment in v2.2.0](joint.md)
