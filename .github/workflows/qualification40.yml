@@ -2,6 +2,7 @@ name: "CertHead 2.2.0rc1 qualification"
 on:
   push:
     branches: ["qualification/phase-12.40"]
+    paths: ["qualification/12.40/**"]
 permissions:
   contents: read
 jobs:

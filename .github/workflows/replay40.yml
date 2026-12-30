@@ -1,0 +1,53 @@
+name: "CertHead candidate comparison with the repository suite"
+on:
+  push:
+    branches: ["qualification/phase-12.40"]
+    paths: [".github/workflows/replay40.yml"]
+permissions:
+  contents: read
+jobs:
+  regression:
+    if: github.repository == 'MohitKumarRostock/CertHead'
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.12", "3.13"]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "${{ matrix.python }}"
+      - name: Run the unchanged test suite using the installed candidate
+        run: |
+          python -IB - <<'PY'
+          from pathlib import Path
+          from hashlib import sha256
+          wheel = next(Path('qualification/12.40/checks/dist').glob('*2.2.0rc1-*.whl'))
+          if sha256(wheel.read_bytes()).hexdigest()!='7e870b45345696d21237f4cb645537fe49f59cfb02a3c67a19df4c24f6fa8e91':
+              raise SystemExit('Unrecognized candidate')
+          PY
+          python -IB -m pip install --no-index --no-deps qualification/12.40/checks/dist/*2.2.0rc1-*.whl
+          python -B - <<'PY'
+          import certhead, json, sys, unittest
+          from pathlib import Path
+          from importlib.metadata import distribution
+          pkg = distribution("certhead-ai")
+          root = Path(pkg.locate_file("certhead")).resolve()
+          if pkg.version != "2.2.0rc1" or Path(certhead.__file__).resolve().parent != root:
+              raise SystemExit("Candidate is not selected")
+          suite = unittest.defaultTestLoader.discover("tests")
+          result = unittest.TextTestRunner(verbosity=2).run(suite)
+          files = {p for name,m in list(sys.modules.items()) if name=="certhead" or name.startswith("certhead.") if (p:=getattr(m,"__file__",None))}
+          if any(not Path(p).resolve().is_relative_to(root) for p in files):
+              raise SystemExit("Mixed package imports")
+          report=dict(version=pkg.version,python=sys.version.split()[0],modules=len(files),tests=result.testsRun,
+              failures=[t.id() for t,_ in result.failures],errors=[t.id() for t,_ in result.errors],
+              skips=[(t.id(),s) for t,s in result.skipped])
+          print("Repository suite result",json.dumps(report))
+          if result.testsRun!=219 or not result.wasSuccessful():
+              raise SystemExit(1)
+          PY
