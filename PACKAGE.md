@@ -5,7 +5,7 @@
 CertHead assesses whether **one prediction model or decision rule** meets requirements for privacy, risk and cost together. The Python package supports two applications.
 
 - **Private prediction.** A device sends a randomized message about a new input. A recipient converts that message to a score. CertHead uses protected summaries of study records to compare predictors with a fixed feature extractor.
-- **Access to evidence.** A service may contact a second site for a missing record. The call can prevent a failure, incur a charge and reveal which record the first site lacks. CertHead assesses the rule for making calls under a specified limit on disclosure.
+- **Access to evidence.** A document review service judges whether a passage supports a claim. Readers need the original passage to check the judgment. A call to a second site may recover a missing copy. The call also costs money and can reveal which passage the first site lacks. CertHead assesses a rule for making these calls under a specified limit on disclosure.
 
 [Documentation](https://mohitkumarrostock.github.io/CertHead/) · [GitHub release](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.2.0) · [Interactive examples](https://huggingface.co/spaces/MohitKumarRostock/CertHead) · [Evaluation kit](https://mohitkumarrostock.github.io/CertHead/evaluate.html)
 
@@ -18,9 +18,9 @@ python -m pip install certhead-ai==2.2.0
 python -m certhead --version
 ```
 
-The expected output is `CertHead 2.2.0`. For an offline installation with the [verified wheel](https://github.com/MohitKumarRostock/CertHead/blob/main/RELEASE.md) in the working directory, the installation command is `python -m pip install --no-index --no-deps certhead_ai-2.2.0-py3-none-any.whl`.
+The expected output is `CertHead 2.2.0`. For an offline installation with the [verified wheel](https://github.com/MohitKumarRostock/CertHead/blob/main/RELEASE.md) in the working directory, the [release checksum](https://github.com/MohitKumarRostock/CertHead/blob/v2.2.0/release/2.2.0/SHA256SUMS) identifies the file. The installation command is `python -m pip install --no-index --no-deps certhead_ai-2.2.0-py3-none-any.whl`.
 
-In the synthetic example, two sites use the same underlying answer. Each lacks the supporting record with probability 1/8. The evidence limits how often both sites lack the same record in each group of requests. A wrong or missing answer counts as one failure.
+The first calculation uses **synthetic data**. Two sites store the same answer. Each lacks the supporting record with probability 1/8. The evidence limits how often both sites lack the same record in each group of requests. A wrong or missing answer counts as one failure.
 
 The first two commands create the evidence file and the agreement specifying the observer’s information, privacy limit and charges. The third writes a decision record. Each output filename must be unused. The final command verifies the record against both inputs and requires a supported decision.
 
@@ -41,7 +41,7 @@ Both `certhead joint` and `certhead-joint` provide the same commands. The separa
 
 ### What a verified certificate establishes
 
-The first site reports whether it lacks a record for each of five requests. Each report is truthful with probability 4/5, independently across requests. The service uses the reports to select at most one request for a call. It switches to the second site only if the chosen report indicates absence and the reply arrives in time. The example allows at most 5% of calls to arrive late overall. The agreement sets a privacy factor of at most 17/8.
+If the service called only for missing records, a call would reveal that a record was missing. To limit disclosure, the first site randomizes its report of availability for each of five requests. Each report is truthful with probability 4/5, independently across requests. The service uses the reports to select at most one request for a call. It switches to the second site only if the chosen report indicates absence and the reply arrives in time. The example allows at most 5% of calls to arrive late overall. The agreement sets a privacy factor of at most 17/8.
 
 The [Python interface](https://mohitkumarrostock.github.io/CertHead/api.html) allows the evidence and the observer’s information to vary separately.
 
@@ -74,25 +74,34 @@ Successful verification normally returns exit code 0. With `--require-supported`
 
 ### Language-model application
 
-A quantized DeBERTa-v3-small classifier made 121 errors in 2,147 [archived judgments](https://github.com/MohitKumarRostock/CertHead/blob/main/research/12.26/ATTRIBUTION.txt) on the Stanford Natural Language Inference validation set. The task was to decide whether a passage implied a statement. The [language-model assessment](https://mohitkumarrostock.github.io/CertHead/language-models.html) uses the observed error fractions in two groups as fixed inputs.
+**Recorded judgments.** A report that 120 people completed a study supports the claim that more than 100 completed it. This illustrates the task of recognizing whether a passage implies a statement. In the [archived evaluation](https://github.com/MohitKumarRostock/CertHead/blob/main/research/12.26/ATTRIBUTION.txt), a quantized DeBERTa-v3-small classifier made 121 errors on 2,147 pairs from the Stanford Natural Language Inference validation set. The [language-model assessment](https://mohitkumarrostock.github.io/CertHead/language-models.html) uses the observed error fractions in two groups defined by word overlap as fixed inputs.
 
-In the hypothetical service, both sites store the same judgment. A second site can supply a missing passage but cannot correct a shared error. The example assumes that each site lacks the passage with probability 12% and that both lack it with probability at most 2% in each group. Under the stated conditions on errors, delays and prices, the five-request rule is supported when the observer sees only the instruction. Disclosing the site used excludes the rule under the same privacy limit.
+**Hypothetical service.** Both sites store the same judgment. Retrieving a passage can restore access to the evidence. A shared judgment error persists at either site. In each group, the study assumes a 12% probability that each site lacks the passage and at most a 2% probability that both lack it. At most 5% of calls arrive late overall. Under the [full assumptions](https://mohitkumarrostock.github.io/CertHead/language-models.html#assumptions-about-the-service), the five-request rule is supported when the observer sees only the instruction. Disclosing the site used excludes the rule under the same privacy limit.
 
-The minimum expected reduction against the first site is 6.887149 failures per 1,000 requests. One cost unit equals the assigned cost of one failure. At the highest price, additional charges absorb 6.878688 units. Minimum expected savings per 1,000 requests are **0.008461 units** against the first site and **1.516200** against the second.
+The minimum expected reduction against the first site is 6.887149 failures per 1,000 requests. One cost unit equals the assigned cost of one failure. At the highest price, additional charges absorb 6.878688 units per 1,000 requests. Minimum expected savings per 1,000 requests are **0.008461 units** against the first site and **1.516200** against the second.
 
-In the [purchasing example](https://mohitkumarrostock.github.io/CertHead/application.html#illustration-of-a-purchasing-decision), a buyer expects one million eligible requests and assigns USD 100 to each failure. A USD 1,000 integration charge reduces the minimum expected operating saving of USD 846.11 to a first-year minimum of −USD 153.89. These dollar amounts are illustrative.
+**Illustrative purchase.** In the [purchasing example](https://mohitkumarrostock.github.io/CertHead/application.html#illustration-of-a-purchasing-decision), a buyer expects one million eligible requests and assigns USD 100 to each failure. A USD 1,000 integration charge reduces the minimum expected operating saving of USD 846.11 to a first-year minimum of −USD 153.89. The negative minimum means the evidence allows a loss in the first year.
 
 The [evaluation kit](https://mohitkumarrostock.github.io/CertHead/evaluate.html) supplies `check_language.py` for four cases and `check_commercial.py` for the [purchasing calculations](https://mohitkumarrostock.github.io/CertHead/intervention/purchasing.html). These examples use aggregate error counts. The wheel contains no language-model weights, benchmark text or individual judgments. Evidence from an operating service is necessary to estimate financial returns.
 
 ### Prediction guarantees
 
-A prediction head estimates an outcome from features produced by a fixed encoder. The [scientific foundations](https://mohitkumarrostock.github.io/CertHead/foundations.html) distinguish claims about future observations under independent sampling from claims about a fixed set of records.
+A prediction head estimates an outcome from features produced by a fixed encoder. The [study design](https://mohitkumarrostock.github.io/CertHead/api.html#population-and-fixed-pool-comparisons) determines which cases the risk bounds describe.
+
+- `fit_and_certify` uses independent training and assessment samples from the same population.
+- `fit_sample` uses one release of noisy counts to fit and assess on the supplied records.
+- `fit_fixed_holdout` assesses the trained head on a separate, fixed test set.
+- `fit_pool` samples without replacement to assess whether the requested improvement remains possible on the full pool. The procedure can leave the reserved training records unread.
+
+The last three designs require binary targets. The [scientific foundations](https://mohitkumarrostock.github.io/CertHead/foundations.html) explain how each design accounts for uncertainty.
 
 For scheduled prediction, the same head must meet [nine requirements](https://mohitkumarrostock.github.io/CertHead/certificates.html). Two limit disclosure about a study record and a new input, respectively. The other seven concern prediction risk, excess risk, recall, the false positive rate, relative risk reduction, expected cost savings and expected review workload.
 
 Under the [stated assumptions](https://mohitkumarrostock.github.io/CertHead/privacy.html), the seven performance bounds hold simultaneously across the fitted candidates and up to five scheduled evaluations with probability at least 96%. The probability concerns noise added to screening and evaluation summaries for fixed records. The intervention assessment has a separate mathematical specification.
 
-### Evidence and continuity
+<a id="evidence-and-continuity"></a>
+
+### Assumptions and compatibility
 
 The [intervention model](https://mohitkumarrostock.github.io/CertHead/joint.html) uses two groups of requests. Both sites in both groups have the same probability of lacking a record. Requests are independent given their groups. The second group’s share ranges from one quarter to three quarters. The software also supports exactly one call per block of ten requests.
 
@@ -100,12 +109,12 @@ The installed [specification](https://github.com/MohitKumarRostock/CertHead/blob
 
 - `joint.from_census(req, mode, cap=None)` converts public counts into a case. The modes are `joint`, `separate`, `marginal` and `bounded`. Only `bounded` takes a limit on absolute covariance, such as `"1/4000"`.
 - `joint.dependence_limit(case, terms)` assesses how far the association between an error and each site’s absence can depart from independence within the supplied intervals. For a finite boundary, `inclusive` indicates whether the boundary qualifies. A decision at a proposed limit requires a new assessment.
-- `joint.aggregate.assess` and `joint.aggregate.verify` reproduce the four forms of aggregate evidence in Phase 12.37. The command `certhead joint research --help` describes its separate research environment. For Phase 12.38, `joint.verify_prior(request, term, record)` reconstructs the historical comparison. It cannot authenticate the earlier installation.
+- `joint.aggregate.assess` and `joint.aggregate.verify` assess and check earlier studies of aggregate evidence. The command `certhead joint research --help` describes the separate research environment. The function `joint.verify_prior(request, term, record)` reconstructs a historical comparison. The check cannot authenticate the earlier installation.
 
 Version 2.2.0 retains the prediction and verification interfaces from 2.1.0. The source archive includes the earlier guide as `LEGACY.md`. Older distributions named `certhead` share the same import name as `certhead-ai`. Separate environments avoid conflicts. Reproducing a past assessment also requires its evidence and record of privacy expenditure.
 
 ### Attribution and use
 
-Mohit Kumar and Somayeh Kargaran describe private model selection in [Certified Private Task Adaptation for Trustworthy AI](https://arxiv.org/abs/2612.36569v1). The scheduled prediction procedure and the intervention assessment are subsequent developments. The [citation guide](https://mohitkumarrostock.github.io/CertHead/citation.html) identifies the software and research studies separately.
+Mohit Kumar and Somayeh Kargaran describe private model selection in [Certified Private Task Adaptation for Trustworthy AI](https://arxiv.org/abs/2612.36569v1). The scheduled prediction procedure and the [intervention assessment](https://github.com/MohitKumarRostock/CertHead/blob/v2.2.0/src/certhead/joint/METHOD.md) are subsequent developments. The [citation guide](https://mohitkumarrostock.github.io/CertHead/citation.html) identifies the software and research studies separately.
 
 The [CertHead repository](https://github.com/MohitKumarRostock/CertHead) includes [LICENSE](https://github.com/MohitKumarRostock/CertHead/blob/v2.2.0/LICENSE), [NOTICE](https://github.com/MohitKumarRostock/CertHead/blob/v2.2.0/NOTICE), [NOTICE.aggregate](https://github.com/MohitKumarRostock/CertHead/blob/v2.2.0/NOTICE.aggregate) and the [third-party attribution record](https://github.com/MohitKumarRostock/CertHead/blob/main/THIRD_PARTY.md). Original software is available under Apache 2.0 and original documentation under [CC BY 4.0](https://github.com/MohitKumarRostock/CertHead/blob/v2.2.0/LICENSES/CC-BY-4.0.txt). The historical simulation uses ENGIE’s [La Haute Borne data in OpenOA](https://github.com/NatLabRockies/OpenOA/blob/9bfc7a3dc542b17bbfc06b692dbfb8b23c754975/examples/data/la_haute_borne.zip), attributed to the Etalab Open Licence 2.0 in the source record. Each component retains its own terms.
