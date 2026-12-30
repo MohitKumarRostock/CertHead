@@ -20,16 +20,32 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+      - name: Select the original v2.1.0 predictor and manual
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          ref: 84dd7233e08665cf83180b860c857557f5608d69
+          path: historic-predictor
+      - name: Select the pre-integration evaluation kit and demonstration
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          ref: 750c3a9ebb0a2c078b4d53069f3347ba1d7758a3
+          path: historic-outreach
+          sparse-checkout: |
+            outreach
+            validation
+            LICENSES
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - run: python -m pip install . -r requirements-docs.txt -r requirements-manual.txt
+      - run: python -m pip install ./historic-predictor -r requirements-docs.txt -r historic-predictor/requirements-manual.txt
       - run: mkdocs build --strict
-      - run: python -m certhead report --out site/explorer.html
+      - run: python -I -m certhead report --out site/explorer.html
       - name: Package the public evaluation kit and browser demonstration
-        run: python -I outreach/assemble.py --out site
-      - name: Build the HTML and PDF user guides
-        run: python -I tools/manual.py --out site/downloads
+        run: python -I historic-outreach/outreach/assemble.py --out site
+      - name: Build the v2.1.0 HTML and PDF user guides
+        run: python -I historic-predictor/tools/manual.py --out site/downloads
       - uses: actions/upload-pages-artifact@v4
         with:
           path: site

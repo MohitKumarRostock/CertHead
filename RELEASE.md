@@ -1,3 +1,11 @@
+# Release preparation for 2.2.0
+
+The reviewed distribution is certhead-ai 2.2.0. The [build guide](release/2.2.0/README.md) identifies the package description, required build environment and SHA-256 values. The software and documentation use separate licensing terms. Attribution for the historical evidence is in [THIRD_PARTY.md](THIRD_PARTY.md).
+
+The release workflow accepts an approved full revision of main. Without either publication selection it only verifies the two files. Creating the GitHub release attaches the wheel, the source distribution and their checksums to v2.2.0 at that revision. PyPI publication requires a matching tag and uses the existing pypi environment. Documentation deployment is separate. The [earlier 2.1.0 workflow](https://github.com/MohitKumarRostock/CertHead/blob/750c3a9ebb0a2c078b4d53069f3347ba1d7758a3/.github/workflows/publish-pypi.yml) and tools/pypi_build.py apply to that earlier distribution alone.
+
+The following material documents the previous publication and its original references.
+
 # Release checklist
 
 Use this checklist for each public release. Local validation, public source publication, website deployment, software archiving and package-index uploads are separate actions. Running the checks below publishes nothing.

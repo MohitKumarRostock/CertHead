@@ -1,25 +1,29 @@
 ---
 title: Risk and Privacy Certificates for Trustworthy AI
-description: CertHead studies joint privacy and risk certification for AI services. The public research candidate links prediction to private intervention. Software v2.1.0 evaluates prediction heads.
+description: CertHead evaluates privacy and risk for a specified prediction or intervention. The assessment distinguishes uniform support from uncertainty and exclusion.
 hide: [toc]
 ---
 
 <div class="ch-hero ch-home" markdown="1">
 
-<div class="ch-label">CertHead v2.1.0 &nbsp; / &nbsp; Python 3.10+</div>
+<div class="ch-label">CertHead v2.2.0 &nbsp; / &nbsp; Python 3.10+</div>
 
 # <span class="ch-name">CertHead —</span> Risk and Privacy Certificates for Trustworthy AI
 
-CertHead studies whether an AI service can limit what a message reveals about an input, handle a required share of cases automatically and control the error rate among those cases. A certificate identifies the service, the population, the observations available to each recipient and the assumptions on which the guarantee depends.
+CertHead assesses whether an AI system meets specified requirements for privacy and risk. A certificate identifies the protected input, what a recipient can observe, the population to which the risk applies and the assumptions needed for the conclusion.
 
 <div class="ch-links" markdown="1">
 
-[The nine certificates](certificates.md) [Scientific foundations](foundations.md) [Research candidate RC3](https://mohitkumarrostock.github.io/CertHead/research/12.26/) [Research Release 12.5](https://mohitkumarrostock.github.io/CertHead/research/12.5/)
+[Joint assessment](joint.md) [Nine prediction requirements](certificates.md) [Scientific foundations](foundations.md) [Research candidate RC3](https://mohitkumarrostock.github.io/CertHead/research/12.26/) [Research Release 12.5](https://mohitkumarrostock.github.io/CertHead/research/12.5/)
 
 </div>
 </div>
 
-**Prediction models.** CertHead v2.1.0 supports binary classification and bounded regression. For a fixed set of labeled records, it bounds the expected squared prediction error. Central differential privacy protects individual records during screening, training and evaluation. Local differential privacy limits what a recipient can infer about an input from one authorized randomized message under a fixed model.
+**Private intervention.** Version 2.2.0 evaluates a fixed rule for seeking assistance. The [joint assessment](joint.md) determines whether all, some or none of the distributions consistent with the evidence satisfy the risk and cost requirements. It also tests a privacy bound for the specified observation.
+
+**Private prediction.** Version 2.2.0 retains the prediction interfaces of v2.1.0. CertHead supports binary classification and bounded regression. For a fixed set of labeled records, it bounds the expected squared prediction error. Central differential privacy protects individual records during screening, training and evaluation. Local differential privacy limits what a recipient can infer about an input from one authorized randomized message under a fixed model.
+
+## Earlier research and illustrations
 
 **[Integrated research candidate 0.1.0rc3](https://mohitkumarrostock.github.io/CertHead/research/12.26/)** assesses private prediction and intervention under limits on risk, call capacity and cost. A language-model illustration shows when complementary access to evidence helps and when the same rule fails. The project has checked the calculations internally. Independent technical evaluation remains open.
 
@@ -40,6 +44,14 @@ CertHead studies whether an AI service can limit what a message reveals about an
 [Independent evaluation](participate.md)
 
 </div>
+
+## Intervention under uncertain dependence
+
+Suppose two procedures can supply the same answer. Each lacks the answer on one request in eight. When the gaps coincide, asking the alternative procedure cannot recover a missing answer. When they rarely coincide, a timely call may justify its cost.
+
+In a synthetic illustration, a bound of **1/51** on the probability of simultaneous absence in each group supports the intervention when the recipient sees only the instruction. Relaxing that bound to **1/48** leaves the decision unresolved. With the original bound, revealing which procedure supplied the answer violates the privacy requirement under the stated delay model.
+
+[Reproduce the three decisions](joint.md) · [Scope of the prediction guarantees](limitations.md)
 
 <a id="what-makes-a-prediction-eligible-for-use"></a>
 
@@ -188,7 +200,7 @@ CertHead evaluates a regression model on labeled records with targets in a speci
 </div>
 </div>
 
-Use a separate virtual environment with Python 3.10 or later. Install [certhead-ai](https://pypi.org/project/certhead-ai/2.1.0/) and import `certhead`. The PyPI distribution named `certhead` is unrelated.
+The original prediction examples use **v2.1.0** in a separate virtual environment with Python 3.10 or later. The distribution is [certhead-ai](https://pypi.org/project/certhead-ai/2.1.0/) and the import name is `certhead`. The PyPI distribution named `certhead` is unrelated.
 
 ```sh
 python -m pip install certhead-ai==2.1.0
@@ -207,6 +219,6 @@ A [separate retrospective analysis](assurance.md) examined five additional safeg
 
 [Reproduce model selection decisions](reproduce.md) · [Inspect authorization decisions](https://mohitkumarrostock.github.io/CertHead/explorer.html) · [Check the method independently](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/INDEPENDENT_REVIEW.md) · [Plan an application](participate.md)
 
-[Evaluation kit](evaluation.md) · [Reported results](dashboard.md) · [Python API](api.md) · [Hugging Face](https://huggingface.co/spaces/MohitKumarRostock/CertHead) · [Source code](https://github.com/MohitKumarRostock/CertHead) · [Software DOI](https://doi.org/10.5281/zenodo.25585259) · [Cite CertHead](citation.md)
+[Evaluation kit](evaluation.md) · [Reported results](dashboard.md) · [Python API](api.md) · [Hugging Face](https://huggingface.co/spaces/MohitKumarRostock/CertHead) · [Source code](https://github.com/MohitKumarRostock/CertHead) · [v2.1.0 software DOI](https://doi.org/10.5281/zenodo.25585259) · [Cite CertHead](citation.md)
 
-[PDF manual](https://mohitkumarrostock.github.io/CertHead/downloads/CertHead_2.1.0_Manual.pdf) · [Single-page HTML manual](https://mohitkumarrostock.github.io/CertHead/downloads/CertHead_2.1.0_Manual.html)
+[v2.1.0 PDF manual](https://mohitkumarrostock.github.io/CertHead/downloads/CertHead_2.1.0_Manual.pdf) · [v2.1.0 HTML manual](https://mohitkumarrostock.github.io/CertHead/downloads/CertHead_2.1.0_Manual.html)

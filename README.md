@@ -2,6 +2,43 @@
 
 CertHead studies whether an AI service can limit what a message reveals about an input, handle a required share of cases automatically and control the error rate among those cases. A certificate identifies the service, the population, the observations available to each recipient and the assumptions on which the guarantee depends.
 
+## Joint privacy and risk under uncertain dependence
+
+[GitHub release](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.2.0) · [PyPI](https://pypi.org/project/certhead-ai/2.2.0/) · [Reconstruct the v2.2.0 distribution](release/2.2.0/) · [Package guide](PACKAGE.md) · [Release notes](release/2.2.0/notes.md)
+
+**CertHead v2.2.0** adds a separate offline assessment to the fixed-encoder tools. Suppose two procedures can supply the same underlying answer. A randomized report of primary absence can trigger a call to the alternative. Substitution is possible only if the report is positive and the call is timely. The comparison asks whether this fixed rule meets the risk limits, costs less than either procedure used alone and respects what a specified recipient may learn.
+
+In a synthetic example each procedure is unavailable with probability 1/8. Knowing the two rates leaves open how often both procedures are unavailable. The following calculation changes one assumption at a time.
+
+In a new Python environment, install the distribution with `python -m pip install certhead-ai==2.2.0`. The distribution uses the import name `certhead`. Keep existing installations and their privacy ledgers separate.
+
+The following example compares three agreements.
+
+```python
+from certhead import joint
+
+for name, observer in (("tighter", "terms"), ("separate", "terms"), ("tighter", "supplier")):
+    case = joint.example(name)
+    terms = joint.example(observer)
+    record = joint.issue(case, terms)
+    receipt = joint.verify(case, terms, record)
+    print(name, observer, receipt["verified"], receipt["status"], receipt["factor"])
+```
+
+| Joint absence cap in each group | Visible information | Status | Likelihood ratio bound |
+| --- | --- | --- | --- |
+| 1/51 | Instruction | `supported` | 17/8 |
+| 1/48 | Instruction | `unresolved` | 17/8 |
+| 1/51 | Instruction and supplier | `excluded` | No finite bound under the pooled delay assumption |
+
+All three records verify. The first supports the rule for every compatible distribution. The second admits both qualifying and failing distributions. The third fails the privacy requirement. Only the first has `robust_supported=true`. Every receipt has `operating_permission=false`.
+
+For a file-based assessment, use `python -m certhead joint --help`. Keep the original case and terms separately from the resulting record. The installed `certhead/joint/METHOD.md` defines the two-group model, timing assumptions and exact input format. The privacy bound applies to one change in primary absence within one decision. Text, repeated disclosures and additional observations require separate analysis. The assessment does not protect its input files.
+
+The existing nine requirements concern prediction heads on fixed evaluation records. Their statistical coverage does not extend to the intervention example. The optional language-model comparison uses a separate research environment and stored judgments.
+
+## Earlier software and research
+
 **CertHead v2.1.0** evaluates prediction models for binary classification and bounded regression. A fixed encoder converts each input into numerical features. A task-specific model, called a *prediction head*, uses these features to predict a target. The software bounds the model’s expected squared error on a fixed set of labeled records.
 
 A prediction head qualifies only if it meets seven performance requirements and two privacy requirements in the same evaluation. Central differential privacy protects individual records during screening, training and evaluation. Local differential privacy limits what a recipient can infer about an input from one authorized randomized message under a fixed model.
@@ -24,7 +61,7 @@ The [research by Mohit Kumar and Somayeh Kargaran](https://arxiv.org/abs/2612.36
 
 <a id="how-certhead-works"></a>
 
-## How does CertHead train, evaluate and authorize a model?
+## Training, assessment and authorization of a prediction head
 
 The encoder, feature and decision rules are specified independently of the protected records. The software supports up to five scheduled evaluations, including the first. Each uses a separate set of labeled records.
 
@@ -37,7 +74,7 @@ The encoder, feature and decision rules are specified independently of the prote
 
 The [architecture](docs/architecture.md) shows where each computation runs. The [Python API](docs/api.md) documents the corresponding functions. The [monitoring guide](docs/operations.md) explains when authorization expires and which conditions allow renewal.
 
-## What does CertHead certify?
+## Requirements for private prediction
 
 A certificate states a mathematical guarantee under specified assumptions. For regression, CertHead clips the target to the specified range and rescales it to [0, 1]. A normalized score of at least 0.5 triggers review. To compute recall and the false positive rate, CertHead treats a regression target at or above the midpoint of its range as a positive case.
 
@@ -61,7 +98,7 @@ If the entire interval for a performance measure violates its threshold, the can
 
 <a id="how-a-fixed-encoder-fits-into-the-system"></a>
 
-## Which encoders can I use?
+## Choice of encoder
 
 CertHead is **model-agnostic** in the sense that different encoder architectures can supply the features. The encoder, preprocessing and choice of feature must be fixed independently of the protected records. The scheduled evaluation divides the selected feature into two to four intervals. The [encoder guide](docs/own-data.md#choose-an-encoder) covers numeric features, local functions and pretrained models.
 
@@ -83,7 +120,7 @@ For a specified distribution of simulated requests, one assessment approved a se
 
 <a id="what-can-average-recall-and-workload-conceal"></a>
 
-## What do overall recall and expected workload tell us?
+## Interpretation of recall and expected workload
 
 Overall recall can conceal differences between subgroups. The expected workload alone cannot establish how often the number of requests will exceed review capacity.
 
@@ -93,7 +130,7 @@ In a separate batch of 100 parts, 20 fell in the upper interval and 80 in the lo
 
 The [worked examples](docs/assurance.md) give the probabilities and calculations for both cases. In separate tests, the project team checked whether a prototype detected encoder changes and record reuse, and whether a suspension persisted after a restart. The [evaluation results](docs/evidence.md) distinguish these internal, AI-assisted experiments from the nine guarantees in CertHead v2.1.0.
 
-## Install CertHead and train a model
+## Reproduce the v2.1.0 prediction examples
 
 CertHead requires Python 3.10 or later and has no required third-party runtime dependencies. The distribution name is **certhead-ai**. The Python import name is `certhead`. The PyPI package named `certhead` is unrelated. On Windows PowerShell, use `.venv\Scripts\Activate.ps1` for activation.
 
@@ -116,7 +153,7 @@ The examples use synthetic data. A temporary database records how much of the pr
 
 <a id="classification-regression-and-model-selection"></a>
 
-## How do the demonstrations illustrate the framework?
+## Illustrations of the framework
 
 The [interactive demonstration](https://mohitkumarrostock.github.io/CertHead/demo/) presents the nine requirements and their assumptions. The [language-service demonstration](https://mohitkumarrostock.github.io/CertHead/language-services/demo/) illustrates how the mix of requests changes the expected review workload. The notebooks below use synthetic data or historical measurements to illustrate individual decisions.
 
@@ -153,7 +190,9 @@ Share only an approved, non-sensitive summary through the [submission form that 
 
 ## Cite the software and the research separately
 
-**Software** · Mohit Kumar (2026). *CertHead: Private prediction and risk certificates for fixed encoders*, version 2.1.0. Zenodo. [DOI 10.5281/zenodo.25585259](https://doi.org/10.5281/zenodo.25585259) · [CITATION.cff](CITATION.cff) · [BibTeX](CITATION.bib)
+**Software** · Mohit Kumar. *CertHead: Joint privacy and risk certification for trustworthy AI systems*, version 2.2.0. [Citation file](CITATION.cff) · [BibTeX](CITATION.bib)
+
+**Earlier software** · Mohit Kumar (2026). *CertHead: Private prediction and risk certificates for fixed encoders*, version 2.1.0. Zenodo. [DOI 10.5281/zenodo.25585259](https://doi.org/10.5281/zenodo.25585259) · [v2.1.0 citation](https://github.com/MohitKumarRostock/CertHead/blob/v2.1.0/CITATION.cff)
 
 **Scientific framework** · Mohit Kumar and Somayeh Kargaran (2026). [*Certified Private Task Adaptation for Trustworthy AI: A Model-Agnostic Framework*](https://arxiv.org/abs/2612.36569v1). [DOI](https://doi.org/10.48550/arXiv.2612.36569) · [Reference experiments](https://github.com/MohitKumarRostock/certified-private-task-adaptation/tree/fe20e938ebb77215d01a4341c9e207f865d810cc)
 

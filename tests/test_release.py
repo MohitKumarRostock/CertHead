@@ -24,7 +24,7 @@ class ReleaseIntegrity(TestCase):
         output = StringIO()
         with patch("sys.argv", ["certhead", "--version"]), redirect_stdout(output):
             main()
-        self.assertEqual(output.getvalue(), "CertHead 2.1.0\n")
+        self.assertEqual(output.getvalue(), "CertHead 2.2.0\n")
 
     def test_only_version_changes_and_input_profile_survives(self):
         current = sha256(self.entry).hexdigest()
@@ -34,7 +34,7 @@ class ReleaseIntegrity(TestCase):
         self.assertEqual(profile["code"]["__init__"], current)
 
     def test_missing_wrong_or_duplicate_version_is_rejected(self):
-        label = b'__version__ = "2.1.0"'
+        label = b'__version__ = "2.2.0"'
         for replacement in (b"", b'__version__ = "2.1.1"', label + b"\n" + label):
             changed = self.entry.replace(label, replacement)
             profile = {"code": {"__init__": sha256(changed).hexdigest()}}

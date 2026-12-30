@@ -10,7 +10,7 @@ from .paired import paired_bounds, paired_rules
 __all__ = ["PublicTree","Contract","Client","Server","Bundle","fit_and_certify",
            "verify","reconstruct","fit_sample","fit_fixed_holdout","fit_pool","compare","class_widths","gain_widths",
            "union_failure","paired_bounds","paired_rules"]
-__version__ = "2.1.0"
+__version__ = "2.2.0"
 
 from .assurance import Requirements, evaluate_requirements, verify_assurance
 from .ledger import PrivacyLedger, BudgetExceeded, LimitMismatch, LedgerError

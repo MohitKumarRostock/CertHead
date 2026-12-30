@@ -4,7 +4,7 @@
 
 **Public research candidate · Phase 12.20 · 29 December 2026**
 
-The [Phase 12.19 research software](https://mohitkumarrostock.github.io/CertHead/research/12.19/) connects the stable predictor with a private intervention and a separate calculation that verifies the resulting evidence. The archived version is `certhead-unified 0.1.0rc2`. The stable software retains version 2.1.0.
+The [Phase 12.19 research software](https://mohitkumarrostock.github.io/CertHead/research/12.19/) connects the stable predictor with a private intervention and a separate calculation that verifies the resulting evidence. The archived version is `certhead-unified 0.1.0rc2`. The prediction software for this experiment is version 2.1.0.
 
 [Review protocol](https://mohitkumarrostock.github.io/CertHead/research-evaluation.html) · [Manuscript](https://mohitkumarrostock.github.io/CertHead/research/12.19/CertHead-Phase-12.19.pdf) · [Interactive evidence](https://mohitkumarrostock.github.io/CertHead/research/12.19/CertHead-Phase-12.19-Explorer.html) · [Offline research kit](https://mohitkumarrostock.github.io/CertHead/research/12.19/CertHead-Phase-12.19-RC2.zip) · [Source and checksums](https://github.com/MohitKumarRostock/CertHead/tree/main/research/12.19)
 

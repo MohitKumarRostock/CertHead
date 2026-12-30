@@ -65,7 +65,7 @@ def _historical(profile):
     accept a different package entry point or normalize other source changes.
     """
     module=Path(__file__).with_name('__init__.py').read_bytes()
-    label=b'__version__ = "2.1.0"'
+    label=b'__version__ = "2.2.0"'
     if module.count(label)!=1:
         raise ValueError('Unexpected release identity')
     _checked(sha256(module).hexdigest(),profile['code']['__init__'],'installed entry point')

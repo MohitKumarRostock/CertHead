@@ -13,3 +13,19 @@ made available through OpenOA. See THIRD_PARTY.md for scope and attribution.
 Original code is distributed under Apache-2.0. Original documentation is
 distributed under CC BY 4.0. The license texts accompany the distribution.
 These grants do not purport to relicense third-party material.
+
+Changes in the 2.2.0 distribution, 30 December 2026
+The CertHead project adapted the version labels in __init__.py and review20.py
+and the dispatcher in __main__.py. The joint subpackage integrates research
+from Phases 12.37 through 12.39 with help from AI. The earlier aggregate
+notice is retained in NOTICE.aggregate for attribution. The optimizer
+now comes from the main package. Its source bytes are identical. The
+research companion and its adapted language records remain separate.
+This software confers no operating permission or release authorization.
+
+The publisher records the reported Etalab Open Licence 2.0 terms for the
+wind source separately from the software and documentation terms.
+Source and modifications appear in THIRD_PARTY.md. The data originator
+is ENGIE. No endorsement is implied. NOTICE.aggregate reproduces the
+notice of the earlier component. Its references to absent components
+apply to that earlier standalone distribution only.
