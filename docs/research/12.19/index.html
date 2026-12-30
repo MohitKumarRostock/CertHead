@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<meta name="description" content="How often can two sources make the same mistake before asking for help becomes ineffective? A CertHead study examines privacy, errors, costs and limits on calls.">
-<title>The cost of shared errors | CertHead · Joint privacy and risk certification for trustworthy AI</title>
+<meta name="description" content="CertHead examines when errors common to two sources prevent an AI service from satisfying its privacy, error, capacity and cost requirements.">
+<title>Limits on error reduction with two sources | CertHead · Joint privacy and risk certification for trustworthy AI</title>
 <style>
 :root{--ink:#142f41;--muted:#466171;--green:#00685c;--line:#ccdcd9;--pale:#e6f3ef;--rust:#973811}
 *{box-sizing:border-box}
@@ -92,27 +92,27 @@ header .brand a{text-decoration:none}
 <body>
 <header>
 <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M31 11A15 15 0 1 0 31 21H23A8 8 0 1 1 23 11Z"/><path d="m13 16 3 3 6-7" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><a href="../../">CertHead</a><span>Research 12.19</span></div>
-<span class="meta">Requests for help &nbsp; / &nbsp; RC2</span>
+<span class="meta">Selection between two sources &nbsp; / &nbsp; RC2</span>
 </header>
 <main>
 <div class="lead">
 <div>
 <div class="label">CertHead · Joint privacy and risk certification for trustworthy AI</div>
-<h1>When do shared mistakes rule out a second opinion?</h1>
-<p class="intro">A service can ask a second source for help on at most one in five requests. When both answers are wrong, choosing between them cannot prevent a failure. CertHead determines when that limit rules out every option under the specified privacy, error and cost requirements.</p>
+<h1>Limits on error reduction with two sources</h1>
+<p class="intro">An AI service can consult a second source on at most one request in five. If both sources give incorrect answers to a request, no choice between them can prevent an error. CertHead examines how often these shared errors can occur before every permitted rule fails at least one requirement.</p>
 </div>
 <figure aria-labelledby="example">
-<h2 id="example">One more shared error changes the decision</h2>
-<p>In a set of 1,801 artificial cases, both sources give a wrong answer 342 times. One rule still meets all the requirements. At 343 shared errors, every allowed rule fails.</p>
+<h2 id="example">The effect of one additional shared error</h2>
+<p>In a set of 1,801 synthetic cases, both sources give incorrect answers in 342 cases. A rule exists that meets all requirements. When the number of shared errors increases to 343, every permitted rule fails.</p>
 <table>
-<thead><tr><th scope="col">Shared errors</th><th scope="col">Best margin across tests</th></tr></thead>
+<thead><tr><th scope="col">Shared errors</th><th scope="col">Largest achievable minimum margin</th></tr></thead>
 <tbody><tr><th scope="row">342</th><td>1/966500</td></tr>
 <tr><th scope="row">343</th><td>−9589/17406665</td></tr></tbody>
 </table>
-<figcaption>Each rule must pass two error tests and two cost tests. A margin measures how far the result lies below its limit. The table shows the best value a rule can achieve for its smallest margin. A positive value means a rule passes all four tests. A negative value means every rule fails at least one.</figcaption>
-<details><summary>Assumptions behind this comparison</summary>
-<p>In one case, two wrong answers replace two correct answers. All cases have equal weight and the answers used for comparison stay fixed. The service draws five cases independently, allowing repeats. A randomized instruction selects one position for a call or skips the call. Changing whether one case qualifies for help can make any instruction at most four times as likely, in either direction.</p>
-<p>The error rate must stay below 20% overall and among cases without a call. The calculation weights the margin for that second test by the probability of no call. The rule must also cost less than using either source alone. The report specifies eligibility, call limits and prices.</p>
+<figcaption>Each rule must pass two tests of error rates and two tests of cost. The margin for a test measures how far the result lies below its limit. The table gives the largest minimum margin across permitted rules. A positive value means that at least one rule passes all four tests. A negative value means that every rule fails at least one test.</figcaption>
+<details><summary>Assumptions and decision rule</summary>
+<p>In one case, two incorrect answers replace two correct answers. The reference answers remain fixed. The service draws five cases independently and uniformly, allowing repeats. A randomized rule identifies one position for consultation with the second source or specifies that no consultation will occur. The recipient sees only this instruction. Changing whether one case is eligible for consultation can increase the probability of any instruction by a factor of at most four, in either direction.</p>
+<p>The error rate must remain below 20% overall and among cases without consultation. For the second test, the calculation weights the margin by the probability of no consultation. The rule must also cost less than using either source alone. The report specifies eligibility criteria, limits on consultations and prices.</p>
 </details>
 </figure>
 </div>
@@ -124,24 +124,24 @@ header .brand a{text-decoration:none}
 <div class="scope">
 <section>
 <div class="label">Mathematical result</div>
-<h2>How often can both sources be wrong?</h2>
-<p>With fixed reference answers and at most 5,000 cases, the highest rate of joint errors compatible with a solution is <strong>342/1,801</strong> under the study assumptions. A preliminary test ruled out all options in 79 of 120 artificial examples. The full calculation confirmed those exclusions and found six more.</p>
+<h2>Maximum proportion of shared errors</h2>
+<p>For equally weighted sets of at most 5,000 cases with fixed reference answers, the largest proportion of shared errors compatible with a solution is <strong>342/1,801</strong> under the study assumptions. A preliminary test excluded every rule in 79 of 120 synthetic examples. The full calculation confirmed these exclusions and identified six additional examples in which no rule met all requirements.</p>
 </section>
 <section>
 <div class="label">Illustration with language models</div>
-<h2>Could choosing another answer help?</h2>
-<p>Two FLAN-T5 language models ranked three prepared responses for each of 15 artificial requests. Both models were wrong five times in one presentation order and four in the other. Even four errors in 15 cases exceed the 20% limit.</p><p>The recipient saw five randomized messages and the resulting instruction. Changing one assigned binary value could make any observed result at most four times as likely. The guarantee excludes prompts, returned text and logs.</p>
+<h2>Shared errors in response selection</h2>
+<p>Two FLAN-T5 language models ranked three prepared responses to each of 15 synthetic requests. Both models selected incorrect responses to five of the same requests in one presentation order and four in the other. Even the lower count implies a minimum error rate of 4/15, above the 20% limit.</p><p>In this experiment, the recipient observed five randomized messages and the resulting instruction. With the predictor and decision rule fixed, changing one assigned binary value could increase the probability of any observable event by a factor of at most four in either direction. The guarantee excludes prompts, returned text and logs.</p>
 </section>
 </div>
 <section class="publication">
-<h2>What would a comparison of suppliers require?</h2>
-<p>An operator comparing two suppliers needs paired results on the same requests. Their individual accuracy scores cannot establish how often both fail together. If that overlap alone breaches the error limit, changing which supplier receives a call cannot solve the problem. The operator would need a different source of evidence or a different way to answer.</p>
-<h2>How can another team check a new case?</h2>
-<p>The <a href="https://mohitkumarrostock.github.io/CertHead/research-evaluation.html">review protocol</a> begins with a new artificial case. Reviewers record their calculations before running the software. The <a href="plan.html">registration form</a> prepares a local file and sends no data.</p>
-<p>The experiment uses CertHead v2.1.0 to predict the chance that the first answer is wrong. The <a href="https://github.com/MohitKumarRostock/CertHead/tree/main/research/12.19">source and evidence</a> include the test results and <a href="CITATION.cff">software citation</a>.</p>
-<p><a href="DOWNLOADS.sha256">Download checksums</a> · <a href="https://mohitkumarrostock-certhead.static.hf.space/research-12.19.html">Hugging Face demonstration</a> · <a href="../12.5/">When reference answers may be wrong</a></p>
+<h2>Evidence for comparing suppliers</h2>
+<p>An operator needs paired results from both suppliers on the same requests to estimate how often both suppliers fail. Individual accuracy scores cannot establish this frequency. If shared errors alone breach the limit, the operator needs another source of evidence or a different method of producing answers.</p>
+<h2>Independent assessment of a new case</h2>
+<p>The <a href="https://mohitkumarrostock.github.io/CertHead/research-evaluation.html">review protocol</a> begins with a new synthetic case. Reviewers record their calculations before running the software. The <a href="plan.html">registration form</a> creates a file locally without transmitting data.</p>
+<p>The experiment uses CertHead v2.1.0 to estimate the probability that the first answer is incorrect. The <a href="https://github.com/MohitKumarRostock/CertHead/tree/main/research/12.19">source and evidence</a> include the test results and <a href="CITATION.cff">software citation</a>.</p>
+<p><a href="DOWNLOADS.sha256">Download checksums</a> · <a href="https://mohitkumarrostock-certhead.static.hf.space/research-12.19.html">Hugging Face demonstration</a> · <a href="../12.5/">Uncertainty in reference answers</a></p>
 </section>
-<p class="note"><strong>What the tests show.</strong> The project used saved results on one Linux computer. An independent review and a study in an operating service would require separate evidence. A result gives no permission to deploy.</p>
+<p class="note"><strong>Scope of the evidence.</strong> The project tested the software using stored results on one Linux computer. Independent replication and performance in an operational service require separate evidence. The assessment does not authorize deployment.</p>
 </main>
 <footer><span>Research software &nbsp; / &nbsp; <code>certhead-unified 0.1.0rc2</code></span><span><a href="../../releases.html">Software and research releases</a> &nbsp; · &nbsp; <a href="https://github.com/MohitKumarRostock/CertHead/tree/20701af122841cc7d067c94b8fe7381599cac38d/docs/research/12.19">Archived study and checksums</a></span></footer>
 </body>

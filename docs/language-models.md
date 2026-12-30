@@ -1,19 +1,19 @@
 ---
 title: Privacy, risk and cost in a language-model service
-description: An illustration with 2,147 recorded judgments shows how disclosing the source of an answer or changing a fee can affect a decision to request help.
+description: An illustration with 2,147 recorded judgments shows how disclosing the source of an answer or changing a fee can affect the decision to retrieve evidence from a second site.
 ---
 
 # Privacy, risk and cost in a language-model service
 
-**An illustration of joint privacy and risk certification for trustworthy AI**
+The following illustration separates two causes of failure in a language-model service. The model may incorrectly judge whether a passage supports a statement. Alternatively, the service may be unable to return a correct judgment because the required passage is unavailable.
 
-A language model judges whether a passage supports a statement. Suppose that a service must have the supporting record before it can return that judgment. When the record is missing, a second site may have a copy. Is it worth asking for help, and what could someone learn from the call?
-
-Both sites use the same judgment. A call can restore access to a record. If the model misread the passage, switching sites cannot correct the error. This distinction matters when deciding whether a service needs better access to evidence or a more accurate model.
+Suppose a service stores the same judgment at two sites and requires the passage before returning it. The service can contact the second site to retrieve a passage missing at the first. Each such contact is a **call**. Changing sites cannot correct a mistaken judgment. The study assesses whether the benefit of recovering passages justifies the cost of the calls and whether an observer can infer which passages the first site lacks.
 
 [How to read a certificate](guide.md) · [Compare costs](intervention/cost.html) · [Reproduce the calculation](#reproducible-assessment)
 
-## What does the evidence establish?
+<a id="what-does-the-evidence-establish"></a>
+
+## Recorded judgments and errors
 
 The study used 2,147 recorded judgments on the [Stanford Natural Language Inference corpus](https://aclanthology.org/D15-1075/). Two groups differed in how many words the passage and statement shared.
 
@@ -25,19 +25,33 @@ The study used 2,147 recorded judgments on the [Stanford Natural Language Infere
 
 The calculation uses the two fractions, 60/1,127 and 61/1,020, as fixed error probabilities. It does not estimate the error rate on a future stream of requests. The frequency of missing records, the delays and the charges are **assumptions about a hypothetical service**.
 
-## A decision that can reveal information
+<a id="a-decision-that-can-reveal-information"></a>
 
-The service handles five requests together. It can ask the second site about one request or make no call. For each request, the first site signals whether it lacks the record. Each signal reports the truth with probability 4/5 and the opposite with probability 1/5. These choices are independent. The service uses the signals to choose whether to call and which request to select. Even a request whose signal reports an available record can receive a call.
+## Retrieval of evidence and disclosure of information
 
-The service switches to the second site only if the call arrives on time and the signal reported a gap. A misleading signal can therefore cause the service to give up an available answer. A wrong or missing answer counts as a failure.
+The service handles five requests together. It may contact the second site for at most one of the five. For each request, the first site signals whether it lacks the record. Each signal correctly reports availability with probability 4/5 and reverses the report with probability 1/5. These choices are independent. The service uses the signals to choose whether to call and which request to select. Even a request whose signal reports an available record can receive a call.
+
+The service switches to the second site only if the response arrives on time and the signal indicated that the first site lacked the record. An incorrect signal can therefore cause the service to replace an available answer with a missing one. A wrong or missing answer counts as a failure.
 
 The protected fact is whether the first site has the record for one request. An observer sees which request receives a call or that no call occurs. If two batches differ only in the protected fact, the probability of any visible event in either batch is at most 17/8 times its probability in the other. The **privacy factor** is therefore 2.125 for this observation. The guarantee concerns one decision about the five requests.
 
 If the observer also learns which site supplied the answer, a permitted pattern of delays can make an event possible in one batch and impossible in the other. No finite privacy factor then suffices. A guarantee for the call instruction alone leaves the answer text, logs, timing traces and repeated decisions outside its scope.
 
-## The same rule under different conditions
+<a id="conditions-of-the-assessment"></a>
 
-The rule must limit failures, meet the privacy requirement and cost less on average than **each site used alone**. The table gives the smallest expected saving across both comparisons and all conditions consistent with the evidence. One unit equals the cost assigned to one failure.
+## Assumptions about the service
+
+- Each site lacks a record with probability 12% in each group. The probability that both lack the same record is at most 2% in each group.
+- In each group and at each site, the probability of an error and a missing record together may differ from the product of their individual probabilities by at most 0.00025. This allows limited dependence between the two events.
+- Requests are independent given their groups. The share of requests from the second group can range from 25% to 75%. At most 5% of calls may arrive late overall.
+- The mean squared error in predicting failure at the first site must be at most 0.20. The failure probability after the decision must be below 20% overall and separately among requests without a call.
+- One unit represents the assigned cost of one failure. The [cost model](https://github.com/MohitKumarRostock/CertHead/blob/v2.2.0/src/certhead/joint/METHOD.md) assigns costs to failures and to using each site. The study includes additional charges of 0.0005 units per request and 0.005 units per call. The fees in the table are **in addition** to those charges.
+
+<a id="the-same-rule-under-different-conditions"></a>
+
+## Effect of fees and disclosure on the certificate
+
+The rule must satisfy the privacy and risk requirements and cost less on average than **each site used alone**. The table reports the smallest expected saving across both comparisons and all conditions consistent with the evidence. The fee applies to calls to the second site. The saving is averaged over all requests, including those for which the service makes no call.
 
 | Information visible to the observer | Extra fee per 1,000 calls | Minimum saving per 1,000 requests | Decision |
 | --- | ---: | ---: | --- |
@@ -46,19 +60,11 @@ The rule must limit failures, meet the privacy requirement and cost less on aver
 | Call instruction | 0.089 | −0.000007 | Unresolved |
 | Call instruction and source of the answer | 0 | +0.008461 | Excluded |
 
-**Why does the fee matter?** The service makes about 95.15 calls per 1,000 requests on average. A fee of 0.089 units per 1,000 calls adds about 0.008468 units per 1,000 requests. This exceeds the initial minimum saving. Some allowed conditions still yield savings, while others do not. The software compares exact fractions before rounding the figures for display.
+**Cost of retrieval.** The service makes about 95.15 calls per 1,000 requests on average. A fee of 0.089 units per 1,000 calls adds about 0.008468 units per 1,000 requests. This exceeds the initial minimum saving. Some allowed conditions still yield savings, while others do not. The software compares exact fractions before rounding the figures for display.
 
-**Why can a saving coexist with exclusion?** Revealing the source leaves the cost calculation unchanged. It changes what the observer learns. A rule must meet both requirements in the same setting.
+**Disclosure of the source.** The first and last rows have identical costs and failure probabilities. The last row excludes the rule because the additional information about the source violates the privacy requirement.
 
 The [interactive comparison](intervention/cost.html) allows readers to vary the charges. Selecting **Language-model illustration** and moving the fee per 1,000 calls from 0.088 to 0.089 reproduces the change in the cost conclusion. The full calculation below also checks privacy and risk.
-
-## Conditions of the assessment
-
-- Each site lacks a record with probability 12% in each group. The probability that both lack the same record is at most 2% in each group.
-- In each group and at each site, the probability of an error and a missing record together may differ from the product of their individual probabilities by at most 0.00025. This allows limited dependence between the two events.
-- Requests are independent given their groups. The share of requests from the second group can range from 25% to 75%. At most 5% of calls may arrive late overall.
-- The mean squared error in predicting failure at the first site must be at most 0.20. The failure probability after the decision must be below 20% overall and separately among requests without a call.
-- The [cost model](https://github.com/MohitKumarRostock/CertHead/blob/v2.2.0/src/certhead/joint/METHOD.md) assigns costs to failures and to using each site. The study includes additional charges of 0.0005 units per request and 0.005 units per call. The fees in the table are **in addition** to those charges.
 
 ## Reproducible assessment
 
@@ -88,9 +94,11 @@ for observer, fee in [
 
 All four calculations verify. The results identify what follows from the supplied evidence. Verification cannot establish whether the assumptions hold in a particular service.
 
-## Evidence for an investment decision
+<a id="evidence-for-an-investment-decision"></a>
 
-A service team can compare the proposed rule with its existing process while operators retain control. The first measurements are how often both sites lack the same record, which calls arrive in time and which actions each recipient can observe. Staff time, access fees and the consequences of a failure determine whether the saving matters in local currency.
+## Evidence for a commercial decision
+
+A service team can compare the proposed rule with its existing process while operators retain control. The study would measure how often both sites lack the same record and how often the second site responds in time. It would also document which actions each recipient can observe. Staff time, access fees and the consequences of a failure determine whether the saving matters in local currency.
 
 The small positive result in the first row warrants particular caution. The demonstration establishes neither a financial return nor the privacy of generated text. A claim about a deployed service requires a [study of that service](application.md), including a plan for uncertainty and a decision by the responsible operator.
 

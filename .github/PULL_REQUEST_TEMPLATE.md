@@ -1,16 +1,16 @@
 <!-- For suspected incorrect certification, disclosure, or unauthorized inference, use the private reporting policy at https://github.com/MohitKumarRostock/CertHead/security/policy before sharing details. -->
 
-## What changes for the user?
+## Purpose and effect on users
 
-Describe the use case and change. Link a public issue if applicable.
+Describe the task, the proposed change and its effect on users. Link to a relevant public issue if available.
 
-## How can someone check it?
+## Evidence and reproducibility
 
-List the commands or steps, expected behavior, observed result and what remains untested. Use public or synthetic examples only.
+List the commands or steps, expected behavior, observed results and any aspects that remain untested. Use only public or synthetic examples.
 
-## Does this change what CertHead can guarantee?
+## Scope of the guarantees
 
-Explain whether the change affects the input features, error limits, privacy spending, verification or permission to predict. If it changes a decision, include an example in which the software must withhold a prediction.
+Explain any effects on input features, error limits, privacy budgets, verification or authorization to predict. If the proposal affects a decision, include an example in which the software must withhold a prediction.
 
 ## Before requesting review
 

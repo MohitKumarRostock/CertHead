@@ -1,17 +1,19 @@
 ---
-title: How information moves through CertHead
-description: The device sends one randomized message for prediction. A separate report lets reviewers check the choice of model and the conditions for its use.
+title: Information flow and access to records
+description: CertHead separates the message used to make a prediction from the evidence used to verify model selection. Each recipient receives different information.
 ---
 
 <a id="system-architecture"></a>
 
 <a id="how-a-prediction-reaches-its-recipient"></a>
 
-# How information moves through CertHead
+<a id="how-information-moves-through-certhead"></a>
 
-A reviewer who handles a case needs a score. A reviewer who checks the choice of model needs the evidence for that decision. Neither task requires the original input to leave the device. CertHead separates the message used for prediction from the report used to check the model.
+# Information flow and access to records
 
-CertHead v2.2.0 supports a [prediction assessment](certificates.md) and a [joint assessment](joint.md) of a rule for seeking help. The first uses records to train and assess a model. The second examines a proposed rule under stated assumptions about risk, cost and what a recipient can see.
+A prediction service has two distinct responsibilities. It must provide a score for each authorized request and retain evidence that the selected model meets the requirements for use. These responsibilities involve different recipients. A person reviewing a case needs the score. An evaluator assessing the model needs the evidence supporting its selection.
+
+In the [prediction assessment](certificates.md), CertHead separates the message used to calculate the score from the report used to verify model selection. Both tasks can be performed without disclosing the original input to either recipient. CertHead v2.2.0 also provides a [joint assessment](joint.md) of a decision to consult a second source. That assessment considers what the decision itself reveals, how it affects the probability of failure and what it costs.
 
 <a id="follow-one-prediction"></a>
 
@@ -19,13 +21,15 @@ CertHead v2.2.0 supports a [prediction assessment](certificates.md) and a [joint
 
 <a id="what-must-happen-before-the-device-can-send-a-prediction"></a>
 
-## Model selection and permission to predict
+<a id="model-selection-and-permission-to-predict"></a>
 
-A [fixed encoder](own-data.md#choose-an-encoder) converts an input into numerical features. Its parameters stay unchanged while CertHead trains a **prediction head**, a model for a particular task. For example, the encoder might summarize a sensor reading and the head might estimate the probability of a defect.
+## Model selection and authorization
 
-CertHead fits several candidate heads from summaries of the training records. It adds noise to protect individual records and fixes the candidate list before examining the evaluation records and their known outcomes.
+A [fixed encoder](own-data.md#choose-an-encoder) converts an input into numerical features. A **prediction head** uses these features to predict an outcome. For example, an encoder may summarize sensor measurements, and a prediction head may use the summary to estimate the probability of a defect. Training changes the prediction head while the encoder remains fixed.
 
-A head qualifies only if it meets [all nine requirements](certificates.md) in one evaluation. Before issuing a prediction, the service checks the selected head’s [current authorization](operations.md) and whether the input still has a privacy allowance. The [privacy guarantees](privacy.md) apply to the specific information released under these conditions.
+CertHead adds random noise to summaries of the training records to limit disclosure about any one record. It uses these summaries to fit several candidate heads. The set of candidates is fixed before the evaluation records and their known outcomes are examined.
+
+A head qualifies only if it meets [all nine requirements](certificates.md) in the same evaluation. For each prediction, the service checks the model’s [current authorization](operations.md) and the remaining privacy allowance for that input. The [privacy guarantees](privacy.md) cover the specified disclosures under these conditions.
 
 <a id="inside-the-trusted-environment"></a>
 
@@ -33,9 +37,9 @@ A head qualifies only if it meets [all nine requirements](certificates.md) in on
 
 ## Access to the original records
 
-The **trusted environment** consists of the devices and processes authorized to read original records. The study must restrict that access and reserve separate sets of records for the initial decision to train, for training itself and for each scheduled evaluation. The initial decision, called *screening*, determines whether CertHead may read the training records.
+The **trusted environment** comprises the devices and processes authorized to read original records. The study reserves separate records for screening, training and each scheduled evaluation. **Screening** determines whether the potential improvement over a reference model justifies access to the training records.
 
-| Stage | Information used | Result | When would the process stop or withhold a result? |
+| Stage | Information used | Result | Conditions that prevent further action |
 |---|---|---|---|
 | Study design | Public records, encoder, target range, costs and review limit | Evaluation plan, reference model and plan identifier | The input dimensions disagree, the target range is invalid or a required class is absent from the public data. |
 | Screening | Records reserved for the decision to train | Noisy summaries and a decision about training | The evidence cannot establish enough potential improvement over the reference model. |
@@ -43,7 +47,7 @@ The **trusted environment** consists of the devices and processes authorized to 
 | Evaluation | Records with known outcomes for this period | Performance bounds and a decision for each candidate | A failed or inconclusive check disqualifies that candidate. An interrupted evaluation can suspend predictions. |
 | Prediction on a new input, also called inference | The input, its identifier and the current authorization | One randomized message | The input identifier has already been used or authorization is missing, expired or superseded. |
 
-The **privacy ledger** is a database that retains privacy expenditure, identifiers of records already used, clock readings and current permissions. An **evaluation report** records the conclusions drawn from the released summaries. A report helps a reviewer check a past decision. The service needs the ledger to decide whether it may answer now.
+The **privacy ledger** records how much of the privacy budget the service has used, which records it has processed, the times it has observed and the permissions in force. An **evaluation report** contains the conclusions derived from the released summaries. The report documents a past decision. The service consults the ledger to determine whether it may issue a prediction for a new request.
 
 <a id="at-the-prediction-boundary"></a>
 
@@ -51,14 +55,16 @@ The **privacy ledger** is a database that retains privacy expenditure, identifie
 
 <a id="what-does-the-device-send"></a>
 
-## One authorized message for each input
+<a id="one-authorized-message-for-each-input"></a>
 
-1. A trusted application supplies the input and a stable identifier for that input. It also supplies the identifier of the model selection decision it expects to be current.
-2. The device checks authorization and reserves the privacy allowance for one message. The encoder computes features locally. The head locates the selected feature value in a fixed interval and looks up the number assigned to that interval.
-3. The device usually keeps the assigned number and sometimes substitutes another. This step is called *randomized response*. The device checks authorization again before sending the resulting number, called a *symbol*.
-4. The recipient uses a table called the **decoder** for this model to convert the symbol to a score. A score of at least 0.5 on the normalized scale triggers review.
+## Transmission of a single authorized prediction
 
-The input, features, interval, original index, identifiers, ledger and true outcomes stay in the trusted environment. A recipient could still decode an old message after the device’s permission expires. A remote application therefore needs to match messages to the correct decoder and withdraw obsolete decoders. The supplied HTTP service connects trusted processes on the same computer.
+1. A trusted application supplies the input, a stable identifier for that input and an identifier for the model selection decision it expects to be in force.
+2. The device checks authorization and reserves the privacy allowance for one message. The encoder computes the features locally. The prediction head determines which of several fixed intervals contains the selected feature value. Each interval has an assigned number, called an *index*.
+3. The device selects the assigned index or an alternative according to specified probabilities. This procedure is called *randomized response*. The device checks authorization again before transmitting the selected index, called a *symbol*.
+4. The recipient converts the symbol to a score using the model’s **decoder**, a table of scores. A score of at least 0.5 on the normalized scale triggers review.
+
+The original input, features, interval, assigned index, identifiers, ledger and true outcomes remain in the trusted environment. Expiry of authorization prevents further predictions but cannot prevent a recipient from decoding a previously transmitted message. A remote application must associate each message with the correct decoder and withdraw obsolete decoders. The supplied HTTP service connects trusted processes on the same computer.
 
 <a id="keep-the-evidence-reproducible"></a>
 
@@ -70,9 +76,9 @@ The input, features, interval, original index, identifiers, ledger and true outc
 
 ## Evidence for the choice of model
 
-The study plan sets the number of records at each stage, feature thresholds, time limits and review policies. Each evaluation report identifies the previous decision and gives the results for all candidates. It records which head, if any, the service selected.
+The study plan specifies the number of records at each stage, feature thresholds, time limits and review policies. Each evaluation report identifies the preceding decision, gives the results for all candidates and identifies the selected head, if any.
 
-CertHead computes a decision identifier from this information. The reviewer uses public information and released summaries to reproduce the decision. The expected identifier must come from a source independent of the files being checked.
+CertHead computes a decision identifier from the report. A reviewer can reconstruct the decision from public information and the released summaries. To detect an unauthorized change to the report, the reviewer needs the expected identifier from an independent source.
 
 In the [wind simulation](wind.md), the verifier also checks delivery times, message order and how the study matched measured outcomes to earlier requests. A consistent report alone cannot establish that the instruments were accurate, the clock was reliable or the study followed the sampling plan.
 
@@ -80,24 +86,28 @@ In the [wind simulation](wind.md), the verifier also checks delivery times, mess
 
 <a id="why-can-a-report-remain-valid-after-predictions-stop"></a>
 
-## Why a verified decision can expire
+<a id="why-a-verified-decision-can-expire"></a>
+
+## Verification after authorization expires
 
 ![The device checks authorization and sends one randomized message to a decoder. The verifier checks the decision using released statistics and a separately retained identifier.](flow.svg)
 
-In the wind simulation the selected model met all nine requirements on records from December 2014 through February 2015. A reviewer could still verify that result after authorization expired on 6 June 2015. During the nine days before the next decision, the service withheld predictions for all 36 requests. The service needed new evidence to resume predictions.
+In the wind simulation, the selected model met all nine requirements on records from December 2014 through February 2015. Its authorization expired on 6 June 2015. The decision remained verifiable, but the service withheld all 36 predictions requested during the nine days before a new assessment provided sufficient evidence to resume prediction.
 
 <a id="evidence-for-an-intervention"></a>
 
 <a id="how-does-certhead-assess-a-decision-to-seek-help"></a>
 
-## A separate assessment for requests for help
+<a id="a-separate-assessment-for-requests-for-help"></a>
 
-A call to a second source can disclose a fact that the prediction alone would keep private. CertHead examines this decision offline using two inputs.
+## Disclosure when consulting a second source
 
-- The **case** states how often answers can be missing or wrong, which combinations of events fit the evidence and when the service can call.
-- The **agreement** states what the recipient can observe, how much the probabilities of visible events may change and what each action costs.
+A service that lacks a supporting record may request a copy from a second source. This change in how the service handles a request is an **intervention**. An observer who sees the request for a copy may infer that the first source lacks the record. CertHead assesses this disclosure offline using two inputs.
 
-The verifier checks the decision and the mathematical evidence for its bounds against both inputs. Changing the observation, for example by identifying the source of an answer, changes the question the verifier must check. A valid result can support the rule, exclude it or leave the question unresolved. The operator remains responsible for authenticating and protecting the files and for authorizing any live use.
+- The **case** specifies how often answers may be missing or incorrect, which combinations of these events are consistent with the evidence and when the service can consult the second source.
+- The **agreement** specifies what the recipient observes, how much the probability of any visible event may change when one protected fact changes and what each action costs.
+
+The verifier checks the decision and the mathematical justification for its bounds against both inputs. Disclosing which source supplied an answer changes the privacy assessment even when the answers remain identical. The evidence may support the rule, exclude it or leave the decision unresolved. The operator remains responsible for authenticating the files, protecting their contents and authorizing any operational use.
 
 <a id="package-map"></a>
 
@@ -105,7 +115,9 @@ The verifier checks the decision and the mathematical evidence for its bounds ag
 
 <a id="which-software-component-performs-each-task"></a>
 
-## Python components and their roles
+<a id="python-components-and-their-roles"></a>
+
+## Software components and responsibilities
 
 | Purpose | Module or interface |
 |---|---|

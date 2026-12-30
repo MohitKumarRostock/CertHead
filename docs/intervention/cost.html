@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>CertHead · What is a second call worth?</title>
+<title>CertHead · Cost of obtaining additional evidence</title>
 <meta name="description" content="When do additional charges remove a cost advantage? Examine two fixed examples from CertHead 2.2.0 with exact arithmetic and no data upload.">
 <style>
 :root{color-scheme:light;--ink:#103340;--sea:#00685e;--line:#c0d5d2;--muted:#3b5661;--bg:#f1f6f5}
@@ -25,8 +25,8 @@ input[type=range]{width:100%;accent-color:var(--sea);height:27px;margin:5px 0 17
 <header><div><b>CertHead &nbsp;·&nbsp; 2.2.0</b><a href="https://mohitkumarrostock.github.io/CertHead/evaluate.html">Research and industry evaluation</a></div></header>
 <main>
 <p class="eyebrow">Joint privacy and risk certification for trustworthy AI</p>
-<h1>When does asking for help cost more than it saves?</h1>
-<p class="intro">A service can call a second site when an answer may be missing. How much can the service pay before a reduction in failures ceases to cover the cost of a call? These examples use the cost of one failed request as the unit. They do not use a currency.</p>
+<h1>Cost of obtaining additional evidence</h1>
+<p class="intro">A service normally obtains an answer from one site. When the answer may be unavailable, the service can contact a second site. Each contact is a <b>call</b>. The comparison shows how much the service could pay for this option while still reducing expected cost relative to using either site alone.</p><p>One cost unit represents the cost assigned to one failed request. An incorrect or missing answer counts as a failure. The amounts below are illustrative.</p>
 <noscript><p>The interactive comparison requires JavaScript. The <a href="https://mohitkumarrostock.github.io/CertHead/joint.html">study guide</a> gives both examples and the assumptions behind them.</p></noscript>
 <section class="panel" id="panel" hidden aria-label="Cost comparison">
 <div class="top">
@@ -39,7 +39,7 @@ input[type=range]{width:100%;accent-color:var(--sea);height:27px;margin:5px 0 17
 <div class="grid">
 <div>
 <h2>Additional charges</h2>
-<p class="minor">The first slider adds a fee to each request handled by the new rule. The second adds a fee only when the rule makes a call. Neither changes the cost of using either site alone.</p>
+<p class="minor">The first fee applies to every request. The second applies only to calls to the second site. Both fees apply to the proposed rule alone.</p>
 <label for="request">Per 1,000 requests <output id="u" for="request">0.000</output></label>
 <input type="range" id="request" min="0" max="50" value="0" step="1" aria-label="Extra failure units per 1,000 requests">
 <label for="call">Per 1,000 calls <output id="v" for="call">0.000</output></label>
@@ -57,14 +57,14 @@ input[type=range]{width:100%;accent-color:var(--sea);height:27px;margin:5px 0 17
 </div>
 </div>
 </section>
-<h2>Why can the two examples give different answers?</h2>
-<p>Both sites can supply the same answer. The service makes at most one call for every five requests. The observer sees only the call instruction. Each example starts with a different saving. Moving a slider changes only the added fee. A charge of 0.100 failure units per 1,000 calls preserves the minimum cost advantage in the synthetic case and removes it in the language-model illustration when the additional charge per request is zero.</p>
-<p>If the minimum falls to zero or below, at least one allowed situation gives no saving. Other situations may still benefit. The calculation alone cannot establish a financial return or authorize use.</p>
+<h2>Interpretation of the cost comparison</h2>
+<p>Both sites use the same underlying answer. The service can make at most one call per batch of five requests. An observer sees which request the service selects, or that it selects none. The examples differ in the assumed error rates and the availability of evidence, so the initial savings differ.</p><p>Suppose the supplier charges an additional 0.100 units per 1,000 calls and no additional fee per request. The minimum saving remains positive in the synthetic example. In the language-model illustration, the same fee exceeds the minimum saving.</p>
+<p>A minimum of zero or less means that the rule fails to reduce cost under at least one set of conditions consistent with the evidence. The calculation alone cannot establish a financial return or authorize use.</p>
 <details>
 <summary>How the minimum saving is calculated</summary>
 <p>Let <i>M</i> be the smaller of the two minimum savings relative to each site used alone, in failure units per 1,000 requests. Let <i>c</i> denote the fixed call probability per request. For an added charge <i>u</i> per 1,000 requests and <i>v</i> per 1,000 calls, the minimum becomes <b><i>M</i> − <i>u</i> − <i>cv</i></b>. The deduction is the same in every situation allowed by the evidence. It therefore reduces the smallest saving by the same amount. The result must stay above zero.</p>
 <p id="exact"></p>
-<p>The display rounds values for reading. The calculation uses exact fractions to check whether a saving is positive. A full assessment also needs evidence about the service and a description of what the observer sees. The <a href="https://mohitkumarrostock.github.io/CertHead/joint.html">joint assessment guide</a> identifies the group error rates, assumptions on dependence and timing, and the charges already included.</p>
+<p>The calculation uses exact fractions to determine the sign of the saving before rounding the displayed values. A full assessment also needs evidence about the service and a description of what the observer sees. The <a href="https://mohitkumarrostock.github.io/CertHead/joint.html">joint assessment guide</a> identifies the group error rates, assumptions on dependence and timing, and the charges already included.</p>
 </details>
 <p class="minor">This page works locally without uploads. The language-model illustration uses summary results from 2,147 archived judgments on the <a href="https://aclanthology.org/D15-1075/">Stanford Natural Language Inference corpus</a>. Service availability and prices are assumptions. The <a href="https://mohitkumarrostock.github.io/CertHead/language-models.html">worked example</a> uses recorded judgments. It does not run a live model.</p>
 </main>

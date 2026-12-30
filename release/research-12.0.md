@@ -1,38 +1,46 @@
 <a id="privacy-of-review-instructions-and-risk-without-review"></a>
 
-## What can a request for human review reveal?
+<a id="what-can-a-request-for-human-review-reveal"></a>
+
+## Privacy and performance of a human review policy
 
 **CertHead · Joint privacy and risk certification for trustworthy AI**
 
-A service can keep a request and its proposed answer on site. Asking an outside coordinator to reserve time for human review can still suggest that the answer has a problem. CertHead examines what the coordinator can infer and how often a service fails when nobody reviews the answer. The assessment applies to a specified service and mix of requests. The [v2.1.0 prediction tools](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.1.0) assess a separate prediction task.
+An AI service may refer uncertain answers for human review. An external coordinator who schedules reviews can draw inferences from the referral decision even when the service keeps the request and proposed answer confidential. CertHead evaluates the information disclosed by this decision and the risk of failure among answers that receive no review.
+
+The analysis concerns a fixed service and a specified distribution of requests. The [v2.1.0 prediction tools](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.1.0) address a separate prediction task.
 
 [Research overview](https://mohitkumarrostock.github.io/CertHead/language-services/) · [Interactive study](https://mohitkumarrostock.github.io/CertHead/language-services/demo/) · [Hugging Face](https://huggingface.co/spaces/MohitKumarRostock/CertHead) · [Archived methods and evidence](https://github.com/MohitKumarRostock/CertHead/tree/research-12.0/research/language-services)
 
 <a id="what-does-the-assessment-establish"></a>
 
-### Which limits must the service meet?
+<a id="which-limits-must-the-service-meet"></a>
 
-At a scheduled time the coordinator receives one instruction to reserve a review or skip it. The service randomizes this choice. For any two requests in the same time slot, either instruction can be at most 7.38 times as likely for one request as for the other. This comparison permits the proposed answer and the evidence check to change as well.
+### Limits on disclosure, workload and failure
 
-The assessor publishes a separate decision about the service. Replacing one assessment record can make either outcome at most 8/3 times as likely. These limits do not cover a transmitted answer.
+At each scheduled time the coordinator receives an instruction indicating whether to reserve a review. The service randomizes this choice to limit disclosure. For two possible requests in the same time slot, either instruction is at most 7.38 times as likely under one request as under the other. The proposed answer and the result of checking its supporting evidence may also differ.
 
-On average, the service may send at most 20% of requests for review. Among requests that receive no review, the chance of an incorrect, incomplete or withheld answer must be at most 5%. Observed rates below those limits may still leave too much uncertainty to approve a service.
+A separate privacy guarantee covers publication of the decision to approve or withhold approval of the service. Replacing one assessment record can increase the probability of either outcome by at most a factor of 8/3. Neither guarantee covers disclosure of the answer text.
 
-A second 5% limit concerns the assessment itself. Under the sampling assumptions, if a service fails any required condition, the probability that the assessment approves it is at most 5%.
+The expected proportion of requests sent for review must be at most 20%. Among requests without review, the probability of an incorrect, incomplete or withheld answer must be at most 5%. Observed rates below the limits can still leave too much statistical uncertainty to support approval.
+
+The assessment also controls the probability of an incorrect approval. Under the sampling assumptions, if a service fails any required condition, the probability of approving it is at most 5%. This second limit concerns the assessment procedure.
 
 ### Laboratory illustrations with language-model services
 
-A service that retrieved publication dates and citations received approval in a simulation with occasional retrieval faults. Direct extraction gave the same answers. A second service retrieved the sections of a manual required for a task. Both assessments of this service withheld approval. The second assessment also required lower costs than either alternative.
+The first service retrieved publication dates and citations. It qualified in a simulation with occasional retrieval faults. Direct extraction produced the same answers. The second service retrieved the sections of a manual needed to complete a task. Neither assessment of this service supported approval. One of the assessments also required a lower cost than each alternative.
 
-The second service used MiniLM to rank manual headings by relevance. When all 1,733 combinations of a task and a manual were equally likely, the service sent 18.58% of requests for review on average. Giving each of 61 manuals equal weight, then drawing a task uniformly within that manual, raised the rate to 20.29%. The same service exceeded the workload limit.
+The second service used MiniLM, a language model, to rank manual headings by relevance. When all 1,733 combinations of tasks and manuals were equally likely, the expected review rate was 18.58%. When the simulation assigned equal probability to each of 61 manuals and then selected a task uniformly within that manual, the rate reached 20.29%. This exceeded the workload limit.
 
-For a service operator, a change in customer demand can therefore affect the staffing decision even when the model stays fixed. This simulation measured whether required sections were present. It cannot establish the safety of generated advice, actual staffing costs or financial savings. Approval in a simulation gives no permission to deploy.
+The comparison shows how the mix of customer requests can affect staffing needs even when the model remains fixed. The experiment measured whether the response included the required sections. It provides no evidence of the safety of generated advice, actual staffing costs or financial savings. Authorization for operational use requires a separate decision.
 
 <a id="reproducing-the-decisions"></a>
 
-### How can readers check the three decisions?
+<a id="how-can-readers-check-the-three-decisions"></a>
 
-The [reading edition](https://mohitkumarrostock.github.io/CertHead/language-services/CertHead-Phase-12.0.pdf) accompanies the online guide. This release includes the report and the kit used for the calculations. The kit contains the report source, a demonstration, the recorded assessment and a way to repeat the study from public inputs. Opening `index.html` starts the offline demonstration.
+### Reproduction of the three assessments
+
+The [reading edition](https://mohitkumarrostock.github.io/CertHead/language-services/CertHead-Phase-12.0.pdf) accompanies the online guide. The research kit contains the report source, interactive demonstration, recorded assessments and procedures for repeating the calculations from public inputs. The offline demonstration opens in `index.html`.
 
 The following commands use Python 3.12 in the extracted directory.
 
@@ -41,6 +49,6 @@ python3 -IB replay/replay.py
 python3 -IB replay/test_replay.py
 ```
 
-The commands repeat the three decisions using the same simulated requests. The accompanying file lists checksums for both downloads. The project used AI assistance to conduct the study. The report has not undergone external peer review.
+The commands reproduce the three decisions from the same simulated requests. The accompanying file lists checksums for both downloads. The project used AI assistance to conduct the study. The report has not undergone external peer review.
 
 [CertHead software and research releases](https://mohitkumarrostock.github.io/CertHead/releases.html)

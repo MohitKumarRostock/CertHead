@@ -12,11 +12,11 @@ hide: [toc]
 
 # Prediction, review workload and reliability
 
-A service can meet an accuracy target and still require more reviews than a team can provide. It can also lose permission to predict while waiting for new evidence. Three notebooks use [CertHead v2.1.0](https://pypi.org/project/certhead-ai/2.1.0/) to explore these limits and show how another team can check the results.
+Model selection depends on both predictive accuracy and the number of cases that a team can review. A model that qualifies for a trial can later lose authorization if the evidence supporting its use expires. Three notebooks use [CertHead v2.1.0](https://pypi.org/project/certhead-ai/2.1.0/) to illustrate these conditions and show how to verify a recorded decision.
 
-For a check without a notebook, the [evaluation kit](evaluation.md) reproduces the historical model choices. A separate [v2.2.0 study](joint.md) asks when a service should seek assistance. Its results depend on how often both sources lack an answer and what a recipient can see.
+The [evaluation kit](evaluation.md) reproduces the historical model choices without a notebook. A separate [v2.2.0 study](joint.md) considers an AI service that can request a missing record from a second source. The benefit depends on how often both sources lack the same record. The privacy analysis depends on what an observer can see when the service decides whether to make a request.
 
-Two examples run in a browser. The [prediction demonstration](https://mohitkumarrostock.github.io/CertHead/demo/) explains each of the nine requirements. A [language-model illustration](https://mohitkumarrostock.github.io/CertHead/language-services/demo/) shows how the mix of requests affects expected demand for review. Neither demonstration authorizes predictions.
+Two examples run in a browser. The [prediction demonstration](https://mohitkumarrostock.github.io/CertHead/demo/) explains the nine requirements for model selection. A [language-model illustration](https://mohitkumarrostock.github.io/CertHead/language-services/demo/) shows how the composition of a batch of requests affects expected review workload. Neither demonstration authorizes predictions.
 
 <a id="choose-a-notebook"></a>
 
@@ -24,9 +24,9 @@ Two examples run in a browser. The [prediction demonstration](https://mohitkumar
 
 ## Choosing a notebook
 
-Each notebook runs on a CPU in a separate Python 3.10 or later session. Its first code cell installs the package. The examples need no repository copy, API keys, cloud storage or data uploads. A hosted session should use only the public or synthetic data provided.
+Each notebook runs on a CPU in a separate session with Python 3.10 or later. The first code cell installs the package. The examples require no repository copy, API keys, cloud storage or data uploads. Use only the supplied public or synthetic data in a hosted session.
 
-In Colab, **Runtime → Run all** executes the cells in order after you review the code. In Jupyter, the same sequence works with the notebook downloaded from GitHub.
+Review the code before execution. In Colab, select **Runtime → Run all** to execute the cells in order. For Jupyter, download the notebook from GitHub and run its cells in the same order.
 
 <div class="ch-lessons" markdown="1">
 <div markdown="1">
@@ -39,7 +39,7 @@ In Colab, **Runtime → Run all** executes the cells in order after you review t
 
 ### Fault detection under a review limit
 
-A classifier uses synthetic temperatures to flag bearings for inspection. The notebook compares two limits on the fraction flagged on average, 45% and 10%. It then asks whether 50 records provide enough evidence to justify training.
+A classifier uses synthetic temperature readings to flag bearings for inspection. The notebook compares limits of 45% and 10% on the expected fraction sent for inspection. It also tests whether 50 records provide enough evidence to justify training.
 
 [Open in Colab](https://colab.research.google.com/github/MohitKumarRostock/CertHead/blob/main/notebooks/02-private-head.ipynb) · [View on GitHub](https://github.com/MohitKumarRostock/CertHead/blob/main/notebooks/02-private-head.ipynb)
 
@@ -54,7 +54,7 @@ A classifier uses synthetic temperatures to flag bearings for inspection. The no
 
 ### Suspension and renewed permission
 
-The candidate models estimate power from synthetic measurements. Their parameters stay fixed during the four evaluations. The review limit starts at 45% for two periods, falls to 10% and returns to 45%. The notebook checks that each new decision ends the previous permission, even when the same model qualifies again.
+The candidate models estimate power from synthetic measurements. The models remain fixed throughout four evaluations. The review limit is 45% for the first two periods, falls to 10% for the third and returns to 45% for the fourth. The notebook checks that each decision ends the previous authorization, even when the same model qualifies again.
 
 [Open in Colab](https://colab.research.google.com/github/MohitKumarRostock/CertHead/blob/main/notebooks/03-monitor-renew.ipynb) · [View on GitHub](https://github.com/MohitKumarRostock/CertHead/blob/main/notebooks/03-monitor-renew.ipynb)
 
@@ -71,25 +71,27 @@ The candidate models estimate power from synthetic measurements. Their parameter
 
 ### Reproducing a model choice
 
-A simulation uses historical turbine measurements. The notebook reconstructs five decisions, converts a bound on prediction error into kilowatts and tests whether changing one count in the record causes verification to fail.
+The notebook reconstructs five model selection decisions from a simulation using historical turbine measurements. It expresses a bound on prediction error in kilowatts and tests whether changing one recorded count causes verification to fail.
 
 [Open in Colab](https://colab.research.google.com/github/MohitKumarRostock/CertHead/blob/main/notebooks/01-verify-wind.ipynb) · [View on GitHub](https://github.com/MohitKumarRostock/CertHead/blob/main/notebooks/01-verify-wind.ipynb)
 
 </div>
 </div>
 
-For a formal evaluation, the [installation procedure](validation.md#v1-install-from-a-clean-environment) uses a clean environment and the source tagged `v2.1.0`. The notebooks are on the `main` branch and can change. Recording the [Git commit for each notebook](https://github.com/MohitKumarRostock/CertHead/commits/main/notebooks/) lets someone else run the same code.
+For a formal evaluation, follow the [installation procedure](validation.md#v1-install-from-a-clean-environment) in a clean environment with the source tagged `v2.1.0`. The notebooks on the `main` branch can change. Record the [Git commit for each notebook](https://github.com/MohitKumarRostock/CertHead/commits/main/notebooks/) so that other evaluators can identify the exact code.
 
-**How the notebook converts the error bound.** Notebook 01 compares power estimates with measurements on a scale from 0 to 1. Squaring the errors and averaging them gives the mean squared error. In the third period, taking the square root of its upper bound and multiplying by the 1,600 kW range gives an upper bound on root mean squared error in kilowatts.
+**Conversion to kilowatts.** Notebook 01 compares estimated and measured power on a scale from 0 to 1. The mean squared error is the average of the squared differences. For the third period, the notebook takes the square root of the upper bound on mean squared error and multiplies it by the 1,600 kW range. The result is an upper bound on root mean squared error in kilowatts.
 
 <a id="contribute-an-evaluation"></a>
 
 <a id="what-makes-an-evaluation-useful-to-another-team"></a>
 
-## Evidence another team can check
+<a id="evidence-another-team-can-check"></a>
 
-1. **A question chosen in advance.** The [validation protocol](validation.md) identifies testable claims. An evaluator records the method and expected outcome before testing. An independent mathematical review requires a derivation before the reviewer sees the reference solution.
-2. **A record of every attempt.** The [local report template](https://raw.githubusercontent.com/MohitKumarRostock/CertHead/main/validation/REPORT_TEMPLATE.md) covers obstacles and unexpected results. A test can succeed when the service withholds a prediction. For example, that is the required outcome after authorization expires.
+## Evidence for independent evaluation
+
+1. **Assessment plan.** The [validation protocol](validation.md) identifies testable claims. Evaluators record the method and expected result before testing. For an independent mathematical assessment, reviewers derive their results before consulting the reference solution.
+2. **Complete record of attempts.** The [local report template](https://raw.githubusercontent.com/MohitKumarRostock/CertHead/main/validation/REPORT_TEMPLATE.md) covers obstacles and unexpected results. A successful test may require the service to withhold a prediction, for example after authorization expires.
 3. **Permission to share results.** The data owner must approve the summary before disclosure. Evaluators can [submit a report without GitHub](https://certhead-evaluation.coyswordfish5.chatgpt.site/) or open a [public GitHub issue](https://github.com/MohitKumarRostock/CertHead/issues/new?template=validation.yml). Listing the result on the [dashboard](dashboard.md) requires separate consent.
 
 Suspected privacy leaks, incorrect certificates and unauthorized predictions require the [private reporting process](https://github.com/MohitKumarRostock/CertHead/security/policy). Raw records, identifiers, privacy databases, credentials and confidential logs must remain private.
@@ -102,9 +104,9 @@ Suspected privacy leaks, incorrect certificates and unauthorized predictions req
 
 ## Completed examples and proposed applications
 
-Each example starts with an **encoder**, a function that turns an input into numerical features. A candidate model uses one feature divided into two to four intervals. The encoder, input preparation, feature and interval boundaries must all be chosen independently of protected records. CertHead supports several [types of encoder](own-data.md#choose-an-encoder).
+Each example begins with an **encoder**, a function that converts an input into numerical features. A candidate model uses one feature divided into two to four intervals. The study design must specify the encoder, input preparation, feature and interval boundaries independently of protected records. CertHead supports several [types of encoder](own-data.md#choose-an-encoder).
 
-The table separates completed examples from proposals for a new application study, called V8 in the evaluation protocol.
+The table distinguishes completed examples from proposed studies of new applications. The evaluation protocol designates a study of a new application as V8.
 
 | Evaluation task | Application | Available evidence |
 |---|---|---|

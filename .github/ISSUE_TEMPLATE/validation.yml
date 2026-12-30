@@ -1,18 +1,18 @@
 name: CertHead 2.1.0 prediction study
-description: Share the outcome of a prediction check, even if you could not finish it.
+description: Report the outcome of a prediction study, including an incomplete attempt.
 title: "[Validation] "
 body:
   - type: markdown
     attributes:
       value: |
-        **This issue and your GitHub username will be public.** For suspected incorrect certification, security, privacy or authorization failures, stop here and use the [private reporting policy](https://github.com/MohitKumarRostock/CertHead/security/policy).
+        **This issue and your GitHub username will be public.** For a suspected incorrect certificate or a security, privacy or authorization failure, use the [private reporting policy](https://github.com/MohitKumarRostock/CertHead/security/policy) instead of this form.
 
-        To report a reproduction of the model selection decisions, select V2 and include the results for installation (V1) and evidence integrity (V4). For other evaluations, select the main check from the [validation protocol](https://mohitkumarrostock.github.io/CertHead/validation.html). Keep your [full evaluation report](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/REPORT_TEMPLATE.md) locally. Include only information you have permission to publish.
+        To report a reproduction of the model selection decisions, select V2 and include the results for installation (V1) and evidence integrity (V4). For other evaluations, select the primary test from the [validation protocol](https://mohitkumarrostock.github.io/CertHead/validation.html). Keep the [full evaluation report](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/REPORT_TEMPLATE.md) at your site. Include only information you have permission to publish.
   - type: dropdown
     id: relationship
     attributes:
       label: Relationship to CertHead
-      description: Choose the closest description. No personal or employer details are needed.
+      description: Select the closest description. Omit personal and employer details.
       options:
         - Independence undetermined
         - Independent evaluator without project involvement
@@ -23,7 +23,7 @@ body:
   - type: dropdown
     id: check
     attributes:
-      label: Which check did you focus on?
+      label: Primary experiment
       options:
         - V1 · Installation
         - V2 · Model selection
@@ -38,8 +38,8 @@ body:
   - type: dropdown
     id: outcome
     attributes:
-      label: What happened?
-      description: A correct refusal can pass the experiment. The model decision and the review status are separate.
+      label: Outcome of the experiment
+      description: A test can pass when the service correctly withholds a prediction. The outcome of the experiment, the decision about the model and the review status of the report are separate results.
       options:
         - Not run
         - Pass
@@ -52,7 +52,7 @@ body:
     id: setup
     attributes:
       label: Release and environment
-      description: Give the version, installation route, Python version, platform and protocol or notebook revision. For a blocked attempt, list what you intended to use.
+      description: Give the CertHead version, installation method, Python version, platform and exact protocol or notebook version. If you could not begin the test, describe the intended setup.
       placeholder: "certhead-ai 2.1.0 from PyPI, Python 3.12, Linux"
     validations:
       required: true
@@ -60,35 +60,35 @@ body:
     id: method
     attributes:
       label: Method and expected result
-      description: Explain what would count as a pass and how someone else could repeat the check. Identify any assistance or deviations. For a new application, describe the frozen encoder and design at a public, non-sensitive level.
-      placeholder: "V2. I used the published evidence identifier and checked the number of historical decisions and whether replay granted permission to serve."
+      description: State the criterion for success and the steps needed to repeat the test. Identify any assistance or departures from the plan. For a new application, describe how the fixed encoder extracts features and how the study uses them. Include only public information.
+      placeholder: "V2. I used the published evidence identifier, counted the historical decisions and checked whether verification granted permission to issue predictions."
     validations:
       required: true
   - type: textarea
     id: result
     attributes:
       label: Observations and limitations
-      description: Summarize the outcome, blocker or reason for uncertainty in your own words. Give a separate ID and outcome for each additional experiment. Include only approved public references. Omit logs, screenshots and raw outputs.
-      placeholder: "V2 · Pass. I reproduced five historical decisions. The verifier reported no live deployment authority. I did not assess future performance."
+      description: Summarize the result, any obstacle or the reason for uncertainty. Give the identifier and outcome of each additional experiment. Include only approved public references. Omit logs, screenshots and raw outputs.
+      placeholder: "V2 · Pass. I reproduced five historical decisions. Verification granted no permission to issue predictions. I did not assess future performance."
     validations:
       required: true
   - type: input
     id: elapsed
     attributes:
       label: Approximate elapsed time
-      description: Optional. Note the point you reached and whether you needed help.
+      description: Optional. State how far you progressed and whether you received assistance.
       placeholder: "12 minutes through the first verification, without assistance"
   - type: input
     id: credit
     attributes:
       label: Optional public credit
-      description: You may credit a team or use an alias in this public issue. The dashboard links here for attribution. Leave blank if you prefer. Omit contact details.
+      description: You may credit a team or use an alias in this public issue. The dashboard links to the issue for attribution. You may also leave this field blank. Omit contact details.
   - type: checkboxes
     id: listing
     attributes:
       label: Dashboard consent
       description: |
-        The [dashboard](https://mohitkumarrostock.github.io/CertHead/dashboard.html) is curated separately. Permission covers the report date, project relationship, scope, outcome, review status and links to this issue and its review. Either choice leaves this issue public. Submissions require review before they can be marked Verified.
+        The [dashboard](https://mohitkumarrostock.github.io/CertHead/dashboard.html) has a separate review process. Consent covers the report date, project relationship, scope, outcome, review status and links to this issue and its review. This issue remains public regardless of your choice. A report can receive Verified status only after review.
       options:
         - label: I consent to a public dashboard summary and links to this issue and its review. Leave unchecked to keep this report off the dashboard.
           required: false

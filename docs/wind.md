@@ -1,6 +1,6 @@
 ---
-title: Model selection and expiry of authorization in a wind power simulation
-description: A simulation with historical wind measurements shows why a service changed models and withheld predictions when measured outcomes arrived late.
+title: Model selection and authorization in a wind power simulation
+description: A simulation with historical turbine measurements illustrates how performance, expected costs and delays in obtaining measured outcomes affect the use of a prediction model.
 ---
 
 <a id="industrial-case-study"></a>
@@ -11,15 +11,19 @@ description: A simulation with historical wind measurements shows why a service 
 
 <a id="why-a-qualifying-model-sometimes-has-to-stop-predicting"></a>
 
-# Model choice and the limits of permission to predict
+<a id="model-choice-and-the-limits-of-permission-to-predict"></a>
 
-A model met all nine requirements in every evaluation. Another model replaced it because it offered greater expected savings. For nine days the service could use neither model because it was waiting for the measured outcomes needed to renew its permission.
+# Model selection and authorization in a wind power simulation
 
-These results illustrate three decisions. The [nine prediction requirements](certificates.md) determine which models qualify. A comparison of expected costs helps the service choose between them. Each new request also requires current authorization and an unused privacy allowance for that input.
+In a simulation using data from the La Haute Borne wind farm, a prediction service estimated electrical power from wind measurements while the operator awaited meter readings. The study examined which models met the requirements for use, when a change of model was justified and how long the service could continue to issue predictions without new evidence.
 
-## Illustration with historical turbine measurements
+One model met all [nine requirements for prediction](certificates.md) in every evaluation. The service switched to another qualifying model when two consecutive evaluations indicated lower expected costs. Even a qualifying model required current authorization and sufficient privacy budget for each input. When measured outcomes arrived too late to renew authorization, the service withheld predictions for nine days.
 
-The La Haute Borne study asked whether an operator could estimate electrical power from wind measurements while waiting for a meter reading. Wind and power measurements describe the same ten-minute interval. The study used historical readings and simulated the timing of requests and delays. No prediction affected turbine control.
+<a id="illustration-with-historical-turbine-measurements"></a>
+
+## Historical measurements and simulated service conditions
+
+The wind measurements and the power reading for each prediction describe the same ten-minute interval. The study used historical measurements and simulated the timing of requests and delays in receiving meter readings. The predictions had no effect on turbine control.
 
 <a id="how-the-records-were-used"></a>
 
@@ -27,11 +31,13 @@ The La Haute Borne study asked whether an operator could estimate electrical pow
 
 <a id="which-readings-went-into-each-test"></a>
 
-## Separate records for training, testing and prediction
+<a id="separate-records-for-training-testing-and-prediction"></a>
 
-The study reserved separate records for each decision. Screening assessed whether the potential improvement over the reference model justified training. A different set supplied the training examples. The evaluation used records whose outcomes the model had not seen during training. The simulated requests came from a fourth set.
+## Allocation of records to each stage of the study
 
-The [OpenOA example](https://openoa.readthedocs.io/en/latest/examples/01_utils_examples.html) provides measurements from four ENGIE turbines in France. The turbine and its timestamp in Coordinated Universal Time (UTC) identify each reading. Of 420,480 readings, 96 had ambiguous duplicate identifiers and 2,569 lacked inputs. The study excluded these readings and another 17,732 outside the sampling plan. The [source and attribution notice](https://github.com/MohitKumarRostock/CertHead/blob/v2.2.0/THIRD_PARTY.md) describes the archive and how the study processed it.
+The study used separate records to fit a public reference model, assess the potential improvement over that reference, train candidate models, evaluate their performance and simulate requests. The training procedure had no access to the outcomes used for evaluation.
+
+The [OpenOA example dataset](https://openoa.readthedocs.io/en/latest/examples/01_utils_examples.html) contains readings from four ENGIE turbines in France. Each record has a turbine identifier and a timestamp in Coordinated Universal Time (UTC). Of 420,480 readings, 96 had ambiguous duplicate identifiers and 2,569 lacked inputs. The study excluded these readings and 17,732 others outside the sampling plan. The [source and attribution notice](https://github.com/MohitKumarRostock/CertHead/blob/v2.2.0/THIRD_PARTY.md) describes the archive and the processing of the measurements.
 
 | Use of the records | Period | Records |
 |---|---|---:|
@@ -41,9 +47,9 @@ The [OpenOA example](https://openoa.readthedocs.io/en/latest/examples/01_utils_e
 | Evaluate the candidates in five periods | September 2014–November 2015 | 258,392 |
 | Simulate requests for predictions | September 2014–December 2015 | 1,931 |
 
-A fixed encoder converted each observation into three numbers, the sine and cosine of wind direction and the wind speed. The reference model used only direction and predicted either 400 or 560 kW. Twelve candidate models, called **prediction heads**, used only wind speed. Boundaries at 5 and 7.7 m/s divided wind speed into three intervals.
+A fixed transformation, called an encoder, represented each observation by the sine and cosine of wind direction and the wind speed. The reference model used only wind direction and predicted either 400 or 560 kW. Twelve candidate models, called **prediction heads**, used only wind speed. Thresholds at 5 and 7.7 m/s divided wind speed into three intervals.
 
-The study added random noise to summary statistics to provide differential privacy during screening, training and evaluation. Because the reference and the candidates used different features, their errors cannot show how much of the difference was due to the training method alone.
+The study added random noise to summary statistics to provide differential privacy during screening, training and evaluation. Since the reference and candidate models used different inputs, a comparison of their errors cannot isolate the effect of the training method.
 
 <a id="what-changed-the-decision"></a>
 
@@ -53,9 +59,9 @@ The study added random noise to summary statistics to provide differential priva
 
 ## Model selection over five periods
 
-Head 6 qualified in every period, yet head 0 replaced it after the third evaluation. Head numbers identify the models and carry no ranking. The choice depended on the expected cost of mistakes and human review.
+Each head has a numerical identifier that carries no information about its performance. Head 6 qualified in all five periods. The service selected head 0 after the third evaluation on the basis of the expected costs of errors and human review.
 
-The last column compares each selected model with the public reference on the same records. It gives a range for the percentage reduction in expected squared error. Squaring an error gives greater weight to a larger mistake. The expectation accounts for the random choice of message used to protect the input.
+The last column gives bounds on the percentage reduction in expected squared error relative to the public reference model on the same records. Squaring the difference between predicted and measured power gives larger errors greater weight. The expectation averages over the messages that the service can generate at random to protect the input.
 
 | Evaluation period | Labeled records | Selected head | Decision | Reduction in expected squared error |
 |---|---:|---:|---|---:|
@@ -65,17 +71,19 @@ The last column compares each selected model with the public reference on the sa
 | Jun–Aug 2015 | 51,791 | 0 | Renew authorization | 28.51–33.53% |
 | Sep–Nov 2015 | 52,022 | 0 | Renew authorization | 32.61–36.20% |
 
-The selected model met all nine requirements in each period. With the records fixed, the performance bounds hold together with probability at least 96% over the noise added to screening and evaluation statistics. This probability concerns the calculation on these records. It gives no coverage guarantee for subsequent periods.
+The selected head met all nine requirements in each period. For these fixed records, the performance bounds hold simultaneously with probability at least 96% over the noise added during screening and evaluation. This probability provides no coverage guarantee for subsequent periods.
 
 <a id="the-cost-of-changing-models"></a>
 
-### The evidence required to switch models
+<a id="the-evidence-required-to-switch-models"></a>
 
-A switch required two consecutive evaluations with the same cost assumptions. In both, the alternative had to qualify and its lower bound on expected savings over head 6 had to exceed 1 cost unit per 1,000 records. Head 0 achieved lower bounds of 104.37 in period 2 and 46.26 in period 3, rounded down. The first comparison supported renewal for head 6. The second allowed the switch to head 0. Neither model needed retraining.
+### Expected savings required for a change of model
 
-**How the simulation assigned costs.** The study limited measured power to the range from 0 to 1,600 kW. A measurement of at least 800 kW counted as positive. A prediction of at least 800 kW triggered review. The reference model always predicted less than 800 kW.
+A change required two consecutive evaluations under the same cost assumptions. In each evaluation, the alternative had to qualify and the lower bound on its expected savings relative to head 6 had to exceed 1 cost unit per 1,000 records. For head 0, the lower bounds were 104.37 units in period 2 and 46.26 units in period 3, both rounded down. After period 2, only one comparison supported a change, so the service renewed authorization for head 6. The second comparison justified the switch to head 0 without retraining either model.
 
-The study charged 5 units for missing a positive case, 1 unit for a false alarm and 0.1 units for each review. The savings follow from these assumed costs. The study measured no financial return at the site.
+**Cost assumptions.** The study restricted measured power to the range from 0 to 1,600 kW. A measured value of at least 800 kW defined a positive case. A prediction of at least 800 kW prompted human review. The reference model always predicted less than 800 kW.
+
+The analysis assigned 5 units to each missed positive case, 1 unit to each false alarm and 0.1 units to each review. The estimated savings depend on those assumptions. The study did not measure financial returns at the site.
 
 <a id="what-happened-during-the-delay"></a>
 
@@ -83,21 +91,23 @@ The study charged 5 units for missing a positive case, 1 unit for a false alarm 
 
 <a id="why-were-406-predictions-withheld"></a>
 
-## Requests before authorization and after expiry
+<a id="requests-before-authorization-and-after-expiry"></a>
 
-The service withheld 406 predictions in total. Most of these requests came before the first decision. The rest arrived during a gap between authorizations. Each evaluation needed the measured power values, also called labels, before it could support a new decision.
+## Availability of predictions during the study
 
-The simulation scheduled requests daily at 00:10, 06:10, 12:10 and 18:10 UTC. It rotated among the four turbines and kept a request only when the designated turbine had data. The study set those records aside for predictions and excluded them from evaluations.
+Authorization depended on periodic evaluations against measured power values, also called labels. A delay in receiving these measurements could leave the service without current authorization, even if the same model ultimately qualified again.
 
-- **Before the first decision**, the service withheld 370 predictions because it had no authorization.
+The simulation scheduled requests at 00:10, 06:10, 12:10 and 18:10 UTC each day. It rotated among the four turbines and retained each request only if measurements were available for the designated turbine. The study excluded these records from model evaluation.
 
-- **After expiry**, the service withheld 36 more. Permission issued on 3 March 2015 lasted 95 days and expired on 6 June. The measured outcomes for the third evaluation arrived on 15 June after a simulated 14-day delay. This left nine days without permission.
+- **Before initial authorization**, the service withheld 370 predictions.
 
-The service issued **1,525 predictions for 1,931 requests (78.97%)** and flagged 377 cases for review. Among the 1,561 requests after initial authorization, the same 1,525 predictions represent 97.69%. The first percentage describes availability from the start of the study. The second describes availability once a model had been authorized.
+- **After authorization expired**, the service withheld another 36 predictions. The authorization issued on 3 March 2015 lasted 95 days and expired on 6 June. The measured outcomes for the third evaluation became available on 15 June after a simulated delay of 14 days. The service therefore lacked authorization for nine days.
 
-A separate simulated delay of 48 hours applied to the meter reading for each issued prediction. The log pairs each randomized message with its measurement and shows which came first. A timing check alone cannot establish accuracy.
+The service issued **1,525 predictions for 1,931 requests (78.97%)** and referred 377 cases for review. The remaining 406 requests occurred during the two intervals without authorization. Restricting the calculation to the 1,561 requests after initial authorization gives an availability of 97.69%.
 
-Each model selected in the first four periods also met the nine requirements on the next evaluation set. But some measurements in those sets preceded authorization. No complete evaluation set followed the final 116 requests. These [limitations](limitations.md) prevent a conclusion about performance on new requests after authorization.
+The simulation introduced a separate delay of 48 hours between each prediction and receipt of the corresponding meter reading. The event log pairs each randomized message with its measurement and records their order. Verifying this sequence establishes when the measurement arrived. Estimating accuracy also requires comparing the prediction with the measurement.
+
+Each model selected in the first four periods met all nine requirements on the next evaluation set. However, some measurements in those sets preceded authorization, and no complete evaluation set followed the final 116 requests. These [limitations](limitations.md) preclude a conclusion about performance on new requests after authorization.
 
 <a id="inspect-the-replacement-decision"></a>
 
@@ -105,17 +115,19 @@ Each model selected in the first four periods also met the nine requirements on 
 
 <a id="what-do-the-nine-checks-say-about-the-replacement"></a>
 
-## Nine checks on the replacement model
+<a id="nine-checks-on-the-replacement-model"></a>
 
-Heads 0, 6 and 8 all qualified in the third evaluation. The table shows how head 0 met the requirements on 51,865 records. Its error, the share of cases sent for review and the expected cost of those decisions use the same possible randomized predictions.
+## Qualification of the replacement model
 
-- **Prediction risk** is the expected squared error after scaling power to the interval [0, 1]. **Excess risk** measures how much this risk exceeds the best value in the specified family of rules.
+Heads 0, 6 and 8 qualified in the third evaluation. The table presents the evidence for head 0 on 51,865 records. The estimates of prediction error, review demand and cost all use the same distribution of randomized predictions.
 
-- **Recall** is the fraction of positive cases flagged. The **false positive rate** is the fraction of negative cases flagged. The table bounds their expected values over the randomized messages.
+- **Prediction risk** is the expected squared error after scaling power to the interval [0, 1]. **Excess risk** is the difference between this risk and the minimum risk among the specified prediction rules.
 
-- For the two privacy checks, ε limits the change in the probability of an observation through the factor exp(ε). The additive allowance δ is zero. The [privacy analysis](privacy.md) defines the protected change in each case.
+- **Recall** is the proportion of positive cases referred for review. The **false positive rate** is the corresponding proportion among negative cases. The bounds account for the random choice of message.
 
-The table rounds lower bounds down and upper bounds up. CertHead uses the exact values for its decisions.
+- **Differential privacy** limits how much a protected change can alter the probability of any observable event. For both checks here, the probability can increase by at most a factor of exp(ε), with additive allowance δ equal to zero. The [privacy analysis](privacy.md) specifies the protected change for each check.
+
+The table rounds lower bounds down and upper bounds up. CertHead compares the exact values with the requirements.
 
 | Certificate | Head 0 in March–May 2015 | Requirement |
 |---|---|---|
@@ -129,7 +141,7 @@ The table rounds lower bounds down and upper bounds up. CertHead uses the exact 
 | Expected savings per 1,000 records | 433.95–445.81 units | Lower bound > 0 |
 | Expected reviews per 1,000 records | 225.60–228.43 | Upper bound ≤ 450 |
 
-The cost comparison depends on the choice at hand. Qualification compares head 0 with the **public reference model**. Under the assumed costs the expected saving was 433.95–445.81 units per 1,000 records. Replacement compares head 0 with **head 6, the model in use**. The lower bound of 46.26 units applies to this second comparison.
+The two cost comparisons use different reference models. To qualify, head 0 had to reduce expected costs relative to the **public reference model**. Its estimated savings were 433.95–445.81 units per 1,000 records. To replace **head 6**, head 0 also had to reduce costs relative to that model. The lower bound of 46.26 units per 1,000 records applies to the latter comparison.
 
 <a id="would-a-stricter-operating-policy-have-changed-the-decision"></a>
 
@@ -137,9 +149,11 @@ The cost comparison depends on the choice at hand. Qualification compares head 0
 
 <a id="could-a-stricter-review-policy-change-the-outcome"></a>
 
-## The effect of stricter review requirements
+<a id="the-effect-of-stricter-review-requirements"></a>
 
-A [retrospective analysis of the same results](evidence.md#five-completed-industrial-cohorts) added requirements for each wind speed interval. It also asked whether the chance of more than 45 reviews could stay at or below 5% for every possible mix of 100 inputs. Under these combined criteria, the service would have withheld predictions in all five periods. The analysis used only released statistics. The study collected no evidence about actual queues or staffing.
+## Performance by wind speed and limits on review demand
+
+A [retrospective analysis](evidence.md#five-completed-industrial-cohorts) imposed performance requirements within each wind speed interval. It also required that, for every possible mix of 100 inputs, the probability of more than 45 reviews be at most 5%. Under the combined requirements, the service would have withheld predictions in all five periods. This analysis used only released statistics. The study did not measure queue lengths or staffing at the site.
 
 <a id="reproduce-the-evidence"></a>
 
@@ -147,6 +161,8 @@ A [retrospective analysis of the same results](evidence.md#five-completed-indust
 
 <a id="how-can-another-team-check-the-five-decisions"></a>
 
-## Reproducing the decisions from public evidence
+<a id="reproducing-the-decisions-from-public-evidence"></a>
 
-The [interactive model selection report](https://mohitkumarrostock.github.io/CertHead/explorer.html) displays the recorded results. The command `python -m certhead verify` checks the evidence. The command `python -m certhead report --out wind.html` creates a local report. The [verification guide](verification.md) explains how to check the evidence identifier and repeat the calculations offline. Versions 2.1.0 and 2.2.0 can both verify the original v2.0 study without releasing further statistics from protected records.
+## Reproduction of the recorded decisions
+
+The [interactive report](https://mohitkumarrostock.github.io/CertHead/explorer.html) presents the model comparisons and decisions. The command `python -m certhead verify` verifies the evidence, and `python -m certhead report --out wind.html` generates a local report. The [verification guide](verification.md) explains how to confirm the identity of the evidence and repeat the calculations offline. Versions 2.1.0 and 2.2.0 can both verify the original v2.0 study without releasing additional statistics from protected records.

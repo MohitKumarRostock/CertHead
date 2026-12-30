@@ -1,32 +1,32 @@
 name: Feature or example request
-description: Suggest a change to the software or describe an example that would help you.
+description: Propose a software feature or an example that would illustrate a specific task.
 title: "[Request] "
 body:
   - type: markdown
     attributes:
       value: |
-        **This request is public.** Use a hypothetical example. Keep private data and diagnostics out of this form. Report suspected incorrect certification, security, privacy or authorization failures through the [private reporting policy](https://github.com/MohitKumarRostock/CertHead/security/policy).
+        **This request is public.** Use a hypothetical example and exclude private data and diagnostics. For a suspected incorrect certificate or a security, privacy or authorization failure, follow the [private reporting policy](https://github.com/MohitKumarRostock/CertHead/security/policy).
 
-        If you want to explore ideas with others first, start a [discussion](https://github.com/MohitKumarRostock/CertHead/discussions).
+        To discuss an idea before submitting a request, start a [discussion](https://github.com/MohitKumarRostock/CertHead/discussions).
   - type: textarea
     id: need
     attributes:
-      label: What would you like to do?
-      description: Who would use this feature? What decision do they need to make? What prevents them from doing so today?
+      label: Intended use
+      description: Describe who would use the feature, which decision they need to make and what prevents them from making it today.
     validations:
       required: true
   - type: textarea
     id: proposal
     attributes:
-      label: What change would help and how could we test it?
-      description: Explain the smallest useful change and how a reviewer could test it on public or synthetic data. For a guide, name the task a reader should be able to complete.
+      label: Proposed change and test
+      description: Describe the smallest useful change and how a reviewer could test it with public or synthetic data. For a guide, identify the task a reader should be able to complete.
     validations:
       required: true
   - type: textarea
     id: assumptions
     attributes:
       label: Assumptions and alternatives
-      description: Optional. Note any effects on encoder assumptions, privacy budgets, evidence replay or refusal behavior. Describe alternatives you considered.
+      description: Optional. Describe any effects on feature extraction, privacy budgets, verification of recorded decisions or the conditions for withholding a prediction. Include any alternatives you considered.
   - type: checkboxes
     id: disclosure
     attributes:

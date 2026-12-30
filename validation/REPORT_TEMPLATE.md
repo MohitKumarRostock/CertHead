@@ -1,8 +1,10 @@
 <a id="certhead-210-external-evaluation-report"></a>
 
-# How to report an external evaluation of CertHead 2.1.0
+<a id="how-to-report-an-external-evaluation-of-certhead-210"></a>
 
-This worksheet records what a team planned, what it observed and what another reviewer could check. A local copy covers one evaluation, including every attempt. The plan identifies the tests before they begin. Omitted experiments remain **Not run**. Bracketed prompts indicate where to enter results.
+# External evaluation report for CertHead 2.1.0
+
+This worksheet records the evaluation plan, observations and evidence available for review. One local copy covers all attempts within a single evaluation. The plan identifies the tests before they begin. Experiments omitted from the evaluation retain the status **Not run**. Brackets mark the fields for the evaluator to complete.
 
 **Independent mathematical review.** The [worksheet for V3 and V5](INDEPENDENT_REVIEW.md) is the starting point. The [protocol](https://mohitkumarrostock.github.io/CertHead/validation.html) contains reference answers, so both V3 calculations must be recorded before reading it.
 
@@ -12,14 +14,16 @@ The [independent evaluation program](https://mohitkumarrostock.github.io/CertHea
 
 <a id="scope-and-provenance"></a>
 
-## Who evaluated which claim?
+<a id="who-evaluated-which-claim"></a>
+
+## Evaluator, scope and expected outcomes
 
 | Field | Response |
 |---|---|
 | Short report title and date (UTC) | [Give a short title and the date in YYYY-MM-DD format.] |
 | Evaluator credit | [Give a name, team or alias approved for public display.] |
 | Relationship to the project | [Choose maintainer, collaborator, independent or undisclosed.] |
-| Assistance and conflicts | [Describe project involvement, funding and implementation help. State whether any conflicts of interest apply.] |
+| Assistance and conflicts | [Describe project involvement, funding and assistance with implementation. State whether any conflicts of interest apply.] |
 | Scope and claim | [Which tests did the team plan? What outcomes did it expect? What are the limits of the claim and how many attempts were planned?] |
 | Software | [Which version of certhead-ai did the team install? Was it a Python package file (wheel) or a source checkout? Give the verified public checksum or Git commit.] |
 | Protocol and notebook versions | [Give the Git commit, retrieval date and any changes to the procedure or notebooks.] |
@@ -29,9 +33,11 @@ The [independent evaluation program](https://mohitkumarrostock.github.io/CertHea
 
 <a id="outcomes"></a>
 
-## Which checks passed, failed or remained open?
+<a id="which-checks-passed-failed-or-remained-open"></a>
 
-A check can pass when the software refuses to predict. For example, a test of expiry succeeds if the service withholds a prediction once permission expires. The protocol defines **Pass**, **Fail**, **Inconclusive**, **Blocked** and **Not run**. Each condition needs a separate row. The results should include every attempt and the total number of observations behind each rate.
+## Results for each planned test
+
+A test can pass when the software withholds a prediction. For example, a test of expiry succeeds if the service withholds a prediction after authorization expires. The protocol defines **Pass**, **Fail**, **Inconclusive**, **Blocked** and **Not run**. Each test condition requires a separate row. The report includes every attempt and the number of observations underlying each rate.
 
 | ID | Experiment | Outcome | Expected and observed result | Evidence safe to share |
 |---|---|---|---|---|
@@ -46,7 +52,9 @@ A check can pass when the software refuses to predict. For example, a test of ex
 
 <a id="reproduction-notes"></a>
 
-## What would another team need to repeat the checks?
+<a id="what-would-another-team-need-to-repeat-the-checks"></a>
+
+## Evidence required for reproduction
 
 - **Steps.** [Give exact commands, source commit, permitted input descriptions and configuration. Describe any assistance needed.]
 - **V2 and V4.** [Give the trusted evidence identifier, model sequence, report and log counts, deployment flag and privacy budget used in verification. What changed in the copy? Why was it rejected?]
@@ -59,13 +67,15 @@ A check can pass when the software refuses to predict. For example, a test of ex
 
 <a id="application-supplement-for-v8"></a>
 
-## What happened in the new application (V8)?
+<a id="what-happened-in-the-new-application-v8"></a>
+
+## Results for a new application (V8)
 
 - **Plan before data access.** [Give the date, protected unit, task, feature extraction function (encoder), preprocessing, selected feature, target limits and reference model. What costs, review limit, primary outcome, stopping rule and human alternative did the site specify?]
 - **Study design.** [Where is the public or locally retained plan? How did the site rule out overlapping records? Give dataset sizes, the schedule for receiving outcomes, observed or simulated times, repetitions and privacy budgets. Keep site identifiers private.]
 - **Operational result.** [Give approved totals, including all refusals. Did verification reproduce the decisions? Which models qualified and when could they predict? Report expected savings against the reference model and expected review workload in defined units. Include elapsed time and peak memory if measured.]
 
-Each planned period needs a row even when no evaluation took place. The [published certificates](https://mohitkumarrostock.github.io/CertHead/certificates.html) define the order of all nine results. Include inconclusive results. Confidential details stay at the site.
+The report includes a row for every planned period, even when no evaluation took place. The [published certificates](https://mohitkumarrostock.github.io/CertHead/certificates.html) specify the order of all nine results. Inconclusive results belong in the report. Confidential information remains at the site.
 
 | Period and record count | Models tested and qualifying | Selected model or none | Results of checks 1–9 | Decision and reason |
 |---|---|---|---|---|
@@ -75,9 +85,11 @@ Each planned period needs a row even when no evaluation took place. The [publish
 
 <a id="sharing-and-review"></a>
 
-## Who may see the summary?
+<a id="who-may-see-the-summary"></a>
 
-The full worksheet stays at the site. Sharing a summary is optional. The [report form](https://certhead-evaluation.coyswordfish5.chatgpt.site/) accepts a report without GitHub. It asks for consent to maintainer review. Public listing and the additional V8 details each have a separate consent choice.
+## Consent to disclosure
+
+The site retains the complete worksheet. Submission of a summary is optional. The [report form](https://certhead-evaluation.coyswordfish5.chatgpt.site/) accepts submissions without a GitHub account and requests consent to review by the maintainer. Public listing and disclosure of the additional V8 details each require separate consent.
 
 A [GitHub issue](https://github.com/MohitKumarRostock/CertHead/issues/new?template=validation.yml) is public immediately, even if the contributor declines dashboard listing. The following record documents consent to public sharing.
 
@@ -85,6 +97,6 @@ A [GitHub issue](https://github.com/MohitKumarRostock/CertHead/issues/new?templa
 - [ ] I consent to the date, project relationship, scope, outcome, review status and links to the public issue and review appearing on the [validation dashboard](https://mohitkumarrostock.github.io/CertHead/dashboard.html). The issue provides attribution.
 - [ ] For V8, this choice applies only if I consent to dashboard listing. I consent to publication of the application and encoder registration numbers and whether the trial observed a real industrial process. The reviewer assigns the two numbers independently of any site identifiers.
 
-If the first box is unchecked, keep the report private. Consent to publish the summary does not imply consent to a dashboard listing.
+Without confirmation in the first box, the report remains private. Consent to publish the summary does not imply consent to a dashboard listing.
 
 **Review record.** [Give the review date, reviewer credit, independence assessment, evidence checked and limits on reproducibility. Record Submitted, Verified, Disputed or Withdrawn and explain the decision. Link any corrections. Withdrawn reports leave the active totals.]

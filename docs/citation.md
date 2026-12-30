@@ -1,18 +1,22 @@
 <a id="citation-and-reuse"></a>
 
-# How to cite CertHead and reuse its materials
+<a id="how-to-cite-certhead-and-reuse-its-materials"></a>
 
-A software citation tells readers which program produced a result. A paper or report explains why the calculation applies. A study that draws on both needs both references.
+# Citation and reuse
+
+A reproducible account of a CertHead result identifies the software version used for the calculation and the scientific work that establishes its assumptions and scope.
 
 <a id="credit-the-software"></a>
 
 <a id="software-versions"></a>
 
-## Which version produced the result?
+<a id="which-version-produced-the-result"></a>
+
+## Software versions
 
 **Mohit Kumar (2026).** *CertHead: Joint privacy and risk certification for trustworthy AI systems* (Version 2.2.0) [Computer software]. [Software distribution](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.2.0) · [Python package](https://pypi.org/project/certhead-ai/2.2.0/).
 
-For a [joint assessment](joint.md), readers need the exact installation file, the case and the agreement specifying what the recipient could see. The decision record and the result of verification show what the software concluded and whether the calculation could be repeated.
+For a [joint assessment](joint.md), readers need the exact installation file, the case file describing the available evidence and the agreement specifying what the recipient could observe. The decision record and the result of verification show what the software concluded and whether the calculation could be repeated.
 
 **Mohit Kumar (2026).** *CertHead: Private prediction and risk certificates for fixed encoders* (Version 2.1.0) [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.25585259](https://doi.org/10.5281/zenodo.25585259).
 
@@ -34,7 +38,9 @@ The [research repository](https://github.com/MohitKumarRostock/certified-private
 
 <a id="joint-privacy-and-risk-certification"></a>
 
-## Research on when to ask for help
+<a id="research-on-when-to-ask-for-help"></a>
+
+## Intervention under incomplete evidence
 
 The [language-model illustration](language-models.md) uses summary counts from recorded judgments. The [Stanford Natural Language Inference corpus](https://aclanthology.org/D15-1075/) supplies the language task. The [evaluation program](https://github.com/MohitKumarRostock/CertHead/blob/main/evaluation/2.2.0/check_cost.py) specifies the group counts and the separate assumptions about service availability, timing and cost. A report of this calculation should identify both the study and the version of the software.
 
@@ -42,9 +48,11 @@ The [language-model illustration](language-models.md) uses summary counts from r
 
 **CertHead project (2026).** [*Joint privacy and risk certification for trustworthy AI. Necessary conditions for private intervention and verification of a consolidated research implementation*](https://mohitkumarrostock.github.io/CertHead/research/12.19/CertHead-Phase-12.19.pdf). [Research software 0.1.0rc2](https://github.com/MohitKumarRostock/CertHead/tree/main/research/12.19) · [Citation metadata](https://github.com/MohitKumarRostock/CertHead/blob/main/research/12.19/CITATION.cff)
 
-The first study checks one rule for seeking help when evidence may be missing. The second asks whether any permitted rule can work when two sources make some of the same errors. The [release guide](releases.md) identifies the inputs and software for each study.
+The Phase 12.26 study evaluates a particular rule for consulting a second source when evidence is incomplete. The Phase 12.19 study examines whether any permitted rule can meet the requirements when both sources make some of the same errors. The [release guide](releases.md) identifies the inputs and software for each study.
 
-### Research on errors in reference answers
+<a id="research-on-errors-in-reference-answers"></a>
+
+### Uncertainty in reference answers
 
 **CertHead project (2026).** [*Joint Privacy and Risk Certification for Trustworthy AI*](https://mohitkumarrostock.github.io/CertHead/research/12.5/). [Research Release 12.5, 29 December 2026](https://github.com/MohitKumarRostock/CertHead/releases/tag/research-12.5-r1). [Research kit](https://github.com/MohitKumarRostock/CertHead/tree/main/research/12.5) · [BibTeX](https://github.com/MohitKumarRostock/CertHead/blob/main/research/12.5/CITATION.bib) · [Original 12.5 release](https://github.com/MohitKumarRostock/CertHead/releases/tag/research-12.5)
 
@@ -54,13 +62,15 @@ The report gives exact limits on risk when some of the answers used to judge the
 
 **CertHead (2026).** [*Joint Privacy and Risk Certificates for Trustworthy Language-Model Services*](https://mohitkumarrostock.github.io/CertHead/language-services/). CertHead research series, Phase 12.0. [Project report](https://mohitkumarrostock.github.io/CertHead/language-services/CertHead-Phase-12.0.pdf) · [Research record](https://github.com/MohitKumarRostock/CertHead/releases/tag/research-12.0) · [BibTeX](https://github.com/MohitKumarRostock/CertHead/blob/main/research/language-services/CITATION.bib)
 
-A result from this study should identify the service, the types of requests and their frequencies, the evidence required in each answer and the assessment decision. The report limits what a request for human review reveals. Sending the answer itself would require a separate privacy analysis.
+A report of this study should identify the service, the types of requests and their frequencies, the evidence required in each answer and the assessment decision. The report limits what a request for human review reveals. Sending the answer itself would require a separate privacy analysis.
 
 <a id="describe-a-result-precisely"></a>
 
 <a id="evidence-needed-to-reproduce-a-result"></a>
 
-## What details let another team reproduce a result?
+<a id="what-details-let-another-team-reproduce-a-result"></a>
+
+## Information required to reproduce a result
 
 A reader should be able to tell what the model predicted, which data the conclusion covers and why a repeated assessment might give a different result.
 

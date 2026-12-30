@@ -1,19 +1,21 @@
 ---
-title: Privacy and risk in a single decision
-description: How the probabilities of a message determine both privacy and prediction error, and why requesting help requires a separate assessment.
+title: Mathematical foundations of joint privacy and risk certification
+description: The distribution of a randomized prediction determines both its expected error and its privacy guarantee. A decision to consult a second source requires its own analysis of disclosure and risk.
 ---
 
 <a id="scientific-foundations"></a>
 
 <a id="how-privacy-affects-prediction-and-action"></a>
 
-# Privacy and risk in a single decision
+<a id="privacy-and-risk-in-a-single-decision"></a>
 
-An AI service may ask for help when it lacks evidence. A call can prevent an error. The call itself may also reveal that evidence is missing, even when the service keeps the request private. **CertHead evaluates the benefit and the disclosure for the same decision.**
+# Mathematical foundations of joint privacy and risk certification
 
-A study first identifies the fact it seeks to protect, what each recipient can observe and which cases the conclusion should cover. A **loss** assigns a numerical penalty to an outcome. **Risk** is the expected loss under the stated conditions. If a wrong or missing answer costs one unit and a correct answer costs zero, risk equals the probability of failure.
+A prediction model uses information about an input to estimate an outcome. The resulting prediction may also reveal information about that input. A joint assessment therefore considers the quality of the prediction and the disclosure associated with the same model.
 
-Two choices shape the analysis. A model designer can change how a device communicates a prediction. A service operator can change when the system asks for help. In each case, a privacy guarantee must refer to what someone can actually observe.
+The analysis specifies the protected information, what each recipient can observe and the population or set of records under study. A **loss** assigns a numerical penalty to an outcome. **Risk** is the expected loss under the stated conditions. For example, if an incorrect or missing answer incurs a loss of one and a correct answer incurs zero loss, risk equals the probability of failure.
+
+CertHead considers two decisions. The first concerns how a device communicates a prediction. The second concerns whether a service should consult another source when evidence may be missing. Each decision has its own observable outcomes and therefore requires a separate privacy analysis.
 
 <a id="private-prediction-with-a-fixed-encoder"></a>
 
@@ -23,25 +25,27 @@ Two choices shape the analysis. A model designer can change how a device communi
 
 An **encoder** converts an input into numerical features. A **prediction head** is a model that uses those features to predict a particular target. For example, the encoder might summarize sensor readings and the head might estimate the probability of a defect. A fixed encoder keeps the same parameters while the head learns from data.
 
-The device assigns a number, called an *index*, to the features. It sends this index or an alternative with specified probabilities. This deliberate randomization is called **randomized response**. The recipient uses a public table, the **decoder**, to convert the number it receives into a score.
+The device assigns an integer, called an *index*, to each possible set of features. It transmits this index or an alternative according to specified probabilities. This mechanism is called **randomized response**. The recipient converts the transmitted index to a prediction score using a public table called the **decoder**.
 
-[Kumar and Kargaran](https://arxiv.org/abs/2612.36569v1) study how low prediction risk can be when disclosure is limited. The same probabilities enter two calculations. Comparing message probabilities across inputs gives a privacy bound. Weighting the error of each possible score by its probability gives the prediction risk.
+[Kumar and Kargaran](https://arxiv.org/abs/2612.36569v1) characterize the prediction risk attainable under a constraint on disclosure. The same message probabilities determine both quantities. Their ratios across inputs determine the privacy bound. For a given input and target, weighting each possible loss by the probability of its message gives the expected loss. Averaging these losses over the cases under study gives the risk.
 
-The records used to develop and evaluate the model need a separate protection. CertHead adds noise to summaries of these records. The [nine prediction requirements](certificates.md) in v2.2.0 retain both mechanisms from v2.1.0.
+The prediction mechanism protects a new input. Protecting records used to develop and evaluate the model requires an additional mechanism. CertHead adds noise to summaries of those records. The [nine prediction requirements](certificates.md) in v2.1.0 and v2.2.0 cover both forms of protection.
 
 <a id="joint-assessment-of-an-intervention"></a>
 
 <a id="when-does-asking-for-help-improve-the-outcome"></a>
 
-## When two sources can fail together
+<a id="when-two-sources-can-fail-together"></a>
 
-Suppose two sources can provide the same answer, but each sometimes lacks the evidence to do so. If both tend to lack it on the same requests, calling the second source may achieve little. If they lack it on different requests, a timely call could recover a missing answer. A mistaken switch could also replace a correct answer with no answer at all.
+## Dependence between failures at two sources
 
-The [joint assessment](joint.md) examines a fixed rule for requesting help, called an **intervention**. Observations may tell us how often each source lacks an answer while leaving their overlap uncertain. The calculation considers every pattern of errors and missing answers consistent with the evidence. It does not require failures at the two sources to be independent. It checks whether all, some or none of those probability distributions meet the risk and cost requirements.
+Suppose two sources can provide the same answer, but either may lack a supporting record. A timely request to the second source can recover an answer only when the first source lacks the record and the second has it. Switching in the opposite situation can turn an available answer into a failure. If both sources lack exactly the same records, neither can compensate for the other.
 
-The privacy calculation compares two situations that differ only in whether the primary answer is missing for one request. It bounds how much the probability of any event visible to the recipient can change. A rule earns support only if privacy and performance hold throughout the permitted range. Revealing which source supplied the answer can violate privacy even when performance stays the same.
+A rule that changes how a service handles a request is an **intervention**. The [joint assessment](joint.md) evaluates a fixed rule for consulting a second source. Knowing how often each source lacks a record may leave the frequency of simultaneous failures undetermined. CertHead therefore considers all probability distributions of errors and missing records consistent with the evidence. It assesses whether the risk and cost requirements hold under all, some or none of these distributions. The calculation allows failures at the two sources to be dependent.
 
-The distinction matters when choosing what to measure next. Uncertainty about simultaneous failures calls for observations of both sources on the same requests. Excessive disclosure calls for a change to the decision rule or to the information the recipient sees.
+The privacy calculation compares two situations that differ only in whether the first source has the answer to one request. It bounds the change in the probability of each event visible to the recipient. The rule qualifies only if it meets the privacy and performance requirements throughout the permitted range. Revealing the identity of the source that supplied an answer can violate privacy even when the accuracy and cost of the answer are unchanged.
+
+The cause of an unfavorable result determines which action could address it. Observing both sources on the same requests can reduce uncertainty about simultaneous failures. If the information visible to the recipient violates the privacy requirement, the service must reconsider the rule or the disclosure itself.
 
 <a id="from-a-theorem-to-a-service-decision"></a>
 
@@ -49,16 +53,18 @@ The distinction matters when choosing what to measure next. Uncertainty about si
 
 <a id="what-does-a-result-allow-a-service-to-do"></a>
 
-## From a risk bound to permission to predict
+<a id="from-a-risk-bound-to-permission-to-predict"></a>
 
-A bound on a set of measurements describes average loss on those measurements. A claim about future cases requires assumptions about sampling. A decision to issue a prediction also requires current authorization. A service may therefore reproduce a favorable study result while correctly declining a new request.
+## Scope of a risk bound and conditions for authorization
 
-| Question | Source of evidence | What limits the conclusion? |
+An empirical risk bound describes the average loss on the records under study. Extending the conclusion to future cases requires assumptions about sampling. Operational use also requires current authorization. A favorable result on an earlier evaluation can remain valid after permission to issue predictions has expired.
+
+| Scientific question | Source of evidence | Scope and limitations |
 |---|---|---|
 | How does privacy affect attainable risk? | The mathematical analysis of model selection and randomized prediction | The sampling method, the candidate rules and the privacy mechanisms |
 | Which prediction model qualifies? | One evaluation of [all nine requirements](certificates.md) on specified labeled records | The service must still check authorization for each request. |
-| Does a rule for requesting help satisfy privacy, risk and cost requirements? | The [joint intervention assessment](joint.md) | What the recipient sees, which operating conditions are allowed and how errors and missing answers can coincide |
-| Can the model miss a subgroup or overload reviewers? | [Separate prototype tests](assurance.md) of these risks, changes to the encoder, suspension after restart and reuse of records | These tests fall outside the nine prediction requirements. |
+| Does the proposed intervention meet the privacy, risk and cost requirements? | The [joint intervention assessment](joint.md) | The information available to the recipient, the operating conditions and the possible dependence between errors and missing answers |
+| Can a model miss cases in a particular group or exceed review capacity? | [Separate prototype tests](assurance.md) of group performance, review demand, changes to the encoder, suspension after restart and reuse of records | These tests fall outside the nine prediction requirements. |
 
 <a id="choose-the-claim-first"></a>
 
@@ -66,17 +72,19 @@ A bound on a set of measurements describes average loss on those measurements. A
 
 <a id="which-cases-does-a-risk-bound-describe"></a>
 
-## The population a risk bound describes
+<a id="the-population-a-risk-bound-describes"></a>
 
-The way a study assigns records to training and evaluation determines which conclusions it can support.
+## Study design and the population covered by a guarantee
+
+CertHead supports three study designs. They differ in how records are allocated to training and evaluation and in whether the resulting bound concerns a population or a fixed set of records.
 
 | Question | Python interface | Required study design |
 |---|---|---|
-| What loss can we expect on another draw from the population? | `fit_and_certify` | All training and evaluation observations are independent draws from the same distribution. The head is fixed before evaluation. |
+| What is the expected loss on a new observation from the population? | `fit_and_certify` | All training and evaluation observations are independent draws from the same distribution. The head is fixed before evaluation. |
 | Could training reduce the risk of a public reference model by a specified amount on a fixed dataset with binary labels? | `fit_pool` | The study specifies the reference model and required gain in advance. CertHead draws a uniform sample without replacement for evaluation. The result determines whether it may read the remaining records for training. |
 | Does one head meet all nine requirements on a fixed set of labeled records? | `Task` and `Renewal` | The study assigns each record to one set and fixes the evaluation schedule in advance. Each evaluation releases a single set of summaries protected by differential privacy. |
 
-The [wind study](wind.md) assigned measurements to successive periods and simulated delays in receiving the true values. The bounds describe the records in each period. Chronological order alone gives no reason to assume that the measurements were independent or followed the same distribution. Accuracy in the next month remains unknown.
+The [wind study](wind.md) assigned measurements to successive periods and simulated delays in receiving the true values. Its bounds describe the measurements within each period. Chronological order does not establish independence or a common distribution. An estimate of performance in the following month would require additional evidence.
 
 <a id="the-prediction-being-assessed"></a>
 
@@ -84,29 +92,32 @@ The [wind study](wind.md) assigned measurements to successive periods and simula
 
 <a id="why-does-a-random-prediction-add-error"></a>
 
-## The error introduced by randomization
+<a id="the-error-introduced-by-randomization"></a>
 
-Suppose the true value is 1. A model predicts 1 with probability 0.8 and 0 with probability 0.2. Its mean score is 0.8. Squaring the error of that mean gives 0.04. The actual predictions have squared errors of 0 or 1, so their expected squared error is 0.20. The difference of 0.16 is the variance of the score.
+## Contribution of randomization to prediction error
 
-In a decision tree, each endpoint, or **leaf**, represents a region of the feature space. The device finds the leaf that contains the input and looks up its index. Randomized response produces an output index called a *symbol*. The decoder converts the symbol to a score. In scheduled evaluations the score also determines whether to request review.
+Suppose the true value is 1. A model predicts 1 with probability 0.8 and 0 with probability 0.2. The mean prediction is 0.8, so the squared error of the mean is 0.04. The individual predictions have squared errors of 0 and 1, respectively. Their expected squared error is 0.20. The difference of 0.16 is the variance of the prediction.
+
+To calculate this contribution for a prediction head, consider a decision tree. Each terminal node, or **leaf**, corresponds to a region of the feature space. The device identifies the leaf containing the input and retrieves its assigned index. Randomized response produces a transmitted index called a *symbol*. The decoder converts the symbol to a score. In scheduled evaluations this score also determines whether the case requires review.
 
 For one record, let *y* denote the normalized target and *s* the random score. Let *μ* = E[*s*] and *ν* = E[*s*²]. The expectation averages over the random message with the input held fixed. Expanding the square and averaging gives
 
 **E[(*y* − *s*)²] = *y*² − 2*μ* *y* + *ν*.**
 
-Using the mean score alone would omit the variance *ν* − *μ*². The term *y*² cancels when two candidates are compared on the same record. For a given candidate, *μ* and *ν* stay constant within a leaf. Summing the remaining terms therefore needs only the record count and the sum of targets in that leaf.
+Using only the mean score would omit the variance *ν* − *μ*². When two candidates are compared on the same record, the term *y*² cancels. For a given candidate, *μ* and *ν* are constant within each leaf. The remaining terms can therefore be summed using only the number of records and the sum of their target values in each leaf.
 
-This identity connects the risk calculation to privacy. Once the summaries for a public tree have been released with noise, CertHead can compare many heads without reading the original records again or sending a prediction for each case. The noise still affects the precision of the comparison.
+This identity explains why the model comparison can use summaries instead of individual records. Once the device releases noisy summaries for a public tree, CertHead can compare multiple heads without reading the original records again or transmitting predictions for individual cases. The accuracy of the comparison still depends on the amount of noise.
 
 <a id="trace-a-result-to-its-implementation"></a>
 
-<a id="mathematical-results-and-their-implementation"></a>
 
 <a id="where-are-the-mathematical-results-implemented"></a>
 
-## From mathematical results to software
+<a id="from-mathematical-results-to-software"></a>
 
-The table connects the analysis of private prediction in [Kumar and Kargaran, version 1](https://arxiv.org/abs/2612.36569v1) to the corresponding calculations in the software. Module paths are relative to `src/certhead/`. The assessment of a rule for seeking help requires the separate assumptions described above.
+## Mathematical results and their implementation
+
+The table relates the private prediction results of [Kumar and Kargaran, version 1](https://arxiv.org/abs/2612.36569v1) to the corresponding software calculations. Module paths are relative to `src/certhead/`. The intervention assessment requires the separate assumptions about available evidence and observable decisions described above.
 
 | Result | Implementation | What the software computes |
 |---|---|---|
@@ -123,15 +134,17 @@ The table connects the analysis of private prediction in [Kumar and Kargaran, ve
 
 <a id="how-can-one-evaluation-compare-several-candidates"></a>
 
-## Comparing several candidates on the same evidence
+<a id="comparing-several-candidates-on-the-same-evidence"></a>
 
-Before training, CertHead uses separate records to ask whether the best permitted rule could reduce risk by at least 5% relative to the public reference model. A positive result at this **screening** stage permits training. A fitted head must still meet all nine requirements on separate evaluation records.
+## Simultaneous bounds for model selection
+
+Before training, CertHead uses separate records to assess whether the best permitted rule could reduce risk by at least 5% relative to the public reference model. A positive result at this **screening** stage permits training. A fitted head must still meet all nine requirements on separate evaluation records.
 
 A scheduled study divides one feature into two to four fixed intervals. A candidate assigns one of two or three indices to each interval and uses every index at least once. For each assignment, `operations_math.fit_candidates` fits a decoder from public reference statistics and private training summaries. The boundaries stay fixed. The general tree algorithm also allows branches to be removed.
 
 Only the highest score of each fitted decoder reaches the review threshold of 0.5 on the normalized scale. CertHead fixes the candidate list before evaluation. It constructs a confidence interval for each evaluation statistic and uses the same intervals for every candidate.
 
-If all intervals contain the values before noise was added, the resulting performance bounds hold for every candidate together. This matters because the model with the most favorable measured result may also have benefited most from noise. Covering every candidate protects the conclusion about the one selected after the comparison. A guarantee for a single model chosen in advance would leave that selection step unaccounted for.
+If every interval contains the corresponding value before noise was added, the resulting performance bounds hold simultaneously for all candidates. This matters because the model with the most favorable estimate may also have benefited most from noise. Simultaneous coverage permits the study to select a model after comparing the results. A guarantee for one model fixed in advance would leave this selection step unaccounted for.
 
 The [nine certificates](certificates.md), comparisons of costs on the same records, workload limit, expiry rules and simulated delays belong to the software study. Its conclusions depend on the software version, the sampling design and the records used at each stage.
 

@@ -1,16 +1,20 @@
 <a id="register-an-external-application"></a>
 
-# How to plan a study with your own data
+<a id="how-to-plan-a-study-with-your-own-data"></a>
+
+# Study design for a new prediction task
 
 **CertHead 2.1.0 · V8 · Application evaluation**
 
-**Which decision could a prediction help someone make?** Each plan specifies one task and one fixed encoder, the function that turns a record into numerical features. The evaluator and site or data owner must agree on the plan **before accessing protected measurements**. The dated plan and approvals stay at the site outside the repository.
+The study examines how a prediction could inform a specific decision. The plan identifies one task and one fixed **encoder**, a function that converts a record into numerical features. The evaluator and the site or data owner must agree on the plan **before accessing protected measurements**. The site retains the dated plan and approvals outside the repository.
 
 <a id="choose-a-question"></a>
 
-## Which decision will the study examine?
+<a id="which-decision-will-the-study-examine"></a>
 
-The following examples show how a study can connect a decision with a measurable outcome and a feature available when the decision is made. Both designs are proposals. Their performance remains unknown.
+## Decision, outcome and available information
+
+The examples link each proposed decision to a measurable outcome and a feature available at the time of the decision. Neither proposal has been evaluated.
 
 | Decision | Which outcome counts as positive? | What information can the model use? |
 |---|---|---|
@@ -21,7 +25,9 @@ Public examples must confirm the feature order. Studies of other tasks can use t
 
 <a id="complete-the-registration"></a>
 
-## What must the site record before the study?
+<a id="what-must-the-site-record-before-the-study"></a>
+
+## Information required before data collection
 
 | Field | Local record |
 |---|---|
@@ -35,18 +41,20 @@ Public examples must confirm the feature order. Studies of other tasks can use t
 | Costs and workload | [What do a missed positive case, a false alarm and a review cost in the same unit? What fraction may be referred on average in each period? Record actual staffing limits separately.] |
 | Human review | [Who remains responsible? How do people handle decisions and exceptions today? When must predictions stop and when may they resume?] |
 
-The [nine requirements](../docs/certificates.md) apply throughout the study. Each period needs its costs and review limit in advance.
+The [nine requirements](../docs/certificates.md) apply throughout the study. The plan specifies the costs and review limit for each period in advance.
 
 Two requirements concern privacy. For each protected change, the probability of any observable event can increase by at most a factor exp(ε). The additive allowance δ is zero. Central privacy covers replacing one record at a fixed position in datasets with no overlap (ε ≤ 1). Local privacy covers one authorized randomized message for an input under a fixed model (ε ≤ 2).
 
-The scope of the claim must match the protected unit. A guarantee for one measurement does not automatically cover the full history of a person or machine.
+The protected unit determines the scope of the claim. A guarantee for one measurement does not establish privacy for the entire history of a person or machine.
 
 <a id="before-starting"></a>
 
-## Is the study ready to start?
+<a id="is-the-study-ready-to-start"></a>
+
+## Conditions for starting the study
 
 - [ ] Install `certhead-ai==2.1.0` using the [V1 installation procedure](https://mohitkumarrostock.github.io/CertHead/validation.html#v1-install-from-a-clean-environment). Test the [encoder and study design](../docs/own-data.md) locally with public data. Fix the reference model, preprocessing and evaluation criteria before accessing protected values.
 - [ ] Check for overlap among the public reference, screening, training, evaluation and inference records. Include records from other studies and check for multiple identifiers referring to the same record. Define membership independently of measured values and use one [persistent privacy ledger](../docs/privacy.md).
 - [ ] Save the plan and the file specifying expected label deliveries. Retain their identifiers independently of the files. Review the [API requirements](../docs/api.md) and [shadow evaluation procedure](SHADOW_TRIAL.md) with the owner.
 
-If screening rules out training, the training records remain unread. The [V8 report](REPORT_TEMPLATE.md) is still required if no candidate qualifies. Site records stay local. Publication requires an approved summary and dashboard listing requires separate consent.
+If screening rules out training, the training records remain unread. The [V8 report](REPORT_TEMPLATE.md) is required even when no candidate qualifies. The site retains its records locally. Publication requires an approved summary, and dashboard listing requires separate consent.

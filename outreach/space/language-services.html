@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
-<title>CertHead · Why the mix of requests matters for human review</title>
+<title>CertHead · Request patterns and human review workload</title>
 <style>
 :root{--ink:#112c47;--navy:#153f63;--teal:#006f67;--rust:#a04228;--soft:#516678;--line:#cfdee3;--pale:#edf6f5;--page:#f6f9fa;--white:#fff}
 *{box-sizing:border-box}
@@ -92,16 +92,16 @@ noscript{display:block;background:#fff;padding:20px;border-left:4px solid var(--
 <main>
 <section class="intro" aria-labelledby="mainTitle">
 <p class="kicker">Joint privacy and risk certification for trustworthy AI</p>
-<h1 id="mainTitle">Why can the same service need more reviewers?</h1>
-<p>A language-model service searches a manual for the sections needed to complete a task. It withholds incomplete answers. A randomized rule sends some requests for human review. A withheld answer counts as a failure if nobody reviews it. The study allows review of at most 20% of all requests on average and at most 5% failures among those that receive no review.</p>
-<p>The study includes 1,733 combinations of tasks and manuals across 61 manuals. MiniLM, a language model, ranks headings by relevance. If every combination is equally likely, the expected review rate is 18.58%. Choosing a manual first gives more weight to tasks in shorter task lists. The review rate rises to 20.29%, above the limit.</p>
+<h1 id="mainTitle">How the mix of requests affects review workload</h1>
+<p>A maintenance service uses a language model to find the sections of a manual needed for a task. The service withholds incomplete responses. A randomized rule determines which requests receive human review. A withheld response counts as a failure if the request receives no review. The study limits the expected review rate to 20% and the failure rate among unreviewed requests to 5%.</p>
+<p>The study covers 1,733 combinations of tasks and manuals across 61 manuals. When MiniLM ranks the headings and each combination is equally likely, the expected review rate is 18.58%. Selecting a manual uniformly and then a task uniformly within it gives more weight to tasks in manuals with fewer tasks. The same rule then sends 20.29% of requests for review, exceeding the limit.</p>
 
 </section>
-<noscript>The interactive calculations require JavaScript. Neither of the two original MiniLM assessments granted approval.</noscript>
+<noscript>Interactive calculations require JavaScript. Both assessments of MiniLM withheld approval.</noscript>
 <section class="experiment" aria-labelledby="settingsTitle">
 <div class="controls">
-<div class="flex"><h2 id="settingsTitle">Which requests are likely?</h2><button id="reset" type="button">Reset</button></div>
-<fieldset aria-describedby="methodNote"><legend>How does the service find the sections?</legend>
+<div class="flex"><h2 id="settingsTitle">Request distribution</h2><button id="reset" type="button">Reset</button></div>
+<fieldset aria-describedby="methodNote"><legend>Method for finding sections</legend>
 <div class="options">
 <label class="option"><input type="radio" name="method" value="0" checked>MiniLM<svg viewBox="0 0 41 16" aria-hidden="true"><path d="M0 8 H41" stroke="#153f63" stroke-width="3"/><circle cx="20.5" cy="8" r="5" fill="#153f63"/></svg></label>
 <label class="option"><input type="radio" name="method" value="1">TF–IDF<svg viewBox="0 0 41 16" aria-hidden="true"><path d="M0 8 H41" stroke="#006f67" stroke-width="2.8" stroke-dasharray="7 4"/><rect x="16" y="3.5" width="9" height="9" fill="#006f67"/></svg></label>
@@ -109,10 +109,10 @@ noscript{display:block;background:#fff;padding:20px;border-left:4px solid var(--
 </div></fieldset>
 <p class="small" id="methodNote"></p>
 <div class="mix">
-<div class="flex"><label class="label" for="mix">Share chosen by manual first</label><output for="mix" id="mixValue">0%</output></div>
+<div class="flex"><label class="label" for="mix">Proportion sampled by manual first</label><output for="mix" id="mixValue">0%</output></div>
 <input type="range" id="mix" min="0" max="100" step="1" value="0" aria-describedby="mixNote">
-<div class="flex presets"><button type="button" data-mix="0">Equal requests</button><button type="button" data-mix="50">Half each</button><button type="button" data-mix="100">Equal manuals</button></div>
-<p class="small" id="mixNote">At 0%, every task and manual pair has an equal chance. At 100%, the service first picks one of the 61 manuals with equal probability, then picks one of its tasks with equal probability. Values in between mix these two ways of selecting requests.</p>
+<div class="flex presets"><button type="button" data-mix="0">Equal pairs</button><button type="button" data-mix="50">50% each</button><button type="button" data-mix="100">Equal manuals</button></div>
+<p class="small" id="mixNote">At 0%, all task and manual pairs are equally likely. At 100%, all 61 manuals are equally likely, as are the tasks within each selected manual. Intermediate values combine these two sampling methods.</p>
 </div>
 </div>
 <div class="results">
@@ -121,43 +121,43 @@ noscript{display:block;background:#fff;padding:20px;border-left:4px solid var(--
 <div class="metric"><span>Failure rate without review</span><strong id="risk">2.75%</strong><small id="riskStatus"></small></div>
 </div>
 <figure>
-<figcaption id="plotTitle">Expected share of requests sent to review</figcaption>
+<figcaption id="plotTitle">Expected proportion of requests referred for review</figcaption>
 <svg id="plot" role="img" aria-labelledby="plotTitle plotDesc" xmlns="http://www.w3.org/2000/svg"></svg>
-<div class="xaxis">Share sampled by choosing a manual first</div>
+<div class="xaxis">Proportion sampled by manual first</div>
 </figure>
 <p id="reading" class="reading"></p>
 </div>
 </section>
 <section class="compare" aria-labelledby="comparison">
-<h2 id="comparison">How do the three search methods compare?</h2>
-<p class="explain">The verifier checks whether an answer contains every required section. It withholds incomplete answers. The failure rate counts unresolved cases as a share of unreviewed requests. The automatic success rate uses a different denominator. It counts requests that received complete evidence without review as a share of all requests.</p>
+<h2 id="comparison">Comparison of retrieval methods</h2>
+<p class="explain">A verifier compares each response with an index of required sections and withholds incomplete responses. The failure rate measures the proportion of unreviewed requests for which the verifier withheld the response. The automatic success rate measures the proportion of all requests that received a complete response without review.</p>
 <table aria-label="Expected outcomes for the chosen request mix">
-<thead><tr><th scope="col">Method</th><th scope="col">Withheld by verifier</th><th scope="col">Review rate</th><th scope="col">Failure among unreviewed</th><th scope="col">Automatic success rate</th><th scope="col">Cost per request</th></tr></thead><tbody id="rows"></tbody>
+<thead><tr><th scope="col">Method</th><th scope="col">Responses withheld</th><th scope="col">Review rate</th><th scope="col">Failure rate without review</th><th scope="col">Automatic success rate</th><th scope="col">Cost per request</th></tr></thead><tbody id="rows"></tbody>
 </table>
-<p class="small">The cost example assigns one unit to a review and twenty to a failure without review. It leaves out computation, delays and corrections.</p>
+<p class="small">The illustrative cost assigns one unit to a review and twenty units to a failure without review. It excludes computation, delays and corrections.</p>
 </section>
 <section class="record" aria-labelledby="fixedTitle">
 <p class="kicker">Laboratory evidence &nbsp; / &nbsp; Two assessments</p>
-<h2 id="fixedTitle">Why did the original assessments withhold approval?</h2>
-<p>Two tests assessed the MiniLM service. Each used a separate simulated sample of 2,000 requests. All requests were equally likely on each draw, and the same request could appear more than once.</p>
+<h2 id="fixedTitle">Evidence from two simulated assessments</h2>
+<p>Each assessment of the MiniLM service used a separate simulated sample of 2,000 requests. Each draw gave equal probability to all 1,733 combinations and allowed the same request to recur.</p>
 <div class="pair">
-<article><h3>Workload and failures</h3><p>The first test checked the 20% review limit and the 5% limit on failures without review. The observed review rate was 19.35%. Although the full set of tasks met both limits, the sample left too much uncertainty for approval.</p></article>
-<article><h3>Workload, failures and cost</h3><p>The second test added a requirement. The service had to cost less on average than each alternative. Under the assumed prices, it cost more than both.</p></article>
+<article><h3>Workload and failures</h3><p>The first assessment considered the 20% workload limit and the 5% risk limit. The observed review rate was 19.35%. Both limits held for the full set of equally weighted requests, but the uncertainty in the sample prevented approval.</p></article>
+<article><h3>Workload, failures and cost</h3><p>The second assessment also required MiniLM to cost less on average than each of the two alternatives. Under the assumed prices, MiniLM cost more than either alternative.</p></article>
 </div>
-<p>The controls change the expected rates in this illustration. The two original assessments still refer to their own samples. The illustration issues no certificate.</p>
+<p>The controls vary the expected rates for the specified mix of requests. The two assessment decisions depend on their respective samples and remain fixed. The demonstration issues no certificate.</p>
 </section>
 <section class="notes" aria-label="Study limitations and methods">
 <div class="pair">
-<article><h3>What counts as a complete answer?</h3><p>Each request identifies a maintenance task and a specific edition of a manual. The response must match the intervals in the summary and include all required instructions. This test checks completeness. It cannot establish that the advice is safe, correctly interpreted or suitable for a particular machine.</p></article>
-<article><h3>What does the coordinator learn?</h3><p>At a scheduled time, the coordinator receives one randomized instruction to reserve a review or skip it. In that time slot, either instruction can be at most 7.38 times as likely for one case as for another. The coordinator cannot see the question, answer, identity, retrieval traffic or timing of the underlying task. The study did not test a live communication system.</p></article>
+<article><h3>Completeness of a response</h3><p>Each request identifies a maintenance task and a specific edition of a manual. A complete response must match the maintenance intervals in the summary and include all required instructions. Completeness alone cannot establish whether the advice is safe, correctly interpreted or suitable for a particular machine.</p></article>
+<article><h3>Privacy of the review instruction</h3><p>At a scheduled time, a coordinator receives one instruction to reserve a review or leave the slot unused. For two cases in the same slot, the randomized rule makes either instruction at most 7.38 times as likely in one case as in the other. The coordinator sees neither the identity of the user nor the question, answer, retrieval traffic or timing of the underlying task. The study assumes this restriction and does not test a live communication system.</p></article>
 </div>
 <details>
-<summary>How are the rates calculated?</summary>
-<p>MiniLM converts the task and headings into numbers and ranks the headings by similarity. Term frequency–inverse document frequency (TF–IDF) gives more weight to distinctive matching words and character sequences. Direct lookup uses the same index as the verifier. Under the exact matching rule, a ranking method can miss evidence in that index but cannot supply a complete answer missing from it.</p>
-<p>Of the 1,733 possible requests, the verifier withheld 194 responses for MiniLM, 177 for TF–IDF and 113 for direct lookup. Every response it accepted contained all required sections.</p>
-<p>For each manual the page stores the number of requests and the number of withheld answers for each method. Giving requests equal weight means dividing the total withheld by the total number of requests. Giving manuals equal weight means averaging the 61 separate rates. The slider mixes those two rates before the calculation of risk.</p>
-<p>The service requests review with probability 4/5 when it withholds an answer and 40/369 otherwise. Let <i>z</i> be the fraction withheld. The overall review probability is <i>w</i> = (4/5)<i>z</i> + (40/369)(1 − <i>z</i>). The fraction of all requests left unresolved without review is <i>u</i> = <i>z</i>/5. Dividing by the share without review gives a failure rate of <i>u</i>/(1 − <i>w</i>). Automatic success equals 1 − <i>w</i> − <i>u</i>. The illustrative cost equals <i>w</i> + 20<i>u</i>.</p>
-<p>The calculation uses all cases and the same review probabilities throughout. It compares values before rounding percentages for display. A rate below the limit on these cases cannot guarantee approval in a sample or predict how a working service will perform.</p>
+<summary>Calculation of review rates, risk and cost</summary>
+<p>MiniLM represents the task and headings as numerical vectors and ranks the headings by similarity to the task. Term frequency–inverse document frequency (TF–IDF) gives greater weight to distinctive matching words and character sequences. Direct lookup uses the same index as the verifier. Under the exact matching requirement, a ranking method can omit evidence in that index, but it cannot produce a complete response when the index itself lacks a required section.</p>
+<p>Among 1,733 possible requests, the verifier withheld 194 MiniLM responses, 177 TF–IDF responses and 113 direct lookup responses. Every accepted response contained all required sections.</p>
+<p>For each manual, the demonstration stores the number of requests and the number of responses withheld for each method. Weighting requests equally gives the total number withheld divided by the total number of requests. Weighting manuals equally gives the mean of the 61 individual rates. The slider determines the relative weights of these two rates before the calculation of risk.</p>
+<p>The probability of review is 4/5 for a withheld response and 40/369 for a complete response. Let <i>z</i> be the fraction withheld. The overall review probability is <i>w</i> = (4/5)<i>z</i> + (40/369)(1 − <i>z</i>). The proportion of all requests with a withheld response and no review is <i>u</i> = <i>z</i>/5. Dividing by the proportion without review gives a conditional failure rate of <i>u</i>/(1 − <i>w</i>). The automatic success rate is 1 − <i>w</i> − <i>u</i>. The illustrative cost per request is <i>w</i> + 20<i>u</i>.</p>
+<p>The calculation uses every case and keeps the review probabilities fixed. It compares rates with their limits before rounding for display. Meeting the limits for these cases does not guarantee approval in a separate sample or establish performance in an operating service.</p>
 <p>Source file in the research kit &nbsp; <code>source-study/evidence/cases.csv</code><br>SHA-256 &nbsp; <code>26ba58e353ba3c12b92b5ed75d2daf622297121e962b525556eae19529db5d37</code></p>
 </details>
 </section>

@@ -1,43 +1,51 @@
 <a id="software-and-research-releases"></a>
 
-# Which CertHead release answers your question?
+<a id="which-certhead-release-answers-your-question"></a>
+
+# Software distributions and scientific studies
 
 **CertHead · Joint privacy and risk certification for trustworthy AI**
 
-CertHead evaluates whether a specified AI decision meets privacy and risk requirements together. The stable software also checks the cost of seeking assistance. Its findings depend on what a recipient can see, which events count as failures and which operating conditions the evidence allows.
+CertHead evaluates whether a specified decision rule meets privacy and risk requirements together. It also assesses the cost of obtaining additional evidence. Each result depends on the information visible to the recipient, the definition of failure and the operating conditions consistent with the evidence.
 
-The [language-model illustration](language-models.md) demonstrates how privacy, risk and cost interact in a single assessment.
+The [language-model illustration](language-models.md) examines the effect of access to a supporting passage on the privacy, reliability and cost of a decision.
 
-For a new assessment, the current stable package is **v2.2.0**. To reproduce a published finding, the relevant version is the one used in that study.
+The current stable package is **v2.2.0**. Reproduction of a published result requires the software version and inputs used in the corresponding study.
 
 <a id="stable-software"></a>
 
-## Which software should I install?
+<a id="which-software-should-i-install"></a>
 
-| Version | What can I check? | Downloads and supporting evidence |
+## Stable software and reproducibility
+
+| Version | Scope of assessment | Downloads and supporting evidence |
 | --- | --- | --- |
-| [2.2.0](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.2.0) · 30 December 2026 | Does a model meet the prediction and privacy requirements? [When is it worth asking for help?](joint.md) | [PyPI](https://pypi.org/project/certhead-ai/2.2.0/) · [Checksums](https://github.com/MohitKumarRostock/CertHead/blob/v2.2.0/release/2.2.0/SHA256SUMS) · [Installation check](https://github.com/MohitKumarRostock/CertHead/actions/runs/52704182027) |
-| [2.1.0](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.1.0) · 23 December 2026 | Did a prediction model meet [all nine requirements](certificates.md)? Why did the service select it, and when must it stop using it? | [PyPI](https://pypi.org/project/certhead-ai/2.1.0/) · [Zenodo](https://doi.org/10.5281/zenodo.25585259) · [PDF manual](https://mohitkumarrostock.github.io/CertHead/downloads/CertHead_2.1.0_Manual.pdf) · [HTML manual](https://mohitkumarrostock.github.io/CertHead/downloads/CertHead_2.1.0_Manual.html) |
+| [2.2.0](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.2.0) · 30 December 2026 | Privacy and performance of a prediction model. [Privacy, risk and cost of contacting a second source.](joint.md) | [PyPI](https://pypi.org/project/certhead-ai/2.2.0/) · [Checksums](https://github.com/MohitKumarRostock/CertHead/blob/v2.2.0/release/2.2.0/SHA256SUMS) · [Installation check](https://github.com/MohitKumarRostock/CertHead/actions/runs/52704182027) |
+| [2.1.0](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.1.0) · 23 December 2026 | Model selection under [all nine requirements](certificates.md) and the conditions for withholding predictions | [PyPI](https://pypi.org/project/certhead-ai/2.1.0/) · [Zenodo](https://doi.org/10.5281/zenodo.25585259) · [PDF manual](https://mohitkumarrostock.github.io/CertHead/downloads/CertHead_2.1.0_Manual.pdf) · [HTML manual](https://mohitkumarrostock.github.io/CertHead/downloads/CertHead_2.1.0_Manual.html) |
 
-Both versions use the package name `certhead-ai` on PyPI and the Python command `import certhead`. Separate environments keep the two installations apart. Reinstalling the software cannot undo a disclosure or restore the privacy allowance it used.
+Both distributions use the package name `certhead-ai` on PyPI and the statement `import certhead` in Python. Separate environments avoid conflicts. Reinstalling the software cannot reverse disclosure or restore a privacy allowance already used.
 
-The [v2.2.0 evaluation kit](evaluate.md) tests how a request for help affects privacy, errors and cost. The [v2.1.0 prediction kit](evaluation.md) reconstructs earlier decisions about which model to use. Each kit specifies its own inputs and how to report the results.
+The [v2.2.0 evaluation kit](evaluate.md) examines how contacting a second source affects privacy, errors and cost. The [v2.1.0 prediction kit](evaluation.md) reconstructs recorded model selection decisions. Each kit specifies its inputs and the evidence needed to report a result.
 
 <a id="joint-assessment-of-prediction-and-intervention"></a>
 
-## When can a second source improve an answer?
+<a id="when-can-a-second-source-improve-an-answer"></a>
 
-The [study of missing evidence](research-integrated.md) asks whether a particular rule for seeking help can keep failures and cost low enough when either source may lack a record. It examines errors, privacy, the number of calls and their cost. The [RC3 software and materials](https://github.com/MohitKumarRostock/CertHead/releases/tag/research-12.25-rc3) use version 0.1.0rc3. The [independent evaluation protocol](integrated-evaluation.md) explains how reviewers can record their conclusions before seeing worked examples.
+## The effect of missing evidence and shared errors
 
-The [study of shared errors](research-candidate.md) asks a different question. If both sources often make the same mistake, could **any** permitted rule meet the requirements? The [RC2 software](https://github.com/MohitKumarRostock/CertHead/releases/tag/research-12.19-rc2) uses version 0.1.0rc2 and has its own [evaluation protocol](research-evaluation.md).
+The [study of missing evidence](research-integrated.md) assesses a fixed rule for contacting a second source when either source may lack a supporting record. The assessment covers errors, disclosure, the frequency of consultations and their cost. The [RC3 software and materials](https://github.com/MohitKumarRostock/CertHead/releases/tag/research-12.25-rc3) use version 0.1.0rc3. The [independent evaluation protocol](integrated-evaluation.md) explains how reviewers can record their conclusions before consulting the worked examples.
 
-The distinction matters when an operator compares suppliers. Poor access at one site may justify a second source. Frequent mistakes shared by both sites can rule out that choice. A fair comparison uses the same cases, visible information, error measure and costs. It also specifies whether a single rule must work under every permitted condition or whether the service may choose a different rule once it knows the conditions.
+The [study of shared errors](research-candidate.md) establishes conditions under which **no** rule for choosing between two sources can meet the requirements. The [RC2 software](https://github.com/MohitKumarRostock/CertHead/releases/tag/research-12.19-rc2) uses version 0.1.0rc2 and has a separate [evaluation protocol](research-evaluation.md).
+
+A second source can improve access to a missing record, but it cannot correct an error that both sources share. Comparing the two approaches requires the same cases, observable information, error measure and costs. A valid comparison also specifies whether the service must choose a rule in advance or may select one after learning which operating conditions apply.
 
 <a id="decisions-with-imperfect-reference-judgments"></a>
 
-## What if some reference answers are wrong?
+<a id="what-if-some-reference-answers-are-wrong"></a>
 
-The [study of uncertain reference judgments](research-12.5.md) asks how errors in the answers used for comparison affect the decision to automate a task. A rule may work under one possible correction and fail under another. The report also describes a separate test of how a fixed service may perform on future requests.
+## Uncertainty in the reference answers
+
+The [study of uncertain reference judgments](research-12.5.md) examines the risk of processing cases automatically when the reference answers may contain errors. A decision rule can meet the risk limit under one correction and violate it under another. The report also gives a statistical test for future requests to a fixed service.
 
 [Research Release 12.5](https://github.com/MohitKumarRostock/CertHead/releases/tag/research-12.5-r1) · [Interactive study](https://mohitkumarrostock.github.io/CertHead/research/12.5/) · [First edition](https://github.com/MohitKumarRostock/CertHead/releases/tag/research-12.5)
 
@@ -45,16 +53,18 @@ The [study of uncertain reference judgments](research-12.5.md) asks how errors i
 
 ## Illustration with language models
 
-The [language-service study](https://mohitkumarrostock.github.io/CertHead/language-services/) asks what a request for human review reveals. It also counts failures among cases that receive no review. A privacy guarantee for the review instruction does not cover the words in an answer.
+The [language-service study](https://mohitkumarrostock.github.io/CertHead/language-services/) assesses what a referral for human review reveals to a coordinator. It also evaluates the probability of failure among cases that receive no review. The privacy guarantee concerns the referral instruction and excludes the answer text.
 
-In a laboratory illustration, MiniLM ranked sections of maintenance manuals. The expected share of requests requiring review rose from 18.58% to 20.29% when the mix of requests changed. The same language model then exceeded a 20% workload limit. A service team assessing its review capacity would need evidence about its own mix of requests.
+In a laboratory illustration, MiniLM ranked sections of maintenance manuals. The expected share of requests requiring review rose from 18.58% to 20.29% when the mix of requests changed. The same referral rule then exceeded a 20% workload limit. A service team assessing its review capacity would need evidence about its own mix of requests.
 
-A [separate cost illustration](intervention/cost.html) uses 2,147 recorded language-model judgments. Under the specified service assumptions, a small additional charge per call removes the minimum saving. Both illustrations show which assumptions matter when planning a study. Neither measures industrial performance or financial return.
+A [separate cost illustration](intervention/cost.html) uses 2,147 recorded language-model judgments. Under the assumed conditions, an increase in the fee for contacting a second source can eliminate the minimum expected saving. Both illustrations identify assumptions that a service team would need to test. Neither establishes industrial performance or financial return.
 
 [Research Release 12.0](https://github.com/MohitKumarRostock/CertHead/releases/tag/research-12.0) · [Report](https://mohitkumarrostock.github.io/CertHead/language-services/CertHead-Phase-12.0.pdf) · [Demonstration](https://mohitkumarrostock.github.io/CertHead/language-services/demo/)
 
 <a id="selection-of-a-reference"></a>
 
-## Which source should I cite?
+<a id="which-source-should-i-cite"></a>
 
-The [citation guide](citation.md) lists the original paper, software and research reports. An experimental finding belongs with the study that describes its data and design. To reproduce a software decision, another team needs the version, the inputs, a description of what the recipient can see and the verified record.
+## Selection of scientific and software references
+
+The [citation guide](citation.md) identifies the research paper, software and reports. A citation for an experimental finding should identify the study that describes its data and design. Reproduction requires the software version, inputs, a description of the information visible to the recipient and the verified record.

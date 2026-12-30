@@ -4,7 +4,7 @@
 
 # Software integrity and reproducible assessment
 
-A reproducible assessment needs the same software, evidence and requirements. A checksum is an identifier calculated from a file. A match with an independently trusted value helps confirm that the intended file arrived intact. Whether the assumptions fit a proposed application requires a separate assessment.
+Reproducing a CertHead result requires the software, evidence and assessment criteria used in the study. To check a download, calculate its checksum, a value derived from the contents of the file. Agreement with a checksum from a trusted independent source helps establish that the file is intact. A separate assessment must determine whether the study assumptions apply to a proposed service.
 
 <a id="joint-privacy-and-risk-assessment"></a>
 
@@ -12,18 +12,20 @@ A reproducible assessment needs the same software, evidence and requirements. A 
 
 ## Software distributions for version 2.2.0
 
-[GitHub](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.2.0) and [PyPI](https://pypi.org/project/certhead-ai/2.2.0/#files) provide the same two Python distributions for version 2.2.0. The wheel (`.whl`) is ready to install. The source archive (`.tar.gz`) contains the files used to build the package. The checksums below apply to those distributions. GitHub’s automatic snapshots of the repository have separate contents.
+[GitHub](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.2.0) and [PyPI](https://pypi.org/project/certhead-ai/2.2.0/#files) provide the same two Python distributions for version 2.2.0. The wheel (`.whl`) is ready to install. The source archive (`.tar.gz`) contains the files used to build the package. The checksums below identify these two files. GitHub generates separate archives of the repository with different contents.
 
 | Published file | SHA-256 |
 | --- | --- |
 | `certhead_ai-2.2.0-py3-none-any.whl` | `34b877b0195fbff6ab6b25bb210a21af5b30a1d0162ea59bc5a801474e7446e3` |
 | `certhead_ai-2.2.0.tar.gz` | `5e5fbb65790039c8b19399f815db572dee9bd39165df0e93d17d5056ad011e81` |
 
-The [reconstruction guide](release/2.2.0/README.md) identifies the 150 source inputs and the build environment. A [public installation test](https://github.com/MohitKumarRostock/CertHead/actions/runs/52704182027) checked the downloads and reproduced examples of supported, unresolved and excluded decisions.
+The [reconstruction guide](release/2.2.0/README.md) identifies the 150 source inputs and the build environment. A [public installation test](https://github.com/MohitKumarRostock/CertHead/actions/runs/52704182027) checked the downloads and reproduced all three assessment outcomes, namely supported, unresolved and excluded.
 
-[Native software tests](https://github.com/MohitKumarRostock/CertHead/actions/runs/52701237347) covered 14 combinations of operating system, processor and Python version, including tests of restoring version 2.1.0. The results describe software behavior on the tested systems. Assessing a service requires evidence from its operating environment.
+[Native software tests](https://github.com/MohitKumarRostock/CertHead/actions/runs/52701237347) covered 14 combinations of operating system, processor and Python version. They included checks on restoring version 2.1.0. These results establish how the tested software behaved on those systems. Evaluating an operational service requires evidence from its intended environment.
 
-The [example of a service asking for help](docs/joint.md) needs three files. The **case** describes the evidence. The **agreement** specifies what the observer can see and which requirements apply. The **record** contains the result. All three are needed for verification. A reviewer can verify a negative finding. Only a verified `supported` decision establishes that the rule qualifies for every distribution allowed by the case, under the stated agreement.
+In the [example of a service that consults a second source](docs/joint.md), the service decides whether to request a supporting record. Verification requires three files. The **case** describes the available evidence. The **agreement** defines what an observer can see and the requirements the decision rule must meet. The **record** contains the result.
+
+Verification can confirm any of the three outcomes. Only a verified `supported` decision establishes that the rule meets the requirements for every probability distribution allowed by the case and agreement.
 
 <a id="private-prediction-with-a-fixed-encoder"></a>
 
@@ -44,7 +46,7 @@ The [original GitHub distribution](https://github.com/MohitKumarRostock/CertHead
 
 ## Verification of the five model choices
 
-The [historical simulation](docs/verification.md) recorded which model qualified and when it had permission to predict. These commands require an installed distribution and unused output paths. The evidence identifier applies only to that simulation.
+The [historical simulation](docs/verification.md) recorded which model qualified in each period and when the service could issue predictions. The commands below verify that record using an installed distribution and new output paths. The evidence identifier applies only to this simulation.
 
 ~~~sh
 python -m pip check
@@ -55,7 +57,7 @@ python -m certhead verify --file evidence.json --id 3f91a281078ae67ec1ed8dbdd86a
 python -m certhead report --out wind.html
 ~~~
 
-The verifier reconstructs five decisions from 60 candidate reports and 3,461 event log entries. The selected model met all nine requirements in each period. Verification uses the published statistics without spending an additional privacy budget. A result of `deployable=false` means that the record confers no permission to issue predictions.
+The verifier reconstructs five decisions from 60 candidate reports and 3,461 event log entries. In each period, the selected model met all nine requirements. Because the verifier uses published statistics, this calculation consumes no additional privacy budget. The result `deployable=false` means that the record grants no permission to issue predictions.
 
 <a id="reproduction-of-research-studies"></a>
 
@@ -63,6 +65,6 @@ The verifier reconstructs five decisions from 60 candidate reports and 3,461 eve
 
 ## Reproducing the research studies
 
-The [release directory](docs/releases.md) identifies each study, the associated software and the scope of the empirical evidence. The research candidates use their own calculators. Separate environments protect the reproducibility of earlier calculations. Reinstallation cannot undo a disclosure or restore a privacy budget.
+The [release directory](docs/releases.md) identifies each study, its software and the scope of the empirical evidence. The research candidates use their own calculation programs. Separate environments allow evaluators to reproduce results with the corresponding software versions. Reinstalling software cannot reverse a disclosure or restore a privacy budget.
 
 [Scientific references and licensing](docs/citation.md) · [Third-party material](THIRD_PARTY.md) · [Confidential reporting](SECURITY.md)

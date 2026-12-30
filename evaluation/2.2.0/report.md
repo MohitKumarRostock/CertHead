@@ -1,25 +1,30 @@
-<a id="evaluation-record-for-certhead-220"></a>
 
-# What did the CertHead 2.2.0 evaluation establish?
+<a id="what-did-the-certhead-220-evaluation-establish"></a>
 
-A reviewer can use this local record for a mathematical derivation, a software check or an assessment of a proposed service. A result that contradicts expectations can be as useful as agreement. A small sample or interrupted attempt should appear with its limitations. Publication is optional.
+# Evaluation record for CertHead 2.2.0
+
+This local record documents a mathematical derivation, a software test or an assessment of a proposed service. It covers agreement and disagreement with expected results, interrupted attempts and limitations due to small samples. Publication is optional.
 
 <a id="plan-recorded-before-assessment"></a>
 
-## What did you plan to check?
+<a id="what-did-you-plan-to-check"></a>
+
+## Evaluation plan
 
 | Question before the evaluation | Evaluator’s record |
 | --- | --- |
-| When did you start? Which activity and kit did you choose? Give the archive checksum or source commit. | |
+| When did the assessment begin? Which activity, kit and archive checksum or source commit identify the assessment? | |
 | What question would the evaluation answer? What would count as success? | |
 | What ties to the project, funding or other interests could affect the review? | |
 | Which examples, answers, outputs or source code had you already seen? | |
 | Which method, assumptions and number of attempts did you plan? | |
-| What help did you expect from collaborators, software or AI tools? | |
+| What assistance did the plan anticipate from collaborators, software or AI tools? | |
 
 <a id="findings"></a>
 
-## What did you observe?
+<a id="what-did-you-observe"></a>
+
+## Observations and interpretation
 
 | Question after the evaluation | Evaluator’s record |
 | --- | --- |
@@ -31,12 +36,14 @@ A reviewer can use this local record for a mathematical derivation, a software c
 | Which assumptions about costs and evidence most affected the result? | |
 | Which claims does the evidence support? Where do uncertainty and limits remain? | |
 
-A mathematical review identifies the claims derived without prior knowledge of the results. Software output belongs in a separate record. For an application proposal, the local [study plan](field-plan.md) retains nonpublic details. The report should distinguish simulated results from observations of an operating service.
+A mathematical review identifies which conclusions the evaluator derived without prior knowledge of the results. A separate record documents the software output. For a proposed application, the local [study plan](field-plan.md) retains nonpublic details. The report distinguishes simulations from observations of an operating service.
 
 <a id="public-summary"></a>
 
-## Which findings can be shared?
+<a id="which-findings-can-be-shared"></a>
 
-The [public form](https://github.com/MohitKumarRostock/CertHead/issues/new?template=joint-evaluation.yml) publishes a voluntary summary under the contributor’s GitHub account. Private records, prompts, outputs, logs, commercial terms and information identifying users must stay out of the summary. A submission alone cannot establish independence. A reviewer must examine the supporting evidence before describing a study as independent.
+## Disclosure and consent
 
-The [private reporting procedure](https://github.com/MohitKumarRostock/CertHead/security/policy) covers suspected security or privacy issues, incorrect certificates and unauthorized predictions. These matters belong outside public reports.
+The [public form](https://github.com/MohitKumarRostock/CertHead/issues/new?template=joint-evaluation.yml) publishes a voluntary summary under the contributor’s GitHub account. The summary must exclude private records, prompts, outputs, logs, commercial terms and information identifying users. Any claim of independence requires review of the supporting evidence.
+
+Suspected security or privacy issues, incorrect certificates and unauthorized predictions require the [private reporting procedure](https://github.com/MohitKumarRostock/CertHead/security/policy). These matters must remain outside public reports.

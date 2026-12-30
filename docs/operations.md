@@ -4,11 +4,13 @@
 
 <a id="when-must-a-service-stop-or-resume-predictions"></a>
 
-# Monitoring a model’s permission to predict
+<a id="monitoring-a-models-permission-to-predict"></a>
 
-A service may have strong evidence that a model performed well last month but no evidence about recent requests. CertHead therefore distinguishes an **evaluation result**, which applies to a specified set of records, from **authorization**, which determines whether the service may issue a prediction now.
+# Authorization and monitoring of predictions
 
-Versions 2.1.0 and 2.2.0 check authorization on every request during **shadow evaluation**. The model runs alongside the existing process. Its predictions cannot influence actual decisions. The separate [assessment of a decision to request help](joint.md) in v2.2.0 grants no permission to operate a service.
+A model can meet all requirements on an earlier set of records even when evidence about current requests is unavailable. CertHead distinguishes the **evaluation result**, which applies to a specified set of records, from **authorization**, which determines whether the service may issue a prediction at a particular time.
+
+Versions 2.1.0 and 2.2.0 check authorization on every request during **shadow evaluation**. In this trial the model runs alongside the existing procedure, which retains control of operational decisions. The separate [assessment of a rule for obtaining evidence from a second source](joint.md) in v2.2.0 grants no permission to operate a service.
 
 <a id="what-recertification-checks"></a>
 
@@ -16,9 +18,9 @@ Versions 2.1.0 and 2.2.0 check authorization on every request during **shadow ev
 
 ## Evidence for continued use
 
-The same model may perform differently as the mix of requests changes. Each scheduled evaluation uses fresh records with known outcomes, called labels. None of these records may have appeared in an earlier set. The function that extracts features (the encoder) and the candidate models stay fixed.
+Model performance can change as the composition of requests changes. Each scheduled evaluation therefore uses fresh records with known outcomes, called labels. No record may have appeared in an earlier set. The function that extracts features (the encoder) and the candidate models remain fixed across evaluations.
 
-The plan allows one to five evaluations. Each time, CertHead checks all nine requirements for every candidate. It can renew permission for the current model, select a qualifying replacement or withhold predictions. The application must schedule checks for incoming labels. A delay can leave a model without permission to predict even though a reviewer can still verify its earlier results.
+The study plan allows one to five evaluations. At each evaluation, CertHead checks all nine requirements for every candidate. It can renew authorization for the current model, select a qualifying replacement or withhold predictions. The application must monitor the arrival of labels. A delay can allow authorization to expire even when the earlier results remain verifiable.
 
 <a id="before-the-first-request"></a>
 
@@ -26,10 +28,10 @@ The plan allows one to five evaluations. Each time, CertHead checks all nine req
 
 ## Responsibilities before the first request
 
-1. The encoder and task must match the approved plan. Screening, training and evaluation must use separate records. The [privacy ledger](privacy.md) records the budget used. It belongs in trusted local storage with the registry of record identifiers.
-2. Each evaluation set needs a delivery window and an ordered list of record identifiers. The plan and delivery schedule each have an identifier. Both identifiers need trusted copies separate from the files they verify. After the run starts, the operator also saves the initial history identifier (`tip`).
-3. One process writes the history. The site keeps labels, delivery confirmations and audit records in the trusted environment.
-4. Human review must remain available if labels arrive late, authorization expires or a model fails a check.
+1. Check that the encoder and task match the approved plan and that screening, training and evaluation use separate records. Keep the [privacy ledger](privacy.md), which records consumption of the privacy budget, in trusted local storage with the registry of record identifiers.
+2. Register a delivery window and an ordered list of record identifiers for each evaluation set. Keep trusted copies of the plan and delivery schedule identifiers separately from the files they verify. When the run starts, save the initial history identifier (`tip`).
+3. Allow only one process to write the history. Keep labels, delivery confirmations and audit records in the trusted environment.
+4. Arrange for human review if labels arrive late, authorization expires or a model fails a check.
 
 <a id="two-clocks-to-plan-for"></a>
 
@@ -41,7 +43,7 @@ The plan allows one to five evaluations. Each time, CertHead checks all nine req
 
 The **delivery window** sets the earliest and latest times at which an evaluation may begin. The **authorization lifetime** limits how long the service may predict after a qualifying decision. If authorization expires before the next decision, predictions must stop.
 
-The next evaluation can also interrupt predictions before the expiry time. As soon as the run enters `CHECKING`, the previous prediction client loses permission to issue predictions.
+A new evaluation may also interrupt predictions before authorization expires. The previous prediction client loses authorization as soon as the run enters `CHECKING`.
 
 **Illustration with historical measurements.** In the [wind power simulation](wind.md), an authorization issued at 00:00 UTC on 3 March 2015 lasted 95 days. It expired at 00:00 UTC on 6 June. The next decision occurred on 15 June. During the intervening nine days, the simulated service withheld 36 predictions.
 
@@ -53,11 +55,11 @@ The next evaluation can also interrupt predictions before the expiry time. As so
 
 ## Site policy after a missed deadline
 
-A deadline can pass while the current model still has permission to predict. If site policy requires an immediate stop, the application must enforce that rule on every request, alongside CertHead’s authorization check.
+A delivery deadline can pass while the model still has authorization to predict. If site policy requires predictions to stop at the deadline, the application must enforce that policy on every request alongside the CertHead authorization check.
 
-The scheduler tells the application whether it has completed the planned evaluations. The prediction interface checks whether a model may predict now. For example, the schedule can be complete after authorization expires. A monitoring error before evaluation begins can also leave authorization active.
+The scheduler reports whether the planned evaluations are complete. The prediction interface checks current authorization. These conditions can differ. For example, the schedule may be complete and authorization may have expired. Conversely, a monitoring error before an evaluation begins can leave authorization active.
 
-A [separate prototype](evidence.md#two-synthetic-tasks) blocked predictions after a monitoring error even though authorization remained active. The block persisted when the application reopened the database. Sites that need this control must implement and test it in their application. A useful test checks that every process withholds predictions and that people can still review cases.
+A [separate prototype](evidence.md#two-synthetic-tasks) prevented predictions after a monitoring error even while authorization remained active. The restriction persisted when the application reopened the database. Sites that require this behavior must implement it in their application and test that every process withholds predictions while human review remains available.
 
 <a id="register-delivery-windows"></a>
 
@@ -99,11 +101,11 @@ The manifest stores a checksum of each ordered list. The lists and manifest must
 
 ## Checking whether a batch is complete
 
-The application calls `poll` once for each check. CertHead installs no background service. Depending on the time and the state of the run, `poll` may call the three functions below. The application supplies each function. Its argument, `name`, identifies the scheduled evaluation.
+The application schedules each check by invoking `poll`. CertHead installs no background service. Depending on the time and the state of the run, `poll` may invoke the three functions below. The application supplies these functions. Their argument `name` identifies the scheduled evaluation.
 
 | Function | What the application supplies |
 |---|---|
-| `ready(name)` | `True` only once the batch has all labels and is fixed. Trusted delivery records must establish this without opening the measurements. Otherwise the function returns `False`. |
+| `ready(name)` | Returns `True` only when trusted delivery records establish that the batch is complete, includes all labels and is fixed. The check must leave the measurements unopened. Otherwise it returns `False`. |
 | `keys(name)` | The record identifiers in exactly the order registered for this batch. |
 | `rows(name)` | A sequence or iterator of `(key, input, label)` triples in the registered order. Only this function opens the measurements. |
 
@@ -125,7 +127,7 @@ The value of `result["status"]` determines the next step. Only `EARLY` and `WAIT
 
 | Result | Operator response |
 |---|---|
-| `EARLY` or `WAITING` | `EARLY` means the window has yet to open. `WAITING` means the batch is incomplete. Check again within the window. Neither result grants permission to predict. |
+| `EARLY` or `WAITING` | The window has yet to open (`EARLY`) or the batch is incomplete (`WAITING`). Check again within the window. Neither result grants permission to predict. |
 | `COMMITTED` | The evaluation is recorded. Save `result["tip"]` outside the run files and retire earlier prediction clients. Check the decision (`action`), the number of requirements met (`passed`) and the current permission (`state`). Only an active authorization permits a new client. |
 | `COMPLETE` | All planned evaluations have taken place. Authorization still needs checking on each request. Further evaluations require a separate study plan and privacy accounting. |
 | `STOPPED` | Screening ended the study before training. Preserve the result and continue human review. |
@@ -146,11 +148,11 @@ The live dashboard runs on the trusted computer. `TRACK` is the run directory, `
 python -m certhead.live20 TRACK --ledger LEDGER --id PLAN_ID --port 0
 ```
 
-The command prints a web address for use on the same computer. Port `0` lets the operating system choose an available local port. Ctrl+C stops the dashboard. The address, terminal output and browser history must remain confidential. Port forwarding would expose the interface and must remain disabled.
+The command displays a web address for use on the same computer. Port `0` allows the operating system to select an available local port. Press Ctrl+C to stop the dashboard. Keep the address, terminal output and browser history confidential. Disable port forwarding to avoid exposing the interface.
 
-Historical results and simulated clocks require [offline verification](verification.md). Opening a simulated run with today’s clock can permanently revoke its simulated authorization.
+Use [offline verification](verification.md) for historical results and simulated clocks. Opening a simulated run with the current system time can permanently revoke its simulated authorization.
 
-The upper panel checks current authorization every five seconds while the dashboard is visible. The lower panel shows recorded evaluations. Selecting an earlier period changes only the display. A refresh writes the observed time to the database, so it requires write access. It reads no raw measurements and uses no privacy budget.
+The upper panel checks current authorization every five seconds while the dashboard is visible. The lower panel shows recorded evaluations. Selecting an earlier period changes only the display. Each refresh requires write access to record the observed time in the database. It reads no raw measurements and consumes no privacy budget.
 
 | State | Meaning |
 |---|---|
@@ -170,13 +172,13 @@ The upper panel checks current authorization every five seconds while the dashbo
 
 ## Evidence required to replace a model
 
-At the first evaluation, CertHead considers only models that meet all nine requirements. It selects the one with the lowest upper bound on expected cost. A tie goes to the model with the smaller upper bound on prediction risk. If a tie remains, the smaller candidate index wins.
+At the first evaluation, CertHead considers only models that meet all nine requirements. It selects the model with the lowest upper bound on expected cost. If several models share this bound, CertHead selects the one with the smallest upper bound on prediction risk. The smaller candidate index resolves any remaining tie.
 
-Switching models later requires stronger evidence. A **paired evaluation** compares each alternative with the current model on the same records. Expected saving per record equals the current model’s expected cost minus the alternative’s. The lower bound on that saving must be strictly greater than `minimum_gain`.
+Replacing a model requires evidence of a sufficient reduction in cost. A **paired evaluation** compares each alternative with the current model on the same records. The expected saving per record equals the expected cost of the current model minus that of the alternative. The lower bound on this saving must exceed `minimum_gain`.
 
-CertHead records the highest-ranked qualifying candidate that clears this threshold. A switch requires that same candidate to meet all nine requirements and clear the threshold again at the next evaluation. Both evaluations must use identical cost weights. The candidates remain fixed. Retraining them requires a separate study.
+CertHead records the highest-ranked qualifying candidate whose lower bound exceeds the threshold. Replacement requires the same candidate to meet all nine requirements and exceed the threshold again at the next evaluation. The two evaluations must use identical cost weights and fixed candidates. Retraining requires a separate study.
 
-Two other decisions keep the same model. `RENEW` means it passed consecutive evaluations, even if permission expired between them. `RECERTIFY` means it qualified again after a recorded suspension. In either case the application needs a fresh prediction client using the latest history identifier.
+Two decisions retain the current model. `RENEW` indicates that it passed consecutive evaluations, even if permission expired between them. `RECERTIFY` indicates that it qualified again after a recorded suspension. Both decisions require the application to obtain a new prediction client using the latest history identifier.
 
 <a id="restoring-a-run-after-an-upgrade"></a>
 
@@ -184,7 +186,7 @@ Two other decisions keep the same model. `RENEW` means it passed consecutive eva
 
 ### Restoring a run after a restart
 
-A restart cannot restore expired permission. For a controlled restart, the operator stops all processes that issue predictions. The run then resumes with the same database and trusted plan identifier. CertHead retains the latest time it has ever observed (`high_water`), even across restarts.
+For a controlled restart, stop all processes that issue predictions and resume the run with the same database and trusted plan identifier. CertHead retains the latest time it has observed (`high_water`) across restarts. Restarting the service cannot restore expired authorization.
 
 | Expiry reason | Meaning |
 |---|---|

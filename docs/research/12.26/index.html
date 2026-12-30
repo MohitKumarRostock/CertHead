@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="When one site lacks a record, could another site help? CertHead tests when a rule for requesting help controls failures, disclosure and cost.">
+<meta name="description" content="CertHead evaluates whether consulting a second site for missing records can reduce failures while meeting privacy, capacity and cost requirements.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>The value of a second source | CertHead · Joint privacy and risk certification for trustworthy AI</title>
 <style>
@@ -27,35 +27,35 @@ footer{margin-top:22px}footer .bar{font-size:13px;color:#dcebea}details{margin-t
 <main>
 <div class="hero">
 <div><div class="tag">CertHead · Joint privacy and risk certification for trustworthy AI</div>
-<h1>Can a second source help when evidence is missing?</h1>
-<p class="lead">A second site may have a record the first site lacks. Asking for it can prevent a failure, but each call costs money and can reveal information. CertHead tests whether the same rule meets the privacy, risk and cost requirements even when some replies arrive late.</p>
+<h1>The value of a second source when evidence is missing</h1>
+<p class="lead">An AI service may need a supporting record before it can return an answer. If the first site lacks the record, a second site may be able to supply it. Contacting that site incurs a cost and may reveal that the record is missing. CertHead assesses whether a single rule for requesting records can meet privacy, risk, capacity and cost requirements despite delays.</p>
 <div class="links"><a class="primary" href="CertHead-Phase-12.25-Demonstration.html">Explore eight examples →</a><a href="CertHead-Phase-12.26.pdf">Software test results</a></div></div>
-<aside><div class="tag">Illustration with language models</div><h3>When a missing record counts as a failure</h3>
-<p>Both sites use the same language model to decide whether a passage supports a statement. The service must supply the judgment and the passage. A wrong judgment or a missing passage counts as a failure. The study assumes that each site lacks the passage on 12% of requests, that both lack it on at most 2% and that at most 5% of calls arrive late.</p>
+<aside><div class="tag">Illustration with language models</div><h3>Evidence required for a response</h3>
+<p>A language model judges whether a passage supports a statement. Both sites use the same judgment. The service must return the judgment and the passage. An incorrect judgment or a missing passage counts as a failure. The study assumes that each site lacks the passage on 12% of requests, that both lack it on at most 2% and that at most 5% of responses from the second site arrive late.</p>
 <div class="chart" role="img" aria-label="Worst expected failure on 2,147 SNLI cases. First site alone 17.118 percent. With the rule for calling the second site 16.410 percent. Common scale from zero to twenty percent.">
 <div class="line">First site alone <b>17.118%</b></div><div class="strip"><div style="width:85.59%"></div></div>
-<div class="line">With the rule for calls <b>16.410%</b></div><div class="strip"><div class="accent" style="width:82.05%"></div></div>
+<div class="line">With the second site available <b>16.410%</b></div><div class="strip"><div class="accent" style="width:82.05%"></div></div>
 <div class="line"><span>0%</span><span>Failure limit 20%</span></div></div>
-<p class="note">The bars show the highest expected failure rates on 2,147 Stanford Natural Language Inference (SNLI) cases under the assumed conditions. On 1,000 cases from another dataset, SciTail, the rule failed at least one requirement. These results cannot predict performance in a working service.</p></aside>
+<p class="note">The bars show the highest expected failure rates for 2,147 Stanford Natural Language Inference (SNLI) cases under the study assumptions. On a separate set of 1,000 SciTail cases, the rule failed at least one requirement. Performance in an operating service remains unmeasured.</p></aside>
 </div>
-<section id="method"><div class="tag">Framework</div><h2>What does the evidence establish?</h2>
-<div class="cols"><article><h3>What can the recipient learn?</h3><p>The recipient sees messages that include random variation and the instruction they produce. Changing a single binary input can make any visible event at most four times as likely, in either direction. The limit covers one decision. It excludes prompts, answers, logs and repeated use.</p></article>
-<article><h3>When is the call worth its cost?</h3><p>The rule must limit prediction error and failures, both overall and among requests without a call. It must stay within the call budget and cost less than using either site alone. A late call can incur the full charge without preventing a failure. Costs use units of one failure. Financial returns require separate evidence.</p></article>
-<article><h3>What if the evidence is incomplete?</h3><p>The evidence can support the rule, show a violation or leave the question open. In a restricted model, a separate calculation checks whether any one distribution of cases fits the evidence and meets all five requirements at once.</p></article></div></section>
-<section id="review"><div class="grid"><div><div class="tag">Independent review</div><h2>Can you predict the decisions?</h2><p>The review package includes eight artificial cases without solutions. Reviewers record any answers they have already seen. They give their predictions to another person for safekeeping before opening the worked examples and report every disagreement.</p>
+<section id="method"><div class="tag">Framework</div><h2>Joint assessment of a decision rule</h2>
+<div class="cols"><article><h3>Information available to the recipient</h3><p>The recipient observes randomized messages and the resulting instruction. The instruction specifies which case, if any, the service refers to the second site. Changing one binary input can increase the probability of any observable event by a factor of at most four in either direction. The limit covers one decision. It excludes prompts, answers, logs and repeated use.</p></article>
+<article><h3>Risk, capacity and cost</h3><p>The assessment considers the accuracy of predicted failure probabilities and the failure rates overall and among requests without consultation. The rule must respect the limit on consultations and cost less than each site used alone. A late response may incur the full charge without preventing a failure. The cost unit is the cost of one failure. Financial returns require separate evidence.</p></article>
+<article><h3>Incomplete evidence</h3><p>The evidence may support the rule, establish a violation or leave the decision unresolved. For a restricted model, a separate calculation tests whether any distribution of cases consistent with the evidence satisfies all five performance requirements simultaneously.</p></article></div></section>
+<section id="review"><div class="grid"><div><div class="tag">Independent review</div><h2>Independent predictions for eight cases</h2><p>The review package contains eight synthetic cases without solutions. Reviewers disclose any results they have already seen and submit their predictions to a separate custodian before consulting the solutions. They then report each disagreement.</p>
 <div class="links"><a href="CertHead-Phase-12.26-Review.zip">Reviewer package</a><a href="CertHead-Phase-12.26-Methods.zip">Reproduction methods</a><a href="../../integrated-evaluation.html">How to participate</a></div></div>
-<div class="notice"><h3>What the project checked</h3><p>Two programs agreed on the bounds for call rates and the distance from each performance limit for 95 inputs. The project also ran the models again on the specified inputs. Independent replication and field performance require separate evidence.</p><p>The experiment uses the <a href="https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.1.0">v2.1.0 predictor</a>. The <a href="../../joint.html">v2.2.0 joint assessment</a> uses different assumptions. Neither result authorizes deployment.</p></div></div></section>
+<div class="notice"><h3>Scope of software verification</h3><p>For 95 inputs, two programs agreed on the bounds for the frequency of consultations and the difference between each performance measure and its limit. The project also repeated the model calculations on the specified inputs. Independent replication and field performance require separate evidence.</p><p>The experiment uses the <a href="https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.1.0">v2.1.0 predictor</a>. The <a href="../../joint.html">v2.2.0 joint assessment</a> uses different assumptions. Neither result authorizes deployment.</p></div></div></section>
 <section id="files"><div class="grid"><div><div class="tag">Research materials</div><h2>Software and studies</h2><ul>
 <li><a href="CertHead-Phase-12.25-RC3.zip">Complete software kit</a><span>ZIP · 0.1.0rc3</span></li>
 <li><a href="CertHead-Phase-12.25.pdf">Joint certification for decision services</a><span>PDF · 12.25</span></li>
 <li><a href="CertHead-Phase-12.26.pdf">Software checks and limits of the evidence</a><span>PDF · 12.26</span></li>
 <li><a href="SHA256SUMS.txt">File checksums</a><a href="ATTRIBUTION.txt">Attribution</a></li>
 </ul></div>
-<div><h3>How to check a result offline</h3><p>The archive should match a checksum from a trusted source. The commands below run from the extracted folder with CPython 3.12 or 3.13. No installation is needed.</p>
+<div><h3>Offline verification</h3><p>Compare the checksum of the downloaded archive with a trusted reference. If the two match, run the commands from the extracted folder with CPython 3.12 or 3.13. The software requires no installation.</p>
 <pre class="code">python -ISB run.py demo access --summary
 python -ISB run.py demo science --summary
 python -ISB check.py --full</pre>
-<details><summary>What does verification establish?</summary><p>The verifier checks that the decision follows from the recorded inputs. A correct calculation can show that the rule fails.</p></details></div></div></section>
+<details><summary>Interpretation of the result</summary><p>The verifier checks whether the decision follows from the recorded inputs. Verification can succeed even when the rule fails a requirement.</p></details></div></div></section>
 </main>
 <footer><div class="bar"><span>CertHead · Research software 0.1.0rc3 · Studies 12.25 and 12.26</span><a href="https://github.com/MohitKumarRostock/CertHead">Project repository</a></div></footer>
 </body></html>

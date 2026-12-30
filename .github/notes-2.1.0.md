@@ -4,11 +4,13 @@
 
 # CertHead · Joint privacy and risk certification for trustworthy AI
 
-## Which prediction model can a service use?
+<a id="which-prediction-model-can-a-service-use"></a>
 
-CertHead v2.1.0 evaluates prediction models for two tasks. A model can choose between two labels or predict a number within a specified range. For either task, a single model must meet the privacy and performance requirements together.
+## Model selection and authorization
 
-An existing model, the **encoder**, converts each input into numbers. Its parameters stay fixed. A smaller model, the **prediction head**, learns to predict the target from those numbers. A certificate records the evidence for selecting a head. A separate check determines whether the service may use that head for a particular request.
+CertHead v2.1.0 assesses whether a prediction model meets privacy and performance requirements for a specified task. The task may be binary classification, which distinguishes between two categories, or bounded regression, which estimates a number within a specified range.
+
+An **encoder** converts each input into numerical features. Its parameters remain fixed while a smaller model, the **prediction head**, learns to predict the target from those features. A certificate records the evidence for selecting a prediction head. The service must also establish whether it has permission to use the selected head for each request.
 
 [User guide](https://mohitkumarrostock.github.io/CertHead/) · [Model selection and authorization](https://mohitkumarrostock.github.io/CertHead/explorer.html) · [Scientific foundations](https://mohitkumarrostock.github.io/CertHead/foundations.html)
 
@@ -18,30 +20,36 @@ An existing model, the **encoder**, converts each input into numbers. Its parame
 
 <a id="what-do-the-nine-certificates-establish"></a>
 
-## What do the nine checks establish?
+<a id="what-do-the-nine-checks-establish"></a>
 
-One model must pass all nine checks in the same evaluation. Seven concern expected performance on a fixed set of cases with known answers. Random noise protects individual records but makes the assessment uncertain. With the screening and evaluation records held fixed, the probability that all seven performance bounds hold together is at least 96% over the added noise. This percentage does not measure accuracy on future cases.
+## Performance bounds and privacy guarantees
 
-The other two checks concern privacy. They limit how much more likely a recipient is to observe the same result after a protected input changes. For a privacy parameter ε, the probability of any observable event can increase by at most a factor of exp(ε). The bound applies in both directions. Neither comparison allows an additional probability term, so δ = 0.
+One model must meet nine requirements in the same evaluation. Seven concern expected performance on records with known outcomes. These requirements cover prediction error, improvement over a reference model, identification of positive cases, false alarms, cost and review workload.
+
+The assessment uses random noise to protect individual records. When the screening and evaluation records are held fixed, the probability that all seven performance bounds hold together is at least 96% over this noise. This percentage gives no estimate of prediction accuracy on future cases.
+
+The two privacy requirements limit the effect of a change in one record or input on what a recipient observes. For a privacy parameter ε, the probability of any observable event in either case is at most exp(ε) times its probability in the other. Both guarantees use pure differential privacy, with no additive allowance (δ = 0).
 
 - **Central differential privacy** limits disclosure during screening, training and evaluation. The comparison replaces one record at a fixed position in one of the datasets. The datasets share no records. The limit is ε ≤ 1.
 - **Local differential privacy** limits what a single authorized message reveals. A fixed model uses randomness to produce the message. The comparison changes the input. The limit is ε ≤ 2.
 
-A model that passed all nine checks can later lose permission to issue predictions. Each request requires current authorization and enough unused privacy allowance. Checking a past decision uses no additional allowance and grants no new permission.
+Qualification establishes that the model met the requirements at the time of assessment. Each subsequent prediction requires current authorization and sufficient privacy allowance. Verification of a past decision consumes no additional privacy allowance and grants no permission to predict.
 
 ## Illustration with a language model
 
-A service could use a language model to represent a support request numerically. A prediction head could then estimate whether the request needs specialist review. An operator could compare the estimate with expert judgments. A separate capacity assessment would ask whether staff can handle the expected number of referrals.
+A possible application is the referral of customer requests to specialists. A language model could produce numerical features for each request. A prediction head could use these features to estimate whether specialist review is necessary. Expert judgments would provide reference outcomes for evaluating the predictions. The expected referral rate would inform staffing estimates.
 
-This example describes a possible application. A privacy bound for the randomized prediction message does not protect the text if the service also sends the original request. Performance on new requests and staffing needs would require evidence from the intended service.
+The privacy guarantee for a randomized prediction message does not extend to the original request if the service transmits its text. Performance on new requests and the probability of exceeding review capacity would require evidence from the intended service.
 
 <a id="try-the-verifier"></a>
 
 <a id="verify-model-selection-and-authorization"></a>
 
-## How to check a past decision
+<a id="how-to-check-a-past-decision"></a>
 
-The example below uses the wheel, a Python installation file attached to the GitHub release. The commands run in a new virtual environment with Python 3.10 or later. The software needs no third-party packages to run. The final command creates a report that opens in a browser.
+## Verification of a recorded decision
+
+The following commands install the attached Python installation file, called a wheel, in a new virtual environment with Python 3.10 or later. The package has no third-party runtime dependencies. The final command creates an HTML report for inspection in a browser.
 
 ```sh
 python -m pip install --no-index certhead-2.1.0-py3-none-any.whl
@@ -51,13 +59,15 @@ python -m certhead report --out report.html
 
 ## Illustration with historical wind measurements
 
-In each of five simulated periods, the selected model met all nine requirements. When authorization expired before the third decision, the service withheld 36 predictions. The third evaluation in `report.html` explains why the service changed models even though the previous one still met the requirements.
+The study simulated model selection for wind power prediction over five periods. The selected model met all nine requirements in every period. Authorization expired before the third selection decision, so the service withheld 36 predictions. The third assessment in `report.html` explains why another model was selected even though the previous model still qualified.
 
-The study used historical wind measurements, assumed costs and simulated delays before measured power values became available. It provides no authorization for equipment control. The source repository at the v2.1.0 tag also includes [synthetic examples](https://github.com/MohitKumarRostock/CertHead/tree/v2.1.0/examples/).
+The study combined historical wind measurements with assumed costs and simulated delays in receiving measured power values. The simulation confers no permission to control equipment. The v2.1.0 source repository also contains [synthetic examples](https://github.com/MohitKumarRostock/CertHead/tree/v2.1.0/examples/).
 
 <a id="cite-the-work"></a>
 
-## Which sources should I cite?
+<a id="which-sources-should-i-cite"></a>
+
+## Scientific and software references
 
 **Software** · Mohit Kumar (2026). [CertHead v2.1.0](https://github.com/MohitKumarRostock/CertHead/blob/v2.1.0/CITATION.cff). [Software DOI](https://doi.org/10.5281/zenodo.25585259).
 
