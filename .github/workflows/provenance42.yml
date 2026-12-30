@@ -1,0 +1,34 @@
+name: Check historical evidence provenance
+on:
+  push:
+    branches: ["qualification/phase-12.42"]
+    paths: [".github/workflows/provenance42.yml"]
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.repository == 'MohitKumarRostock/CertHead'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Compare the upstream archive without retaining measurements
+        run: |
+          python3 -IB - <<'PY'
+          import urllib.request, tempfile, zipfile, hashlib, json, shutil
+          url = 'https://raw.githubusercontent.com/NatLabRockies/OpenOA/9bfc7a3dc542b17bbfc06b692dbfb8b23c754975/examples/data/la_haute_borne.zip'
+          with tempfile.TemporaryFile() as f:
+              with urllib.request.urlopen(url, timeout=120) as stream:
+                  shutil.copyfileobj(stream,f)
+              size=f.tell()
+              f.seek(0)
+              digest=hashlib.file_digest(f,'sha256').hexdigest()
+              print('Archive', url, digest, size)
+              if digest!='be5ea66a3355286e491f5618250dc83e85252a8cb337748d7ba19edc50df6138':
+                  raise ValueError('The archive differs from the historical source')
+              with zipfile.ZipFile(f) as z:
+                  members = [x for x in z.infolist() if x.filename.split('/')[-1]=='la-haute-borne-data-2014-2015.csv']
+                  if len(members)!=1: raise ValueError('Missing member')
+                  info=members[0]
+                  print('Member',info.filename,info.date_time,info.file_size)
+                  print('Notices',[n for n in z.namelist() if any(v in n.lower() for v in ['licen','readme','notice'])])
+          PY
