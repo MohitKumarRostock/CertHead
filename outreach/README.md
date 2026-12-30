@@ -1,16 +1,22 @@
-# CertHead — Risk and Privacy Certificates for Trustworthy AI
+<a id="certhead-risk-and-privacy-certificates-for-trustworthy-ai"></a>
 
-CertHead assesses privacy and risk for a specified prediction or intervention. Each assessment identifies the records or requests it covers, what each recipient observes and the conditions the model or service must meet.
+# What can you learn from the CertHead examples?
 
-The [browser demonstration](https://mohitkumarrostock.github.io/CertHead/demo/) illustrates the prediction assessment in v2.1.0. A task-specific model, called a prediction head, uses features from a fixed encoder for binary classification or bounded regression. Version 2.2.0 retains these tools and adds a [joint assessment of an intervention](../docs/joint.md).
+A prediction can be accurate and still reveal information about a person. A rule for asking for help can reduce errors and still cost too much. The demonstrations show how to compare those outcomes for the same decision. The [introductory guide](../docs/guide.md) explains how to read a certificate.
 
-## What does CertHead certify?
+The [browser demonstration](https://mohitkumarrostock.github.io/CertHead/demo/) illustrates the prediction assessment in v2.1.0. A fixed part of a model, the encoder, converts inputs to numbers called features. A smaller model, the prediction head, then chooses one of two categories or estimates a number within a specified range. Version 2.2.0 retains these tools and also asks [when a service should call a second source](../docs/joint.md).
 
-A prediction head must meet all nine requirements in a single evaluation to qualify. Seven certificates give confidence bounds on expected performance on fixed labeled records. Two establish differential privacy. A failed or inconclusive result prevents qualification. The service checks authorization separately before issuing each prediction.
+<a id="what-does-certhead-certify"></a>
+
+## Which decisions can I explore?
+
+A prediction model must pass nine checks in one evaluation. Seven measure performance on a fixed set of records with known answers. Two limit how much the probability of a message or a released statistic can change when one protected input changes. These are differential privacy guarantees. A failed or inconclusive result prevents qualification. The service checks authorization separately before issuing each prediction.
 
 Both the [GitHub Pages demonstration](https://mohitkumarrostock.github.io/CertHead/demo/) and the [Hugging Face Space](https://huggingface.co/spaces/MohitKumarRostock/CertHead) include a **Nine certificates** view. The Space opens on **Joint assessment**, which compares three verified intervention decisions. The **Assumptions and limits** view explains the conditions for each guarantee. The **Privacy and risk** view illustrates how one randomized message determines both a prediction score and a review decision.
 
-## Under what assumptions do the guarantees hold?
+<a id="under-what-assumptions-do-the-guarantees-hold"></a>
+
+## When do the results apply?
 
 For the prediction assessment, the study team fixes the encoder, preprocessing, features and evaluation plan independently of the protected records. Screening, training and each scheduled evaluation use disjoint sets of records. Central differential privacy covers replacement of one record at a fixed position. Local differential privacy covers one authorized message under a fixed model. The input and its features remain on the trusted device.
 
@@ -22,13 +28,15 @@ For fixed screening and evaluation records, the seven performance bounds hold si
 
 The **Experiments** view presents a question before showing the calculation.
 
-1. **Prediction error.** Certificate 1 bounds the average expected squared error over labeled records. A randomized message determines the prediction score. For one input with a known label, the experiment compares the expected squared error with the squared error of the mean score.
+1. **Prediction error.** In the first check, each error is squared before averaging. This gives larger errors more weight. A randomized message determines the prediction score. For one input with a known label, the experiment compares the expected squared error with the squared error of the mean score.
 2. **Human review capacity.** Certificate 9 bounds the expected fraction flagged for review. A separate calculation addresses staffing. A team reviews cases from a batch of 100 inputs. The experiment calculates how many review slots the team needs to keep the probability of excess demand at or below 5%.
 3. **Delayed labels.** If authorization expires before the next decision, the service withholds predictions. A simulation with historical wind turbine measurements illustrates how the delay affects the number withheld.
 
 The first two experiments use synthetic data. The wind study simulated a 14-day delay in receiving labels for the third evaluation. The measured power value for each issued prediction arrived after a separate simulated delay of 48 hours. Other delay settings are hypothetical. All calculations run in the browser. The demonstration accepts no uploads, sends no answers to a server and cannot authorize predictions.
 
-## How does the composition of a batch affect review demand?
+<a id="how-does-the-composition-of-a-batch-affect-review-demand"></a>
+
+## Why does the number of cases sent to review vary?
 
 The **Workload limit** view compares a confidence bound with the limit specified in the evaluation plan. The **Review demand** view calculates how often demand exceeds the number of available slots in a fixed batch.
 
@@ -40,7 +48,9 @@ The **20 upper inputs and 28 slots** option in **Review demand** reproduces the 
 
 <a id="how-can-a-reader-verify-the-results"></a>
 
-## How can a reader verify model selection decisions?
+<a id="how-can-a-reader-verify-model-selection-decisions"></a>
+
+## Could another team reproduce the model choices?
 
 The **Model selection** view distinguishes qualification from the decision to authorize a model. The [reproduction guide](../docs/reproduce.md) explains how to reconstruct the recorded decisions and test whether the verifier detects a change to a copy of the evidence. Reproducing a decision cannot authorize a prediction.
 
@@ -55,7 +65,9 @@ python -I outreach/space/check.py
 
 The check uses no additional privacy budget.
 
-## How does the mix of requests affect expected review workload?
+<a id="how-does-the-mix-of-requests-affect-expected-review-workload"></a>
+
+## How does the mix of requests affect the number of reviews?
 
 The [archived research study on language services](https://mohitkumarrostock.github.io/CertHead/language-services/) examines the information disclosed by a review instruction and by an assessment decision. The study limits the expected review rate to 20% and the failure probability among unreviewed requests to 5%. The [research demonstration](https://mohitkumarrostock.github.io/CertHead/language-services/demo/) varies the distribution of requests. It specifies no number of review slots and issues no certificate.
 

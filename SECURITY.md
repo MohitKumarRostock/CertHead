@@ -1,12 +1,14 @@
 # Security and privacy reporting
 
-Report suspected data disclosure, incorrect certification, unauthorized predictions, discrepancies in the privacy ledger or tampering with the software through a private channel. During a shadow evaluation, operators remain responsible for equipment control. A CertHead evaluation gives no permission to automate those decisions.
+Please report a suspected disclosure, incorrect certificate, unauthorized prediction or change to the software privately. The same applies if the record of privacy spending, called the privacy ledger, appears incorrect. During a shadow evaluation the model runs alongside the regular process. Operators retain control of the equipment. A CertHead evaluation gives no permission to automate those decisions.
 
-## Confidential reporting
+<a id="confidential-reporting"></a>
+
+## Where should I report a concern?
 
 For suspected software vulnerabilities, use [Report a vulnerability](https://github.com/MohitKumarRostock/CertHead/security/advisories/new) under the repository’s Security tab. For an incident at a participating site, contact the organization responsible for the evaluation through its designated private channel. If the GitHub option is unavailable, arrange a private route with the project owner before sending details. Keep sensitive information out of public issues, discussions, pull requests and build logs.
 
-A report should contain only information the sender has permission to share. For an intervention assessment, identify the rule, the intended observation and the affected requirement. A synthetic example can illustrate a discrepancy without disclosing the original case or agreement.
+A report should contain only information the sender has permission to share. For a rule that asks for help, describe when the call should occur, what others should be able to see and which requirement may have failed. A synthetic example can illustrate a discrepancy without disclosing the original case or agreement.
 
 - Identify the package version and installation method. Include the source commit or the checksum of the installation file if available.
 - Name the affected component. Describe what you expected and what happened.
@@ -15,7 +17,9 @@ A report should contain only information the sender has permission to share. For
 
 Exclude raw inputs, labels, lists of record identifiers, input tokens, customer identifiers, ledger copies, authentication headers, live monitor URLs and private traces. If the investigation requires additional evidence, agree on who may receive it, how to transfer it and how long to retain it.
 
-## Containment and recovery
+<a id="containment-and-recovery"></a>
+
+## How should an operator respond?
 
 1. Stop processing affected requests. Pause scheduled evaluations and any pending publication. Route decisions to human review. A warning on the dashboard cannot prevent a device from transmitting a message.
 2. Restrict access to the current privacy ledger, evidence directory, source commit and trusted identifiers. Preserve these records. Stop all affected processes before attempting recovery. An interrupted operation may already have consumed its privacy budget.

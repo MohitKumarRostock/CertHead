@@ -1,30 +1,44 @@
-# Joint privacy and risk certification for trustworthy AI
+<a id="joint-privacy-and-risk-certification-for-trustworthy-ai"></a>
+
+# When do shared mistakes rule out a second opinion?
 
 **Research software RC2 · `certhead-unified 0.1.0rc2` · 29 December 2026**
 
-Can a service improve on two procedures used separately when it can ask for help on at most one case in five? The [RC2 study](https://mohitkumarrostock.github.io/CertHead/research/12.19/) identifies situations in which no permitted rule can meet the privacy, error and cost requirements. The experiment uses the [v2.1.0 predictor](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.1.0).
+If two sources give the wrong answer to the same question, choosing between them cannot correct the mistake. How often can that happen before every rule for requesting help fails? The [RC2 study](https://mohitkumarrostock.github.io/CertHead/research/12.19/) examines that limit. Its experiment uses the [v2.1.0 predictor](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.1.0).
 
 [Review protocol](https://mohitkumarrostock.github.io/CertHead/research-evaluation.html) · [Manuscript](https://mohitkumarrostock.github.io/CertHead/research/12.19/CertHead-Phase-12.19.pdf) · [Interactive evidence](https://mohitkumarrostock.github.io/CertHead/research/12.19/CertHead-Phase-12.19-Explorer.html) · [Offline research kit](https://mohitkumarrostock.github.io/CertHead/research/12.19/CertHead-Phase-12.19-RC2.zip) · [Source and checksums](https://github.com/MohitKumarRostock/CertHead/tree/main/research/12.19)
 
-## Decision and observation
+<a id="decision-and-observation"></a>
 
-Two procedures propose answers for each case in a fixed register. Five independent draws with replacement form a batch. A rule can select one position for intervention or skip the call. Each case has a binary indicator of eligibility.
+## What can the service decide, and what can the recipient see?
 
-The observer sees the instruction. For two inputs that differ in one eligibility indicator, the probability of each instruction under either input must be at most four times its probability under the other. Overall error and error among cases without a call must each be strictly below 20%. The rule must also meet the capacity limits and cost less than either procedure used alone. The assessment covers every permitted change to the reference answers.
+Each case on a fixed list has two proposed answers. The service draws five cases independently, returning each case to the list before the next draw. An indicator marks each case as eligible or ineligible for help. A rule uses randomness to select one of the five positions for a call or to skip the call.
 
-A preliminary test examines necessary conditions for each way of assigning eligibility. If the test excludes every assignment, the family is infeasible. Other cases require a full assessment. On 120 artificial registers, exact optimization confirmed all 79 preliminary exclusions. Of the remaining 41 registers, 35 admitted a feasible rule and six did not.
+The recipient sees only the instruction. Consider changing the eligibility of just one position. Each possible instruction must be at most four times as likely after that change as before. The same limit applies in reverse.
 
-A shared error occurs when both procedures give the wrong answer. Under the study’s intervention, capacity and price assumptions, the largest feasible share of shared errors for fixed reference answers and registers of at most 5,000 cases is 342/1,801. In the 1,801-case example, replacing one correct agreement with a shared error increases the count from 342 to 343 and makes the requirements infeasible.
+A rule must keep the error rate below 20% both overall and among cases without a call. It must stay within the limits on calls and cost less than using either source alone. These requirements must hold for every correction to the reference answers that the study allows.
+
+## How often can the preliminary test rule out every option?
+
+For each way to assign eligibility, a preliminary test checks conditions that any successful rule must meet. If every assignment fails, the search can stop. Otherwise a full calculation is needed.
+
+The preliminary test ruled out every option for 79 of 120 artificial lists of cases. The full calculation confirmed all 79 exclusions. Of the remaining 41 lists, 35 allowed a rule that met every requirement and six did not.
+
+Under the study’s assumptions about calls, capacity and prices, the largest share of shared mistakes that still allows a solution is **342/1,801**. This result assumes fixed reference answers and lists of at most 5,000 cases. On the example list of 1,801 cases, changing one case from two correct answers to two wrong ones raises the count to 343. No permitted rule then works.
 
 ## Illustration with language models
 
-Two quantized FLAN-T5 models each ranked three fixed responses. A prediction model estimated the probability of a primary error. The observer in this experiment saw five randomized messages and the instruction derived from them. With the predictor and decision rule fixed, the same factor of four applies to that observation when one assigned bit changes. The result excludes fitting records, prompts, response text and logs.
+Two FLAN-T5 models ranked three prepared responses to each request. Both models used reduced numerical precision. A predictor estimated how likely the first model was to make a mistake.
 
-The two models were both wrong on five of 15 artificial assessment requests in one presentation order and four in the other. A rule that selects between their answers cannot correct a shared error. Even the smaller count implies an error rate of at least 4/15, above 20%. The two presentations used the same cases. This experiment gives no population risk bound for free-form generation.
+In this experiment, the recipient could see five randomized messages as well as the instruction based on them. With the predictor and rule held fixed, changing one assigned binary value still gives a factor of four for this combined observation. This comparison leaves out training records, prompts, response text and logs.
 
-## Reproducibility and independent review
+On the same 15 artificial requests, the two models were both wrong five times in one presentation order and four times in the other. Even four shared mistakes force an error rate of at least 4/15, above the 20% limit. These counts cannot establish a population error bound for newly generated answers.
 
-The [offline kit](https://mohitkumarrostock.github.io/CertHead/research/12.19/CertHead-Phase-12.19-RC2.zip) contains three versioned Python wheels, source files, proofs, tests and recorded evidence. The commands run from a clean extraction with CPython 3.12 or 3.13 and require no installation.
+<a id="reproducibility-and-independent-review"></a>
+
+## How can another team check the findings?
+
+The [offline kit](https://mohitkumarrostock.github.io/CertHead/research/12.19/CertHead-Phase-12.19-RC2.zip) includes three Python installation files called wheels, source code, proofs, tests and recorded results. The commands below run from the top level of a freshly extracted kit with CPython 3.12 or 3.13. They need no installation.
 
 ```sh
 python -ISB check.py --quick
@@ -32,12 +46,12 @@ python -ISB run.py pipeline
 python -ISB check.py
 ```
 
-The browser displays stored results. The commands recompute decisions from recorded scores. Running the models again requires separate local files. The project tested the software on one Linux host. These checks establish neither external replication nor prospective service performance. The [review protocol](evaluation/README.md) provides a procedure for recording predictions before execution and retaining any disagreements.
+The browser shows saved results. The commands recalculate the decisions from saved scores. Running the models again requires additional local files. The project tested the software on one Linux computer. External replication and performance on future requests remain open questions. The [review protocol](evaluation/README.md) explains how to record a prediction before running the software and how to report a disagreement.
 
-[Risk under imperfect reference information](../12.5/README.md) · [RC3 study](../12.26/README.md) · [Fixed-encoder prediction](../../docs/certificates.md) · [Joint assessment in v2.2.0](../../docs/joint.md) · [Citation and reuse](../../docs/citation.md)
+[When reference answers may be wrong](../12.5/README.md) · [RC3 study](../12.26/README.md) · [Prediction with an existing feature extractor](../../docs/certificates.md) · [Privacy, risk and cost in v2.2.0](../../docs/joint.md) · [Citation and reuse](../../docs/citation.md)
 
 ## Contents of this release
 
 [Source code](kit/source) · [Research kit](kit) · [Scientific findings](RELEASE.md) · [Checksums](SHA256SUMS) · [Software tests](qualification) · [Third-party materials](kit/THIRD_PARTY.md)
 
-The ZIP archive identifies the software and inputs for reproduction. The qualification records describe tests by the project team. Completed evaluation forms and the coordinator’s intake records belong in a private return channel.
+The ZIP archive contains the software and inputs used for the calculations. The test records describe the project’s own checks. Evaluators and coordinators exchange completed forms and assessment records privately.

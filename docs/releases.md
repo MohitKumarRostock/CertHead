@@ -1,38 +1,50 @@
-# Software and research releases
+<a id="software-and-research-releases"></a>
 
-The stable software supports reproducible assessments. The research releases examine additional questions under their own assumptions. Each study below links to the version that produced its results.
+# Which CertHead release answers your question?
 
-## Stable software
+For a new software assessment, the current stable release is **v2.2.0**. It can test a prediction model and assess a rule for requesting help. For a published result, the matching software and study design matter. An earlier study may use different limits or allow the recipient to see different information.
 
-| Version | Purpose | Distribution and evidence |
+<a id="stable-software"></a>
+
+## Which software should I install?
+
+| Version | What can I check? | Downloads and supporting evidence |
 | --- | --- | --- |
-| [2.2.0](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.2.0) · 30 December 2026 | Private prediction with a fixed encoder and [joint assessment of a fixed intervention](joint.md) | [PyPI](https://pypi.org/project/certhead-ai/2.2.0/) · [Checksums](https://github.com/MohitKumarRostock/CertHead/blob/v2.2.0/release/2.2.0/SHA256SUMS) · [Installation check](https://github.com/MohitKumarRostock/CertHead/actions/runs/52704182027) |
-| [2.1.0](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.1.0) · 23 December 2026 | [Nine prediction requirements](certificates.md), monitoring and reconstruction of selection decisions | [PyPI](https://pypi.org/project/certhead-ai/2.1.0/) · [Zenodo](https://doi.org/10.5281/zenodo.25585259) · [PDF manual](https://mohitkumarrostock.github.io/CertHead/downloads/CertHead_2.1.0_Manual.pdf) · [HTML manual](https://mohitkumarrostock.github.io/CertHead/downloads/CertHead_2.1.0_Manual.html) |
+| [2.2.0](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.2.0) · 30 December 2026 | Does a model meet the prediction and privacy requirements? [When is it worth asking for help?](joint.md) | [PyPI](https://pypi.org/project/certhead-ai/2.2.0/) · [Checksums](https://github.com/MohitKumarRostock/CertHead/blob/v2.2.0/release/2.2.0/SHA256SUMS) · [Installation check](https://github.com/MohitKumarRostock/CertHead/actions/runs/52704182027) |
+| [2.1.0](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.1.0) · 23 December 2026 | Did a prediction model meet [all nine requirements](certificates.md)? Why did the service select it, and when must it stop using it? | [PyPI](https://pypi.org/project/certhead-ai/2.1.0/) · [Zenodo](https://doi.org/10.5281/zenodo.25585259) · [PDF manual](https://mohitkumarrostock.github.io/CertHead/downloads/CertHead_2.1.0_Manual.pdf) · [HTML manual](https://mohitkumarrostock.github.io/CertHead/downloads/CertHead_2.1.0_Manual.html) |
 
-The package name on PyPI is `certhead-ai`. Both versions use `import certhead`. Separate environments preserve the software used for each comparison. Reinstalling a package cannot restore a privacy allowance that an earlier disclosure consumed.
+Both versions use the package name `certhead-ai` on PyPI and the Python command `import certhead`. Separate environments keep the two installations apart. Reinstalling the software cannot undo a disclosure or restore the privacy allowance it used.
 
-The [evaluation kit for v2.2.0](evaluate.md) covers joint assessment. The [prediction kit for v2.1.0](evaluation.md) covers the historical model selection protocol. Each uses its own inputs and reporting criteria.
+The [v2.2.0 evaluation kit](evaluate.md) tests how a request for help affects privacy, errors and cost. The [v2.1.0 prediction kit](evaluation.md) reconstructs earlier decisions about which model to use. Each kit specifies its own inputs and how to report the results.
 
-## Joint assessment of prediction and intervention
+<a id="joint-assessment-of-prediction-and-intervention"></a>
 
-**Incomplete evidence.** The [integrated research study](research-integrated.md) examines failure, disclosure, call capacity and cost when the evidence is incomplete. Its [software and review materials](https://github.com/MohitKumarRostock/CertHead/releases/tag/research-12.25-rc3) identify research version 0.1.0rc3. The [independent evaluation protocol](integrated-evaluation.md) separates prospective judgments from worked examples.
+## When can a second source improve an answer?
 
-**Feasibility of private intervention.** The [study of necessary conditions](research-candidate.md) asks when an entire family of assistance rules can be ruled out. The [research distribution](https://github.com/MohitKumarRostock/CertHead/releases/tag/research-12.19-rc2) identifies version 0.1.0rc2. The [evaluation protocol](research-evaluation.md) applies to that version.
+A [study of missing evidence](research-integrated.md) asks whether a particular rule for seeking help works when either source may lack a record. It examines errors, privacy, the number of calls and their cost. The [RC3 software and materials](https://github.com/MohitKumarRostock/CertHead/releases/tag/research-12.25-rc3) use version 0.1.0rc3. The [independent evaluation protocol](integrated-evaluation.md) explains how reviewers can record their conclusions before seeing worked examples.
 
-A research candidate and the stable distribution can use different definitions of the allowed operating conditions. Comparisons require the same population, observable information, loss, cost and order of quantification over uncertain quantities.
+An [earlier study](research-candidate.md) asks a different question. If both sources often make the same mistake, could **any** permitted rule meet the requirements? The [RC2 software](https://github.com/MohitKumarRostock/CertHead/releases/tag/research-12.19-rc2) uses version 0.1.0rc2 and has its own [evaluation protocol](research-evaluation.md).
 
-## Decisions with imperfect reference judgments
+To compare results, the studies must use the same population, visible information, measure of error and costs. They must also agree on when the rule is chosen. A rule chosen after learning which conditions apply can perform better than a single rule that must work in every allowed situation.
 
-The [study of imperfect reference information](research-12.5.md) asks whether any rule can qualify for a favorable assignment of true labels and whether one rule qualifies for every compatible assignment. It also studies a separate statistical assessment of a fixed service.
+<a id="decisions-with-imperfect-reference-judgments"></a>
+
+## What if some reference answers are wrong?
+
+The [study of uncertain reference judgments](research-12.5.md) asks how errors in the answers used for comparison affect the decision to automate a task. A rule may work under one possible correction and fail under another. The report also describes a separate test of how a fixed service may perform on future requests.
 
 [Research Release 12.5](https://github.com/MohitKumarRostock/CertHead/releases/tag/research-12.5-r1) · [Interactive study](https://mohitkumarrostock.github.io/CertHead/research/12.5/) · [First edition](https://github.com/MohitKumarRostock/CertHead/releases/tag/research-12.5)
 
-## Illustration with language-model services
+<a id="illustration-with-language-model-services"></a>
 
-The [language-service study](https://mohitkumarrostock.github.io/CertHead/language-services/) examines what a randomized review instruction reveals and how often unreviewed requests fail. It distinguishes the information in a review instruction from the content of an answer.
+## Illustration with language models
+
+The [language-service study](https://mohitkumarrostock.github.io/CertHead/language-services/) asks what a request for human review reveals. It also counts failures among cases that receive no review. A privacy guarantee for the review instruction does not cover the words in an answer.
 
 [Research Release 12.0](https://github.com/MohitKumarRostock/CertHead/releases/tag/research-12.0) · [Report](https://mohitkumarrostock.github.io/CertHead/language-services/CertHead-Phase-12.0.pdf) · [Demonstration](https://mohitkumarrostock.github.io/CertHead/language-services/demo/)
 
-## Selection of a reference
+<a id="selection-of-a-reference"></a>
 
-The [citation guide](citation.md) distinguishes the scientific paper, software versions and research reports. For an empirical result, the relevant reference is the study that specifies the protocol and data. For a software calculation, the version, input files, agreement and verified record identify what another team can reproduce.
+## Which source should I cite?
+
+The [citation guide](citation.md) lists the original paper, software and research reports. An experimental finding belongs with the study that describes its data and design. To reproduce a software decision, another team needs the version, the inputs, a description of what the recipient can see and the verified record.

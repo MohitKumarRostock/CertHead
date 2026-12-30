@@ -1,8 +1,12 @@
 <a id="certhead-v210"></a>
 
-# Risk and privacy certificates for fixed-encoder prediction
+<a id="risk-and-privacy-certificates-for-fixed-encoder-prediction"></a>
 
-CertHead v2.1.0 assesses binary classification and bounded regression. A fixed encoder converts an input into numerical features. A task-specific model called a prediction head uses these features to predict a target. The software records the evidence for selecting a head and checks whether the service may use it for a particular request.
+# Which prediction model can a service use?
+
+A service may need to choose between two labels or predict a number in a known range. CertHead v2.1.0 checks whether a model meets the privacy and performance requirements for either task.
+
+An existing model, the **encoder**, converts each input into numbers. Its parameters stay fixed. A second model, the **prediction head**, learns to predict the target from those numbers. CertHead records why it selected a particular head. It also checks whether the service still has permission to use it for the current request.
 
 [User guide](https://mohitkumarrostock.github.io/CertHead/) · [Model selection and authorization](https://mohitkumarrostock.github.io/CertHead/explorer.html) · [Scientific foundations](https://mohitkumarrostock.github.io/CertHead/foundations.html)
 
@@ -10,22 +14,26 @@ CertHead v2.1.0 assesses binary classification and bounded regression. A fixed e
 
 <a id="evidence-and-limits"></a>
 
-## What do the nine certificates establish?
+<a id="what-do-the-nine-certificates-establish"></a>
 
-One prediction head must meet all nine requirements in the same evaluation. Seven concern expected performance on a fixed set of labeled records. With the screening and evaluation records held fixed, the seven performance bounds hold simultaneously with probability at least 96% over the noise added for differential privacy. This probability gives no assurance of accuracy on future inputs.
+## What do the nine checks establish?
 
-The other two requirements concern privacy. For a privacy parameter ε, the probability of any observable event under either input is at most exp(ε) times its probability under the other. The additive allowance δ is zero in both comparisons.
+One model must pass all nine checks in the same evaluation. Seven concern expected performance on a fixed set of cases with known answers. Random noise protects individual records but makes the assessment uncertain. With the screening and evaluation records held fixed, the probability that all seven performance bounds hold together is at least 96% over the added noise. This percentage does not measure accuracy on future cases.
 
-- **Central differential privacy** protects individual records during screening, training and evaluation. The comparison replaces one record at a fixed position in one of the disjoint datasets. The limit is ε ≤ 1.
-- **Local differential privacy** limits what one authorized randomized message reveals when the input changes under a fixed model. The limit is ε ≤ 2.
+The other two checks concern privacy. They limit how much more likely a recipient is to observe the same result after a protected input changes. For a privacy parameter ε, the probability of any observable event can increase by at most a factor of exp(ε). The bound applies in both directions. Neither comparison allows an additional probability term, so δ = 0.
 
-The service checks authorization and the remaining privacy allowance for each request. A model can meet all nine requirements and later lose authorization. Reproducing a recorded decision consumes no additional privacy budget and grants no permission to issue predictions.
+- **Central differential privacy** limits disclosure during screening, training and evaluation. The comparison replaces one record at a fixed position in one of the datasets. The datasets share no records. The limit is ε ≤ 1.
+- **Local differential privacy** limits what a single authorized message reveals. A fixed model uses randomness to produce the message. The comparison changes the input. The limit is ε ≤ 2.
+
+A model that passed all nine checks can later lose permission to issue predictions. Each request requires current authorization and enough unused privacy allowance. Checking a past decision uses no additional allowance and grants no new permission.
 
 <a id="try-the-verifier"></a>
 
-## Verify model selection and authorization
+<a id="verify-model-selection-and-authorization"></a>
 
-The following commands use the attached GitHub wheel in a new virtual environment with Python 3.10 or later. The wheel requires no third-party packages at runtime.
+## How to check a past decision
+
+The example below uses the wheel, a Python installation file attached to the GitHub release. The commands run in a new virtual environment with Python 3.10 or later. The software needs no third-party packages to run. The final command creates a report that opens in a browser.
 
 ```sh
 python -m pip install --no-index certhead-2.1.0-py3-none-any.whl
@@ -35,11 +43,13 @@ python -m certhead report --out report.html
 
 ## Illustration with historical wind measurements
 
-In each of five simulated periods, the selected model met all nine requirements. When authorization expired before the third decision, the service withheld 36 predictions. The third evaluation in `report.html` shows why the service selected a different model even though the previous model still qualified.
+The selected model met all nine requirements in each of five simulated periods. When authorization expired before the third decision, the service withheld 36 predictions. The third evaluation in `report.html` explains why the service changed models even though the previous one still met the requirements.
 
-The study used historical wind measurements, assumed costs and simulated delays in the availability of labels. It provides no authorization for equipment control. The source repository at the v2.1.0 tag also includes [synthetic examples](https://github.com/MohitKumarRostock/CertHead/tree/v2.1.0/examples/).
+The study used historical wind measurements, assumed costs and simulated delays before measured power values became available. It provides no authorization for equipment control. The source repository at the v2.1.0 tag also includes [synthetic examples](https://github.com/MohitKumarRostock/CertHead/tree/v2.1.0/examples/).
 
-## Cite the work
+<a id="cite-the-work"></a>
+
+## Which sources should I cite?
 
 **Software** · Mohit Kumar (2026). [CertHead v2.1.0](https://github.com/MohitKumarRostock/CertHead/blob/v2.1.0/CITATION.cff). [Software DOI](https://doi.org/10.5281/zenodo.25585259).
 

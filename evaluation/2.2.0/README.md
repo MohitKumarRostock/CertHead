@@ -1,35 +1,49 @@
-# CertHead 2.2.0 · Evaluation of private intervention
+<a id="certhead-220-evaluation-of-private-intervention"></a>
 
-A service can seek help when an answer is missing. An assessment must establish whether the rule reduces failures at an acceptable cost and what the request for help reveals. This kit supports three distinct evaluations. Each has its own evidence requirements.
+# When should an AI service ask for help?
 
-| Aim | Starting material | Evidence obtained |
+If a service cannot answer a request, a second source may help. But asking for help can itself reveal that information is missing. A call also costs time and resources. CertHead 2.2.0 examines whether a rule for making calls meets privacy, risk and cost requirements together.
+
+The [evaluation ZIP of 30 December 2026](https://mohitkumarrostock.github.io/CertHead/intervention/CertHead-2.2.0-Evaluation.zip) is the originally tested edition. The guides here describe the same exercise and requirements. The [archive checksum](https://mohitkumarrostock.github.io/CertHead/intervention/CertHead-2.2.0-Evaluation.zip.sha256) identifies the download.
+
+## Which question would you like to investigate?
+
+| Question | Starting point | What the result can show |
 | --- | --- | --- |
-| Derive the result independently | [Worksheet](worksheet.md) | A dated mathematical argument about a specified five-position rule |
-| Reproduce the published software decisions | [Study program](run_study.py) | Local results for three synthetic cases and three controls |
-| Assess a proposed service comparison | [Cost illustration](cost.html) and [study plan](field-plan.md) | A sensitivity calculation and a proposal for a comparison under local conditions |
+| What can the recipient learn from a call? | [Worksheet without answers](worksheet.md) | A mathematical argument about a rule that can select one of five requests |
+| Can I reproduce the reported decisions? | [Study program](run_study.py) | Whether three synthetic cases and three deliberate changes give the expected results |
+| Would a second source be useful in my service? | [Cost comparison](cost.html) and [study plan](field-plan.md) | How prices affect the decision and what a local comparison would need to measure |
 
-**Independent review.** The worksheet contains no reference answers. A reviewer who intends to derive the results independently should record the method, prior exposure, assumptions and conclusions before opening the solution, programs, interactive illustration or worked examples. An evaluator who has already seen a result can report reproduction or verification of that result. A separate reviewer can still attempt an independent derivation.
+**For an independent derivation**, the reviewer starts with the worksheet and records the date, method, prior exposure, assumptions and conclusions before consulting the solution, programs, interactive comparison or worked examples. Someone who already knows a result can check its calculation. Another reviewer can still attempt an independent derivation.
 
-## Software reproduction
+<a id="software-reproduction"></a>
 
-The kit requires Python 3.10 or later for software reproduction. The commands assume a new virtual environment with its Python interpreter available as `python` and this directory as the working directory. A separate environment preserves existing installations. The kit contains no wheel or benchmark files.
+## How to repeat the software checks
 
-The [release checksums](https://github.com/MohitKumarRostock/CertHead/blob/v2.2.0/release/2.2.0/SHA256SUMS) identify the public Python wheel. The requirement file pins its version and SHA-256 digest. Installation from PyPI requires a network connection. The actual checks run locally without a network connection or submission.
+The commands run in this directory with Python 3.10 or later. They assume that `python` starts the interpreter in a new virtual environment. This keeps the example separate from existing installations. The kit omits benchmark files and the Python package itself.
+
+The first command downloads the package file, called a **wheel**, from PyPI. It checks the version and SHA-256 checksum specified in `requirements.txt` against the downloaded file. The [release checksums](https://github.com/MohitKumarRostock/CertHead/blob/v2.2.0/release/2.2.0/SHA256SUMS) identify the published wheel. Only installation needs network access. The second command runs the checks locally and sends no report.
 
 ~~~sh
 python -I -m pip install --only-binary=:all: --no-deps --require-hashes -r requirements.txt
 python -I run_study.py
 ~~~
 
-For an offline installation, a directory named `wheels` inside the extraction must contain the [public wheel](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.2.0). The command below replaces the installation command above.
+**Offline installation.** The [public wheel](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.2.0) must be in a folder named `wheels` inside the extracted directory. The following command replaces the first command above. The second command remains the same.
 
 ~~~sh
 python -I -m pip install --no-index --find-links wheels --only-binary=:all: --no-deps --require-hashes -r requirements.txt
 ~~~
 
-The program prints a JSON summary with the operating system family, Python and package versions, seven check results and an overall result. The installation check confirms the distribution and imported version. The installation command checks the wheel digest. Three tests issue records and verify them against the original evidence and observation agreement. The checks include the exact minimum saving against the primary procedure, the privacy factor, the decision and the absence of operating permission.
+### What do the seven checks mean?
 
-Three controls change one element at a time. They alter a reported margin, substitute a different case or change the observation agreement. A control passes only if the verifier rejects the comparison for the expected reason. A failure of the baseline prevents the controls from running.
+The JSON summary identifies the operating system family, Python and package versions, seven individual results and the overall outcome.
+
+- **One installation check** confirms that Python loaded the expected distribution and version. The installation command checks the wheel’s checksum separately.
+
+- **Three decision checks** create records and verify them against the original evidence and the agreement about what the recipient sees. Each check covers the exact minimum saving relative to the primary procedure, the privacy factor, the decision and the absence of permission to operate a service.
+
+- **Three controls** change one item at a time. They alter a reported saving, substitute different evidence or change what the recipient can observe. A control passes only when the verifier rejects the comparison for the expected reason. The controls cannot run if the original comparison fails.
 
 | Exit code | Meaning |
 | --- | --- |
@@ -37,11 +51,13 @@ Three controls change one element at a time. They alter a reported margin, subst
 | 1 | At least one discrepancy occurred. The summary identifies any blocked checks. |
 | 2 | A prerequisite or check was unavailable and no discrepancy was observed. |
 
-A failed installation or interrupted run may produce no JSON. The [report](report.md) accommodates such attempts. A blocked test supplies no evidence of a pass. The [joint assessment guide](https://mohitkumarrostock.github.io/CertHead/joint.html) explains the published examples. A successful reproduction establishes agreement on those inputs only.
+A failed installation or interrupted run may leave no JSON file. The [local report](report.md) accommodates these attempts. A blocked check cannot count as a pass. Reproduction establishes agreement only for the inputs in the [published examples](https://mohitkumarrostock.github.io/CertHead/joint.html).
 
-## Mathematical comparison and cost sensitivity
+<a id="mathematical-comparison-and-cost-sensitivity"></a>
 
-After recording a derivation, the reviewer can compare it with the [reference calculation](solution.md). The first command uses standard Python alone. The second also compares the six cases with the released implementation. The third checks two published margins and twelve changes to charges, including equality at the cost boundary.
+## How do the mathematical exercise and cost comparison differ?
+
+Once the independent derivation is recorded, the [reference calculation](solution.md) provides a comparison. The first command uses only standard Python. The second checks all six cases against the released software. The third checks two initial savings and twelve changes in charges, including cases where the saving is exactly zero.
 
 ~~~sh
 python -I check_math.py
@@ -49,11 +65,23 @@ python -I check_math.py --compare
 python -I check_cost.py
 ~~~
 
-The mathematical exercise assumes correct answers whenever present and timely calls. The published software examples allow late calls and incorrect answers. Their privacy conclusions can therefore differ. The [mathematical specification](https://github.com/MohitKumarRostock/CertHead/blob/v2.2.0/src/certhead/joint/METHOD.md) defines the observation and timing models.
+The exercise assumes timely calls and correct answers whenever available. The software examples allow delays and errors. These different assumptions can change what an observation reveals. The [mathematical specification](https://github.com/MohitKumarRostock/CertHead/blob/v2.2.0/src/certhead/joint/METHOD.md) defines how the model treats observations and timing.
 
-Opening `cost.html` in a recent browser displays the cost illustration offline. The language-model calculation uses two published group error counts, 60 of 1,127 and 61 of 1,020, as fixed inputs. The probability of missing evidence is 3/25 at either site. In each group the probability that both sites lack evidence is at most 1/50 and the magnitude of each error–absence covariance is at most 1/4,000. At most 5% of calls may be late in aggregate. The calculation uses no individual judgments. It neither runs a language model nor estimates financial returns.
+### Illustration with language-model judgments
 
-## Reporting and attribution
+The file `cost.html` opens offline in a recent browser. The calculation takes two reported error counts as fixed inputs, 60 of 1,127 judgments in one group and 61 of 1,020 in the other. It uses the following assumptions.
+
+- Each site lacks evidence with probability 3/25. In each group both sites lack evidence together with probability at most 1/50.
+
+- For either site in each group, the probability of both an error and missing evidence differs from the product of their separate probabilities by at most 1/4,000. This is the bound on absolute covariance.
+
+- At most 5% of calls may be late across the groups combined.
+
+The illustration uses aggregate counts. It requires no individual judgments and runs no language model. The cost comparison cannot estimate financial return without local evidence.
+
+<a id="reporting-and-attribution"></a>
+
+## How to report and cite an evaluation
 
 The [local report](report.md) separates unsuccessful, incomplete and successful results. A [public summary](https://github.com/MohitKumarRostock/CertHead/issues/new?template=joint-evaluation.yml) is optional. Suspected incorrect certification, unauthorized activity or disclosure requires the [private reporting procedure](https://github.com/MohitKumarRostock/CertHead/security/policy). No report or study grants operating permission.
 

@@ -1,41 +1,49 @@
-# Run an industrial shadow evaluation
+<a id="run-an-industrial-shadow-evaluation"></a>
+
+# How to observe predictions without changing operations
 
 **CertHead 2.1.0 · V8 · Prospective observation**
 
-A **shadow evaluation** records predictions alongside an industrial process during operation. Site operators make every decision through the existing process. Trial predictions must have no effect on equipment, production queues or operator decisions.
+In a **shadow evaluation**, an industrial site records what a model would predict as new requests arrive. Operators continue to make decisions using the existing process. Trial predictions must have no effect on equipment, production queues or operator decisions.
 
-A rehearsal can use historical records, synthetic data or simulated label delivery. The report must distinguish these rehearsals from observations of an operating process.
+A rehearsal can use historical records, synthetic data or a simulated delay in receiving outcomes. A prospective study observes an operating process after the plan is agreed. The report must explain which evidence comes from each setting.
 
-## Prepare with the site owner
+<a id="prepare-with-the-site-owner"></a>
 
-1. Complete the [application plan](APPLICATION_PLAN.md). Specify the observation period, which requests qualify for observation and when to expect them. Decide how the site will record label arrival times independently of CertHead. Name the person responsible for stopping the trial. Agree on access, retention of evidence and who may approve a public summary.
-2. Use a read-only copy of the site’s data feed in a trusted local environment. Block all routes from the trial to production systems. Rehearse loss of authorization and incomplete label delivery using synthetic data and a separate test ledger.
-3. Verify the encoder, lists of record identifiers, persistent site ledger and trusted clock. Assign one process to write the evaluation history. Check the plan and delivery manifest identifiers against independently retained copies.
-4. Start the study once. Save the identifier of the latest entry in the evaluation history, called the `tip` in the API. Keep this identifier independently of the history files. Never reset the ledger or repeat a release of protected statistics to improve a result.
+## What must the site owner and evaluator agree on?
 
-## During observation
+1. The [application plan](APPLICATION_PLAN.md) defines when the study runs, which requests qualify and when they are expected. The site records when measured outcomes, called labels, arrive independently of CertHead. The plan names the person who can stop the trial and establishes access, evidence retention and approval of public summaries.
+2. The trial uses a read-only copy of the site’s data feed in a trusted local environment. It must have no route back into production systems. A rehearsal tests incomplete delivery and loss of permission using synthetic data and a separate database for privacy charges.
+3. The site checks the encoder that extracts input features, the record identifiers, the permanent database of privacy charges (the ledger) and the trusted clock. One process writes the evaluation history. The plan and delivery schedule must match their independently stored identifiers.
+4. The study starts once. The identifier of the latest entry in the history, called the `tip`, needs a trusted copy outside the history files. The ledger must remain intact. Releasing protected statistics again to improve a result can invalidate the guarantees.
+
+<a id="during-observation"></a>
+
+## When can the trial record a prediction?
 
 | Condition | Action |
 |---|---|
-| Screening stops the study | Leave the training records unread. Record the screening result and end the trial. |
-| The site is waiting for labels | Check the [delivery monitor](../docs/operations.md) against trusted delivery receipts. Admit only a complete batch of the planned records within its delivery window. A late batch alone does not cancel an existing authorization. Enforce any earlier site deadline separately. |
-| CertHead records an evaluation | Retain the latest history identifier independently and retire clients tied to earlier decisions. Record the decision, counts of candidates evaluated and qualified, and all nine results for each candidate. |
-| An eligible input arrives for the first time | Check current authorization through the [inference API](../docs/api.md) using the trusted history identifier. An active, unexpired authorization permits one randomized message. Derive the prediction score and review decision from that same message within the isolated trial. |
-| Permission is absent or cannot be verified | Withhold the prediction and record the reason locally. Continue the existing human procedure. After suspension or expiry, resume predictions only after another evaluation qualifies and authorizes a model. |
-| A delivery window closes without a complete batch, the clock fails, identifiers conflict, a release is interrupted or information is disclosed unexpectedly | Stop the trial from accepting requests and notify the person responsible for local review. Preserve the recorded privacy expenditure and evidence. Do not skip a batch, assign another token to retry an input or restore an earlier ledger. |
+| Screening finds insufficient reason to train | Record the screening result and end the trial. Leave the training records unread. |
+| The site is waiting for measured outcomes | Compare the [delivery monitor](../docs/operations.md) with trusted delivery receipts. Only a complete batch of the planned records can begin evaluation within its registered window. A late batch alone does not cancel existing permission. An earlier site deadline needs separate enforcement. |
+| CertHead records a decision | Save the new history identifier separately. Retire software clients tied to earlier decisions. Record the decision, the numbers of models tested and qualified, and all nine results for each model. |
+| An eligible input arrives for the first time | Check current permission through the [prediction interface](../docs/api.md) using the trusted history identifier. Active, unexpired permission allows one randomized message. Use that message to obtain both the score and the review decision inside the isolated trial. |
+| Permission is absent or uncertain | Withhold the prediction and record the reason locally. Continue the existing human procedure. After suspension or expiry, a further evaluation must qualify and authorize a model before predictions resume. |
+| A batch is incomplete at the deadline, the clock fails, identifiers disagree, a release is interrupted or an unexpected disclosure occurs | Stop accepting requests and notify the person responsible for local review. Preserve all evidence and privacy charges. Never skip a batch, retry an input under a new identifier or restore an earlier ledger. |
 
-## Close and review
+<a id="close-and-review"></a>
 
-At the planned end of the trial, stop accepting requests. A second person reviews the plan, delivery receipts, authorization at each request and exported history. The [renewal verifier](../docs/verification.md#verify-decisions-for-another-application) checks the exported decisions against the latest independently retained history identifier. The site needs separate evidence of actual event times and isolation from production.
+## What evidence should a second reviewer check?
 
-Complete one row for every planned period, including periods without predictions. Keep the detailed record at the site.
+At the planned end, the trial stops accepting requests. A second person checks the plan, delivery receipts, permission at the time of each request and exported history. The [verification software](../docs/verification.md#verify-decisions-for-another-application) checks the decisions against the latest independently stored history identifier. The site must provide separate evidence of event times and isolation from production systems.
+
+The local record includes every planned period, including periods without predictions.
 
 | Period | Labels expected and received | Eligible requests and predictions | Evaluations and authorization gaps | Deviations and response |
 |---|---|---|---|---|
 | [Record the start and end times.] | [Give both counts and the observed delays.] | [Count eligible requests, issued predictions and predictions withheld for each reason.] | [List decisions and the start and end of each gap.] | [Describe each departure from the plan and the reviewer’s response.] |
 
-The [evaluation report](REPORT_TEMPLATE.md) records candidate results, uncertainty, runtime, expected cost and review workload. The report must distinguish savings calculated under the specified costs from outcomes measured at the site.
+The [evaluation report](REPORT_TEMPLATE.md) records model results, uncertainty, runtime, expected cost and review workload. It must distinguish calculated savings under assumed costs from savings measured at the site.
 
-A [V8 integration test](https://mohitkumarrostock.github.io/CertHead/validation.html#v8-register-a-new-application) passes only if the site followed the plan, the verifier reproduced the decisions and every action was authorized. Model qualification is a separate outcome. A trial may follow the plan correctly and still yield no qualifying model. Missing evidence cannot establish a pass.
+A [V8 integration test](https://mohitkumarrostock.github.io/CertHead/validation.html#v8-register-a-new-application) can pass even if no model qualifies. The site must show that it followed the plan, that the verifier reproduced the decisions and that every action had authorization. Missing evidence cannot establish a pass.
 
-Public sharing is optional. The [public form](https://github.com/MohitKumarRostock/CertHead/issues/new?template=validation.yml) publishes a summary immediately. Use it only with authorization for public disclosure. Dashboard listing and publication of registration details require separate consent. Individual records, identifiers, confidential checksums, logs and ledgers remain at the site. The [private reporting channel](../SECURITY.md) covers suspected software incidents.
+Public sharing is optional. The [GitHub form](https://github.com/MohitKumarRostock/CertHead/issues/new?template=validation.yml) makes a summary public immediately and requires prior approval for disclosure. Dashboard listing and publication of registration details each require separate consent. Individual records, identifiers, confidential checksums, logs and ledgers stay at the site. Suspected software incidents belong in the [private reporting channel](../SECURITY.md).

@@ -1,123 +1,159 @@
-# The nine certificates
+<a id="the-nine-certificates"></a>
 
-A fixed encoder converts an input into features. A **prediction head** uses those features to predict a target. In a scheduled evaluation, a head qualifies only if it meets all nine requirements. Seven concern performance on the same labeled records. Two concern the privacy of the mechanisms used to develop, evaluate and apply the head. The service checks authorization separately before issuing a prediction.
+# What must a prediction model demonstrate?
 
-CertHead v2.2.0 retains this procedure from v2.1.0. The [joint assessment of an intervention](joint.md) uses different inputs and decision rules. Its privacy guarantee concerns a specified observation of one decision.
+An inspection model could find most defective parts and still send more cases to reviewers than they can handle. It could also reveal too much about the records used to train it. CertHead asks whether **one model meets all nine requirements in the same evaluation**. Seven concern performance on a fixed set of records with known outcomes. Two concern privacy.
 
-## Which guarantees are being combined?
+An **encoder** converts an input into numerical features. Its parameters stay fixed. A **prediction head** uses the features to predict the outcome of interest. CertHead v2.2.0 retains the scheduled evaluation of prediction heads from v2.1.0. The [assessment of a decision to seek help](joint.md) uses different inputs, criteria and privacy assumptions.
 
-Certificates **1–2** bound prediction risk and excess risk relative to the best rule in a specified family. Certificates **3–4** protect individual records during development and evaluation and individual inputs at inference. Certificates **5–9** cover detection rates, risk reduction relative to a public reference model, expected cost savings and expected demand for human review.
+<a id="which-guarantees-are-being-combined"></a>
 
-Suppose a head satisfies the first eight requirements and the interval for the expected fraction of cases flagged for review is 12% to 15%. A workload limit of 20% would be satisfied. A limit of 10% would be violated. At 14%, the interval contains both acceptable and unacceptable values, so the result would be inconclusive. The study plan specifies the actual limit before anyone examines the protected data.
+## How can uncertainty change a decision?
+
+Suppose a head meets the first eight requirements. The ninth concerns the expected fraction of cases sent for review. The evidence puts that fraction between 12% and 15%. The study sets a limit before examining protected data.
+
+| Review limit | What the interval tells us | Result |
+|---|---|---|
+| 20% | Even 15% is within the limit. | `CERTIFIED` |
+| 10% | Even 12% is above the limit. | `REJECTED` |
+| 14% | Some values meet the limit and others exceed it. | `INCONCLUSIVE` |
+
+Both rejection and uncertainty prevent qualification. If the evidence cannot bound a quantity, the result is also inconclusive. For instance, the software cannot establish what fraction of positive cases it finds if the released summaries cannot establish that any are present.
 
 <a id="read-the-decision"></a>
 
-## Decision rules for the nine certificates
+<a id="decision-rules-for-the-nine-certificates"></a>
 
-The table gives the decision rules for scheduled evaluations with `Task`. For each privacy requirement, ε denotes the privacy budget. The probability of any observable event under either of two permitted inputs is at most exp(ε) times its probability under the other. The additive allowance δ is zero. CertHead compares exact fractions with the thresholds. The decision accompanies each numerical bound because two distinct fractions can round to the same decimal value.
+## Which nine requirements must the model meet?
 
-| Certificate and report field | Requirement | Quantity or unit |
+In a scheduled evaluation with `Task`, each certificate reports a bound and a decision. An upper bound limits how high the quantity can be. A lower bound limits how low it can be. The software compares exact fractions with the thresholds because different fractions can round to the same decimal value.
+
+For the privacy requirements, the budget ε limits the effect of changing one record or input. The probability of any visible event under either permitted choice is at most exp(ε) times its probability under the other. The additive allowance δ is zero.
+
+| Certificate and report field | Requirement | What is being assessed? |
 |---|---|---|
-| 1. Prediction risk · `risk` | Upper bound ≤ 0.10 | Mean squared error on the normalized target, averaged over randomized predictions. For binary labels, this is the expected Brier score for the positive class. |
-| 2. Excess risk · `excess` | Upper bound ≤ 0.01 | Difference between the model’s risk and the lowest risk in the specified comparison family on the evaluation set. |
-| 3. Central differential privacy · `central` | ε ≤ 1, δ = 0 | Replacement of one record at a fixed position. The screening, training and evaluation sets must be disjoint. |
-| 4. Local differential privacy · `local` | ε ≤ 2, δ = 0 | One authorized randomized message for an input under a fixed model. |
+| 1. Prediction risk · `risk` | Upper bound ≤ 0.10 | Average squared error of randomized predictions on a scale from 0 to 1. For binary labels this is the expected Brier score for the positive class. |
+| 2. Excess risk · `excess` | Upper bound ≤ 0.01 | How much the model’s risk exceeds the lowest risk among the specified comparison rules on these records. |
+| 3. Central differential privacy · `central` | ε ≤ 1, δ = 0 | The effect of replacing one record at a fixed position. Screening, training and evaluation sets must share no records. |
+| 4. Local differential privacy · `local` | ε ≤ 2, δ = 0 | The effect of changing one new input when the model is fixed and sends one authorized randomized message. |
 | 5. Recall · `recall` | Lower bound ≥ 70% | Expected fraction of positive cases flagged for review. |
 | 6. False positive rate · `false_alarm` | Upper bound ≤ 20% | Expected fraction of negative cases flagged for review. |
-| 7. Relative risk reduction · `improvement` | At least 5% by paired comparison | Reduction in expected squared error relative to the fixed public reference model. |
-| 8. Expected cost savings · `cost_saving` | Lower bound > 0 | Expected cost of the reference model minus that of the candidate on the same records. |
+| 7. Relative risk reduction · `improvement` | At least 5% by paired comparison | Reduction in expected squared error compared with a fixed public model on the same records. |
+| 8. Expected cost savings · `cost_saving` | Lower bound > 0 | Expected cost of the public model minus that of the candidate on the same records. |
 | 9. Expected review workload · `capacity` | Upper bound ≤ specified limit | Expected fraction of all cases flagged for review. |
 
-For a requirement with a single threshold, the report states `CERTIFIED` if every value in the interval meets the requirement. It states `REJECTED` if every value violates the requirement. For example, a savings interval with an upper endpoint of zero rules out strictly positive savings.
-
-The result is `INCONCLUSIVE` if the interval contains both acceptable and unacceptable values or if the evidence cannot bound the quantity. For example, recall remains inconclusive if the released statistics cannot establish the presence of a positive case. A rejected or inconclusive requirement prevents qualification.
+The direction of the inequality matters. For example, a savings interval with an upper endpoint of zero rules out strictly positive savings. A workload interval with an upper endpoint equal to the limit satisfies that requirement.
 
 <a id="compare-the-right-quantities"></a>
 
-## How CertHead calculates the performance measures
+<a id="how-certhead-calculates-the-performance-measures"></a>
 
-**Targets and review decisions.** For classification, the target is 0 or 1. For bounded regression, CertHead clips the target to the specified range and rescales it to [0, 1]. A regression case counts as positive if its target reaches or exceeds the midpoint of the specified range before numerical rounding. For both tasks, the model flags a case for review if the decoded score is at least 0.5 on the normalized scale.
+## How are error, improvement and cost measured?
 
-**Prediction risk.** Randomized response can produce different scores for the same input. CertHead calculates the mean squared error by averaging over the possible scores for each record and then over all evaluation records. For regression, multiplying the normalized risk by the squared width of the target range gives the mean squared error in squared physical units. This calculation covers the clipped target. It excludes error due to values beyond the clipping limits.
+**Which cases count as positive?** For a two-class task, the true outcome, or *target*, is 0 or 1. A target of 1 is positive. For a numerical prediction within a specified range, called *bounded regression*, CertHead clips values outside the range to the nearest endpoint and rescales to [0, 1]. The positive class includes targets at or above the midpoint before numerical rounding.
 
-**Excess risk.** The head uses a single feature divided into *L* intervals. A decoder maps each transmitted index to a score. Each rule in the comparison family uses one, two or three distinct scores selected from 21 equally spaced values from 0 to 1. There are 21 choices of a single score, 210 pairs and 1,330 triples. With *k* scores, each interval can receive any of *k* indices. The resulting number of model descriptions is
+A case can be positive without being flagged. For either task, the model requests review when the score that the recipient obtains from the message is at least 0.5 on the normalized scale.
+
+**How large is the error?** To protect the input, the device sometimes sends a different message for the same case. CertHead averages squared error over all possible scores for each record, then over the evaluation records. This average is the prediction risk.
+
+For regression, multiplying normalized risk by the squared width of the target range gives mean squared error in squared physical units. This describes the clipped target. It omits any error from values beyond the clipping limits.
+
+**Which alternative could have done better?** The excess risk comparison considers a larger set of rules than the fitted candidates. The head divides one feature into *L* intervals. Each interval receives an index. A table called a *decoder* converts each transmitted index to a score.
+
+Each comparison rule uses one, two or three distinct scores from 21 equally spaced values between 0 and 1. There are 21 single scores, 210 pairs and 1,330 triples. With *k* scores, each of the *L* intervals can receive any of *k* indices. The number of possible descriptions is therefore
 
 **21 + 210 × 2<sup><i>L</i></sup> + 1,330 × 3<sup><i>L</i></sup>.**
 
-With three intervals the family contains 37,611 descriptions. Training considers only assignments that use every index of a two-score or three-score decoder. Six assignments use both indices because the two constant assignments are excluded. Six use all three indices because each index occurs once. Fitting one decoder per assignment gives 12 candidates. The excess risk bound compares each fitted candidate with the best rule in the full family. It leaves open whether another encoder or different interval boundaries could reduce risk further.
+Three intervals give 37,611 descriptions. Training fits only one decoder per assignment and requires every index in a two-score or three-score decoder to occur. Of the eight assignments with two indices, six use both. Six assignments use all three indices, once each. This gives 12 fitted candidates.
 
-**Relative risk reduction.** Let *B* denote the risk of the public reference model and *R* the candidate’s risk. A reduction of at least 5% requires *B* > 0 and **0.95 × *B* − *R* ≥ 0**. Both models are evaluated on the same records. CertHead checks that the lower bound on *B* is positive and that the lower bound on the paired difference 0.95 × *B* − *R* is nonnegative.
+CertHead compares each candidate with the best rule in the full family. The result leaves open whether another encoder or different interval boundaries could improve performance.
 
-When the lower bound on the reference risk is positive, the report also gives an interval for the percentage reduction. That interval can be wider because its calculation uses separate bounds on the reduction in risk and the reference risk.
+**Has risk fallen by at least 5%?** Let *B* denote the public reference model’s risk and *R* the candidate’s risk. The required improvement holds if *B* > 0 and **0.95 × *B* − *R* ≥ 0**. CertHead assesses the two models on the same cases. It requires a positive lower bound on *B* and a nonnegative lower bound on the paired difference 0.95 × *B* − *R*.
 
-**Cost and workload.** The evaluation plan specifies the cost of missing a positive case (`miss`), the additional cost of a false alarm (`false_alarm`) and the cost of each review (`review`). The costs must use a common unit. Let *p* denote the probability of flagging a particular record for review.
+When the lower bound on the reference risk is positive, the report also gives an interval for the percentage reduction. That interval can be wider because it uses separate bounds on the risk reduction and reference risk.
+
+**What does a review cost?** The plan assigns a common unit to the cost of missing a positive case (`miss`), the extra cost of a false alarm (`false_alarm`) and the cost of each review (`review`). Let *p* be the probability that the model flags one particular record.
 
 | True label | Expected cost |
 |---|---|
 | Positive | `miss` × (1 − *p*) + `review` × *p* |
 | Negative | (`false_alarm` + `review`) × *p* |
 
-Averaging the expected costs over records gives the expected cost per record. Averaging the review probabilities gives the expected fraction flagged. Multiplying either average by 1,000 expresses the result per 1,000 records. A workload limit of 0.45 therefore allows an expected count of up to 450 reviews per 1,000 records. The actual count can exceed 450.
+Averaging these costs over records gives expected cost per record. Averaging the review probabilities gives the expected fraction flagged. Multiplying either average by 1,000 gives the result per 1,000 records. A workload limit of 0.45 allows up to 450 reviews per 1,000 records on average. The actual count can exceed 450.
 
-## Why the guarantees hold together
+<a id="why-the-guarantees-hold-together"></a>
 
-### Privacy mechanisms
+## Why can the results be considered together?
 
-Both mechanisms provide pure differential privacy (δ = 0). The protected change and the information available to the recipient differ between the two mechanisms.
+The two privacy limits follow from how the system produces its messages and summaries. The seven performance bounds share one statistical guarantee because they use the same uncertain summaries. The following calculations explain each claim.
 
-**Central differential privacy.** The encoder and preprocessing must be fixed independently of the protected data and process one record at a time. The study plan assigns each protected record to at most one release of summary statistics. Stable identifiers help detect repeated records. The operator must also check whether the same record has several identifiers and restrict access to membership information, logs and the local computing environment.
+<a id="privacy-mechanisms"></a>
 
-CertHead represents each statistic as an integer sum on the scale **S = 419 × 16,000²**. The sensitivity of a release is the largest possible sum of absolute changes in these statistics when one record at a fixed position is replaced.
+### How much can one record or input change the result?
 
-- **Training.** Each record contributes nonnegative amounts totaling *S* to the training table. Removing one record and adding another changes the table by at most 2*S* in total.
-- **Screening.** Two additional statistics describe the squared deviations of normalized targets from 0.5 and the reference model’s contribution to the loss relative to the constant score 0.5. On the integer scale, these sums can change by at most *S*/4 and *S*/2, respectively.
-- **Evaluation.** Two further sums describe review decisions by the reference model, one for each true class. Their combined change is at most *S*/4. The total change across the table and all four additional sums is at most 3*S*.
+**Protection of study records.** Central differential privacy applies when a trusted process adds noise to summaries before sharing them. The encoder and preprocessing must be fixed independently of protected data and handle one record at a time. Screening asks whether the potential improvement over a public model justifies training. The study assigns a different set of records to screening, training and each evaluation.
 
-The reference scores lie on the grid from 5/20 through 15/20 in steps of 1/20. The sensitivity limits follow from the range of each record’s contribution. The two sums for reference review decisions receive a contribution of either +*S*/8 or −*S*/8 in the true class and zero in the other class. The sum of the absolute changes under replacement is therefore at most *S*/4. For example, if *z* is the rounded normalized target minus 0.5 and *v* is a reference score minus 0.5, then |*z*| ≤ 1/2 and |*v*| ≤ 1/4. The loss relative to the constant score is *v*² − 2*v* *z*. Its value lies between −3/16 and 5/16, a range of 1/2. Averaging over randomized scores preserves that range.
+The calculation uses integer sums with scale **S = 419 × 16,000²**. The *sensitivity* of a release is the largest possible sum of absolute changes across these statistics after replacing one record at a fixed position. This determines how much noise is needed.
 
-CertHead adds independent Laplace noise of scale 2*S* to each training statistic and 3*S* to each screening and evaluation statistic. For each release, the ratio of the joint densities is at most the exponential of the sensitivity divided by the noise scale. This follows from the triangle inequality applied to each absolute deviation in the Laplace density. Rounding the noisy values down to integers preserves the privacy guarantee.
+- **Training.** Each record contributes nonnegative amounts totaling *S* to a table. Removing one record and adding another changes the entries by at most 2*S* in total.
+- **Screening.** Two extra sums measure squared deviations of normalized targets from 0.5 and the reference model’s loss relative to a constant score of 0.5. Their changes are at most *S*/4 and *S*/2, respectively.
+- **Evaluation.** Two further sums describe the reference model’s review decisions, one for each true class. Their combined change is at most *S*/4. Together the table and all four extra sums can change by at most 3*S*.
 
-Each record occurs in at most one of the disjoint datasets. By parallel composition, the largest privacy budget for any one release bounds the overall central privacy loss, giving ε ≤ 1. Protecting a person’s or machine’s entire measurement history requires separate accounting.
+These limits follow from the possible contributions of one record. For the review sums the contribution is +*S*/8 or −*S*/8 in the true class and zero in the other class. Replacing a record therefore changes the sums by at most *S*/4 in total.
 
-**Local differential privacy.** The device assigns an index to the input and applies randomized response. With *k* possible messages, it sends the assigned index with probability 369/(319 + 50*k*) and each alternative with probability 50/(319 + 50*k*). For a given message, the ratio of its probabilities under any two inputs is at most 369/50. This ratio is below exp(2), so ε ≤ 2.
+For the loss calculation, let *z* be the rounded normalized target minus 0.5 and *v* a reference score minus 0.5. Reference scores range from 5/20 to 15/20 in steps of 1/20, so |*z*| ≤ 1/2 and |*v*| ≤ 1/4. The difference in squared loss from the constant score is *v*² − 2*v* *z*. Its minimum is −3/16 and its maximum is 5/16. Averaging over randomized scores preserves this range of width 1/2.
 
-The receiver derives both the score and the review flag from the same message. Sending additional messages, disclosing the original index or deciding whether to transmit based on the input requires a separate privacy analysis.
+CertHead adds independent Laplace noise with scale 2*S* to each training statistic and 3*S* to each screening and evaluation statistic. In the Laplace density, changing a statistic changes the absolute deviation by at most the size of that change. Summing over statistics bounds the ratio of the joint densities by the exponential of sensitivity divided by scale. Rounding the noisy values down to integers preserves the guarantee.
 
-### Simultaneous performance bounds
+Each record affects at most one release. The largest individual budget therefore bounds the overall central privacy loss, giving ε ≤ 1. This is *parallel composition*. The operator must detect duplicate records even if their identifiers differ and restrict access to membership information, logs and the computing environment. Protection of a person’s or machine’s full history requires separate accounting.
 
-The screening and evaluation releases contain noisy statistics. CertHead constructs an interval around each released statistic. Whenever all these intervals contain their corresponding values before noise was added, the resulting bounds hold for all candidates fixed before evaluation.
+**Protection of a new input.** For local differential privacy, the device assigns an index to the input. With *k* possible messages, it sends the assigned index with probability 369/(319 + 50*k*) and each alternative with probability 50/(319 + 50*k*). For any given message, the ratio of its probabilities under two inputs is at most 369/50. This is below exp(2), giving ε ≤ 2.
 
-1. **Number of statistics.** Each feature interval has two weighted sums for each of two true classes. With *L* intervals, the table contains 4*L* entries. Screening therefore releases 4*L* + 2 statistics and each scheduled evaluation releases 4*L* + 4. At most four intervals and five evaluations give at most 18 + 5 × 20 = 118 statistics.
-2. **Error in one statistic.** Each integer error is the result of rounding zero-mean Laplace noise of scale 3*S* down to an integer. Since 24*S* is an integer, an absolute error greater than 24*S* requires the original noise to have magnitude greater than 24*S*. This event has probability at most exp(−8).
-3. **Joint coverage.** The probability that at least one absolute error exceeds 24*S* is at most the sum of the individual probabilities. The probability that all errors stay within the limit is therefore at least **1 − 118 × exp(−8) > 96%**. The evaluation concerns the candidates actually fitted, so the calculation requires no accuracy bound on the training statistics.
-4. **Target rounding.** Rounding the normalized target to the nearest multiple of 1/16,000 changes it by at most *d* = 1/32,000. CertHead allows for an error of *d*(2 − *d*) in the risk of one model and 2*d* in a difference of risks. It assigns each target to a class before rounding.
+The recipient derives the score and review decision from the same message. Extra messages, disclosure of the original index or a decision to transmit based on the input require a separate analysis.
 
-The coverage guarantee concerns repeated draws of privacy noise with the screening and evaluation sets held fixed. It gives no probability that an individual prediction or a particular reported decision is correct. A longer schedule requires a separate joint coverage calculation. The [scientific foundations](foundations.md) describe the sampling assumptions needed to draw conclusions about a population.
+<a id="simultaneous-performance-bounds"></a>
+
+### Why is the coverage at least 96%?
+
+CertHead places an interval around each noisy screening and evaluation statistic. If all intervals contain the values before noise was added, the resulting bounds hold for every candidate fixed before evaluation. The calculation accounts for the number of statistics, the size of the noise and numerical rounding.
+
+1. **Number of statistics.** Each feature interval has two weighted sums for each of two true classes. With *L* intervals the table has 4*L* entries. Screening releases 4*L* + 2 statistics and each evaluation releases 4*L* + 4. At most four intervals and five evaluations give at most 18 + 5 × 20 = 118 statistics.
+2. **Error in one statistic.** CertHead rounds zero-mean Laplace noise of scale 3*S* down to an integer. Since 24*S* is an integer, an absolute error greater than 24*S* requires the original noise to have magnitude greater than 24*S*. This event has probability at most exp(−8).
+3. **Coverage across all statistics.** The probability of at least one error above the limit is at most the sum of the individual probabilities. The probability that all errors remain within the limit is therefore at least **1 − 118 × exp(−8) > 96%**. The evaluation concerns the candidates actually fitted. It requires no accuracy bound on the training summaries.
+4. **Rounding the target.** Rounding a normalized target to the nearest multiple of 1/16,000 changes it by at most *d* = 1/32,000. CertHead allows an error of *d*(2 − *d*) in one model’s risk and 2*d* in a difference of risks. The class is assigned before rounding.
+
+The 96% statement concerns repeated draws of privacy noise on fixed screening and evaluation sets. It gives no probability that a particular prediction or reported decision is correct. A longer schedule requires a new coverage calculation. The [scientific foundations](foundations.md) explain what sampling assumptions a claim about a population would require.
 
 <a id="read-a-bound-in-operational-units"></a>
 
 <a id="bound-the-root-mean-squared-error-in-the-target-units"></a>
 
-### Root mean squared error in the target units
+<a id="root-mean-squared-error-in-the-target-units"></a>
 
-For bounded regression, the width of the target range times the square root of the normalized risk bound gives an upper bound on root mean squared error in the original units of the clipped target.
+### How large is the error in the original units?
 
-In the third evaluation of the [wind study](wind.md), prediction head 0 had an upper bound of 0.051105 on normalized risk. The target range had a width of 1,600 kW. The upper bound on root mean squared error was therefore 1,600 × √0.051105, or **362 kW** rounded up. The mean is taken over the evaluation records and the randomized predictions for the clipped target. Individual prediction errors can exceed 362 kW.
+For bounded regression, the square root of the normalized risk bound times the width of the target range bounds the root mean squared error of the clipped target.
 
-The upper bound on expected review demand was 228.43 reviews per 1,000 requests, below the limit of 450. Enforcing an hourly limit requires a separate rule for accepting or deferring requests and an assessment of the consequences of deferral.
+In the third evaluation of the [wind study](wind.md), prediction head 0 had a normalized risk bound of 0.051105. The target range was 1,600 kW wide. The upper bound on root mean squared error was therefore 1,600 × √0.051105, or **362 kW** rounded up. This average covers the records and possible random predictions. An individual error can exceed 362 kW.
+
+Expected demand was at most 228.43 reviews per 1,000 requests, below the limit of 450. An hourly limit would need a separate policy for accepting or deferring requests and an assessment of delays.
 
 <a id="what-the-averages-can-hide"></a>
 
-## Limits of overall recall and expected workload
+<a id="limits-of-overall-recall-and-expected-workload"></a>
 
-Overall recall can be high even when the model misses most positives in one group. Mean workload can be low even when demand frequently exceeds capacity. The [worked examples](assurance.md) quantify both effects using synthetic data.
+## Can an average hide missed cases or excess demand?
+
+A model can find most positive cases overall and still miss most in one group. Average workload can be low while demand often exceeds capacity. The [worked examples](assurance.md) quantify both effects with synthetic data.
 
 <a id="what-a-pass-permits"></a>
 
-## Model selection and authorization to issue predictions
+<a id="model-selection-and-authorization-to-issue-predictions"></a>
 
-At the first evaluation, CertHead selects the qualifying candidate with the lowest upper bound on expected cost. Ties are resolved by the lowest upper bound on risk, then the smallest candidate index. Renewal requires the selected head to meet all nine requirements again.
+## When may the service use a qualifying model?
 
-To replace the current head, the same candidate must qualify and demonstrate sufficient cost savings in two consecutive periods with the same cost weights. For each period, CertHead compares the candidate and the current head on the same records. The lower bound on the savings must exceed the minimum specified in the study plan. This comparison uses the current head as the reference. Certificate 8 always uses the public reference model.
+At the first evaluation CertHead selects the qualifying head with the lowest upper bound on expected cost. If several tie, it chooses the lowest upper bound on risk, then the smallest candidate index. Renewal requires the selected head to meet all nine requirements again.
 
-A current authorization permits predictions for human-supervised evaluation only. The application checks authorization before each message. A reviewer can reproduce recorded decisions from released statistics. Sensor authenticity, record uniqueness and current permission to issue predictions require separate checks.
+A replacement must qualify and demonstrate enough savings in two consecutive periods with the same cost weights. In each period the candidate and the current head face the same records. The lower bound on savings must exceed the minimum in the study plan. This comparison uses the current head. Certificate 8 always uses the public reference model.
+
+A current authorization permits predictions only for human-supervised evaluation. The application checks permission before each message. A reviewer can reproduce earlier decisions from the released statistics. The origin of sensor readings, uniqueness of records and current permission to issue predictions still require separate checks.

@@ -1,42 +1,52 @@
-# Register an external application
+<a id="register-an-external-application"></a>
+
+# How to plan a study with your own data
 
 **CertHead 2.1.0 · V8 · Application evaluation**
 
-Each plan covers one prediction task and one fixed encoder. The evaluator and site or data owner must agree on the plan **before accessing protected measurements**. Retain the dated plan and approvals at the site, outside the repository.
+**Which decision could a prediction help someone make?** Each plan specifies one task and one fixed encoder, the function that turns a record into numerical features. The evaluator and site or data owner must agree on the plan **before accessing protected measurements**. The dated plan and approvals stay at the site outside the repository.
 
-## Choose a question
+<a id="choose-a-question"></a>
 
-The designs below illustrate possible studies. Both are proposals. Their performance remains unknown.
+## Which decision will the study examine?
 
-| Decision | Target and positive class | Fixed encoder and selected feature |
+The following examples show how a study can connect a decision with a measurable outcome and a feature available when the decision is made. Both designs are proposals. Their performance remains unknown.
+
+| Decision | Which outcome counts as positive? | What information can the model use? |
 |---|---|---|
-| Which parts warrant visual inspection? | An independent inspection assigns label 1 to a defective part and 0 to an acceptable part. | A local ONNX image classifier returns two probabilities in the order acceptable, defective. Specify image resizing, normalization and class order in advance. Select the defect probability with `score_index=1`. |
-| Which production batches warrant a check for high energy use? | The target is energy per batch in kWh, clipped to a specified range. A batch counts as positive if its measured energy reaches or exceeds the midpoint of that range. | A fitted tabular transformer uses only measurements available at the start of the batch. Set `SklearnEncoder` to `method="transform"`. Place the standardized load feature first and select it with `score_index=0`. |
+| Which parts warrant visual inspection? | An independent inspection assigns label 1 to a defective part and 0 to an acceptable part. | A local ONNX image classifier returns the probabilities of an acceptable and a defective part in that order. The study specifies image resizing, normalization and class order in advance. The second feature, `score_index=1`, gives the defect probability. |
+| Which production batches warrant a check for high energy use? | The outcome is energy per batch in kWh, limited to a specified range. A value at or above the midpoint counts as positive. | A fitted model transforms a table of measurements available at the start of the batch. The adapter `SklearnEncoder` uses `method="transform"`. The first feature is the standardized load, selected by `score_index=0`. |
 
-The feature order must be checked on public examples. The registration below also accommodates other designs. For two studies to count as distinct external applications, they must differ in both prediction task and encoder. Changing an interval boundary or file name alone is insufficient.
+Public examples must confirm the feature order. Studies of other tasks can use the same form. Two external applications count separately only when both the task and the encoder differ. Changing a file name or a single interval boundary is insufficient.
 
-## Complete the registration
+<a id="complete-the-registration"></a>
+
+## What must the site record before the study?
 
 | Field | Local record |
 |---|---|
-| Provenance | [Record the date, site or data owner, evaluator and reviewer. State each person’s relationship to the project. Describe assistance, approvals and the computing environment. Identify the protocol by its commit.] |
-| Claim | [Describe the current decision process and the task being evaluated. Specify the primary comparison, acceptance criterion, number of planned attempts and stopping rule.] |
-| Setting | [Identify historical observations, simulations and prospective measurements. For timing, costs and outcomes, state which values the site measures and which it assumes.] |
-| Encoder | [Identify the local model and its version. Describe how to verify its weights, preprocessing and feature order. Explain how the site fixed these choices independently of the protected values.] |
-| Task | [Choose binary classification or bounded regression. Define the target, its range and units, the source of labels and the procedure for missing labels.] |
-| Design | [Describe the public reference data and model. List the features available to the reference model and their count, `ambient`. Specify the candidate feature, its zero-based index, one to three ordered thresholds chosen from public information, and the family of rules used for excess risk.] |
-| Schedule | [Define the protected unit and the number of records in each dataset. Specify one to five evaluation windows, label deadlines, authorization lifetime and the minimum expected cost saving required to switch models.] |
-| Decision costs | [Choose a common unit for the cost of a missed positive case, a false alarm and a review. For each period, state the maximum expected fraction of cases referred for review. Record actual staffing limits separately.] |
-| Fallback | [Name the responsible person. Describe the existing human procedure, who handles exceptions, when to stop predictions and what permits them to resume.] |
+| Responsibility and approval | [Date, site or data owner, evaluator, reviewer and their relationships to the project. Include assistance, approvals, computing environment and the Git commit identifying the protocol.] |
+| Decision and test | [How is the decision made today? What is the primary comparison? What counts as success? How many attempts are planned and when does testing stop?] |
+| Evidence | [Which observations are historical, simulated or collected during the study? For timing, costs and outcomes, which quantities are measured and which are assumed?] |
+| Encoder | [Which local model and version will extract features? How will the site verify its weights, preprocessing and feature order? How were these choices made independently of the protected values?] |
+| Prediction | [Will the model predict one of two classes or a number within a range? What are the outcome, units and range? Who supplies the labels and how are missing ones handled?] |
+| Models compared | [Which public records and features define the reference model? How many features does it use (`ambient`)? Which feature does the candidate use, counting from zero? Give one to three ordered thresholds from public information. Which family of rules defines the best risk used to calculate excess risk?] |
+| Timing and sample size | [What does one protected record represent? How many records are in each set? Give one to five evaluation windows, label deadlines, duration of permission to predict and minimum expected saving needed to switch models.] |
+| Costs and workload | [What do a missed positive case, a false alarm and a review cost in the same unit? What fraction may be referred on average in each period? Record actual staffing limits separately.] |
+| Human review | [Who remains responsible? How do people handle decisions and exceptions today? When must predictions stop and when may they resume?] |
 
-The [nine requirements](../docs/certificates.md) apply throughout the study. Each period’s costs and workload limit must be specified in advance. For pure differential privacy, a permitted change can increase the probability of any observable event by at most a factor exp(ε). The additive allowance δ is zero. Central privacy covers replacement of one record at a fixed position in disjoint datasets (ε ≤ 1). Local privacy covers one authorized randomized message per input under a fixed model (ε ≤ 2).
+The [nine requirements](../docs/certificates.md) apply throughout the study. Each period needs its costs and review limit in advance.
 
-The protected unit must match the study claim. Protecting one measurement gives no automatic guarantee for the full history of a machine or person.
+Two requirements concern privacy. For each protected change, the probability of any observable event can increase by at most a factor exp(ε). The additive allowance δ is zero. Central privacy covers replacing one record at a fixed position in datasets with no overlap (ε ≤ 1). Local privacy covers one authorized randomized message for an input under a fixed model (ε ≤ 2).
 
-## Before starting
+The scope of the claim must match the protected unit. A guarantee for one measurement does not automatically cover the full history of a person or machine.
+
+<a id="before-starting"></a>
+
+## Is the study ready to start?
 
 - [ ] Install `certhead-ai==2.1.0` using the [V1 installation procedure](https://mohitkumarrostock.github.io/CertHead/validation.html#v1-install-from-a-clean-environment). Test the [encoder and study design](../docs/own-data.md) locally with public data. Fix the reference model, preprocessing and evaluation criteria before accessing protected values.
 - [ ] Check for overlap among the public reference, screening, training, evaluation and inference records. Include records from other studies and check for multiple identifiers referring to the same record. Define membership independently of measured values and use one [persistent privacy ledger](../docs/privacy.md).
 - [ ] Save the plan and the file specifying expected label deliveries. Retain their identifiers independently of the files. Review the [API requirements](../docs/api.md) and [shadow evaluation procedure](SHADOW_TRIAL.md) with the owner.
 
-If screening stops the study, leave the training records unread. Complete the [V8 report](REPORT_TEMPLATE.md) even if no candidate qualifies. Keep site records local. Only an approved summary may be published. Listing that summary on the dashboard requires separate consent.
+If screening rules out training, the training records remain unread. The [V8 report](REPORT_TEMPLATE.md) is still required if no candidate qualifies. Site records stay local. Publication requires an approved summary and dashboard listing requires separate consent.

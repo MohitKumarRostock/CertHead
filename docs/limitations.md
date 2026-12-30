@@ -1,49 +1,59 @@
-# Scope and limitations
+<a id="scope-and-limitations"></a>
 
-A CertHead certificate applies to a specified decision, population, privacy mechanism and observation. Its interpretation depends on the evidence available for that decision.
+# What does a certificate leave open?
 
-| Assessment | What the evidence can establish | What requires separate evidence |
+A model can meet the study’s requirements and still miss most cases in a small group. A decision to seek help can reduce expected cost under one set of assumptions and increase it under another. A certificate identifies the decision, the cases, the evidence and the privacy assumptions that support its conclusion. Applying that conclusion elsewhere requires a reason to believe the same conditions hold.
+
+| Assessment | What a positive result establishes | What still needs evidence |
 |---|---|---|
-| [Scheduled prediction](certificates.md) | A head meets all nine requirements on a specified set of records under the stated privacy mechanisms. | Future performance, subgroup outcomes, service capacity and protection of the data used to train the encoder. |
-| [Joint intervention](joint.md) | A fixed rule meets the risk and cost requirements across all compatible distributions and respects the observation limit. | Accuracy of the case and agreement, actual service delays, privacy of text and repeated disclosures, and financial return. |
+| [Scheduled prediction](certificates.md) | One prediction model meets all nine requirements on a specified set of records under the stated privacy mechanisms. | Future performance, outcomes in each group, peak review demand and protection of data used to train the encoder |
+| [Decision to seek help](joint.md) | A fixed rule satisfies risk and cost limits across all distributions consistent with the evidence. It also limits what the specified recipient can learn. | Accuracy of the inputs, actual delays, privacy of text and repeated disclosures, and financial return |
 
-Neither assessment establishes fairness across groups, robustness to shifts outside the stated model, safety in autonomous operation or regulatory compliance.
-
-In a supervised pilot, people retain responsibility for decisions. The study plan identifies who reviews cases when the service withholds a prediction, which alternative information is available and how reviewers verify it.
+Neither assessment establishes fairness across groups, resilience to changes outside the model, safety in autonomous operation or regulatory compliance. In a supervised pilot, people remain responsible for decisions. The plan identifies who handles a case when the service withholds a prediction, what other evidence is available and how reviewers check it.
 
 <a id="what-does-an-unresolved-result-mean"></a>
 
-## Inconclusive and unresolved results
+<a id="inconclusive-and-unresolved-results"></a>
 
-A prediction requirement is **inconclusive** when the evidence cannot establish whether the head meets it. A risk interval from 0.08 to 0.12 includes values on both sides of the 0.10 limit. The model cannot qualify in that evaluation. The operator records the requirement and uses the planned alternative procedure.
+## Why might the evidence leave a question open?
 
-An intervention assessment is **unresolved** when privacy holds and the compatible distributions include both a passing and a failing distribution. A verified record can establish this conclusion exactly. Additional evidence about dependence or delay may narrow the set of distributions. Inconsistent inputs yield no decision.
+**Inconclusive prediction requirement.** Suppose a model must have a risk of at most 0.10. An interval from 0.08 to 0.12 includes acceptable and unacceptable values. The evidence cannot settle the question. The model cannot qualify in that evaluation. The operator records the result and uses the planned alternative.
 
-A different limitation arises when the released statistics omit a group of interest. For example, if the records contain no labels for defect type, grouping parts by predicted score cannot establish recall for a particular type of defect. The [experimental safeguards](assurance.md) and [retrospective results](evidence.md#five-completed-industrial-cohorts) illustrate which group comparisons the available statistics support.
+**Unresolved intervention.** Suppose the privacy requirement holds, but the evidence permits several patterns of missing answers and errors. The proposed rule meets every risk and cost condition for some patterns and fails for others. A verified calculation can establish this uncertainty exactly. Better information about how often events coincide or how long calls take may narrow the possibilities. Inconsistent inputs yield no decision.
 
-## Questions to settle before a pilot
+**Missing information.** If records omit defect type, grouping parts by predicted score cannot establish the fraction of defects of a particular type that the model finds. The [experimental safeguards](assurance.md) and [retrospective results](evidence.md#five-completed-industrial-cohorts) show which groups a study can assess from the available summaries.
 
-| Question | Implication for the study |
+<a id="questions-to-settle-before-a-pilot"></a>
+
+## What should a team settle before a pilot?
+
+| Question | Why it matters |
 |---|---|
-| What is the unit of privacy? | A record can represent one item or measurement. Protecting all records linked to a person or machine requires further privacy accounting. |
-| Is the encoder fixed? | Training the encoder on protected data or adjusting thresholds after inspecting those data can invalidate the analysis. A reproducible study identifies preprocessing, thresholds and model weights against an independently retained record. |
-| Does the reference model represent current practice? | A difference in risk may reflect different inputs. A useful comparison identifies the inputs available to each model and includes the procedure currently in use. |
-| Are labels available for every planned record? | Omitting unlabeled records can change the population represented and invalidate the privacy assumptions. Scheduled evaluations require complete sets. An incomplete set cannot justify a decision, and the privacy ledger must be preserved. |
-| Can the study resolve rare events? | Few positive cases can leave recall inconclusive. Few negative cases can leave the false positive rate inconclusive. The plan needs a sample size for each class and a review procedure if a rate remains uncertain. |
-| What happens when authorization expires? | The service must withhold predictions until another evaluation authorizes a model. A previous report or a restored database cannot establish current permission. |
-| Which actions can a recipient observe? | A call instruction, a supplier identity and a response can reveal different information. A privacy bound for the instruction alone does not cover the full exchange. |
-| Which costs can change the decision? | A positive modeled saving can disappear under additional delay, review or integration costs. The comparison needs a common unit and evidence for each cost assumption. |
+| What information needs protection? | One record may describe one item or measurement. Protecting all records linked to a person or machine requires further privacy accounting. |
+| Does the encoder stay fixed? | The encoder converts inputs to features. Training it on protected data or adjusting thresholds after seeing those data can invalidate the analysis. The study needs an independent record of preprocessing, thresholds and weights. |
+| Does the comparison reflect current practice? | Different inputs alone can explain a difference in risk. A useful study records which inputs each model can use and includes the procedure in current use. |
+| Will every planned record have a known outcome? | Dropping unlabeled records can change the population represented and invalidate privacy assumptions. A scheduled evaluation needs the complete set. The team must preserve the privacy ledger even if the evaluation stops. |
+| Are there enough examples of rare outcomes? | Too few positive cases can leave recall uncertain. Too few negative cases can leave the false positive rate uncertain. The plan needs sample sizes for both classes and a response to inconclusive results. |
+| What happens when permission expires? | The service must withhold predictions until a new evaluation authorizes a model. An old report or a restored database cannot establish current permission. |
+| What can a recipient see? | A call instruction, the identity of the source and an answer can reveal different facts. Privacy for the instruction alone leaves the rest of the exchange unassessed. |
+| Which costs could change the conclusion? | Delay, review or integration charges can remove a modeled saving. Comparing alternatives requires a common unit and evidence for each cost. |
 
-## Interpretation of risk
+<a id="interpretation-of-risk"></a>
 
-The seven performance bounds for scheduled prediction describe fixed evaluation sets. Prediction risk averages squared error over randomized messages and records. An individual squared error can exceed the upper bound on this average. The results leave future periods, other sites and individual subgroups undetermined.
+## Does low average risk mean every prediction is accurate?
 
-The expected workload is the mean fraction of cases flagged for review. To estimate peak queue size or the probability of missing a deadline, a site also needs information about arrivals, review times and unfinished work. Similarly, a decline in relative risk reduction can result from a decrease in the reference model’s risk even if the candidate’s risk stays constant.
+The seven performance bounds for scheduled prediction describe fixed evaluation sets. Prediction risk averages squared errors across records and possible random messages. The squared error for one prediction can exceed the bound on the average. Results for the whole set leave other periods, sites and individual groups undetermined.
 
-The mathematical framework also covers independent samples from a population and fixed datasets with binary labels evaluated by uniform sampling without replacement. Placing industrial measurements in chronological order does not establish either sampling design.
+An improvement is also relative to a particular comparison. If the reference model gets better while the candidate stays the same, the percentage reduction in risk can fall.
 
-## Integration boundaries
+The expected workload is the average fraction of cases flagged for review. To estimate peak queue size or the chance of missing a deadline, a site also needs arrival times, review durations and unfinished work.
 
-The local HTTP interface supports trusted processes on one computer. The site is responsible for any network deployment, reliable timekeeping, protection against database rollback, verification of sensor data, access controls and operator training. The evaluation presented here includes no independent security review or regulatory approval. The [historical simulation](wind.md) issued no commands to equipment.
+The mathematical framework separately considers independent samples from a population and uniform samples drawn without replacement from a fixed dataset with binary labels. Ordering measurements by date establishes neither sampling design.
 
-Scheduled evaluations in v2.1.0 and v2.2.0 use one encoder feature divided into two to four intervals and at most five evaluation periods. A normalized score of at least 0.5 triggers review. For regression, the midpoint of the specified target range defines the positive class. A sixth evaluation falls outside the simultaneous coverage calculation. Changing the feature intervals, decision threshold or schedule requires an assessment of the proposed family of prediction rules and its bounds.
+<a id="integration-boundaries"></a>
+
+## Which conditions must the operator maintain?
+
+The scheduled evaluations in v2.1.0 and v2.2.0 divide one encoder feature into two to four intervals. A normalized score of at least 0.5 triggers review. For numerical prediction within a specified range, a true value at or above the midpoint defines a positive case. The guarantee that all performance bounds hold together covers at most five evaluation periods. A sixth period, different intervals or a new threshold requires a fresh assessment of the rules and their bounds.
+
+The local HTTP interface connects trusted processes on one computer. The site is responsible for any network deployment, reliable timekeeping, protection against database rollback, verification of sensor data, access controls and operator training. The evaluation includes no independent security review or regulatory approval. The [historical simulation](wind.md) sent no commands to equipment.

@@ -1,26 +1,32 @@
-## Privacy of review instructions and risk without review
+<a id="privacy-of-review-instructions-and-risk-without-review"></a>
 
-A service can keep requests and answers local while revealing information through its requests for human review. CertHead studies how to limit that disclosure, control expected review demand and bound the risk of failure among unreviewed cases. The assessment applies to a fixed service under a specified distribution of requests. The [v2.1.0 prediction tools](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.1.0) have a separate scope.
+## What can a request for human review reveal?
+
+A service can keep the input and its proposed answer on site. Yet the very act of asking for help might suggest a problem with the answer. This study examines how to limit what an outside coordinator learns, how often staff need to review cases and how often answers fail without review. It assumes a fixed service and a specified mix of requests. The [v2.1.0 prediction tools](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.1.0) address a separate question.
 
 [Research overview](https://mohitkumarrostock.github.io/CertHead/language-services/) · [Interactive study](https://mohitkumarrostock.github.io/CertHead/language-services/demo/) · [Hugging Face](https://huggingface.co/spaces/MohitKumarRostock/CertHead) · [Archived methods and evidence](https://github.com/MohitKumarRostock/CertHead/tree/research-12.0/research/language-services)
 
-### What does the assessment establish?
+<a id="what-does-the-assessment-establish"></a>
 
-An external coordinator observes one randomized instruction at a scheduled time. The privacy guarantee limits how much the probability of an instruction can vary across local states. A separate privacy guarantee covers the published assessment decision when one assessment record changes.
+### Which limits must the service meet?
 
-The expected share of requests sent for review must be at most 20%. Among requests that receive no review, the probability of an incorrect, incomplete or withheld answer must be at most 5%. A statistical assessment can withhold approval even when the observed rates fall below these limits.
+At a scheduled time the coordinator receives one instruction to reserve a review or skip it. The service randomizes this choice. Changing the request, proposed answer and evidence check can make either instruction at most 7.38 times as likely in the same time slot. A separate privacy bound applies when one record in the assessment changes. It limits how much the probability of the published decision can change.
+
+On average, the service may send at most 20% of requests for review. Among requests that receive no review, the chance of an incorrect, incomplete or withheld answer must be at most 5%. Observed rates below those limits may still leave too much uncertainty to approve a service.
 
 ### Laboratory illustrations with language-model services
 
-A service that retrieved publication dates and citations received approval under simulated retrieval faults. Direct extraction gave the same answers. Two assessments of a service that retrieved complete procedure sections withheld approval. The second also required lower costs than both alternatives.
+A service that retrieved publication dates and citations received approval in a simulation with occasional retrieval faults. Direct extraction gave the same answers. A second service retrieved the sections of a manual required for a task. Both assessments of this service withheld approval. The second assessment also required lower costs than either alternative.
 
-The procedure retrieval service used the MiniLM sentence encoder to rank headings. When all 1,733 pairs of tasks and manuals had equal weight, the expected review rate was 18.58%. Choosing one of 61 manuals uniformly and then choosing a task uniformly within that manual raised the rate to 20.29%. The same service then exceeded the workload limit.
+The second service used MiniLM to rank headings by their relevance to the task. When each of 1,733 task and manual pairs was equally likely, the expected review rate was 18.58%. When the simulation first chose one of 61 manuals with equal probability and then chose a task within it with equal probability, the rate rose to 20.29%. The same service then exceeded its workload limit.
 
-The comparison measured coverage of required source sections. It established neither the safety of generated advice nor industrial savings. No decision authorized deployment.
+The test measured whether the required sections were present. It could not establish the safety of advice generated from them or the savings in a working service. Approval in a simulation gives no permission to deploy.
 
-### Reproducing the decisions
+<a id="reproducing-the-decisions"></a>
 
-The [reading edition](https://mohitkumarrostock.github.io/CertHead/language-services/CertHead-Phase-12.0.pdf) accompanies the online documentation. The attached report and kit correspond to this release. The kit contains the report source, a standalone demonstration, the recorded assessment and an optional reconstruction from public inputs. The file `index.html` opens the offline illustration.
+### How can readers check the three decisions?
+
+The [reading edition](https://mohitkumarrostock.github.io/CertHead/language-services/CertHead-Phase-12.0.pdf) accompanies the online guide. This release includes the report and the kit used for the calculations. The kit contains the report source, a demonstration, the recorded assessment and a way to repeat the study from public inputs. Opening `index.html` starts the offline demonstration.
 
 The following commands use Python 3.12 in the extracted directory.
 
@@ -29,6 +35,6 @@ python3 -IB replay/replay.py
 python3 -IB replay/test_replay.py
 ```
 
-The commands reproduce the three decisions from the original draws. The attached checksum file identifies both downloads. The report describes research conducted by the project with AI assistance. It has not undergone external peer review.
+The commands repeat the three decisions using the same simulated requests. The accompanying file lists checksums for both downloads. The project used AI assistance to conduct the study. The report has not undergone external peer review.
 
 [CertHead software and research releases](https://mohitkumarrostock.github.io/CertHead/releases.html)

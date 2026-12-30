@@ -6,19 +6,23 @@ hide: [toc]
 
 <a id="which-certhead-claim-would-you-test"></a>
 
-# Independent evaluation of CertHead
+<a id="independent-evaluation-of-certhead"></a>
 
-A reproducibility test asks whether software reconstructs a recorded decision. A mathematical review derives a result from its assumptions. A privacy review examines the protected inputs and everything a recipient can observe. A prospective study tests a fixed procedure on new cases.
+# Which part of CertHead would you like to test?
+
+You can repeat a software calculation, check a mathematical claim or see whether a method would fit a service. These activities answer different questions. A calculation can be correct even when a proposed use would fail.
 
 | Question | Evaluation |
 |---|---|
-| Does a fixed intervention meet the stated risk, privacy and cost requirements? | The [v2.2.0 evaluation kit](evaluate.md) supports software reproduction, independent derivation and the design of an application study. |
-| Does a prediction head meet its requirements, and when may it issue a prediction? | The [v2.1.0 protocol](validation.md) covers installation, recorded decisions, mathematical review, privacy accounting and application trials. |
+| Should a service ask a second source for help? | The [v2.2.0 kit](evaluate.md) tests how calling for help affects errors, costs and the information disclosed to an observer. |
+| Can a model make reliable predictions while limiting disclosure? | The [v2.1.0 study](validation.md) covers installation, model selection, mathematical checks, privacy and use in a proposed setting. |
 | How do earlier research models compare? | The [research candidate RC3 protocol](integrated-evaluation.md) covers eight artificial cases. The [RC2 protocol](research-evaluation.md) specifies its own evidence and test conditions. |
 
 **Fixed-encoder evaluation in v2.1.0** · [Interactive demonstration](https://huggingface.co/spaces/MohitKumarRostock/CertHead) · [Evaluation kit](evaluation.md) · [Report without GitHub](https://certhead-evaluation.coyswordfish5.chatgpt.site/)
 
-The following procedures and experiment codes refer to v2.1.0. Each report should identify the exact version evaluated.
+## What can I test in the prediction study?
+
+The numbers V1 to V8 below identify the eight checks for version 2.1.0. An evaluation report needs the exact version tested.
 
 For an independent mathematical review, use the [V3 worksheet](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/INDEPENDENT_REVIEW.md) before consulting the reference results in the protocol or dashboard.
 
@@ -29,9 +33,11 @@ For an independent mathematical review, use the [V3 worksheet](https://github.co
 
 <a id="reproduce-a-model-decision"></a>
 
-### Verify model selection
+<a id="verify-model-selection"></a>
 
-The kit reconstructs five model selection decisions from a simulation with historical wind turbine measurements. It then changes the number of candidate reports from 60 to 61 in a copy of the evidence and checks whether the verifier detects the discrepancy.
+### Can I repeat the model choices?
+
+The kit repeats five decisions from a simulation using historical wind measurements. It changes a copy of the record to say there were 61 assessments instead of 60. The test checks whether the verifier notices the change.
 
 [Run the check](reproduce.md)
 
@@ -42,9 +48,11 @@ The kit reconstructs five model selection decisions from a simulation with histo
 
 <a id="check-the-method"></a>
 
-### Review risk and privacy guarantees
+<a id="review-risk-and-privacy-guarantees"></a>
 
-Experiment V3 asks reviewers to minimize the expected squared error for a small decision tree and compare message probabilities across input indices. Reviewers record both results before reading the reference solution or source code. Experiment V5 examines the accounting of privacy loss.
+### Can I derive the result myself?
+
+In V3, a reviewer finds the smallest prediction error for a decision tree and compares how likely the same message is for different inputs. The reviewer records both results before reading the solution or code. V5 checks how privacy loss adds up.
 
 [Open the worksheet without answers](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/INDEPENDENT_REVIEW.md)
 
@@ -53,9 +61,11 @@ Experiment V3 asks reviewers to minimize the expected squared error for a small 
 
 **03 &nbsp; / &nbsp; Application teams**
 
-### Test a different encoder
+<a id="test-a-different-encoder"></a>
 
-A trial of binary classification or bounded regression requires a dated plan specifying the encoder, preprocessing, selected feature and interval boundaries before access to protected records.
+### Can I use a different model to produce features?
+
+An encoder converts inputs into numbers called features. A study team records its choice of encoder, data preparation, feature and interval boundaries in a dated plan before accessing protected records.
 
 [Plan an application](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/APPLICATION_PLAN.md)
 
@@ -64,16 +74,20 @@ A trial of binary classification or bounded regression requires a dated plan spe
 
 **04 &nbsp; / &nbsp; Industrial partners**
 
-### Observe a live process
+<a id="observe-a-live-process"></a>
 
-A shadow evaluation runs alongside normal operations. Operators retain control and the predictions cannot influence decisions or equipment. Records remain at the site.
+### Can I observe a working service safely?
+
+In a shadow evaluation the model runs alongside the regular process. Its predictions cannot affect decisions or equipment. Operators retain control and the original records stay at the site.
 
 [Review the shadow procedure](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/SHADOW_TRIAL.md)
 
 </div>
 </div>
 
-## Define success before you start
+<a id="define-success-before-you-start"></a>
+
+## What should I record before testing?
 
 | Evaluation | What to specify in advance |
 |---|---|
@@ -81,15 +95,17 @@ A shadow evaluation runs alongside normal operations. Operators retain control a
 | Privacy review | Define the unit protected by differential privacy and the information released. State whether the same record can appear in more than one dataset or serve more than one purpose. |
 | Application at a site | Identify the groups to evaluate. Specify how many cases the team can review in a given period and what operators will do when the model withholds a prediction. Complete the plan before accessing protected records. |
 
-The [evaluation summary](evidence.md) distinguishes the model selection decisions that v2.1.0 can reproduce from separate experiments with a prototype for subgroup performance and review capacity. A review of the prototype should identify the calculation or assumption under examination.
+The [evidence guide](evidence.md) separates results you can reproduce with version 2.1.0 from experiments using a research prototype. Those experiments examined differences between groups and whether a review team had enough places for all requests.
 
 <a id="reproduce-five-decisions"></a>
 
-## Reproduce model selection decisions
+<a id="reproduce-model-selection-decisions"></a>
 
-**Illustration with historical measurements.** In a [wind power simulation](wind.md), the selected model met all nine requirements in each of five periods. One authorization expired before the next set of labels arrived. The service withheld 36 predictions during that interval. The verifier reconstructs the model choices and the periods of authorization.
+## Illustration with historical measurements
 
-The [evaluation kit](reproduce.md) saves the test results in a local JSON file. It includes a separate program that reconstructs decisions using the published interval endpoints. The kit also supports offline installation.
+A [wind power simulation](wind.md) evaluated 12 models on five occasions. The selected model passed all nine checks each time. On one occasion permission expired before new measurements arrived. The service withheld 36 predictions while it waited. The verifier checks which model the service chose and when it could make predictions.
+
+The [evaluation kit](reproduce.md) works offline with a saved package. It records results in a local JSON file. A second program repeats the model choices from the published lower and upper bounds.
 
 The standalone script prints the results directly to the console.
 
@@ -113,22 +129,24 @@ The [verification notebook](community.md#verify-model-selection-decisions) expla
 
 <a id="share-what-happened"></a>
 
-## Report the evaluation results
+<a id="report-the-evaluation-results"></a>
 
-The full report remains at the evaluation site. A summary can follow either submission route.
+## What happens to a report?
+
+The full report stays with the evaluator. There are two ways to share a summary.
 
 - [Send a summary without GitHub](https://certhead-evaluation.coyswordfish5.chatgpt.site/). A maintainer receives the submission. Publication of a summary is optional and requires separate consent.
 - [Open a validation report](https://github.com/MohitKumarRostock/CertHead/issues/new?template=validation.yml) if the summary is approved for sharing. **The issue and your GitHub username become public immediately.**
 
 For a reproduction, select V2 as the primary experiment. Report the outcomes for V1, V2 and V4 separately in the same submission. Describe the procedure and observations, including failed, blocked and inconclusive attempts.
 
-For an application trial, state whether the software followed the registered procedure. Report separately whether any candidate model met all nine requirements.
+An application trial can follow the registered plan even if no model qualifies. The report records these two findings separately.
 
 A dashboard listing requires separate consent. For an application trial (V8), an additional choice covers publication of the application and encoder registration numbers and whether the trial observed a real industrial process.
 
 Reports must exclude individual records, sensitive identifiers, logs, privacy ledgers and confidential designs. The [private reporting channel](https://github.com/MohitKumarRostock/CertHead/security/policy) covers suspected privacy violations, incorrect certificates and unauthorized predictions.
 
-A second person checks the evidence for each verified report. Verification may confirm that an experiment failed. The [dashboard](dashboard.md#phase-2-progress) distinguishes the following targets from completed evaluations.
+A second person checks the evidence. That review can confirm that an experiment failed. The [dashboard](dashboard.md#phase-2-progress) tracks progress towards the following goals.
 
 - Five independent reproduction reports.
 - Two independent reviews of the mathematics or privacy accounting.

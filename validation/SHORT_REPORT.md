@@ -1,10 +1,14 @@
-# CertHead 2.1.0 model selection and verification report
+<a id="certhead-210-model-selection-and-verification-report"></a>
+
+# Did CertHead 2.1.0 reproduce the five model choices?
 
 <a id="certhead-210-wind-reproduction"></a>
 
-This worksheet records one attempt to reproduce the results of a historical wind power simulation. It covers installation, model selection and evidence integrity. The published evidence suffices without the original turbine measurements. Keep a separate local copy for each attempt.
+This worksheet records one attempt to repeat the published checks from a historical wind power simulation. The three questions concern installation, the choice of model and the detection of changed evidence. The supplied results are enough to run the checks without the original turbine measurements. Each attempt needs its own local copy.
 
-## Before running
+<a id="before-running"></a>
+
+## What did you plan to test?
 
 - Date and kit identifier — [fill in]
 - Number of planned attempts and current attempt number — [fill in]
@@ -14,11 +18,13 @@ This worksheet records one attempt to reproduce the results of a historical wind
 - Expected assistance from people or software tools — [fill in]
 - Planned procedure and any deviations from the published checks — [fill in]
 
-## Observations
+<a id="observations"></a>
 
-Compare your observations with the local JSON file and explain any discrepancies. Keep the JSON file out of the public report.
+## What happened on this attempt?
 
-Choose an outcome for each experiment.
+The local JSON file records the program’s results. Any difference between those results and your observations needs an explanation. The JSON file stays private.
+
+Each test has its own outcome.
 
 - **Pass** means that all stated conditions held.
 - **Fail** means that an observation contradicted a stated condition.
@@ -26,25 +32,27 @@ Choose an outcome for each experiment.
 - **Blocked** means that a missing prerequisite prevented the test.
 - **Not run** means that you did not attempt the test.
 
-| Check | Conditions for a Pass | Outcome | What did you observe? |
+| Check | What counts as a Pass? | Outcome | What did you observe? |
 |---|---|---|---|
-| V1 · Installation | The wheel hash matches the published value. The package installs in a clean environment, the dependency check succeeds and the program reports CertHead 2.1.0. | Not run | |
-| V2 · Model selection | The verifier accepts the original export with the published evidence identifier. All [V2 results](https://mohitkumarrostock.github.io/CertHead/validation.html#v2-reproduce-model-selection-decisions) match, including all five decisions. Verification consumes no additional privacy budget and grants no permission to deploy. | Not run | |
-| V4 · Altered evidence | The original export passes verification. Increasing the number of reports by one in a copy causes the verifier to exit with a nonzero status specifically because the evidence differs. An unrelated error leaves the result inconclusive. | Not run | |
+| V1 · Installation | The checksum of the Python package file (wheel) matches the published value. Installation in a clean environment and the dependency check both succeed. The program reports CertHead 2.1.0. | Not run | |
+| V2 · Model selection | The verifier accepts the original export with the published evidence identifier. The [expected results](https://mohitkumarrostock.github.io/CertHead/validation.html#v2-reproduce-model-selection-decisions) match, including all five decisions. Verification uses no further privacy budget and grants no permission to deploy. | Not run | |
+| V4 · Changed evidence | The original export passes verification. Increasing the report count by one in a copy causes rejection with a nonzero exit status because the evidence differs. An unrelated error leaves the result inconclusive. | Not run | |
 
-Record the details below for each attempt.
+### What evidence explains the results?
 
-- Did you install the wheel from PyPI or from a saved file? Give the script hash and describe any departures from the plan. — [fill in]
-- For V2, what evidence identifier, sequence of prediction heads and sequence of decisions did the verifier report? — [fill in]
-- How many records, candidate reports, event log entries, issued predictions, matched labels and requests after expiry did you observe? — [fill in]
-- For V4, give the report counts before and after the change, exit status and reason for rejection. — [fill in]
-- What result did the separate Python program report? How many days elapsed between expiry and the next decision? Did either result differ from the command-line verifier’s output? — [fill in separately]
+- Did the wheel come from PyPI or a saved file? What was the script checksum? How did the attempt differ from the plan? — [fill in]
+- For V2, which evidence identifier, sequence of selected models (heads) and decisions did the verifier report? — [fill in]
+- How many records, model reports, log entries, issued predictions and matched outcomes were there? How many requests arrived after permission expired? — [fill in]
+- For V4, what were the original and changed counts? What exit status and reason for rejection did you see? — [fill in]
+- What did the separate Python program report? How many days elapsed between expiry and the next decision? Did its results agree with the command-line verifier? — [fill in separately]
 - Why did the service withhold predictions after the model had met all nine requirements? — [fill in]
 - If the attempt stopped, which step did it reach? — [fill in]
 - Describe unexpected results, limits of the test, time spent and assistance received. — [fill in]
 
-## Optional submission
+<a id="optional-submission"></a>
 
-The [reporting options](https://mohitkumarrostock.github.io/CertHead/evaluation.html) cover all three tests. Summarize V1, V2 and V4 in one report using only information approved for release. Dashboard listing requires separate consent. A GitHub issue and the posting account become public immediately.
+## Which details may be shared?
 
-Exclude personal details, raw records, hashes of private files, credentials, logs and privacy ledgers. [Use private reporting](https://github.com/MohitKumarRostock/CertHead/security/policy) for suspected incorrect certificates, privacy breaches or unauthorized predictions.
+The [reporting options](https://mohitkumarrostock.github.io/CertHead/evaluation.html) cover V1, V2 and V4 together in one approved summary. A GitHub issue makes both the report and posting account public immediately. Dashboard listing requires separate consent.
+
+Personal details, raw records, checksums of private files, credentials, logs and privacy databases must remain private. The [confidential reporting procedure](https://github.com/MohitKumarRostock/CertHead/security/policy) covers suspected incorrect certificates, privacy breaches and unauthorized predictions.

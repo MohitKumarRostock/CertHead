@@ -1,42 +1,58 @@
-# Assessment of a proposed application
+<a id="assessment-of-a-proposed-application"></a>
 
-An application assessment begins with a decision the organization can change. Examples include selecting a prediction model, requesting a second opinion or withholding an answer. The comparison requires an existing procedure, a defined population and an agreed consequence for each possible outcome.
+# Would CertHead fit your application?
 
-## Evidence required for a decision
+Consider a service that checks whether a document supports an answer. A missing document can leave the request unanswered. A second site may hold a copy, but contacting it costs time and may reveal that the first site is missing something. Before measuring success, the team has to decide **which action it could change** and **what would count as an improvement**.
 
-| Question | Evidence to establish before assessment |
+## Which comparison fits the decision?
+
+**Choosing a model.** The [prediction assessment](certificates.md) applies when an existing model converts inputs into numerical features. A smaller model then predicts one of two categories or a number within a specified range. The assessment compares its performance with a reference model and tests two privacy requirements.
+
+**Asking for help.** The [intervention assessment](joint.md) applies when two sources can provide the same underlying answer but may lack different records. A rule uses partly randomized signals to decide whether to contact the second source. Two language models that generate different answers can also make different errors. That situation needs a different analysis unless the team can justify the shared-answer assumption.
+
+<a id="evidence-required-for-a-decision"></a>
+
+## What evidence would a team need?
+
+| Question | What to record |
 | --- | --- |
-| Which action can change? | The current procedure, proposed rule, permitted alternatives and fallback when a result is unavailable |
-| Who observes the outcome? | Each recipient, the protected input, the change to that input and all visible messages, actions, timing information and logs |
-| Which errors matter? | Definitions of error, absence and delay, the reference standard, the population and the subgroups that require separate protection |
-| What would count as an improvement? | Risk limits, review capacity, acceptable delay and costs measured in comparable units for every alternative |
-| How reliable are the inputs? | Sampling and reference procedures, evidence for dependence assumptions, missing outcomes and uncertainty in estimated quantities |
-| Who authorizes use? | The accountable operator, escalation procedure, expiry conditions and criteria for suspension and reassessment |
+| What happens today? | Who makes the decision, what the alternative would change and what happens when no answer is available. |
+| Who can learn what? | The fact to protect and the information visible to each recipient, including messages, actions, response times and logs. |
+| Which outcomes matter? | What counts as wrong, missing or late, how to judge the answer and which groups need separate assessment. |
+| What counts as improvement? | Acceptable error rates, available review time, the cost of each action and the smallest benefit worth pursuing. |
+| How reliable is the evidence? | How cases were selected, who checked the answers, which results are missing and how precisely the team can estimate the frequency of overlapping failures. |
+| Who decides whether to proceed? | The responsible operator, when permission expires and how to stop, escalate or reassess the service. |
 
-[Private prediction](certificates.md) applies when a fixed encoder provides features for a classification or regression model. The [joint assessment](joint.md) applies to a narrower question. Two procedures can provide the same underlying answer, and the proposed rule uses randomized reports to decide whether to call the alternative. A second model that produces different answers can introduce additional error patterns. The current intervention calculation does not cover them.
+<a id="interpretation-of-cost-and-uncertainty"></a>
 
-## Interpretation of cost and uncertainty
+## How much can a call cost before the advantage disappears?
 
-A positive saving means that the proposed intervention has lower expected cost than each reference procedure over the specified range of conditions. A saving measured in failure units has a financial interpretation only if the organization justifies the conversion and includes relevant costs. These may include staff time, delays, missed responses and the cost of obtaining evidence.
+The rule has to cost less than **each source used alone**, even under the least favourable conditions covered by the evidence. One failure unit represents the cost assigned to a failed request. Converting a saving into money requires local estimates of the costs of failures, staff time, delays and access to evidence.
 
-Suppose the smaller of the two minimum savings is *M* per request and the fixed probability of a call per request is *c*. If an omitted charge adds *u* per request and *v* per call, the remaining minimum saving is *M* − *u* − *cv*. The cost requirement is strict. Equality with zero rules out a claim of uniform savings.
+For example, suppose that the smallest saving across both comparisons is 12 units per 1,000 requests. A new fee of 5 units per 1,000 requests leaves 7 units. If the team expects 100 calls per 1,000 requests, an additional fee of 0.07 units per call uses up the remaining 7 units. At that price the rule can break even, so it no longer meets the requirement of a strict saving.
 
-A certificate derived from assumed input bounds remains conditional on those bounds. An estimated overlap between two failures, for example, can be smaller than its true value. A claim about future service performance requires a sampling design and an uncertainty analysis that justify the range used for certification.
+The same calculation applies at other scales. Let *M* denote the smaller of the two minimum savings per request and *c* the probability of a call per request. Let *u* denote an extra fee per request and *v* an extra fee per call. If the rule and call probability stay fixed, the extra expected cost per request is *u* + *cv*. The remaining minimum saving is therefore **M − u − cv**.
 
-The [cost illustration](intervention/cost.html) varies these charges in two examples. The [research and industry evaluation](evaluate.md) provides a local study plan and a route for nonconfidential enquiries.
+The [interactive comparison](intervention/cost.html) shows how the same charges affect two examples. The [study kit](evaluate.md) includes a plan for testing local assumptions.
 
-## Prospective comparison
+<a id="prospective-comparison"></a>
 
-An initial service study can run alongside the existing procedure while the responsible operator retains control. Before observation, the study plan specifies the comparison period, eligible requests, reference judgments, missing-data rules, outcome measures and criteria for stopping. The assessment records unsuccessful attempts and cases for which evidence is incomplete.
+## How would a study work without changing normal operations?
 
-| Result | Implication for the proposed rule |
+A team can run the proposed rule alongside the current process. This is called a **shadow evaluation**. Operators continue to make the decisions. The study records what the new rule would have done without affecting the service.
+
+Before collecting data, the team specifies the study period, eligible requests, who will judge outcomes, how to handle missing results and when to stop. A comparison needs evidence about both options on the same eligible requests. A sample may understate how often failures coincide. A claim about future use therefore needs a sampling plan and an analysis of uncertainty.
+
+| Result | Implication for the rule under study |
 | --- | --- |
-| Supported | The rule satisfies the modeled requirements. The operator still needs evidence that the service matches the model and that all observed channels are covered. |
-| Unresolved | Both outcomes remain possible. Information about simultaneous absence, error or delay may distinguish them. |
-| Excluded | The proposed rule fails a required condition. A different observation policy or intervention requires a new assessment. |
+| Supported | The rule meets the stated requirements. The operator still needs evidence that the site matches the assumptions and that every relevant disclosure is covered. |
+| Unresolved | The evidence allows both favourable and unfavourable outcomes. More information about errors, delays or coinciding gaps may distinguish them. |
+| Excluded | A privacy requirement fails or no allowed pattern of outcomes meets all performance requirements. Any change to the rule or to what observers see needs a new assessment. |
 
-The [prediction study protocol](validation.md) and [application plan](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/APPLICATION_PLAN.md) cover the fixed-encoder experiments. The [research studies](releases.md) describe additional intervention models. Their illustrative results do not establish deployment readiness, compliance or realized financial savings.
+The [prediction study](validation.md) and [application plan](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/APPLICATION_PLAN.md) cover a model using fixed features. The [research studies](releases.md) explore other rules for seeking assistance. Their examples cannot establish compliance, readiness for deployment or actual savings at another site.
 
-## Technical enquiries
+<a id="technical-enquiries"></a>
+
+## How can I discuss a proposed use?
 
 [Public discussions](https://github.com/MohitKumarRostock/CertHead/discussions) are suitable for questions about the method and examples based on synthetic data. Confidential records, credentials, private service addresses and personal details must remain outside public channels. The [private reporting procedure](https://github.com/MohitKumarRostock/CertHead/blob/main/SECURITY.md) covers suspected security, privacy and certification faults.

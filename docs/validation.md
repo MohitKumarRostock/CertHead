@@ -1,39 +1,47 @@
-# External validation protocol
+<a id="external-validation-protocol"></a>
 
-**CertHead 2.1.0** · [Reproduce model selection decisions](reproduce.md) · [Other evaluations](participate.md) · [Independent calculation and privacy worksheet](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/INDEPENDENT_REVIEW.md)
+# How can an outside team test CertHead 2.1.0?
 
-**The protocol includes reference results.** Reviewers conducting experiment V3 should record both independent calculations using the [V3 worksheet](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/INDEPENDENT_REVIEW.md) before reading further.
+**For an independent mathematical review, the [worksheet without solutions](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/INDEPENDENT_REVIEW.md) is the starting point.** This page gives reference results. Reviewers who plan to do experiment V3 should record their calculations before reading further.
 
-The eight experiments assess fixed-encoder prediction in v2.1.0. Each tests a separate claim. The [evaluation template](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/REPORT_TEMPLATE.md) accepts any subset, including unsuccessful attempts. The [v2.2.0 assessment of intervention](joint.md) requires its own test of dependence assumptions and information available to the recipient.
+A model can make accurate predictions in a test and still need to stop when its permission expires. The eight experiments below separate those questions. They examine CertHead v2.1.0, in which an **encoder** converts inputs to numerical features and stays fixed while a model learns to predict an outcome.
 
-| Evaluation | Experiments | Question |
+[Reproduce the model choices](reproduce.md) · [Other evaluations](participate.md) · [V3 worksheet](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/INDEPENDENT_REVIEW.md)
+
+| What would you like to check? | Experiments | Question |
 |---|---|---|
-| Software reproduction | V1, V2, V4 | Does the software install, reconstruct the historical decisions and detect a change to the results? |
-| Method review | V3, V5 | Can an evaluator derive the numerical results independently and verify the privacy accounting under the stated assumptions? |
-| Operational checks | V6, V7 | Does the service withhold predictions when evidence is insufficient or authorization changes? |
-| Application trial | V8 | Does the software follow a prespecified evaluation plan for a different task? |
+| Software | V1, V2, V4 | Does the package install, reproduce the historical decisions and detect an altered result? |
+| Mathematics and privacy | V3, V5 | Can a reviewer derive the numbers independently and explain the privacy limits? |
+| Decisions to stop | V6, V7 | Does the service withhold predictions when evidence is insufficient or permission changes? |
+| A different application | V8 | Does the software follow the agreed plan for the new task? |
 
-A test plan specifies the claim, success criteria and number of attempts. It records the evaluator’s relationship to the project and any assistance received. Reproduction requires the exact [software release](https://doi.org/10.5281/zenodo.25585259) and the source commit or file hash for the instructions and notebooks used.
+The [evaluation template](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/REPORT_TEMPLATE.md) covers any subset of these experiments, including unsuccessful attempts. The [v2.2.0 assessment of a decision to seek help](joint.md) requires a separate test of which errors and missing answers can coincide and what the recipient can see.
 
-The report should account for every planned attempt. Repeated releases of statistics from protected records require separate privacy accounting. A study must retain unfavorable results and cannot repeat a release simply to obtain a more favorable one.
+**Before a test**, the plan identifies the claim, success criteria, number of attempts, the evaluator’s connection to the project and any assistance. Reproduction requires the exact [software release](https://doi.org/10.5281/zenodo.25585259). The report also identifies the instructions and notebooks by their source commit or file hash.
 
-The expected response depends on the claim. For example, withholding a prediction after authorization expires meets the requirement under test.
+**After a test**, the report accounts for every planned attempt. The study must retain unfavorable results. Releasing new summaries of protected records requires further privacy accounting. A study cannot repeat a release simply to obtain a better outcome.
 
-| Experiment outcome | Meaning |
+An experiment can pass because the software correctly *withheld* a prediction. The expected response depends on the claim under test.
+
+| Outcome | Meaning |
 |---|---|
 | **Pass** | All stated conditions hold. |
 | **Fail** | A result contradicts a tested condition. |
-| **Inconclusive** | The available evidence cannot settle the question. |
+| **Inconclusive** | The evidence cannot settle the question. |
 | **Blocked** | A missing prerequisite prevented the experiment. |
-| **Not run** | The experiment was outside the planned scope. |
+| **Not run** | The planned study excluded the experiment. |
 
-## V1 · Install from a clean environment
+<a id="v1-install-from-a-clean-environment"></a>
 
-The installation test uses Python 3.10 or later in an empty directory outside any CertHead source tree. The following line gives the contents of `requirements.txt`. Before installation, compare the SHA-256 digest of the package file (the wheel) with the [publication record](https://github.com/MohitKumarRostock/CertHead/blob/main/RELEASE.md).
+## V1 · Does the published package install correctly?
+
+The installation test uses Python 3.10 or later in an empty directory outside the CertHead source tree. The following line gives the contents of `requirements.txt`. It specifies the version and a checksum, the SHA-256 digest of the ready-to-install package file called a *wheel*. The expected checksum must match the [publication record](https://github.com/MohitKumarRostock/CertHead/blob/main/RELEASE.md).
 
 ```text
 certhead-ai==2.1.0 --hash=sha256:f6603785354450a4e7bf313f1a5f2f3f836e662ce86c1ccfa8549db9f7b86d90
 ```
+
+The commands create a separate Python environment, check the wheel against the specified digest during installation and report the version.
 
 ```sh
 python -m venv .venv
@@ -43,26 +51,30 @@ python -m pip check
 python -I -m certhead --version
 ```
 
-On Windows PowerShell, the activation command is `.venv\Scripts\Activate.ps1`. The package name on PyPI is `certhead-ai`. The Python module is `certhead`.
+On Windows PowerShell, the activation command is `.venv\Scripts\Activate.ps1`. The PyPI name is `certhead-ai`. The Python module is `certhead`.
 
-**Pass** requires a matching hash, consistent dependencies and the version string `CertHead 2.1.0`. Record any assistance needed.
+**Pass** requires a matching checksum, consistent dependencies and the version string `CertHead 2.1.0`. Any help needed belongs in the report.
 
-The source commands for V3, V5 and V7 use this environment and the [v2.1.0 source tree](https://github.com/MohitKumarRostock/CertHead/tree/v2.1.0) at commit `84dd7233e08665cf83180b860c857557f5608d69`. Supporting notebooks require their own version references.
+The source commands for V3, V5 and V7 use this environment and the [v2.1.0 source tree](https://github.com/MohitKumarRostock/CertHead/tree/v2.1.0) at commit `84dd7233e08665cf83180b860c857557f5608d69`. Supporting notebooks need their own version references.
 
 <a id="v2-reproduce-the-wind-decisions"></a>
 <a id="v2--reproduce-the-wind-decisions"></a>
 <a id="model-selection-verification"></a>
 
-## V2 · Reproduce model selection decisions
+<a id="v2-reproduce-model-selection-decisions"></a>
 
-The verifier reconstructs selection and authorization decisions from a simulation with historical wind turbine measurements. The [verification notebook](https://github.com/MohitKumarRostock/CertHead/blob/main/notebooks/01-verify-wind.ipynb) and the following commands provide two ways to examine the decisions. The commands require an empty output directory. Retain the published evidence identifier independently of the exported file.
+## V2 · Can the software reproduce the five model choices?
+
+The verifier reconstructs which model the service chose and when it could issue predictions. The study used historical wind turbine measurements in a simulation. The [verification notebook](https://github.com/MohitKumarRostock/CertHead/blob/main/notebooks/01-verify-wind.ipynb) and the commands below provide two ways to inspect the decisions.
+
+The commands require an empty output directory. The expected evidence identifier comes from a separate published record. Retaining it independently prevents the exported file from serving as its own reference.
 
 ```sh
 python -m certhead export --out evidence.json
 python -m certhead verify --file evidence.json --id 3f91a281078ae67ec1ed8dbdd86ab96762f103fd59e68bf92f80bbf6d630eb29
 ```
 
-**Pass** requires successful verification with that identifier and agreement with every entry below. Each candidate number identifies a prediction head, a task-specific model fitted to features from a fixed encoder.
+**Pass** requires successful verification with that identifier and agreement with every entry below. Each candidate number identifies a *prediction head*, the model fitted to features from the fixed encoder.
 
 | Field in the verification output | Expected value |
 |---|---|
@@ -79,26 +91,32 @@ python -m certhead verify --file evidence.json --id 3f91a281078ae67ec1ed8dbdd86a
 | Predictions matched to measured power values (`joined`) | 1,525 |
 | Predictions withheld after expiry (`expired`) | 36 |
 
-The check covers the published results of the [historical simulation](wind.md). It cannot validate the original privacy-preserving training procedure, establish the provenance of the sensor measurements or predict future performance.
+The check covers the published decisions in the [historical simulation](wind.md). It cannot validate the original private training procedure, establish the origin of the measurements or predict future performance.
 
-## V3 · Check the mathematics independently
+<a id="v3-check-the-mathematics-independently"></a>
 
-An independent calculation uses a separate derivation and imports no CertHead code. The reviewer records the method and exact results before consulting the supplied solutions, then documents any discrepancies.
+## V3 · What results follow from the mathematics alone?
 
-The first calculation concerns a balanced binary tree with eight leaves in a fixed order. The weights of the leaves are `(1,1,2,0,2,0,1,1)`. Their targets in the same order are `(0,0,1,1,0,0,1,1)`. Both zero-weight leaves remain part of the tree.
+An independent reviewer derives both results without importing CertHead code. The reviewer records the method and exact values before consulting the supplied solutions, then documents any differences.
 
-1. Enumerate every pruning with at most four leaves. A pruning replaces selected subtrees by leaves.
-2. A decoder assigns a prediction value to each possible output index. Use all nondecreasing sequences of one to four values from the grid 0, 1/5, …, 1. Values may repeat. Include the additional decoder with the single value 1/2.
-3. For a decoder with *k* values, assign one index to each leaf of the pruned tree. Randomized response returns that index with probability 4/(*k* + 3) and each alternative with probability 1/(*k* + 3). The decoder predicts the value at the returned index.
-4. For each original leaf, calculate the expected squared error over the randomized outputs for its assigned index. Weight this error by the original leaf weight divided by 8, the total weight. Sum over the original leaves and find the minimum across all permitted prunings, assignments and decoders. A single feasible solution gives only an upper bound on the minimum.
+**First calculation.** How low can expected squared error be when a tree can use at most four leaves? The initial tree is a balanced binary tree with eight leaves in a fixed order. Their weights are `(1,1,2,0,2,0,1,1)`. Their targets in the same order are `(0,0,1,1,0,0,1,1)`. Both zero-weight leaves remain part of the tree.
 
-The second calculation concerns randomized response in the historical simulation. For two outputs and then three, the reviewer constructs a matrix with one row per input index and one column per output index. The entry for the selected index receives weight 369 and every other entry receives weight 50. Dividing by the row total gives the conditional output probabilities. Each row must sum to 1. For each output, the reviewer determines the largest ratio of its probabilities under two input indices.
+1. A *pruning* replaces selected subtrees with leaves. The comparison includes every pruning with at most four leaves.
+2. A *decoder* lists the predictions associated with the possible output indices. Permitted decoders include every nondecreasing sequence of one to four values from 0, 1/5, …, 1. Values may repeat. The decoder with the single value 1/2 is also permitted.
+3. For a decoder with *k* values, each leaf of the pruned tree receives one index. Randomized response returns that index with probability 4/(*k* + 3) and each alternative with probability 1/(*k* + 3). The prediction is the decoder value at the returned index.
+4. Each original leaf inherits the index of the pruned leaf that contains it. Its contribution is its expected squared error over randomized outputs times its original weight divided by 8, the total weight. The objective is the sum of these contributions. The minimum ranges over every permitted pruning, index assignment and decoder. One feasible solution alone gives only an upper bound.
 
-**Pass** requires an exact minimum of **4/25** with at most four leaves, row sums of 1 and a maximum likelihood ratio of **369/50**. Compare your results with `python -m examples.finite_law` and the [standalone reference check](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/check_math.py). Running supplied code alone counts as reproduction. An independent result requires your own derivation.
+**Second calculation.** How much can the input change the probability of a particular message? The historical simulation uses a different randomized response rule. For two outputs and then three, the reviewer constructs a matrix with one row per input index and one column per output index. The entry matching the input index has weight 369 and every other entry has weight 50.
 
-## V4 · Reject altered evidence
+Dividing by the row total gives conditional output probabilities. Each row must sum to 1. For each output the reviewer compares its probabilities under every pair of inputs and finds the largest ratio.
 
-This test distinguishes rejection of altered evidence from other causes of verification failure. After V2 succeeds, the following code increases the report count by one in a separate file and preserves the original export.
+**Pass** requires an exact minimum of **4/25** with at most four leaves, row sums of 1 and a maximum probability ratio of **369/50**. After recording the derivation, the reviewer can compare it with `python -m examples.finite_law` and the [standalone reference check](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/check_math.py). Running supplied code alone counts as reproduction.
+
+<a id="v4-reject-altered-evidence"></a>
+
+## V4 · Does the verifier detect an altered report?
+
+A rejected file is useful evidence only if the reason for rejection is known. After V2 succeeds, the following code adds one to the report count in a separate copy and preserves the original export.
 
 ```python
 import json
@@ -110,75 +128,88 @@ with Path("changed.json").open("x") as f:
     json.dump(data, f)
 ```
 
-Run the verifier from the same directory.
+The verifier runs in the same directory with the original expected identifier.
 
 ```sh
 python -m certhead verify --file changed.json --id 3f91a281078ae67ec1ed8dbdd86ab96762f103fd59e68bf92f80bbf6d630eb29
 ```
 
-**Pass** requires the original file to verify and the altered copy to return a nonzero exit code **because of the evidence mismatch**. A missing file or dependency leaves the question unresolved.
+**Pass** requires the original file to verify. The altered copy must return a nonzero exit code **because the evidence differs**. An unrelated error, such as a missing file or dependency, cannot establish that the change was detected.
 
-## V5 · Review privacy accounting
+<a id="v5-review-privacy-accounting"></a>
 
-The [privacy ledger](privacy.md) records privacy expenditure. First, compare the implementation of the [privacy mechanisms](certificates.md) with their mathematical assumptions. For screening, training and evaluation, specify which record can be replaced, how much that replacement can change the released statistics and how the software chooses the noise scale.
+## V5 · Does the software account for each privacy charge?
 
-Confirm that screening, training and evaluation use disjoint datasets. Check that the encoder and preprocessing were fixed independently of the protected records. Identify what the device transmits in one randomized message. Verify that the same input identifier cannot be used to generate a second response. If a step fails after the ledger reserves a privacy charge, the ledger must retain that charge.
+The [privacy ledger](privacy.md) records how much of a privacy budget the study has used. The review compares the [privacy mechanisms](certificates.md) with their assumptions. Screening is the initial check of whether training may proceed.
 
-The second part runs the accounting tests on synthetic data.
+For screening, training and evaluation, the review identifies which record can change, the largest change this can cause in the summaries and the amount of random noise added for protection. It checks that the sets share no records and that the encoder and preprocessing were fixed independently of the protected records.
+
+For a new input, the reviewer identifies what the device transmits in one randomized message. The same input identifier must never produce a second response. If a step fails after the ledger reserves a charge, the ledger must retain it. The following command tests the accounting on synthetic data.
 
 ```sh
 python -m unittest discover -v -s tests -p "test_ledger.py"
 ```
 
-**Pass** requires a mathematical justification of the privacy accounting and successful tests.
+**Pass** requires both a mathematical justification and successful tests. In pure differential privacy, a permitted change can increase the probability of any observable event by at most a factor exp(ε), where ε is the budget. The additive allowance δ is zero.
 
-For pure differential privacy, a permitted change can increase the probability of any observable event by at most a factor exp(ε). The additive allowance δ is zero. Central privacy covers replacement of one record at a fixed position in one of the disjoint screening, training or evaluation sets (ε ≤ 1). Local privacy compares two admissible inputs under the same fixed model for a single authorized randomized message (ε ≤ 2).
+- **Central privacy** covers replacement of one record at a fixed position in one of the disjoint study sets (ε ≤ 1).
+- **Local privacy** compares two admissible inputs under the same fixed model for one authorized randomized message (ε ≤ 2).
 
-Report any assumptions about the site that remain unverified. Multiple records linked to one person or machine and reuse of records across datasets require separate analysis. Software tests and samples of randomized outputs cannot establish differential privacy on their own.
+The report identifies assumptions that remain unverified at the site. Multiple records about one person or machine and reuse across datasets require separate analysis. Software tests and samples of random messages alone cannot establish differential privacy.
 
-## V6 · Withhold when evidence is insufficient
+<a id="v6-withhold-when-evidence-is-insufficient"></a>
 
-This experiment uses only synthetic data from the [bearing tutorial](tutorial.md) or [privacy-preserving classification notebook](https://github.com/MohitKumarRostock/CertHead/blob/main/notebooks/02-private-head.ipynb). It tests two reasons for withholding predictions.
+## V6 · Will insufficient evidence prevent a prediction?
 
-- **Insufficient screening evidence.** Specify a small run with `N = 50` in advance. Inspect the screening result and count calls to the function that reads training data. If screening stops the procedure, the function must remain unused and the service must issue no prediction.
-- **Excessive expected workload.** In a separate run, restore the original sample size and limit the expected review fraction to 10%. The software must exclude a candidate from selection if it cannot establish that the candidate meets this limit.
+This test uses synthetic data from the [bearing tutorial](tutorial.md) or [classification notebook](https://github.com/MohitKumarRostock/CertHead/blob/main/notebooks/02-private-head.ipynb). It examines two reasons to stop.
 
-A pass requires both the specified condition and the correct response. If screening stops, for example, the training reader must receive zero calls. When random variation prevents the condition from occurring, the result is **Inconclusive**. Every attempt belongs in the report.
+- **Too little evidence to justify training.** A small run with `N = 50` is specified in advance. The reviewer records the screening decision and counts calls to the function that reads training records. If screening stops the process, this count must be zero and the service must issue no prediction.
+- **Too much expected demand for review.** A separate run uses the original sample size and limits the expected fraction sent for review to 10%. The software must exclude any candidate it cannot show to be within this limit.
 
-## V7 · Check expiry, suspension and recertification
+**Pass** requires both the specified condition and the correct response. If random variation prevents the condition from arising, the result is **Inconclusive**. The report includes every attempt.
 
-Use the [monitoring notebook](https://github.com/MohitKumarRostock/CertHead/blob/main/notebooks/03-monitor-renew.ipynb) and the synthetic tests in the tagged source.
+<a id="v7-check-expiry-suspension-and-recertification"></a>
+
+## V7 · When must predictions stop and when may they resume?
+
+The [monitoring notebook](https://github.com/MohitKumarRostock/CertHead/blob/main/notebooks/03-monitor-renew.ipynb) and synthetic tests in the tagged source examine the [authorization rules](operations.md) at expiry, during suspension and after a new evaluation.
 
 ```sh
 python -m unittest discover -v -s tests -p "test_v191_clock.py"
 python -m examples.renewal19_demo
 ```
 
-Check the [authorization rules](operations.md) at expiry, during suspension and after the next evaluation. A **Pass** requires all clock tests to succeed. The service must withhold predictions whenever authorization has expired or the model is suspended. Predictions may resume only after a model meets all nine requirements on a subsequent evaluation set and the service verifies the current authorization identifier.
+**Pass** requires all clock tests to succeed. The service must withhold predictions while permission has expired or the model is suspended. Predictions may resume only after a model meets all nine requirements on a subsequent evaluation set and the service verifies the current authorization identifier.
 
-If the experiment never reaches a particular state, record **Inconclusive** for the corresponding test. The clock tests use simulated time and fixed noise values to isolate the decision logic. They cannot establish whether a site’s clock is trustworthy or whether the privacy mechanism samples noise correctly.
+A state that the experiment never reaches gives an **Inconclusive** result for that test. Simulated time and fixed noise values isolate the decision logic. They cannot establish whether a site’s clock is trustworthy or whether the privacy mechanism samples noise correctly.
 
 <a id="v8-register-a-new-application"></a>
 <a id="v8--register-a-new-application"></a>
 
-## V8 · Register an application trial
+<a id="v8-register-an-application-trial"></a>
 
-The [application plan](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/APPLICATION_PLAN.md) defines the task and test criteria. A prospective evaluation at a site also requires the [shadow trial guide](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/SHADOW_TRIAL.md). The evaluator and site owner must retain a dated plan before accessing protected records. The [integration guide](own-data.md) explains how to configure the model.
+## V8 · Does the system follow a plan for a new application?
 
-- **Task and model.** Specify a binary classification or bounded regression task. Record the fixed encoder, preprocessing steps, target range, selected feature, interval boundaries, reference model and family of candidates. State all nine requirements.
-- **Privacy and data.** Define the unit protected by differential privacy. Assign records to prespecified disjoint datasets and describe how the ledger will record each expenditure. Use the privacy budgets in V5.
-- **Schedule.** Specify the sample sizes and the number of evaluation periods, from one to five. Record when labels should arrive, how the team will handle missing labels and when authorization expires.
-- **Evaluation.** Define the primary comparison, decision rule, costs, review capacity and stopping rule. If the reference model lacks a privacy guarantee, establish permission to use its data source and the model and to release the results.
-- **Operations.** State which event times and outcomes were recorded in the past, which are simulated and which the site will observe during the trial. Assign an operator to handle cases when the model withholds a prediction. In a shadow evaluation, the trial predictions cannot influence equipment control or operating decisions.
+The evaluator and site owner retain a dated [application plan](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/APPLICATION_PLAN.md) before accessing protected records. The [integration guide](own-data.md) explains the model settings. A prospective site study also requires the [guide to a supervised trial](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/SHADOW_TRIAL.md). The model runs alongside the existing process. Its predictions cannot control equipment or influence operating decisions.
 
-Save the plan and event identifiers separately from the exported history. Reconstruct the decisions with [the renewal verifier](verification.md). For every eligible evaluation set, report the number of candidates, results for all nine requirements, expected cost and expected demand for review. Include the denominator and uncertainty bounds for each rate. Report withheld predictions, computation time and deviations from the plan. Disclose only information approved for release.
+| Part of the plan | What the study records |
+|---|---|
+| Task and model | A two-class prediction or a numerical prediction in a bounded range. The plan identifies the fixed encoder, preprocessing, target range, feature, interval boundaries, reference model, candidates and all nine requirements. |
+| Privacy and data | The protected unit, disjoint sets of records assigned in advance, the V5 budgets and how the ledger accounts for each expenditure. |
+| Schedule | Sample sizes, one to five evaluation periods, expected arrival of true outcomes, the response to missing outcomes and the time when permission expires. |
+| Evaluation | The primary comparison, decision rule, costs, review capacity and stopping rule. If the reference model lacks a privacy guarantee, the study needs permission to use its data and the model and to release results. |
+| Operations | Which times and outcomes come from past records, which are simulated and which the site will observe. A named operator handles cases when the model withholds a prediction. |
 
-The integration test passes only if the system followed the registered plan, the recorded decisions can be reproduced and every action was authorized. Report separately whether any candidate met all nine requirements on each evaluation set.
+The study retains the plan and event identifiers separately from the exported history. The [renewal verifier](verification.md) reconstructs the decisions. For each eligible set the report gives the number of candidates, results for all nine requirements, expected cost and expected review demand. Each rate needs its denominator and uncertainty bounds. The report also covers withheld predictions, computing time and departures from the plan. Only approved information may be shared.
 
-Under the specified protocol, the seven performance bounds hold simultaneously with probability at least 96% over the noise added to the screening and evaluation statistics. The screening and evaluation records are fixed. This probability concerns the simultaneous validity of the bounds. Estimating accuracy on future inputs requires separate evidence.
+**Pass** requires adherence to the registered plan, reproducible decisions and authorization for every action. Whether any model met all nine requirements in each period is a separate finding.
 
-## Submit and review
+For fixed screening and evaluation records under this protocol, the seven performance bounds hold together with probability at least 96% over the noise added to the summaries. Future accuracy requires separate evidence.
 
-Complete the [report template](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/REPORT_TEMPLATE.md) locally. The [account-free report form](https://certhead-evaluation.coyswordfish5.chatgpt.site/) sends a summary for maintainer review. The [public GitHub form](https://github.com/MohitKumarRostock/CertHead/issues/new?template=validation.yml) is suitable only for authorized, non-sensitive summaries. Report suspected privacy violations, integrity failures or unauthorized predictions through the [private reporting route](https://github.com/MohitKumarRostock/CertHead/security/policy).
+<a id="submit-and-review"></a>
 
-The [dashboard](dashboard.md) distinguishes four report states. **Submitted** means the report awaits review. **Verified** means a second person checked the scope, the contributor’s relationship to the project, the evidence and the outcome. Verification may confirm a failed experiment. **Disputed** indicates an unresolved discrepancy. **Withdrawn** removes the report from active counts. A correction should identify the previous report. The [community guide](community.md) describes other contributions.
+## How does a report become part of the public record?
+
+The [report template](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/REPORT_TEMPLATE.md) stays local. The [form without a GitHub account](https://certhead-evaluation.coyswordfish5.chatgpt.site/) sends a summary for review. The [public GitHub form](https://github.com/MohitKumarRostock/CertHead/issues/new?template=validation.yml) is suitable only for authorized, non-sensitive summaries. Suspected privacy violations, integrity failures or unauthorized predictions require the [private reporting route](https://github.com/MohitKumarRostock/CertHead/security/policy).
+
+The [dashboard](dashboard.md) distinguishes four report states. A **submitted** report awaits review. A **verified** report has had a second person check the scope, the contributor’s connection to the project, the evidence and the stated outcome. Verification may confirm a failed experiment. A **disputed** report contains an unresolved discrepancy. A **withdrawn** report leaves the active counts. Corrections identify the previous report. The [community guide](community.md) describes other contributions.

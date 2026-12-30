@@ -1,59 +1,81 @@
-# Independent review of CertHead 2.1.0
+<a id="independent-review-of-certhead-210"></a>
 
-**V3** concerns an independent mathematical calculation. **V5** concerns privacy accounting. Reviewers may complete either or both. V3 requires only the inputs on this page. The protocol, dashboard and code contain reference results. Record both V3 calculations before following links, reading the source or starting V5.
+# How to check the mathematics and privacy of CertHead 2.1.0
 
-Record the date and identify the worksheet you used.
+**V3** asks how small the prediction error can be and how much a message can reveal. **V5** asks how the software limits privacy loss as it uses data. Reviewers can choose either question or both.
+
+All inputs for V3 appear below. The protocol, dashboard and source code contain reference answers. An independent assessment requires both V3 results to be recorded before following links, reading the source or starting V5.
+
+The review needs a date and a way to identify the worksheet used.
 
 - For a copy from the repository, record the Git commit.
 - For a copy from the evaluation kit, record the identifier in `KIT_ID.txt`.
 - For a separate download, record the SHA-256 checksum of the worksheet file.
 
-The review should identify prior involvement with the project, any assistance received and any results already known. Specify the planned checks and number of repetitions before starting. Keep a dated local copy of the findings and record corrections separately. The exercise uses only public inputs and synthetic tests.
+The record should state the planned checks and number of attempts before the review begins. It should disclose prior involvement with the project, assistance and results already known. A dated local copy preserves the first findings. Later corrections belong in a separate note. The exercise uses public inputs and synthetic tests.
 
-## V3 · Independent calculation
+<a id="v3--independent-calculation"></a>
+<a id="v3-independent-calculation"></a>
 
-The review may use a hand calculation or an independently written program. The calculation must use exact fractions and proceed without importing CertHead or consulting a supplied solution. The report should explain how the method establishes the global minimum in part A and compares the conditional probabilities in part B.
+## V3 · Can another reviewer derive the results?
 
-### A. Minimum prediction risk
+A hand calculation or an independently written program can use exact fractions. An independent review excludes importing CertHead or consulting its solution. Part A requires a proof that no allowed model can achieve smaller error. Part B compares the probabilities of messages under different inputs.
 
-The eight positions in the table are the leaves of an ordered, balanced binary tree. The root contains all eight positions. Each split divides a consecutive block into two equal halves. At each internal node, a pruning either stops and treats that node as a leaf or keeps the split and applies the same rule to both children. Positions of zero weight remain in the tree.
+<a id="a-minimum-prediction-risk"></a>
+
+### A. How small can the average squared error be?
+
+Each position in the table has a target to predict. Its weight determines how much that position contributes to the average error. A decision tree groups positions that must share a prediction rule.
+
+The full tree starts with all eight positions at its root. Each split divides a consecutive block into equal left and right halves until each final block, called a leaf, contains one position. A **pruning** can stop earlier at any split. The whole block then becomes a leaf. If the pruning keeps a split, it applies the same choice to each child. Positions with zero weight remain in the tree.
 
 | Position | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Weight | 1 | 1 | 2 | 0 | 2 | 0 | 1 | 1 |
 | Target | 0 | 0 | 1 | 1 | 0 | 0 | 1 | 1 |
 
-1. Consider all prunings with at most four leaves. Each pruning uses **one shared decoder**, a list of *k* scores with *k* between 1 and 4. The scores form a nondecreasing sequence from the grid `0, 1/5, 2/5, 3/5, 4/5, 1`. Repeated scores are permitted. The single-entry decoder `(1/2)` is also permitted.
-2. Assign one index from 1 to *k* to each leaf of the pruning. Every position in that leaf shares the index. There are no restrictions on how often an index is assigned.
-3. For each position, emit its assigned index with probability `4/(k+3)` and each alternative index with probability `1/(k+3)`. The prediction is the decoder score at the emitted index.
-4. Average the squared prediction error over the possible emitted indices at each position. Multiply each expected error by the corresponding weight, sum over positions and divide by the total weight. Minimize this risk over all permitted prunings, decoders and assignments.
+1. A pruning can have at most four leaves. All leaves use **one shared decoder**, a list of *k* scores with *k* between 1 and 4. Scores come from the grid `0, 1/5, 2/5, 3/5, 4/5, 1` in nondecreasing order. Repeated scores are allowed. The single-entry decoder `(1/2)` is also allowed.
+2. Each leaf receives an index from 1 to *k*. Every position in that leaf shares the index. Any number of leaves can use the same index.
+3. The device sends the assigned index with probability `4/(k+3)` and each other index with probability `1/(k+3)`. The recipient predicts the score at the transmitted index in the decoder.
+4. The error at a position is the squared difference between the prediction and its target. Its expected value averages over all possible messages with their probabilities. **Prediction risk** is the sum of these expected errors multiplied by the respective weights, divided by the total weight. The minimum ranges over all permitted prunings, decoders and assignments.
 
-**Record your result.** Give the exact minimum and one pruning, decoder and assignment that attain it. Explain why every permitted choice has risk at least as large. Giving a single feasible model establishes only an upper bound on the minimum. As an optional cross-check, calculate the minima when the maximum number of leaves is 1, 2 or 3.
+**Evidence for the minimum.** The report needs the exact minimum, one pruning, decoder and assignment attaining it, and a reason no allowed choice can do better. A single feasible choice gives only an upper bound on the minimum. An optional check repeats the calculation with at most 1, 2 or 3 leaves.
 
 <a id="b-industrial-channel"></a>
 
-### B. Randomized response and the privacy of an input
+<a id="b-randomized-response-and-the-privacy-of-an-input"></a>
 
-The second calculation examines how the probability of each transmitted symbol depends on the input. It uses the randomized response mechanism in the historical simulation. For each of *k* = 2 and *k* = 3, form a matrix with one row per input index assigned by the model and one column per possible transmitted index, or *symbol*. Within a row, assign weight 369 to the corresponding symbol and weight 50 to every other symbol. Divide each entry by its row total.
+### B. What can one randomized message reveal?
 
-**Record your result.** Give both probability matrices and their row sums. For each column, consider all ordered pairs of rows and calculate the largest ratio of their probabilities in that column. Report the maximum of these ratios over columns for each matrix.
+The historical simulation uses a rule called **randomized response**. A device can send an index different from the one assigned by the model. How much can a change in the assigned index affect the probability of a particular message?
 
-### Compare only after saving your work
+There are two cases, *k* = 2 and *k* = 3. In each probability matrix, rows represent assigned indices and columns represent transmitted indices, also called symbols. The corresponding symbol has weight 369 in its row. Each other symbol has weight 50. Dividing each weight by the row total gives its probability.
 
-Save the independent calculation before consulting the [V3 acceptance criteria](https://mohitkumarrostock.github.io/CertHead/validation.html#v3-check-the-mathematics-independently) and [reference calculation](check_math.py). Compare the minimum for at most four leaves, the row sums and the maximum ratios. Different choices of pruning, decoder and assignment can attain the same minimum risk.
+**Evidence for the comparison.** The report needs both matrices and their row sums. In each column, each ordered pair of rows gives a ratio of the first probability to the second. What is the largest ratio in that column? What is the largest over all columns in each matrix?
 
-For the software comparison, prepare the environment specified in V1 and run `python -m examples.finite_law` from the root of the v2.1.0 source tree. Follow the calls from [`replay`](https://github.com/MohitKumarRostock/CertHead/blob/v2.1.0/examples/finite_law.py#L36) to [`optimize`](https://github.com/MohitKumarRostock/CertHead/blob/v2.1.0/src/certhead/optimizer.py#L122).
+<a id="compare-only-after-saving-your-work"></a>
 
-## V5 · Privacy accounting worksheet
+### How to compare a completed derivation
 
-The privacy review uses the [V1 environment](https://mohitkumarrostock.github.io/CertHead/validation.html#v1-install-from-a-clean-environment) and [v2.1.0 source](https://github.com/MohitKumarRostock/CertHead/tree/v2.1.0) at commit `84dd7233e08665cf83180b860c857557f5608d69`. It examines the two privacy guarantees among the nine requirements. The privacy parameters are ε and δ. For each permitted change, the probability of any observable event can increase by at most a factor exp(ε). The additive allowance δ is zero.
+Once both calculations are saved, the [V3 acceptance criteria](https://mohitkumarrostock.github.io/CertHead/validation.html#v3-check-the-mathematics-independently) and [reference calculation](check_math.py) allow comparison of the minimum with at most four leaves, the row sums and the maximum ratios. Different prunings, decoders and assignments may give the same minimum risk.
 
-- **Central differential privacy.** The privacy budget is ε ≤ 1 for replacement of one record at a fixed position in one of the disjoint protected datasets.
-- **Local differential privacy.** The privacy budget is ε ≤ 2 for one authorized randomized message when comparing any two admissible inputs under the same prediction head.
+In the V1 environment, `python -m examples.finite_law` runs from the root of the v2.1.0 source tree. The relevant calls lead from [`replay`](https://github.com/MohitKumarRostock/CertHead/blob/v2.1.0/examples/finite_law.py#L36) to [`optimize`](https://github.com/MohitKumarRostock/CertHead/blob/v2.1.0/src/certhead/optimizer.py#L122).
 
-The two bounds require separate derivations. For each release of statistics, bound the sum of the absolute changes across the **entire vector** when one record is replaced. Give the Laplace rate and its reciprocal, the scale, in the implementation’s integer units. Explain how rounding affects the calculation. For the input message, calculate the largest probability ratio and its natural logarithm.
+<a id="v5--privacy-accounting-worksheet"></a>
+<a id="v5-privacy-accounting-worksheet"></a>
 
-Complete one row per release. Repeat the evaluation row for each planned period.
+## V5 · How does the system limit privacy loss?
+
+Two of the nine requirements concern differential privacy. One protects a record used to produce statistics. The other protects the input to a single prediction. In both cases, a permitted change may increase the probability of any observable event by at most a factor exp(ε). The additive allowance δ is zero.
+
+The review uses the [V1 environment](https://mohitkumarrostock.github.io/CertHead/validation.html#v1-install-from-a-clean-environment) and [v2.1.0 source](https://github.com/MohitKumarRostock/CertHead/tree/v2.1.0) at commit `84dd7233e08665cf83180b860c857557f5608d69`.
+
+- **Central differential privacy.** The budget is ε ≤ 1 for replacing one record at a fixed position. The protected datasets must have no records in common.
+- **Local differential privacy.** The budget is ε ≤ 2 for one authorized randomized message. The comparison allows any two admissible inputs under the same prediction model.
+
+Each bound needs its own derivation. For statistics, **sensitivity** measures how much the entire released list can change when one record is replaced. A valid upper bound must cover the sum of absolute changes across **all entries**. The report needs the rate of the added Laplace noise and its reciprocal, the scale, in the implementation’s integer units. It should explain the effect of rounding. For the message, the required quantities are the largest probability ratio and its natural logarithm.
+
+Each release needs a row. The evaluation row repeats for each scheduled period.
 
 | Stage | What changes and what is released? | Sensitivity or ratio | Rate and scale | ε and assumptions |
 |---|---|---|---|---|
@@ -62,7 +84,7 @@ Complete one row per release. Repeat the evaluation row for each planned period.
 | Evaluation in one planned period | [Identify the period, replacement and released statistics.] | [Bound the joint change.] | [Give both values.] | [Derive ε and state assumptions.] |
 | One input message | [Define the input pair and observable message.] | [Give the largest probability ratio.] | Not applicable | [Derive ε and state assumptions.] |
 
-For each question, cite the relevant code and distinguish checks the software performs from conditions the site must establish.
+Each answer should identify the relevant code and distinguish software checks from conditions that the site must establish.
 
 | Question | Starting points in v2.1.0 |
 |---|---|
@@ -70,19 +92,21 @@ For each question, cite the relevant code and distinguish checks the software pe
 | Can a single replacement change both the assigned leaf and the true class? Does the bound include all affected statistics, including the review sums in the evaluation? Which comparisons use the same released statistics? | [`accumulate` and `release`](https://github.com/MohitKumarRostock/CertHead/blob/v2.1.0/src/certhead/upgrade_math.py#L41), [`emit`](https://github.com/MohitKumarRostock/CertHead/blob/v2.1.0/src/certhead/operations_math.py#L29), [`laplace_noise`](https://github.com/MohitKumarRostock/CertHead/blob/v2.1.0/src/certhead/privacy.py#L119) |
 | What information leaves the device? How does decoding the same message twice differ from drawing another message? What happens if processing fails after the device reserves the privacy budget or if two processes request the same remaining budget? | [`_Sender.message`](https://github.com/MohitKumarRostock/CertHead/blob/v2.1.0/src/certhead/operations18.py#L119), [`randomize`](https://github.com/MohitKumarRostock/CertHead/blob/v2.1.0/src/certhead/privacy.py#L34), [ledger reservations](https://github.com/MohitKumarRostock/CertHead/blob/v2.1.0/src/certhead/ledger.py#L195) |
 
-Run both commands from the root of the v2.1.0 source tree. The first command runs tests of the privacy ledger with synthetic data. The second tests repeated use of an input and expiry of authorization with noise fixed at zero.
+The first command tests the **privacy ledger**, the database that tracks privacy charges, with synthetic data. The second tests repeated use of an input and expiry of permission with noise fixed at zero. Both run from the root of the v2.1.0 source tree.
 
 ```sh
 python -m unittest discover -v -s tests -p "test_ledger.py"
 python -m unittest discover -v -s tests -p "test_v20_sdk.py" -k test_regression_query_and_expiry
 ```
 
-Record how many tests ran and how many passed, failed or were skipped. Explain when the largest budget for a single release bounds the total privacy loss and what changes if records are reused. Explain why the software refuses a repeated draw and how it preserves a committed charge after failure.
+A complete report counts tests run, passed, failed and skipped. It explains when the largest individual privacy budget bounds total privacy loss, what changes if records are reused and why the software refuses a second draw. It also describes how a charge survives a failure after the software records it.
 
-[V5](https://mohitkumarrostock.github.io/CertHead/validation.html#v5-review-privacy-accounting) requires both a mathematical justification of the privacy accounting and passing ledger tests. Test results alone cannot establish differential privacy.
+[V5](https://mohitkumarrostock.github.io/CertHead/validation.html#v5-review-privacy-accounting) requires both a mathematical justification and passing ledger tests. Test results alone cannot establish differential privacy.
 
-## Report your findings
+<a id="report-your-findings"></a>
 
-Use the [evaluation template](REPORT_TEMPLATE.md) for each attempted check. Record Pass, Fail, Inconclusive or Blocked and explain any discrepancy. Running only the supplied calculation counts as reproduction. An independent calculation requires your own derivation or program.
+## What evidence belongs in the report?
+
+The [evaluation template](REPORT_TEMPLATE.md) records Pass, Fail, Inconclusive or Blocked for each attempted check and explains discrepancies. Running the supplied calculation establishes reproduction. Independent calculation requires the evaluator’s own derivation or program.
 
 Keep logs, personal identifiers and sensitive findings private. The [private reporting procedure](https://github.com/MohitKumarRostock/CertHead/security/policy) covers suspected privacy violations, incorrect certificates and unauthorized predictions. Sharing a public summary and listing it on the dashboard are separate choices.
