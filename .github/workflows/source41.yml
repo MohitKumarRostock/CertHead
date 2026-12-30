@@ -2,7 +2,7 @@ name: "CertHead integration from the public source"
 on:
   push:
     branches: ["qualification/phase-12.41"]
-    paths: ["qualification/12.41/01-software.patch", ".github/workflows/source41.yml"]
+    paths: ["qualification/12.41/01-software.patch", "qualification/12.41/reconstruct.py", "qualification/12.41/source.json", ".github/workflows/source41.yml"]
 permissions:
   contents: read
 jobs:
@@ -33,6 +33,7 @@ jobs:
           cd project
           git apply --check ../trial/qualification/12.41/01-software.patch
           git apply ../trial/qualification/12.41/01-software.patch
+          python -IB ../trial/qualification/12.41/reconstruct.py . ../exact
           python -IB - <<'PY'
           import json, subprocess, hashlib, zipfile, tarfile, sys
           from pathlib import Path

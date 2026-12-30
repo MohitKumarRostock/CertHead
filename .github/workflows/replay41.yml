@@ -2,7 +2,7 @@ name: "CertHead staged build comparison with the repository suite"
 on:
   push:
     branches: ["qualification/phase-12.41"]
-    paths: [".github/workflows/replay41.yml", "qualification/12.41/checks.zip"]
+    paths: ["qualification/12.41/checks.zip", "qualification/12.41/source/**", "qualification/12.41/reference/**"]
 permissions:
   contents: read
 jobs:

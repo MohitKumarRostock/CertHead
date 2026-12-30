@@ -2,7 +2,7 @@ name: "CertHead 2.2.0 distribution qualification"
 on:
   push:
     branches: ["qualification/phase-12.41"]
-    paths: ["qualification/12.41/checks.zip", ".github/workflows/qualification41.yml", "qualification/12.41/checks/**"]
+    paths: ["qualification/12.41/checks.zip", "qualification/12.41/source/**", "qualification/12.41/reference/**"]
 permissions:
   contents: read
 jobs:
