@@ -40,11 +40,11 @@ jobs:
         run: python -I historic-predictor/tools/manual.py --out site/downloads
       - name: Validate the generated pages and preserved examples
         run: |
-          set -euo pipefail
+          set -exuo pipefail
           test -s site/downloads/CertHead_2.1.0_Manual.pdf
           test -s site/downloads/CertHead_2.1.0_Manual.html
           test -s site/explorer.html
-          test -s site/joint/index.html
+          test -s site/joint.html
           grep -Fq 'CertHead v2.2.0' site/index.html
-          grep -Fq '17/8' site/joint/index.html
-          sha256sum site/downloads/CertHead_2.1.0_Manual.* site/index.html site/joint/index.html
+          grep -Fq '17/8' site/joint.html
+          sha256sum site/downloads/CertHead_2.1.0_Manual.* site/index.html site/joint.html

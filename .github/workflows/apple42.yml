@@ -1,0 +1,80 @@
+name: "Reconstruct the 2.2.0 distribution and verify macOS 15 on Apple silicon"
+on:
+  push:
+    branches: ["qualification/phase-12.42"]
+    paths: [".github/workflows/apple42.yml"]
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12.16"
+      - name: Build both archives from the integrated checkout and check both identities
+        run: |
+          python -m pip install setuptools==84.2.1 wheel==0.48.0 twine==7.0.0
+          python -IB release/2.2.0/reconstruct.py . approved
+          (cd approved && sha256sum -c --strict ../release/2.2.0/SHA256SUMS)
+          python -m twine check --strict approved/*
+          python -IB -m pip install --no-index --no-deps approved/*.whl
+          python -IB -m certhead verify --id 3f91a281078ae67ec1ed8dbdd86ab96762f103fd59e68bf92f80bbf6d630eb29
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: verified-python-2.2.0
+          path: approved/*
+          if-no-files-found: error
+          retention-days: 14
+  compare:
+    needs: package
+    if: github.repository == 'MohitKumarRostock/CertHead'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: macos-15, label: macos-15, first: "3.12", second: "3.13"}
+    name: "Compare ${{ matrix.label }}"
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: checks
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          ref: d22af0ad3027590df40039a8a20b13a2931728b9
+          path: old
+          sparse-checkout: qualification/12.41/checks/dist
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: verified-python-2.2.0
+          path: checks/dist
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "${{ matrix.first }}"
+      - name: Prepare separate reference version
+        run: python -IB -c "import shutil,pathlib;shutil.copy(next(pathlib.Path('old/qualification/12.41/checks/dist').glob('*2.1.0*.whl')), 'checks/dist')"
+      - name: Qualify both installations on CPython ${{ matrix.first }}
+        run: |
+          python -IB checks/qualify.py run-first
+          python -ISB -c "from pathlib import Path; import json,sys; b=Path('run-first/qualification.json').read_bytes(); d=json.loads(b); d['python'].startswith('${{ matrix.first }}.') and d['rollback_checked'] and d['compatibility']['matched'] or sys.exit('Unconfirmed result'); Path('result-first.json').write_bytes(b)"
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "${{ matrix.second }}"
+      - name: Qualify both installations on CPython ${{ matrix.second }}
+        run: |
+          python -IB checks/qualify.py run-second
+          python -ISB -c "from pathlib import Path; import json,sys; b=Path('run-second/qualification.json').read_bytes(); d=json.loads(b); d['python'].startswith('${{ matrix.second }}.') and d['rollback_checked'] and d['compatibility']['matched'] or sys.exit('Unconfirmed result'); Path('result-second.json').write_bytes(b)"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: qualification-${{ matrix.label }}
+          path: result-*.json
+          if-no-files-found: error
+          retention-days: 21
