@@ -14,22 +14,20 @@ hide: [toc]
 
 # Joint privacy and risk certification for <span class="ch-name">trustworthy AI</span>
 
-CertHead is a mathematical framework and an open-source Python package for assessing privacy, risk and cost together for the same AI decision.
+CertHead assesses whether the same prediction model or decision rule meets the applicable privacy, risk and cost requirements. The mathematical framework and the open-source Python package support two kinds of assessment.
 
 <div class="ch-links" markdown="1">
 
-[How to read a certificate](guide.md) [Language-model study](language-models.md)
+[Language-model study](language-models.md) [Intervention assessment · 2.2.0](evaluate.md)
 
 </div>
 </div>
 
-An AI system may achieve high predictive accuracy while disclosing sensitive information, exceeding the available capacity for human review or incurring costs that outweigh the benefits of its predictions. Assessing the suitability of the system therefore requires a joint analysis of privacy, prediction risk and operating costs.
+A language-model service can return a judgment only when it can also supply the supporting passage. A second site stores the same judgment and may have the passage when the first site lacks it. Contacting the second site can restore a correct answer. It also incurs a charge and can reveal which passage the first site lacks.
 
-For example, a service may refer a case to a reviewer only when the model is uncertain. Review can prevent an error, but it requires staff time. A coordinator who sees the referral can also infer that the model was uncertain, even without access to the prediction.
+CertHead 2.2.0 assesses the rule for making that contact. The **certificate** identifies the evidence and records the agreement and conclusion. A verifier checks the calculation against the original case and agreement. An operator needs separate evidence that the assumptions describe the intended service.
 
-CertHead supports the selection of prediction models and the assessment of rules for obtaining additional evidence. Each assessment asks whether **the same model or rule meets all applicable requirements**.
-
-A **certificate** records the requirements, the evidence and the conditions under which the conclusion holds. A separate calculation checks that conclusion against the inputs. Researchers can examine the mathematical basis of a result. Service operators can identify which disclosure, cost or measurement would change a decision before committing to a new procedure.
+[How to read a certificate](guide.md) · [Intervention results](intervention-results.md) · [Prediction study · 2.1.0](evaluation.md)
 
 [Scientific foundations](foundations.md) · [Assessment of a proposed use](application.md) · [Installation and first prediction](quickstart.md#install-certhead)
 
@@ -69,7 +67,7 @@ CertHead compares candidate models with a reference model on the same evaluation
 
 ### Evaluation of an intervention
 
-An intervention changes how a service handles a request. For example, a service may consult a second source when evidence is unavailable. CertHead assesses the risk, cost and disclosure associated with the rule for consulting that source.
+A request to the second site is a **call**. The rule specifies when to call and when to use the response. CertHead compares the rule with each site used alone and assesses what the observer can infer from the decision.
 
 [Intervention criteria](joint.md) · [Interactive examples](https://huggingface.co/spaces/MohitKumarRostock/CertHead)
 
@@ -84,33 +82,33 @@ An intervention changes how a service handles a request. For example, a service 
 
 ## Incomplete evidence and uncertainty
 
-The value of a second source depends on whether it supplies the records that the first source lacks. Suppose a service processes 80 requests, each requiring one record. Each source lacks ten records. If both lack the same ten, the second source can recover none of them. If they lack entirely different records, it can recover all ten.
+Separate absence rates cannot determine how often the second site has a passage that the first site lacks. The [introductory example](guide.md#a-first-example) shows how the answer can differ even when each site lacks the same number of records.
 
-Knowing how often each source fails leaves the benefit undetermined. The same problem arises when the data allow one pattern of errors and missing records to meet the risk limit and a different pattern to meet the cost limit. CertHead determines whether **the same pattern meets both limits** by considering all distributions consistent with the evidence. It also checks the privacy requirement for the information available to the observer.
+In the [joint assessment](joint.md#joint-feasibility-under-incomplete-evidence), two probability tables describe errors and missing passages, one for each group of requests. A pair of tables is compatible if it satisfies the evidence constraints. It qualifies if it meets all five risk and cost requirements across the permitted group shares, prices and delays. The privacy test applies to the declared observation.
 
-| Outcome | Interpretation |
-| --- | --- |
-| **Supported** | The rule satisfies the privacy requirement and meets the risk and cost requirements for every pattern consistent with the evidence. |
-| **Unresolved** | The privacy requirement holds. The rule meets the risk and cost requirements for some patterns and fails for others. |
-| **Excluded** | The rule fails the privacy requirement, or no pattern consistent with the evidence satisfies all risk and cost requirements. |
+| Decision | Meaning for valid inputs |
+|---|---|
+| **Supported** | Privacy holds and every compatible pair qualifies. |
+| **Unresolved** | Privacy holds and some, but not all, compatible pairs qualify. |
+| **Excluded** | Privacy fails or no compatible pair qualifies. |
 
-The [worked example](joint.md) shows how measuring the frequency of simultaneous absences can resolve uncertainty about an intervention. The [mathematical analysis](foundations.md#dependence-between-failures-at-two-sources) explains how the verifier checks a reported bound without repeating the optimization.
+An inconsistent case file gives no decision. A verified record can report any of the three decisions, including exclusion.
 
 ## Illustration with a language-model service
 
-A language model, DeBERTa-v3-small, judged whether a passage supported a statement. The [study](language-models.md) uses 2,147 of these recorded judgments. In the hypothetical service, the same judgment is stored at two sites. A second site can supply a missing passage, but it cannot correct an error in the shared judgment. The study specifies assumptions about missing passages, response times and prices.
+**Recorded judgments.** A quantized DeBERTa-v3-small classifier assessed whether a passage implied a statement. Among 2,147 validation pairs from the Stanford Natural Language Inference corpus, it made 60 errors in 1,127 pairs with low word overlap and 61 in 1,020 with high overlap. The [study](language-models.md#recorded-judgments-and-errors) treats these fractions as fixed error probabilities. Retrieving a passage cannot correct a shared judgment error.
 
-For each batch of five requests, the service can contact the second site for at most one request. It uses randomized reports of passage availability to decide which request to select, if any. The protected fact is whether the first site has the passage for one request.
+**Hypothetical service.** Each site lacks the passage with probability 12% in each group. Both lack it with probability at most 2%. At most 5% of calls arrive late overall. With up to one call per five requests, the [full assessment](joint.md#illustration-with-language-model-judgments) gives a minimum expected reduction of 6.887149 failures per 1,000 requests against the first site. The model assigns one cost unit to a failure. At the highest price, additional charges absorb 6.878688 units per 1,000 requests.
 
-**What the observer sees can change the decision.** If the observer sees only the selection instruction, the rule meets all requirements at the original prices. If the observer also learns which site supplied the answer, the rule fails the privacy requirement under the assumed limits on delays. The failure rates and costs are identical in these two comparisons.
+**Disclosure.** The protected fact is the availability of one passage at the first site. For one call instruction, including the possibility of no call, the privacy factor is 17/8. At the original prices the rule is supported. If the observer also learns which site supplied the result, the same costs and failure probabilities apply. The overall limit on delays then permits disclosures that violate the privacy requirement, so the rule is excluded.
 
 ### Implications for a purchasing decision
 
-At the original prices, the smallest expected saving relative to either site alone is about 0.008461 times the cost of a failure per 1,000 requests. At an additional fee of 0.089 such units per 1,000 calls, the evidence allows both savings and losses.
+The smaller minimum expected saving against the two sites is **0.008461 cost units per 1,000 requests**. A supplier surcharge of 0.088 units per 1,000 calls preserves support. At 0.089, only some compatible distributions qualify and the result is unresolved.
 
-For one million eligible requests and an assumed cost of $100 per failure, the original minimum saving amounts to about **$846**. An additional fixed cost of $1,000 would exceed that amount. A buyer who requires a positive minimum saving could therefore decline the offer even though the rule qualifies at the original prices. The figures illustrate a purchasing criterion. Actual returns require data from the intended service.
+At an illustrative $100 per failure, the original minimum operating saving is $846.11 for one million eligible requests. A one-time integration cost of $1,000 reduces the first-year minimum to **−$153.89**. At two million requests it rises to **+$692.23**, provided the service conditions remain unchanged. Evidence from the intended service is needed to estimate actual returns.
 
-[Cost comparison](intervention/cost.html) · [Purchasing calculation](application.md#illustration-of-a-purchasing-decision) · [Reproducible calculation](language-models.md#reproducible-assessment)
+[Fee comparison](intervention/cost.html) · [Purchasing calculation](application.md#illustration-of-a-purchasing-decision) · [Volume and supplier terms](intervention/purchasing.html) · [Reproducible calculation](language-models.md#reproducible-assessment)
 
 <a id="from-research-to-software"></a>
 <a id="scientific-basis-of-the-risk-and-privacy-guarantees"></a>
@@ -182,7 +180,7 @@ The prototype would have withheld predictions in all five periods. Of 15 assessm
 
 The [introductory guide](guide.md) explains how to interpret a certificate. The [assessment of a proposed use](application.md) identifies the evidence needed to [compare costs](intervention/cost.html) with those of the current procedure.
 
-Reproducible studies cover [language-model judgments](joint.md#illustration-with-language-model-judgments) and [model selection from turbine measurements](wind.md). The [evaluation protocol](evaluate.md) and [study directory](participate.md) specify the materials for each assessment. The [results register](dashboard.md) distinguishes project tests from independent reports. A successful software test establishes reproducibility under the tested conditions. A claim of commercial benefit requires evidence from the intended service.
+Reproducible studies cover [language-model judgments](joint.md#illustration-with-language-model-judgments) and [model selection from turbine measurements](wind.md). The [evaluation protocol](evaluate.md) and [study directory](participate.md) specify the materials for each assessment. The [intervention register](intervention-results.md) and the [prediction register](dashboard.md) distinguish project tests from independent reports. A successful software test establishes reproducibility under the tested conditions. A claim of commercial benefit requires evidence from the intended service.
 
 The [Python package](https://pypi.org/project/certhead-ai/2.2.0/) requires Python 3.10 or later and has no third-party runtime dependencies. The following commands install the package in a fresh virtual environment and display its version.
 

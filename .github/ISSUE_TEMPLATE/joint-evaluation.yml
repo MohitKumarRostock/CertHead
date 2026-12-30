@@ -7,15 +7,17 @@ body:
       value: |
         **This form is public.** Participation is voluntary. GitHub displays submissions under your account. The [study guide](https://mohitkumarrostock.github.io/CertHead/evaluate.html) describes the evidence for each activity.
 
-        For suspected incorrect certification, unauthorized predictions or incidents involving privacy or security, follow the [private reporting procedure](https://github.com/MohitKumarRostock/CertHead/security/policy). Exclude personal information, records, prompts, responses, logs, internal URLs and commercial details from public reports.
+        The [private reporting procedure](https://github.com/MohitKumarRostock/CertHead/security/policy) covers suspected incorrect certification, unauthorized predictions and privacy or security incidents. Personal information, records, prompts, responses, logs, internal URLs and commercial details remain outside public reports.
   - type: dropdown
     id: activity
     attributes:
       label: Subject of the assessment or enquiry
       options:
-        - Software reproduction
+        - Synthetic study · seven checks
+        - Language-model study · four cases and one altered record
         - Mathematical derivation
         - Sensitivity to cost assumptions
+        - Prospective service study
         - Potential application or research collaboration
     validations:
       required: true
@@ -46,14 +48,14 @@ body:
     id: summary
     attributes:
       label: Question, method and findings
-      description: For a study, describe each test and outcome, including incomplete attempts. For an application, describe a hypothetical decision to request a record from a second source and what the recipient would observe. Do not attach files.
+      description: A study summary identifies the checks attempted, the outcomes and any discrepancy or obstacle. An application enquiry can use a hypothetical request and state what the recipient would observe. Attachments are unnecessary.
     validations:
       required: true
   - type: textarea
     id: evidence
     attributes:
       label: Information for reproducibility
-      description: Where relevant, give the kit checksum, operating system and Python version. Indicate whether you consulted the solution in advance or received assistance. Describe any disagreements or changes between attempts.
+      description: Reproduction details include the kit edition and checksum, operating system, Python version, prior exposure to reference results, assistance and changes between attempts.
   - type: checkboxes
     id: public
     attributes:

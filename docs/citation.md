@@ -16,6 +16,8 @@ A reproducible account of a CertHead result identifies the software version used
 
 **Mohit Kumar (2026).** *CertHead: Joint privacy and risk certification for trustworthy AI systems* (Version 2.2.0) [Computer software]. [Software distribution](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.2.0) · [Python package](https://pypi.org/project/certhead-ai/2.2.0/).
 
+For an intervention study, the [assessment edition and checksum](evaluate.md#reproducibility-of-the-software-decisions) distinguish the input files and reference results from the earlier guides. The [intervention register](intervention-results.md) identifies which calculations each edition covers.
+
 For a [joint assessment](joint.md), readers need the exact installation file, the case file describing the available evidence and the agreement specifying what the recipient could observe. The decision record and the result of verification show what the software concluded and whether the calculation could be repeated.
 
 **Mohit Kumar (2026).** *CertHead: Private prediction and risk certificates for fixed encoders* (Version 2.1.0) [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.25585259](https://doi.org/10.5281/zenodo.25585259).

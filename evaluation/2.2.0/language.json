@@ -1,0 +1,85 @@
+{
+  "version": "2.2.0",
+  "source": "https://github.com/MohitKumarRostock/CertHead/blob/c5c9cbdd162869eca9fb6e0b385e0c1605e429a7/research/12.26/ATTRIBUTION.txt",
+  "snli_validation_N0": [
+    {"overlap": "low", "errors": 60, "judgments": 1127},
+    {"overlap": "high", "errors": 61, "judgments": 1020}
+  ],
+  "case": {
+    "groups": [
+      {
+        "error": "60/1127",
+        "ws": ["27673/4508000", "29927/4508000"],
+        "wt": ["27673/4508000", "29927/4508000"],
+        "st": ["0", "1/50"],
+        "ratio": ["0", null]
+      },
+      {
+        "error": "61/1020",
+        "ws": ["471/68000", "101/13600"],
+        "wt": ["471/68000", "101/13600"],
+        "st": ["0", "1/50"],
+        "ratio": ["0", null]
+      }
+    ],
+    "miss": "3/25",
+    "schedule": "expected",
+    "ticks": [0, 2],
+    "timing": {"kind": "pooled", "delay": "1/20"}
+  },
+  "terms": {
+    "observer": "instruction_only",
+    "max_factor": "17/8",
+    "per_request": "1/2000",
+    "per_call": "1/200"
+  },
+  "expected_common": {
+    "call_probability": "29733601887407/312500000000000",
+    "maximum_forecast_mse": "12754767/95795000",
+    "maximum_failure": "7877324374993090651/47897500000000000000",
+    "maximum_failure_given_no_call": "1939112779453645757/12038936492087042860",
+    "minimum_failures_prevented_per_1000_requests": "1649386162464120993/239487500000000000"
+  },
+  "scenarios": [
+    {
+      "name": "base",
+      "observer": "instruction_only",
+      "extra_per_1000_calls": "0",
+      "expected": {
+        "factor": "17/8", "privacy_met": true, "qualifying": "all", "status": "supported",
+        "primary_saving_per_1000_requests": "50658347582257/5987187500000000",
+        "alternative_saving_per_1000_requests": "907777171787467601/598718750000000000"
+      }
+    },
+    {
+      "name": "fee_088",
+      "observer": "instruction_only",
+      "extra_per_1000_calls": "0.088",
+      "expected": {
+        "factor": "17/8", "privacy_met": true, "qualifying": "all", "status": "supported",
+        "primary_saving_per_1000_requests": "65966583612987157/748398437500000000000",
+        "alternative_saving_per_1000_requests": "1128455137870165363407/748398437500000000000"
+      }
+    },
+    {
+      "name": "fee_089",
+      "observer": "instruction_only",
+      "extra_per_1000_calls": "0.089",
+      "expected": {
+        "factor": "17/8", "privacy_met": true, "qualifying": "some", "status": "unresolved",
+        "primary_saving_per_1000_requests": "-41933409656933457/5987187500000000000000",
+        "alternative_saving_per_1000_requests": "9027071436882762076543/5987187500000000000000"
+      }
+    },
+    {
+      "name": "site_disclosed",
+      "observer": "instruction_and_supplier",
+      "extra_per_1000_calls": "0",
+      "expected": {
+        "factor": "infinity", "privacy_met": false, "qualifying": "all", "status": "excluded",
+        "primary_saving_per_1000_requests": "50658347582257/5987187500000000",
+        "alternative_saving_per_1000_requests": "907777171787467601/598718750000000000"
+      }
+    }
+  ]
+}

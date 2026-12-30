@@ -71,6 +71,8 @@ In this example, the recipient observes only an instruction identifying the sele
 
 Verification establishes that the record agrees with the supplied evidence and assumptions. The result may support the rule, leave its status unresolved or exclude it. The `status` field reports the outcome.
 
+A distribution here consists of two group tables satisfying all evidence constraints. It qualifies only if the same tables pass all risk and cost requirements throughout the permitted operating range. The field `qualifying` reports `all`, `some` or `none` before the privacy test determines the final status.
+
 - **Supported** means the privacy condition holds and every distribution consistent with the evidence meets the risk and cost requirements.
 - **Unresolved** means the privacy condition holds and only some distributions consistent with the evidence meet the risk and cost requirements.
 - **Excluded** means the privacy condition fails or no distribution consistent with the evidence meets the risk and cost requirements.
@@ -84,6 +86,19 @@ The reviewer must obtain the case and agreement from a trusted source and establ
 <a id="how-to-train-and-evaluate-a-prediction-model"></a>
 
 ## Training and evaluation of a prediction model
+
+The choice of function depends on the records to which the conclusion applies. The scheduled prediction procedure also governs how a service checks authorization.
+
+### Population and fixed-pool comparisons
+
+| Function | Study design and conclusion |
+|---|---|
+| [`certhead.fit_and_certify`](https://github.com/MohitKumarRostock/CertHead/blob/v2.2.0/src/certhead/core.py#L239) | Independent training and assessment samples from the same population support a bound on excess risk within the specified family. |
+| [`certhead.fit_pool`](https://github.com/MohitKumarRostock/CertHead/blob/v2.2.0/src/certhead/pool.py#L48) | A uniform sample without replacement from a fixed binary pool bounds the possible gain from further training. Rule 0 uses the public predictor. Rule 2, the default, also considers the predictor fitted to noisy assessment counts. |
+
+The [mathematical foundations](foundations.md#population-and-fixed-pool-guarantees) distinguish Theorem 5.1 from Theorem 6.1 and Proposition 6.2. The [Covertype example](foundations.md#covertype-example) distinguishes a possible training gain from an absolute risk target. Both rules gave the same training decision in that study.
+
+### Scheduled prediction
 
 In versions 2.1.0 and 2.2.0, a fixed **encoder** converts an input into numerical features. A **prediction head** learns to predict an outcome from one selected feature. The [worked example](quickstart.md) covers classification into two categories and estimation of a numerical value within a specified range.
 

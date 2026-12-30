@@ -16,7 +16,7 @@ The strength of the evidence for a scientific claim depends on how it was obtain
 
 **CertHead 2.1.0 evaluation register** · [Evaluation options](participate.md) · [Reproduce the model choices](reproduce.md) · [Independent results](#phase-4-independent-reproduction) · [Study protocol](validation.md) · [Public report form](https://github.com/MohitKumarRostock/CertHead/issues/new?template=validation.yml) · [Report template](https://raw.githubusercontent.com/MohitKumarRostock/CertHead/main/validation/REPORT_TEMPLATE.md)
 
-The [v2.2.0 evaluation](evaluate.md) concerns a different decision. It assesses whether a service can reduce failures and costs by consulting a second source while limiting what the consultation reveals. The [project tests](#project-benchmarks) include results for this assessment. The counts in the v2.1.0 register refer only to the prediction protocol. Reproducing an example does not establish a financial return or performance in an operating service.
+The counts below concern the 2.1.0 prediction protocol. The [2.2.0 intervention register](intervention-results.md) identifies the evidence for consulting a second source. Its [assessment kit](evaluate.md) has separate inputs, reference results and reporting criteria.
 
 <a id="phase-3-outreach"></a>
 
@@ -155,7 +155,7 @@ The following results describe controlled examples and software tests by the pro
 
 A [fresh installation from PyPI](https://github.com/MohitKumarRostock/CertHead/actions/runs/52704182027) reproduced three [decisions based on synthetic evidence](joint.md). Each decision concerned the same rule for consulting a second source when the first might lack an answer. A strict upper bound on the frequency of simultaneous absences supported the rule. A higher upper bound left the decision unresolved. Even under the stricter bound, identifying which source supplied the answer violated the privacy requirement.
 
-The [software tests](https://github.com/MohitKumarRostock/CertHead/actions/runs/52701237347) covered 14 combinations of operating system, processor architecture and Python version. Each configuration passed 48 tests and a check of restoration to v2.1.0. A [separate test of the evaluation kit](https://github.com/MohitKumarRostock/CertHead/actions/runs/52714939453) reproduced the examples on Intel and Apple silicon Macs, Windows and Linux. These tests establish reproducibility on the specified configurations. They provide no observations of an operating service.
+The [software tests](https://github.com/MohitKumarRostock/CertHead/actions/runs/52701237347) covered 14 combinations of operating system, processor architecture and Python version. Each configuration passed 48 tests and a check of restoration to v2.1.0. A [separate test of the original evaluation kit](https://github.com/MohitKumarRostock/CertHead/actions/runs/52714939453) reproduced the examples on Intel and Apple silicon Macs, Windows and Linux. These tests establish reproducibility on the specified configurations. They provide no observations of an operating service.
 
 <a id="prediction-with-a-fixed-encoder-in-v210"></a>
 

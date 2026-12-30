@@ -52,3 +52,28 @@ jobs:
           certhead export --out proof.json
           certhead verify --file proof.json --id 3f91a281078ae67ec1ed8dbdd86ab96762f103fd59e68bf92f80bbf6d630eb29
           certhead report --out wind.html
+
+  intervention:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Check documentation and assessment archive
+        run: |
+          python -I tools/assessment_kit.py --check
+          python -I tools/check_public_claims.py
+      - name: Reproduce the 2.2.0 calculations using the published wheel
+        working-directory: evaluation/2.2.0
+        run: |
+          python -I -m pip install --only-binary=:all: --no-deps --require-hashes -r requirements.txt
+          python -I run_study.py
+          python -I check_language.py
+          python -I check_math.py --compare
+          python -I check_cost.py
+          python -I check_commercial.py

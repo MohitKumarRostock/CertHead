@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>CertHead 2.2.0 | First-year cost of retrieving evidence</title>
+<style>
+:root{color-scheme:light;--ink:#103340;--teal:#00685e;--muted:#405f69;--paper:#f3f7f6;--rule:#c6d9d6;--rust:#923e12}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 system-ui,sans-serif}
+header{background:var(--ink);color:white}header>div,main,footer{width:min(1060px,92%);margin:auto}
+header>div,footer,.head,.presets,.metric,.stats{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
+header>div{padding:14px 0}header b{font-size:1.3rem;letter-spacing:-.03em}header small{color:#c4e8e0;font-size:.91rem}
+h1,h2,p{margin:0 0 .6em}h1{font:700 clamp(1.9rem,4.2vw,2.75rem)/1.16 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.12rem;line-height:1.3}
+main{padding-top:26px}.lead{max-width:92ch;color:var(--muted);margin-bottom:19px}
+.panel{border:1px solid var(--rule);background:white;border-radius:14px;margin:16px 0 22px;overflow:hidden}
+.inputs,.duo{display:grid;gap:0;grid-template-columns:1fr 1fr}.inputs{grid-template-columns:repeat(3,1fr);padding:0 23px 20px;gap:22px}
+.head{padding:17px 23px}.head h2,.metric p{margin:0}
+label{font-size:.94rem;font-weight:630;display:block}
+label small{display:block;color:var(--muted);font-size:.84rem;font-weight:450}
+input,button{border-radius:6px;border:1px solid #88aaa7;color:var(--ink);background:white;font:inherit}
+input{display:block;margin:.52rem 0 .23rem;width:100%;padding:7px 10px;font-size:1.17rem;font-weight:580}
+button{font-weight:600;font-size:.85rem;padding:6px 10px;cursor:pointer;color:var(--teal)}
+button:hover{background:#ebf6f2}input:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #b65507;outline-offset:3px}
+[aria-invalid=true]{border-color:var(--rust)}button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+.duo{border-top:1px solid var(--rule)}.duo article{padding:20px 23px;background:#f4f8fa;min-width:0}.duo article+article{border-left:1px solid var(--rule);background:#e8f5f0}
+.headline{font-size:.79rem;letter-spacing:.08em;text-transform:uppercase;font-weight:720;color:var(--muted);margin-bottom:4px}
+output,input,.metric,.stats{font-variant-numeric:tabular-nums}
+.big{font-size:clamp(1.5rem,2.8vw,2.12rem);line-height:1.2;letter-spacing:-.035em;font-weight:720;display:block;overflow-wrap:anywhere}
+.pos{color:var(--teal)}.neg{color:var(--rust)}.metric{border-top:1px solid var(--rule);font-size:.905rem;gap:5px;padding:6px 0}.metric output{font-weight:640}
+.under{font-size:.93rem;margin:.3rem 0 1rem}.stats{padding:14px 23px;font-size:.94rem;background:#fff}.stats b{color:var(--teal)}
+#message{padding:15px 23px;background:#fff2df;color:var(--rust);margin:0}
+#detail{background:#fff;padding:14px 23px;margin:0;border-top:1px solid var(--rule);font-size:.95rem}
+a,summary{color:var(--teal);text-underline-offset:3px}summary{cursor:pointer;font-weight:650}details{border-top:1px solid var(--rule);padding:13px 0;margin-top:16px}details p{margin-top:10px}
+.notes{color:var(--muted);font-size:.94rem}footer{border-top:1px solid var(--rule);padding:14px 0 24px;font-size:.86rem;color:var(--muted)}[hidden]{display:none!important}
+@media(max-width:780px){.inputs{grid-template-columns:1fr;gap:14px;padding:0 16px 17px}.duo{grid-template-columns:1fr}.duo article+article{border-left:0;border-top:1px solid var(--rule)}.duo article,.head,.stats,#detail{padding:16px}.head,.presets{gap:9px}.presets{justify-content:flex-start}main{padding-top:20px}.big{font-size:1.76rem}header>div{gap:5px}header small{font-size:.82rem}.stats span{width:100%}}
+@media print{body,header{background:white;color:var(--ink);font-size:10pt}.presets{display:none}.inputs{grid-template-columns:repeat(3,1fr)}.duo{grid-template-columns:1fr 1fr}.panel{break-inside:avoid}.duo article{padding:12px}header small{color:var(--muted)}h1{font-size:20pt}main{padding:5px 0}.metric{font-size:9pt}.stats span{width:auto}.big{font-size:17pt}}
+</style>
+</head>
+<body>
+<header><div><b>CertHead <small> &nbsp; 2.2.0</small></b><small>Language-model applications &nbsp; / &nbsp; Purchasing example</small></div></header>
+<main>
+<h1>First-year cost of retrieving evidence</h1>
+<p class="lead">Two sites store the same judgment about a passage. The buyer pays for each call to the second site, even if it supplies no passage. The supplier offers a tighter limit on late calls for an additional fee. Both columns show the minimum expected saving against the two sites used separately, after integration.</p>
+<noscript>The calculation requires JavaScript. At one million requests and $1,000 integration, the original terms give −$153.89 and the tighter limit at an $8 premium gives +$36.41.</noscript>
+<section class="panel" id="calculator" hidden aria-label="Comparison of hypothetical supplier terms">
+<div class="head"><h2>Annual volume and prices</h2><div class="presets" role="group" aria-label="Illustrative terms">
+<button type="button" id="eight">1 million · $8</button><button type="button" id="nine">1 million · $9</button><button type="button" id="two">2 million · $8</button>
+</div></div>
+<div class="inputs">
+<label>Eligible requests<input id="n" inputmode="numeric" value="1000000" maxlength="13" autocomplete="off"><small>Complete batches of five</small></label>
+<label>One-time integration cost ($)<input id="i" value="1000" inputmode="decimal" maxlength="14" autocomplete="off"><small>Same cost for either offer</small></label>
+<label>Premium per 1,000 calls ($)<input id="u" inputmode="decimal" value="8" maxlength="12" autocomplete="off"><small>Additional fee for the tighter limit</small></label>
+</div>
+<p id="message" role="alert" hidden></p>
+<div id="result" aria-live="polite" aria-atomic="true">
+<div class="duo">
+<article><div class="headline">Original terms</div><h2>At most 5.00% late calls</h2>
+<output class="big" id="base"></output><p class="under" id="statusBase"></p>
+<div class="metric"><span>Minimum before premium</span><output id="orig"></output></div>
+<div class="metric"><span>Annual premium</span><output>$0.00</output></div>
+<div class="metric"><span>Integration cost</span><output id="out1"></output></div>
+</article>
+<article><div class="headline">Tighter limit</div><h2>At most 4.99% late calls</h2>
+<output class="big" id="bid"></output><p class="under" id="statusBid"></p>
+<div class="metric"><span>Minimum before premium</span><output id="faster"></output></div>
+<div class="metric"><span>Annual premium</span><output id="charge"></output></div>
+<div class="metric"><span>Integration cost</span><output id="out2"></output></div>
+</article></div>
+<div class="stats"><span>Expected calls &nbsp; <b id="calls"></b></span><span>Maximum premium per 1,000 calls for a positive net saving &nbsp; <b id="limit"></b></span></div>
+<p id="detail"></p>
+</div>
+</section>
+<section class="notes"><h2>Scope of the comparison</h2>
+<p>A positive minimum meets the buyer’s financial criterion under the stated conditions. A negative minimum means that some permitted conditions lead to a loss in expectation. The figures are hypothetical. A supplier’s offer alone cannot establish delivery performance at the proposed volume.</p>
+<p>The illustration assigns $100 to a failure and retains the other prices in the <a href="https://mohitkumarrostock.github.io/CertHead/language-models.html">SNLI example</a>. It assumes up to one call per five requests and an observer who sees only the instruction. Other disclosures, workloads or error rates require a separate assessment.</p>
+<details><summary>Calculation and evidence</summary>
+<p>The CertHead 2.2.0 calculation gives minimum expected operating savings of 0.008461126 and 0.017975879 cost units per 1,000 requests, respectively, before the premium. The call probability is approximately 0.095147526 per request. These values use the same 2,147 archived judgments and the same access assumptions.</p>
+<p>For <i>N</i> eligible requests, a call probability <i>c</i>, a minimum operating saving <i>M</i> in cost units per 1,000 requests, a premium <i>p</i> in dollars per 1,000 calls and a fixed charge <i>I</i> in dollars, the minimum first-year saving in dollars is <b>(<i>N</i>/1,000) × (100<i>M</i> − <i>cp</i>) − <i>I</i></b>. The original terms have zero premium.</p>
+<p>Exact fractions determine the comparisons. The premium ceiling is the largest nonnegative quote in whole cents that leaves a strictly positive minimum at 4.99%. Amounts are rounded to cents for display. A value smaller than one cent retains its sign.</p>
+<p>The calculation uses two fixed service scenarios. Changes to volume assume unchanged service conditions. The <a href="https://mohitkumarrostock.github.io/CertHead/joint.html">joint assessment</a> covers the privacy, reliability and operating cost tests. This comparison only evaluates the financial criterion.</p>
+</details></section>
+</main>
+<footer><span>CertHead · Purchasing example · Calculations run locally</span><a href="https://mohitkumarrostock.github.io/CertHead/application.html">Application assessment</a></footer>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const presets={eight:['1000000','1000','8'],nine:['1000000','1000','9'],two:['2000000','1000','8']};
+const inps=['n','i','u'];
+const m=50658347582257n,d=5987187500000000n,a=29733601887407n,b=312500000000000n;
+const den=1000n*d*b;
+const group=x=>x.toString().replace(/\B(?=(\d{3})+(?!\d))/g,',');
+function usd(num,unit=den,sign=false){
+ const abs=num<0n?-num:num,ct=(2n*abs+unit)/(2n*unit);
+ const plus=num<0n?'−':sign&&num>0n?'+':'';
+ if(abs>0n&&ct===0n)return num<0n?'Between −$0.01 and $0':'Between $0 and $0.01';
+ return plus+'$'+group(ct/100n)+'.'+String(ct%100n).padStart(2,'0');
+}
+function parse(id){
+ let t=el(id).value.trim();
+ if(!/^(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)(?:\.[0-9]{1,2})?$/.test(t))return null;
+ const [x,y='']=t.replace(/,/g,'').split('.');
+ if(id==='n')return y===''&&BigInt(x)>0n&&BigInt(x)%5n===0n?BigInt(x):null;
+ return 100n*BigInt(x)+BigInt(y.padEnd(2,'0'));
+}
+function report(id,sid,num){
+ el(id).textContent=usd(num,den,true);
+ el(id).className='big '+(num>0n?'pos':'neg');
+ el(sid).textContent=num>0n?'Positive minimum after integration':num<0n?'Shortfall after integration':'Break-even after integration';
+}
+function update(){
+ const values=inps.map(parse),[n,i,u]=values,ok=!values.includes(null);
+ for(const [id,vs] of Object.entries(presets))el(id).setAttribute('aria-pressed',String(inps.every((k,j)=>el(k).value===vs[j])));
+ inps.forEach((id,j)=>el(id).setAttribute('aria-invalid',String(values[j]===null)));
+ el('result').hidden=!ok;el('message').hidden=ok;
+ if(!ok){el('message').textContent=n===null?'Eligible volume must be a positive multiple of five.':'Both charges must be nonnegative dollar amounts with at most two decimal places.';return}
+ // Dollar amounts below are cents with common denominator den.
+ // In these two verified scenarios, M(4.99%) - M(5.00%) = c / 10.
+ const base=n*10000n*m*b,unit=n*a*d,fast=base+1000n*unit,fee=u*unit,fixed=i*den;
+ const net0=base-fixed,net1=fast-fee-fixed;
+ report('base','statusBase',net0); report('bid','statusBid',net1);
+ for(const [key,value] of Object.entries({orig:base,faster:fast,out1:fixed,out2:fixed,charge:fee}))el(key).textContent=usd(value);
+ el('calls').textContent=group((2n*n*a+b)/(2n*b))+' (rounded)';
+ el('limit').textContent=fast<=fixed?'None':usd((fast-fixed-1n)/unit,1n);
+ const diff=net1-net0;
+ el('detail').textContent=(diff===0n?'The two offers have the same minimum. ':('The tighter limit changes the first-year minimum by '+usd(diff,den,true)+'. '))+(net0>0n&&net1>0n?'Both offers meet the financial criterion.':net0>0n?'Only the original terms meet the financial criterion.':net1>0n?'Only the tighter limit meets the financial criterion.':'Neither offer meets the financial criterion.');
+}
+for(const [id,terms] of Object.entries(presets))el(id).onclick=()=>{inps.forEach((k,j)=>el(k).value=terms[j]);update()};
+for(const id of inps)el(id).addEventListener('input',update);
+update();el('calculator').hidden=false;
+</script>
+</body>
+</html>

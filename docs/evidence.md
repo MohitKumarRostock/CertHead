@@ -24,7 +24,7 @@ The [introductory guide](guide.md) explains how to interpret a certificate. For 
 | Can another team reproduce the model choices? | The package contains the summaries used in the wind study. The [reproduction procedure](reproduce.md) also tests whether the verifier detects a deliberate change. |
 | Could a qualifying model miss most positive cases in one group or exceed review capacity? | [Synthetic examples](assurance.md#reproduce-the-illustration-with-python) specify group sizes and review probabilities. The **Review demand** panel in the [demonstration](https://mohitkumarrostock.github.io/CertHead/demo/) illustrates the effect of varying the composition of a batch and the available capacity. |
 | Would additional checks change the decision? | A [retrospective prototype](#retrospective-assessment-of-model-selection) would have withheld predictions in all five periods after adding criteria for individual groups and excess review demand. These checks fall outside the nine standard requirements. |
-| What have independent evaluators reported? | The [community register](dashboard.md#community-reports) lists reports after review and with the evaluator’s consent. |
+| Independent reports | The [2.2.0 intervention register](intervention-results.md) separates software, mathematical and service evidence. The [2.1.0 prediction register](dashboard.md#community-reports) covers the earlier prediction protocol. |
 
 <a id="reproducibility-of-the-joint-assessment"></a>
 
@@ -35,6 +35,8 @@ The [introductory guide](guide.md) explains how to interpret a certificate. For 
 ## How joint failures and disclosure affect intervention decisions
 
 The [language-model calculation](language-models.md#recorded-judgments-and-errors) has two distinct stages. The [archived benchmark](https://github.com/MohitKumarRostock/CertHead/blob/main/research/12.26/ATTRIBUTION.txt) describes how to reconstruct the two error counts from model scores. The [evaluation kit](evaluate.md) uses the counts to assess a hypothetical service. Reproducing the second stage does not require running the model or collecting new judgments.
+
+The [assessment kit](evaluate.md) supplies the input probabilities and exact expected results for four intervention decisions. The [earlier study](research/12.26/CertHead-Phase-12.26.pdf#page=10) and the [current calculation](language-models.md#relation-to-the-earlier-study) use the same 2,147 SNLI judgments but different prices and assumptions about dependence. Their minimum savings against the first site are 1.182867 and 0.008461 cost units per 1,000 requests, respectively, when recomputed in version 2.2.0.
 
 The [public installation test](https://github.com/MohitKumarRostock/CertHead/actions/runs/52704182027) examined the v2.2.0 software from GitHub and PyPI. Both the ready-to-install Python package, called a *wheel*, and the source distribution matched their [published checksums](https://github.com/MohitKumarRostock/CertHead/blob/v2.2.0/release/2.2.0/SHA256SUMS).
 
@@ -52,7 +54,7 @@ The first two cases differ only in the permitted frequency of simultaneous absen
 
 The [platform tests](https://github.com/MohitKumarRostock/CertHead/actions/runs/52701237347) covered 14 combinations of operating system, processor architecture and Python version. Each passed 48 tests and a check that the original v2.1.0 installation could be restored.
 
-A [separate test of the evaluation kit](https://github.com/MohitKumarRostock/CertHead/actions/runs/52714939453) used Intel and Apple silicon Macs, Windows and Linux. Every installation reproduced seven software checks, six exact mathematical cases and fourteen cost calculations. Repeating the same examples on each platform establishes reproducibility for those configurations. The tests do not estimate performance in an operating service.
+A [separate test of the original evaluation kit](https://github.com/MohitKumarRostock/CertHead/actions/runs/52714939453) used Intel and Apple silicon Macs, Windows and Linux. Every installation reproduced seven software checks, six exact mathematical cases and fourteen cost calculations. Repeating the same examples on each platform establishes reproducibility for those configurations. The tests do not estimate performance in an operating service.
 
 <a id="released-evidence"></a>
 
@@ -159,6 +161,6 @@ The additional criteria would have prevented predictions in all five periods. Th
 
 An outside evaluator identifies the claim in advance and documents all attempts, prior knowledge and assistance. For an independent derivation, the reviewer records a solution to the [prediction worksheet](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/INDEPENDENT_REVIEW.md) or the [intervention worksheet](https://github.com/MohitKumarRostock/CertHead/blob/main/evaluation/2.2.0/worksheet.md) before seeing reference answers or software output. A reviewer who already knows a particular result can still check its calculation.
 
-A study at another site identifies the encoder, the information to protect, the model used for comparison and the groups to assess. The plan states how many cases the team can review and what happens when a prediction is unavailable. Protected data and operational records remain at the site.
+A prediction study at another site identifies the encoder, the information to protect, the model used for comparison and the groups to assess. The plan states how many cases the team can review and what happens when a prediction is unavailable. Protected data and operational records remain at the site.
 
-[Evaluation options](participate.md) · [Study protocol](validation.md) · [Independent results](dashboard.md#community-reports) · [Citation of the software and research](citation.md)
+[Evaluation options](participate.md) · [Study protocol](validation.md) · [Prediction reports · 2.1.0](dashboard.md#community-reports) · [Intervention results · 2.2.0](intervention-results.md) · [Citation of the software and research](citation.md)

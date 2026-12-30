@@ -25,7 +25,7 @@ The current stable package is **v2.2.0**. The [installation guide](quickstart.md
 
 Both distributions use the package name `certhead-ai` on PyPI and the statement `import certhead` in Python. Separate environments avoid conflicts. Reinstalling the software cannot reverse disclosure or restore a privacy allowance already used.
 
-The [v2.2.0 evaluation kit](evaluate.md) examines how contacting a second source affects privacy, errors and cost. The [v2.1.0 prediction kit](evaluation.md) reconstructs recorded model selection decisions. Each kit specifies its inputs and the evidence needed to report a result.
+The [2.2.0 intervention kit](evaluate.md) reproduces decisions about access to a second source. The [intervention register](intervention-results.md) identifies the software, mathematical and service evidence separately. The [2.1.0 prediction kit](evaluation.md) and [prediction register](dashboard.md) retain their original scope. The [Hugging Face Space](https://huggingface.co/spaces/MohitKumarRostock/CertHead) displays stored intervention results alongside the prediction demonstration. The [archived browser demonstration](https://mohitkumarrostock.github.io/CertHead/demo/) concerns prediction.
 
 <a id="joint-assessment-of-prediction-and-intervention"></a>
 

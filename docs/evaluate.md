@@ -20,7 +20,7 @@ An AI service may require a supporting record before it can return an answer. If
 
 <div class="ch-links" markdown="1">
 
-[Download the evaluation kit](intervention/CertHead-2.2.0-Evaluation-Guide.zip) [Compare the costs](intervention/cost.html)
+[Intervention kit · 2.2.0](intervention/CertHead-2.2.0-Assessment.zip) [Evidence register](intervention-results.md)
 
 </div>
 </div>
@@ -51,20 +51,25 @@ The mathematical exercise assumes that the second source responds in time and th
 
 ## Reproducibility of the software decisions
 
-The [evaluation kit](intervention/CertHead-2.2.0-Evaluation-Guide.zip) includes the [study materials](https://github.com/MohitKumarRostock/CertHead/tree/main/evaluation/2.2.0), an offline cost calculator and a plan for a study in the intended service. The [SHA-256 checksum](intervention/CertHead-2.2.0-Evaluation-Guide.zip.sha256) identifies this download. A match with the published value helps a reviewer check that the file is intact.
+The [2.2.0 assessment kit](intervention/CertHead-2.2.0-Assessment.zip) contains the [study materials](https://github.com/MohitKumarRostock/CertHead/tree/main/evaluation/2.2.0), two local calculators and a prospective service protocol. Its [SHA-256 checksum](intervention/CertHead-2.2.0-Assessment.zip.sha256) identifies this edition. The [original study archive](intervention/CertHead-2.2.0-Evaluation.zip) and [earlier guide](intervention/CertHead-2.2.0-Evaluation-Guide.zip) remain available with their respective [study](intervention/CertHead-2.2.0-Evaluation.zip.sha256) and [guide](intervention/CertHead-2.2.0-Evaluation-Guide.zip.sha256) checksums.
 
-The [original archive](intervention/CertHead-2.2.0-Evaluation.zip) and its [checksum](intervention/CertHead-2.2.0-Evaluation.zip.sha256) identify the materials used in the cross-platform study. Both kits use the same Python programs and the same CertHead 2.2.0 distribution.
-
-The example uses Python 3.10 or later in a new virtual environment. Both commands run in the extracted folder. The first checks the downloaded [Python package](https://pypi.org/project/certhead-ai/2.2.0/) against the checksum listed in `requirements.txt` before installation. The second runs the study and displays the results locally. The kit also describes offline installation.
+All commands run in the extracted directory in a fresh environment with Python 3.10 or later. The first command checks the downloaded [2.2.0 wheel](https://pypi.org/project/certhead-ai/2.2.0/) against the hash in `requirements.txt`. The study programs then run locally.
 
 ~~~sh
 python -I -m pip install --only-binary=:all: --no-deps --require-hashes -r requirements.txt
 python -I run_study.py
+python -I check_language.py
+python -I check_cost.py
+python -I check_commercial.py
 ~~~
 
-Seven checks cover installation, three decisions and three deliberately altered inputs. Each check tests whether the program produces the expected result. For example, the verifier must reject a decision record that no longer agrees with the evidence. The report distinguishes an unexpected result from an attempt that could not proceed. The [worked example](joint.md) explains the three decisions.
+**Synthetic evidence.** The seven checks in `run_study.py` cover installation, three decisions and three deliberate changes. A check of altered evidence succeeds when the verifier rejects the original record against the changed inputs. A blocked attempt and a failed comparison have different meanings in the report.
 
-The [project tests](https://github.com/MohitKumarRostock/CertHead/actions/runs/52714939453) reproduced the kit on macOS with both Apple silicon and Intel processors, on Windows and on Linux. The [release tests](https://github.com/MohitKumarRostock/CertHead/actions/runs/52701237347) cover the software itself. Independent findings require separate evidence from reviewers outside the project.
+**Archived language-model judgments.** The file [language.json](https://github.com/MohitKumarRostock/CertHead/blob/main/evaluation/2.2.0/language.json) fixes the aggregate counts, case, agreement and exact reference results. The five checks in `check_language.py` cover the [four fee and disclosure cases](language-models.md#effect-of-fees-and-disclosure-on-the-certificate) and one altered decision record. These checks use the recorded counts without running the classifier.
+
+**Costs.** The program `check_cost.py` checks the values stored in the [cost calculator](intervention/cost.html) and compares the fee formula with the software’s results. The program `check_commercial.py` reproduces the purchasing examples and tests the effect of changing one assumption at a time. With the separate [RC3 archive](https://github.com/MohitKumarRostock/CertHead/blob/c5c9cbdd162869eca9fb6e0b385e0c1605e429a7/research/12.26/CertHead-Phase-12.25-RC3.zip), its optional `--archive` argument also reconstructs the error counts from stored scores.
+
+The [intervention register](intervention-results.md) identifies the scope of each test. The original [cross-platform study](https://github.com/MohitKumarRostock/CertHead/actions/runs/52714939453) concerns the earlier study archive. Its platform coverage cannot be inferred for later additions.
 
 <a id="commercial-feasibility"></a>
 
@@ -83,7 +88,7 @@ The [interactive comparison](intervention/cost.html) measures cost in units of o
 
 The synthetic example retains a cost advantage under every permitted condition. In the language-model example, the surcharge makes the proposed rule more expensive under at least one permitted condition. The negative minimum alone cannot establish how often the service would incur a loss.
 
-The [purchasing example](application.md#illustration-of-a-purchasing-decision) shows how annual volume and fixed costs affect the decision. A service study compares the proposed rule with the current procedure on the same eligible requests. It requires local evidence about costs, missing records, delays and what each recipient can observe. Operators retain control throughout the study. A verified calculation cannot authorize deployment.
+The [purchasing calculation](application.md#illustration-of-a-purchasing-decision) includes eligible volume and a fixed integration cost. The [supplier comparison](intervention/purchasing.html) compares the original limit on late calls with a tighter limit at a quoted premium. Both are conditional calculations. A service study also needs paired observations, measurements of delays under the proposed workload and a comparison with current practice.
 
 <a id="reporting-a-result-or-proposing-a-study"></a>
 
@@ -91,7 +96,7 @@ The [purchasing example](application.md#illustration-of-a-purchasing-decision) s
 
 ## Evaluation reports and proposals for service studies
 
-The [public GitHub form](https://github.com/MohitKumarRostock/CertHead/issues/new?template=joint-evaluation.yml) accepts voluntary summaries and nonconfidential enquiries. A hypothetical example can describe the current procedure, the proposed change and the recipients who could observe contact with a second source. An evaluation report should disclose prior knowledge of the results, assistance received and any connection to the project. The evaluator may retain the [local report](https://github.com/MohitKumarRostock/CertHead/blob/main/evaluation/2.2.0/report.md) privately.
+The [2.2.0 register](intervention-results.md) separates project checks, independent assessment and service evidence. The [public GitHub form](https://github.com/MohitKumarRostock/CertHead/issues/new?template=joint-evaluation.yml) accepts voluntary summaries and nonconfidential enquiries. A hypothetical example can describe the current procedure, the proposed change and the recipients who could observe contact with a second source. An evaluation report should disclose prior knowledge of the results, assistance received and any connection to the project. The evaluator may retain the [local report](https://github.com/MohitKumarRostock/CertHead/blob/main/evaluation/2.2.0/report.md) privately.
 
 Public submissions must exclude private records, prompts, responses, logs, commercial terms and identifying details. Suspected incorrect certification, unauthorized predictions and security or privacy incidents require the [private reporting procedure](https://github.com/MohitKumarRostock/CertHead/security/policy).
 

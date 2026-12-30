@@ -64,12 +64,13 @@ nav:
     - Model selection in a wind study: wind.md
     - Verification of a recorded decision: verification.md
   - Evaluate CertHead:
-    - Research and industry evaluation: evaluate.md
+    - Intervention kit · 2.2.0: evaluate.md
     - Study directory: participate.md
-    - Prediction examples: evaluation.md
+    - Prediction kit · 2.1.0: evaluation.md
     - Reproduction of model selection: reproduce.md
     - Eight checks for prediction: validation.md
     - Missing evidence · RC3: integrated-evaluation.md
     - Access to a second source · RC2: research-evaluation.md
-    - Results and reports: dashboard.md
+    - Intervention results · 2.2.0: intervention-results.md
+    - Prediction reports · 2.1.0: dashboard.md
   - Citation and reuse: citation.md

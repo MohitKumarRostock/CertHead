@@ -1,20 +1,21 @@
-<a id="assessment-of-a-proposed-application"></a>
+---
+title: Assessment of a proposed application
+description: A language-model example shows how eligible volume, fixed costs and a supplier’s limit on late calls affect the case for purchasing access to a second source of evidence.
+---
 
 <a id="would-certhead-fit-your-application"></a>
 
 # Assessment of a proposed application
 
-An organization considering a new prediction model or a second source of evidence needs to compare the proposed change with its current procedure. The [purchasing example](#illustration-of-a-purchasing-decision) shows how a rule for obtaining evidence can satisfy the certificate requirements while leaving too little margin to cover integration costs.
+A service that checks statements against supporting passages is considering a second source of evidence. The [language-model assessment](language-models.md) finds a small reduction in expected operating cost under the stated assumptions. The [purchasing decision](#illustration-of-a-purchasing-decision) depends on how many requests qualify for the service and how much the buyer must spend to integrate it.
 
 <a id="which-comparison-fits-the-decision"></a>
 
 ## Choice of comparison
 
-**Model selection.** The [prediction assessment](certificates.md) applies when an existing model converts inputs into numerical features. A smaller model then predicts one of two categories or a number within a specified range. The assessment compares its performance with a reference model and tests two privacy requirements.
+The [intervention assessment](joint.md) applies when both sites store the same judgment but may lack different passages. Version 2.2.0 assumes two groups of requests and the same absence probability at each site in each group. A request to the second site is a **call**. CertHead 2.2.0 compares the rule for making calls with each site used alone. A buyer whose current procedure combines sources or refers cases to staff also needs a comparison with that procedure on the same requests.
 
-**Access to evidence.** The [intervention assessment](joint.md) applies when two sources can provide the same underlying answer but may lack different records. A service that requires a supporting record can use randomized reports of its availability to decide whether to contact the second source. Each such contact is a **call**. Observing a call may reveal that the first source lacks the record.
-
-CertHead 2.2.0 models two groups of requests and specified rules for calls within a batch. It assumes that each site lacks evidence at the same rate in both groups. The sites can still lack different records. A service that routes requests between models that generate different answers needs a different analysis. The [study plan](https://github.com/MohitKumarRostock/CertHead/blob/main/evaluation/2.2.0/field-plan.md) identifies the assumptions a team needs to check before applying the result.
+Routing a request to another model that generates a different answer changes the problem. The two models can make different errors even when both have the passage. A study of that service needs evidence about both judgments. The separate [prediction assessment](certificates.md) compares a predictor using fixed features with a reference predictor under specified privacy and risk requirements.
 
 <a id="evidence-required-for-a-decision"></a>
 
@@ -22,14 +23,12 @@ CertHead 2.2.0 models two groups of requests and specified rules for calls withi
 
 ## Evidence required for assessment
 
-| Aspect of the assessment | Information required |
-| --- | --- |
-| Current procedure | Who makes the decision, what the alternative would change and what happens when no answer is available. |
-| Disclosure | The fact to protect and the information visible to each recipient, including messages, actions, response times and logs. |
-| Outcomes | What counts as wrong, missing or late, how to judge the answer and which groups need separate assessment. |
-| Criteria for improvement | Acceptable error rates, available review time, the cost of each action and the smallest benefit worth pursuing. |
-| Quality of evidence | How cases were selected, who checked the answers, which results are missing and how precisely the team can estimate the frequency of overlapping failures. |
-| Responsibility | The responsible operator, when permission expires and how to stop, escalate or reassess the service. |
+| Decision | Evidence needed |
+|---|---|
+| Eligible requests | Eligibility criteria, annual volume, group composition and the action taken when a passage is missing. |
+| Outcomes | Independent judgments of correctness, deadlines and the consequences of wrong, missing and late answers. |
+| Disclosure | The protected fact and access to instructions, reports, source identities, logs, text and timing. |
+| Incremental costs | Comparable site prices, staff time, incremental charges, integration costs and the buyer’s required return. |
 
 <a id="interpretation-of-cost-and-uncertainty"></a>
 
@@ -37,51 +36,96 @@ CertHead 2.2.0 models two groups of requests and specified rules for calls withi
 
 ## Cost of obtaining additional evidence
 
-For the intervention to qualify, its expected cost must be lower than that of **each source used alone**, even under the least favorable conditions covered by the evidence. If the current procedure already combines sources or refers cases to staff, the team also needs a direct comparison with that procedure.
+One cost unit represents the cost of one failure. CertHead calculates the minimum expected saving against each site alone. The [cost calculator](intervention/cost.html) uses the smaller of these two values, <i>M</i>, per 1,000 eligible requests. Suppose a supplier adds <i>u</i> units per 1,000 requests and <i>v</i> units per 1,000 calls. If the call probability <i>c</i> per request stays constant across the assessment, the revised minimum is
 
-One failure unit represents the cost assigned to a failed request. The [interactive comparison](intervention/cost.html) reports the smaller of the two minimum expected savings, *M*, in these units per 1,000 requests. The supplier may charge an additional fee *u* per 1,000 requests and *v* per 1,000 calls. If the probability *c* of a call per request stays fixed, the minimum saving per 1,000 requests becomes **M − u − cv**.
+**<i>M</i> − <i>u</i> − <i>cv</i> cost units per 1,000 eligible requests.**
 
-In the [language-model illustration](language-models.md), the service makes about 95.15 calls per 1,000 requests. With no extra fee per request, an additional 0.088 failure units per 1,000 calls leaves a small positive minimum saving. At 0.089, some conditions consistent with the evidence yield a saving and others yield a loss.
+In the example, <i>c</i> is approximately 0.095148. When <i>u</i> is zero, the extra fee per 1,000 calls must be strictly below <i>M</i>/<i>c</i>, approximately 0.088926 cost units. At equality the rule loses its strict cost advantage.
 
 <a id="prospective-comparison"></a>
 
 ## Illustration of a purchasing decision
 
-Suppose a service currently relies on the first site. Each year, one million requests require a supporting passage and qualify for retrieval from a second site. The buyer requires a positive minimum expected saving over each site used alone after integration costs. The following calculation uses the original prices and other assumptions of the language-model illustration. Only the call instruction is visible to the observer.
+The example assumes one million eligible requests a year at the first site. The buyer assigns $100 to a failure and would pay $1,000 once for integration. The service can make at most one call per five requests. The observer sees only the call instruction. The buyer requires both a supported operating rule and a strictly positive minimum expected saving in the first year against each site alone.
 
-| Quantity | Calculation | Result |
-| --- | --- | ---: |
-| Minimum expected saving at the original prices | Per 1,000 eligible requests | 0.008461 failure units |
-| Minimum expected saving for the year | 1,000 groups of 1,000 requests × 0.008461 | 8.461 failure units |
-| Value at an illustrative cost of $100 per failure | 8.461 × $100 | About $846 |
-| Minimum after an additional $1,000 integration cost | $846 − $1,000 | About −$154 |
+The hypothetical dollar amounts preserve the ratios of all modeled prices to the cost of a failure. For <i>N</i> eligible requests, a cost of <i>D</i> dollars per failure and a fixed cost of <i>I</i> dollars, the minimum first-year saving at the original prices is
 
-**The proposed contract falls short of the buyer’s requirement.** The original certificate covers the specified operating charges. The additional integration cost exceeds the minimum saving, so the buyer cannot count on recovering it in the first year. A loss remains possible even though the original calculation supports the rule.
+**(<i>N</i>/1,000) × <i>D</i> × <i>M</i> − <i>I</i> dollars.**
 
-The 8.461 units measure cost. They do not count failures prevented. The conversion assumes that all modeled prices retain their stated ratios to the cost of a failure. The annual volume, dollar amounts and extra integration cost are hypothetical. The calculation includes each charge once and makes no claim about realized savings.
+The [purchasing calculator](intervention/purchasing.html) compares offers at a chosen volume, integration cost and premium per 1,000 calls. It holds the cost of a failure at $100.
 
-**Value of further evidence.** If the decision depends on how often both sites lack the same passage, a study of the same requests at both sites can narrow the range of possible savings. Separate totals at each site cannot determine that overlap. If even the most favorable credible saving falls below the buyer’s requirement, measuring the overlap more precisely cannot justify the current offer.
+### Effect of eligible volume
+
+| Eligible requests in year one | Minimum operating saving | After integration | Buyer’s criterion |
+|---|---:|---:|---|
+| 1,000,000 | $846.11 | −$153.89 | Fails |
+| 2,000,000 | $1,692.23 | +$692.23 | Passes |
+
+The smallest annual volume with a positive minimum after integration is **1,181,880 eligible requests** in complete batches of five. The calculation uses exact fractions before rounding. It assumes unchanged service conditions at the higher volume. If increased demand causes more delays, the original assessment may cease to apply.
+
+### Price of a tighter limit on late calls
+
+At one million requests the rule generates about 95,148 calls in expectation. Tightening the limit on late calls from 5.00% to 4.99% lowers the maximum expected number of late calls by about 9.51. In the least favorable case each such delay would prevent a correction. At $100 per failure, the change raises the minimum operating saving by $951.48 before any premium.
+
+| Late calls, at most | Premium per 1,000 calls | Minimum operating saving | After integration |
+|---|---:|---:|---:|
+| 5.00% | $0 | $846.11 | −$153.89 |
+| 4.99% | $0 | $1,797.59 | +$797.59 |
+| 4.99% | $8 | $1,036.41 | +$36.41 |
+| 4.99% | $9 | $941.26 | −$58.74 |
+
+All four offers meet the operating requirements under their respective assumptions. At 4.99%, the largest premium quoted in whole cents that preserves a positive minimum after integration is **$8.38 per 1,000 calls**. An extra dollar per 1,000 calls costs about $95.15 a year, which explains the difference between the last two offers.
+
+An additional first-year expense of $37 would eliminate the minimum saving under the $8 offer. The conclusion depends on evidence that the tighter delay limit holds for these calls at the proposed volume.
+
+## Evidence that could change the decision
+
+At one million requests, the least favorable comparison with the first site assigns **$688,714.93** to the expected reduction in failures. The additional operating charges amount to **$687,868.82**. They include $450,000 in charges that apply to every request and $237,868.82 for calls. A change of less than one dollar per 1,000 requests can absorb the entire operating saving.
+
+### Records missing from both sites
+
+Suppose that each site lacks 1,200 passages among the same 10,000 requests in one group. The sites could both lack the passage for 200 requests or for 190. The second arrangement leaves ten more passages available for retrieval when the first site lacks them. Distinguishing these arrangements requires paired observations.
+
+The table varies one input at a time in the [language-model example](language-models.md). Each row retains the original prices, one million eligible requests, $100 per failure and the $1,000 integration cost. The changes are hypothetical sensitivity calculations.
+
+| Assumption | Operating decision | Minimum saving per 1,000 requests in cost units | After integration |
+|---|---|---:|---:|
+| Original assumptions | Supported | +0.008461 | −$153.89 |
+| At most 1.90% joint absence in each group, down from 2.00% | Supported | +0.134207 | +$12,420.68 |
+| At most 5.01% late calls, up from 5.00% | Unresolved | −0.001054 | −$1,105.36 |
+| 62 high-overlap errors in 1,020 judgments, up from 61 | Unresolved | −0.002634 | −$1,263.41 |
+
+The last row assumes one additional error in the high-overlap group. The bounds on the joint probability of error and absence retain their width and center on the revised error rate multiplied by 0.12. The observed count remains 61. The change in the decision illustrates the importance of accounting for sampling uncertainty.
+
+### What further evidence can establish
+
+A credible 1.90% upper bound on joint absence would raise the minimum first-year saving by $12,574.56. Observing 190 joint absences in 10,000 requests gives a sample frequency of 1.90%. It cannot by itself justify that upper bound for future requests. A buyer deciding whether to fund a study would also need to estimate how likely each finding is, how it would affect the purchase and what the study would cost.
 
 <a id="how-would-a-study-work-without-changing-normal-operations"></a>
 
 ## Prospective evaluation alongside an existing service
 
-A team can run the proposed rule alongside the current process. This is called a **shadow evaluation**. Operators continue to make the decisions. The study records what the new rule would have done without affecting the service.
+A **shadow evaluation** records what the proposed rule would have done while operators retain control of the existing service. The [field study plan](https://github.com/MohitKumarRostock/CertHead/blob/main/evaluation/2.2.0/field-plan.md) separates the decision to collect evidence from the decision to operate the rule. Contacting a second site during the study can itself disclose information and requires authorization.
 
-Before collecting data, the team specifies the study period, eligible requests, who will judge outcomes, how to handle missing results and when to stop. A comparison needs evidence about both options on the same eligible requests. The observed frequency of simultaneous failures may differ from the frequency in future requests. A claim about future use therefore needs a sampling plan and an analysis of uncertainty.
+### Design and analysis
 
-| Result | Implication for the rule under study |
-| --- | --- |
-| Supported | The rule meets the stated requirements. The operator still needs evidence that the site matches the assumptions and that every relevant disclosure is covered. |
-| Unresolved | The evidence allows both favorable and unfavorable outcomes. More information about errors, delays or records missing at both sites may distinguish them. |
-| Excluded | A privacy requirement fails or no allowed pattern of outcomes meets all performance requirements. Any change to the rule or to what observers see needs a new assessment. |
+| Stage | Evidence and decision criteria |
+|---|---|
+| Before observation | The protocol defines the study period, eligible requests, groups, deadlines, current procedure, prices and stopping criteria. It identifies the responsible operator and each recipient’s view. |
+| Paired assessment | For the same eligible requests, the study records access at both sites and obtains independent reference judgments. Sampling includes requests without a call. Missing outcomes and reasons for missingness remain visible in the analysis. |
+| Service conditions | The study checks the shared judgment, common absence probability, group mix, batching and dependence across requests. Response times must reflect the proposed call policy and workload. Simulated instructions alone provide no measurement of supplier latency. |
+| Uncertainty | The analysis accounts for repeated requests and common outages. A joint uncertainty analysis covers error rates, absences and delays. A claim for the whole range requires the criteria to hold throughout that range. |
 
-The [prediction study](validation.md) and [application plan](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/APPLICATION_PLAN.md) cover a model using fixed features. The [research studies](releases.md) explore other approaches to referral and retrieval. Their examples cannot establish compliance, readiness for deployment or actual savings at another site.
+Version 2.2.0 treats the supplied group error probabilities and common absence probability as fixed. Its optimization covers the permitted dependence between events. A separate analysis must address uncertainty in those fixed inputs. Testing a few alternative values illustrates sensitivity and leaves the rest of the range unexamined.
 
-<a id="technical-enquiries"></a>
+### Interpretation of the result
+
+**Supported** means that privacy holds and every compatible pair of group distributions meets all performance requirements over the specified operating range. **Unresolved** means that privacy holds and only some pairs qualify. **Excluded** means that privacy fails or no pair qualifies. A different observer, rule or contract requires reassessment.
+
+Even a supported rule requires a separate purchasing decision. The operator remains responsible for authorization, monitoring, expiry and suspension. The [prediction study](validation.md) and [application plan](https://github.com/MohitKumarRostock/CertHead/blob/main/validation/APPLICATION_PLAN.md) address the separate case of a predictor using fixed features.
 
 <a id="how-can-i-discuss-a-proposed-use"></a>
 
 ## Technical enquiries
 
-[Public discussions](https://github.com/MohitKumarRostock/CertHead/discussions) are suitable for questions about the method and examples based on synthetic data. Confidential records, credentials, private service addresses and personal details must remain outside public channels. The [private reporting procedure](https://github.com/MohitKumarRostock/CertHead/blob/main/SECURITY.md) covers suspected security, privacy and certification faults.
+[Public discussions](https://github.com/MohitKumarRostock/CertHead/discussions) are suitable for methodological questions and synthetic examples. Confidential records, credentials, private service addresses and personal details belong outside public channels. The [private reporting procedure](https://github.com/MohitKumarRostock/CertHead/blob/main/SECURITY.md) covers suspected security, privacy and certification faults.

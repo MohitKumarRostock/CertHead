@@ -22,12 +22,12 @@ CertHead 2.1.0 evaluates prediction models against requirements for privacy, err
 
 <div class="ch-links" markdown="1">
 
-[Try the demo](https://mohitkumarrostock.github.io/CertHead/demo/) [Download the kit](https://mohitkumarrostock.github.io/CertHead/downloads/CertHead-2.1.0-Evaluation-Kit.zip)
+[Prediction demonstration · 2.1.0](https://mohitkumarrostock.github.io/CertHead/demo/) [Prediction kit · 2.1.0](https://mohitkumarrostock.github.io/CertHead/downloads/CertHead-2.1.0-Evaluation-Kit.zip)
 
 </div>
 </div>
 
-The models in the prediction study use a fixed set of input features. The [v2.2.0 guide](joint.md) and [evaluation kit](evaluate.md) address a separate decision about obtaining missing evidence from a second source.
+The models in the prediction study use a fixed set of input features. The [2.2.0 intervention kit](evaluate.md) and [intervention register](intervention-results.md) concern the separate decision to obtain missing evidence from a second site.
 
 [Submit an evaluation without GitHub](https://certhead-evaluation.coyswordfish5.chatgpt.site/) or [open a public GitHub issue](https://github.com/MohitKumarRostock/CertHead/issues/new?template=validation.yml).
 

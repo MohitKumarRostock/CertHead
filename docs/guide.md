@@ -7,7 +7,7 @@ description: An example with two sources of evidence illustrates how to interpre
 
 A CertHead certificate describes a specific prediction model or decision rule. It identifies the requirements that apply, the evidence used to assess them and the assumptions on which the result depends. The same rule can qualify in one setting and fail in another if the information available to an observer changes.
 
-The following illustration explains how privacy, risk and cost enter a single assessment. It also shows why evidence about the frequency of two events may be insufficient to determine how often they occur together.
+When a second site may have a missing record, the benefit of a call depends on which records the two sites lack in common.
 
 <a id="a-first-example"></a>
 
@@ -76,15 +76,15 @@ The three outcomes in the table apply to an intervention. The [guide to uncertai
 
 ## Illustration with a language-model service
 
-Consider a language model that judges whether a passage supports a statement. A second site can supply a missing passage. If both sites use the same judgment, neither can correct an error in that judgment. The [language-model example](language-models.md) uses recorded judgments to show why a rule can reduce expected cost under stated assumptions and still disclose too much. The privacy analysis covers the instruction to contact the second site. Assessing generated text requires separate evidence.
+A language model judges whether a passage implies a statement. A second site may supply a missing passage. Both sites use the same judgment, so an error persists at either site. The [language-model study](language-models.md) separates recorded judgments from assumptions about access, delays and prices. The [purchasing calculation](application.md) shows why a rule can reduce expected operating cost yet fail to recover a fixed installation cost.
 
 ## Examples with CertHead 2.2.0
 
-The [interactive examples](https://huggingface.co/spaces/MohitKumarRostock/CertHead) run in a browser. A single [Python installation](quickstart.md#install-certhead) supports both assessments below.
+The [Hugging Face Space](https://huggingface.co/spaces/MohitKumarRostock/CertHead) displays stored intervention results. The [2.2.0 intervention kit](evaluate.md) recomputes them. Both examples below use [version 2.2.0](quickstart.md#install-certhead). The earlier [2.1.0 prediction kit](evaluation.md) reproduces model selection in its own environment.
 
 | Question | Example |
 | --- | --- |
-| Can a second site supply missing evidence at an acceptable cost while limiting disclosure? | The [intervention example](joint.md#reproducible-calculation) uses synthetic data. The [language-model study](language-models.md#reproducible-assessment) uses recorded judgments and a separate evaluation kit. |
+| Can a second site supply missing evidence at an acceptable cost while limiting disclosure? | The [intervention example](joint.md#reproducible-calculation) uses synthetic data. The [language-model study](language-models.md#reproducible-assessment) uses archived judgments and the same intervention kit. |
 | Can a classifier detect enough faults within the inspection team's capacity? | The [prediction tutorial](tutorial.md) compares the fraction of faults detected with the fraction of all cases sent for review. |
 
 The [release directory](releases.md) identifies the software and evidence needed to reproduce earlier studies.
