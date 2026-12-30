@@ -11,7 +11,11 @@ The [package guide](../../PACKAGE.md) introduces the software with an example. T
 
 ## Illustration with a language model
 
-A language-model service may require a supporting passage before returning a judgment. Two sites may hold the same judgment but differ in their access to the passage. If the first site lacks the passage, a timely response from the second site can prevent a failure. However, the request for evidence may reveal that the first site lacks the passage. The [worked example](https://mohitkumarrostock.github.io/CertHead/language-models.html) shows how identifying the source of the answer can invalidate the privacy guarantee even when the reduction in failures justifies the cost.
+A document review service uses a language model to decide whether a passage supports a claim. A report stating that 120 of 150 participants completed a study supports the claim that more than 100 finished. It contradicts the claim that everyone finished. The service returns the original passage with its judgment so readers can check the evidence.
+
+The model evaluates each claim once. Two sites store the same judgment. When the first site loses access to the passage, a timely copy from the second can restore a correct answer. If the judgment is wrong, both sites share the error.
+
+Each request for a copy costs money and may reveal which passage the first site lacks. The [worked example](https://mohitkumarrostock.github.io/CertHead/language-models.html) shows how identifying the source of the answer can invalidate the privacy guarantee even when the reduction in failures justifies the cost.
 
 <a id="reconstruction-from-source"></a>
 
