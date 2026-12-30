@@ -91,7 +91,7 @@ noscript{display:block;background:#fff;padding:20px;border-left:4px solid var(--
 <header><div><div class="brand">Cert<span>Head</span></div><a href="https://mohitkumarrostock.github.io/CertHead/language-services/" target="_blank" rel="noopener noreferrer">← Research overview</a></div></header>
 <main>
 <section class="intro" aria-labelledby="mainTitle">
-<p class="kicker">Phase 12.0 &nbsp; / &nbsp; Illustration of the workload limit</p>
+<p class="kicker">Illustration with a language service &nbsp; / &nbsp; Expected workload</p>
 <h1 id="mainTitle">How does the mix of requests affect expected review workload?</h1>
 <p>A fixed service can meet a workload limit under one distribution of requests and exceed it under another. The study limits the expected review rate to 20% and the failure probability among unreviewed requests to 5%.</p>
 <p>In this illustration, the service retrieves procedure sections for 1,733 task and manual pairs from 61 manuals. With the MiniLM sentence encoder, the expected review rate rises from 18.58% for equally likely pairs to 20.29% for equally likely manuals with uniform sampling within each manual.</p>
@@ -137,18 +137,18 @@ noscript{display:block;background:#fff;padding:20px;border-left:4px solid var(--
 <p class="small">The illustrative cost assigns one unit per review and twenty per unreviewed failure. It excludes computation, delays and the cost of corrections.</p>
 </section>
 <section class="record" aria-labelledby="fixedTitle">
-<p class="kicker">Fixed results &nbsp; / &nbsp; Phase 11.10</p>
+<p class="kicker">Laboratory evidence &nbsp; / &nbsp; Two assessments</p>
 <h2 id="fixedTitle">What did the assessments establish?</h2>
-<p>Neither assessment approved the service that used MiniLM to retrieve procedure sections. The study used two separate simulated samples of 2,000 requests each. Each request had the same probability of selection, with replacement.</p>
+<p>Two assessments examined the service that used MiniLM to retrieve procedure sections. Each assessment used a separate simulated sample of 2,000 requests drawn uniformly with replacement. Neither provided sufficient evidence for approval.</p>
 <div class="pair">
 <article><h3>Review and risk</h3><p>The first assessment tested the 20% review limit and the 5% residual risk limit. The observed review rate was 19.35%. The evidence was insufficient for approval even though the full set of tasks met both limits.</p></article>
 <article><h3>Review, risk and savings</h3><p>The second assessment also required a lower expected cost than both alternatives. Under the assumed prices, the service cost more than either alternative.</p></article>
 </div>
-<p>Changing the controls recalculates expected rates. It leaves both decisions unchanged and issues no certificate.</p>
+<p>The controls show how expected rates vary with the request distribution. The two assessment results refer to the original samples. The illustration issues no certificate.</p>
 </section>
 <section class="notes" aria-label="Study limitations and methods">
 <div class="pair">
-<article><h3>What counted as success</h3><p>Each request specified an exact maintenance task and manual revision. A response had to match the summary intervals and all required procedure sections. This checks source structure. It cannot establish interpretation, suitability for a machine or safe advice.</p></article>
+<article><h3>What counted as success</h3><p>Each request identified a maintenance task and a specific edition of the manual. A response had to match the summary intervals and all required procedure sections. This checks source structure. It cannot establish interpretation, suitability for a machine or safe advice.</p></article>
 <article><h3>What the coordinator sees</h3><p>The coordinator observes one randomized instruction at a scheduled time. For either instruction, the probability in one local state is at most 7.38 times its probability in any other state in the same time slot. This guarantee assumes the request, response, identity, retrieval traffic and timing remain hidden. The study did not test a live communication system.</p></article>
 </div>
 <details>
@@ -162,7 +162,7 @@ noscript{display:block;background:#fff;padding:20px;border-left:4px solid var(--
 </details>
 </section>
 </main>
-<footer><div><span>CertHead research · Phase 12.0</span><span>Calculations run locally. No inputs are collected.</span></div></footer>
+<footer><div><span>CertHead · Privacy of review instructions</span><span>Calculations run locally. No inputs are collected.</span></div></footer>
 <script>
 'use strict';
 // Manual identifier, request count, withheld counts for MiniLM, TF-IDF, direct lookup.

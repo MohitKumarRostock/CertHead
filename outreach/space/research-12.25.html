@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
-<title>CertHead · Joint privacy and risk certification · Phase 12.25</title>
+<title>CertHead · Intervention under incomplete evidence · Research 12.25</title>
 <style>
 :root{--ink:#142f41;--muted:#485f71;--teal:#00685d;--sea:#00776a;--pale:#e3f3ed;--blue:#eaf2f6;--line:#cddad9;--rust:#97391c;--rose:#fcebe4;--amber:#785300;--wheat:#fff1cc;--paper:#f7f8f4;--font:Cambria,Georgia,"Times New Roman",serif;--shadow:0 2px 4px #172f4010}
 *{box-sizing:border-box;min-width:0}
@@ -213,7 +213,7 @@ footer p{max-width:80ch}
 <header class="mast">
  <div class="wrap">
   <div class="banner"><div class="branding"><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9 8V32M9 20H29M29 9V31" fill="none" stroke="#99e1ca" stroke-width="2"/><circle cx="9" cy="8" r="4" fill="#99e1ca"/><circle cx="9" cy="32" r="4" fill="#99e1ca"/><circle cx="29" cy="9" r="4" fill="white"/><circle cx="29" cy="31" r="4" fill="white"/><circle cx="19" cy="20" r="3" fill="#99e1ca"/></svg>CertHead</div>
-  <div class="subtitle">Joint privacy and risk certification</div></div><div class="label">Phase 12.25 · RC3</div></div>
+  <div class="subtitle">Joint privacy and risk certification</div></div><div class="label">Research 12.25 · RC3</div></div>
   <nav aria-label="Study views">
    <button id="resultsNav" aria-controls="results" aria-pressed="true"><span>01</span>Study results</button>
    <button id="conditionsNav" aria-controls="conditions" aria-pressed="false"><span>02</span>Conditions</button>
@@ -224,7 +224,7 @@ footer p{max-width:80ch}
 <main class="wrap">
  <div class="intro">
   <h1 id="title">When is intervention justified?</h1>
-  <p id="subtitle">Can a private decision to consult a second site reduce failures and costs? Explore eight assessments of language models that judge whether a passage supports a statement.</p>
+  <p id="subtitle">Can a private decision to consult a second site reduce failures and costs? Eight assessments illustrate the question with language models that judge whether a passage supports a statement.</p>
  </div>
  <div id="review" class="grid">
   <aside class="side">
@@ -281,7 +281,7 @@ footer p{max-width:80ch}
      </div>
      <p id="download" aria-live="polite" class="space note"></p>
      <h3 class="top">Recompute the assessment</h3>
-     <p class="note">After extracting a trusted copy of the Phase 12.25 kit, place the two files in the directory containing <code>run.py</code>. In that directory run the following command with CPython 3.12 or 3.13.</p>
+     <p class="note">Verification uses CPython 3.12 or 3.13 and the extracted RC3 research kit. The command below assumes that the two files are in the directory containing <code>run.py</code> and that this directory is the working directory.</p>
      <pre class="command space" tabindex="0"><code id="launch"></code></pre>
      <details class="top"><summary>Use the installed research package</summary>
       <p>In the environment containing <code>certhead-unified 0.1.0rc3</code>, run this from the directory with the downloaded files.</p>
@@ -294,8 +294,8 @@ footer p{max-width:80ch}
      <p class="space">Successful verification reproduces the calculation, including a violation or an unresolved decision. It cannot establish reference quality, independent validation or permission to operate.</p>
      <h3 class="top">Record identity</h3>
      <dl>
-      <div><dt>Stable software</dt><dd id="stable"></dd></div>
-      <div><dt>Research candidate</dt><dd id="candidate"></dd></div>
+      <div><dt>Prediction software</dt><dd id="stable"></dd></div>
+      <div><dt>Research software</dt><dd id="candidate"></dd></div>
       <div><dt>Input digest</dt><dd><code class="hash" id="inputHash"></code></dd></div>
       <div><dt>Report digest</dt><dd><code class="hash" id="reportHash"></code></dd></div>
      </dl>
@@ -367,11 +367,11 @@ footer p{max-width:80ch}
   </div>
  </section>
  <div class="scope">
-  <div><h3>Privacy</h3><p>The guarantee concerns randomized messages and an instruction under a fixed rule. It does not protect all information available to a service.</p></div>
-  <div><h3>Evidence</h3><p>The examples use recorded language-model scores and benchmark judgments. Access and delivery conditions are modeled. This page runs offline.</p></div>
-  <div><h3>Scope</h3><p>These are conditional research assessments. There is no independent field validation or authorization to deploy a service.</p></div>
+  <div><h3>Privacy</h3><p>The comparison covers the randomized messages and the resulting instruction for one decision under a fixed rule. It excludes prompts, answers, timing and logs.</p></div>
+  <div><h3>Evidence</h3><p>The examples use recorded scores and benchmark judgments. Availability and delivery times follow the study assumptions. The calculations run locally.</p></div>
+  <div><h3>Scope</h3><p>Each decision depends on the specified evidence and assumptions. An assessment of a live service requires separate evidence and authorization.</p></div>
  </div>
- <footer><div>CertHead · Phase 12.25</div><div>Stable v2.1.0 &nbsp; / &nbsp; Unified research software 0.1.0rc3</div></footer>
+ <footer><div><a href="https://mohitkumarrostock.github.io/CertHead/research-integrated.html" target="_blank" rel="noopener noreferrer">CertHead · Intervention study</a></div><div>Prediction software v2.1.0 &nbsp; / &nbsp; Research software 0.1.0rc3</div></footer>
 </main>
 <script>
 'use strict';

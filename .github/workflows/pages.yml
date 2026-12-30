@@ -44,6 +44,8 @@ jobs:
       - run: python -I -m certhead report --out site/explorer.html
       - name: Package the public evaluation kit and browser demonstration
         run: python -I historic-outreach/outreach/assemble.py --out site
+      - name: Publish the prediction guide with the archived study data
+        run: cp outreach/space/index.html site/demo/index.html
       - name: Build the v2.1.0 HTML and PDF user guides
         run: python -I historic-predictor/tools/manual.py --out site/downloads
       - uses: actions/upload-pages-artifact@v4
