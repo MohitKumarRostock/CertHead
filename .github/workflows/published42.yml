@@ -1,0 +1,90 @@
+name: Verify public CertHead distributions and documentation
+on:
+  push:
+    branches: ["qualification/phase-12.42"]
+    paths: [".github/workflows/published42.yml"]
+permissions:
+  contents: read
+jobs:
+  readback:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      APPROVED: c0ffb2e9155989c213944dce355c98214b3642d4
+    steps:
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12.16"
+      - name: Check digests and public documentation
+        run: |
+          python -IB - <<'PY'
+          """Read-only release checks. Run before the clean environment installation in published42.yml."""
+          import hashlib
+          import json
+          import os
+          import time
+          import urllib.request
+          import subprocess
+          from pathlib import Path
+          
+          dist = {
+              'certhead_ai-2.2.0-py3-none-any.whl': '34b877b0195fbff6ab6b25bb210a21af5b30a1d0162ea59bc5a801474e7446e3',
+              'certhead_ai-2.2.0.tar.gz': '5e5fbb65790039c8b19399f815db572dee9bd39165df0e93d17d5056ad011e81',
+          }
+          old = {'certhead_ai-2.1.0-py3-none-any.whl':'f6603785354450a4e7bf313f1a5f2f3f836e662ce86c1ccfa8549db9f7b86d90'}
+          repo = 'https://github.com/MohitKumarRostock/CertHead'
+          pages = 'https://mohitkumarrostock.github.io/CertHead/'
+          
+          def fetch(url, *contains):
+              for i in range(10):
+                  try:
+                      with urllib.request.urlopen(url,timeout=35) as r:
+                          data=r.read()
+                          if not all(s in data for s in contains):
+                              raise ValueError('Missing text in '+url)
+                          print(url, len(data), hashlib.sha256(data).hexdigest(),flush=True)
+                          return data
+                  except (OSError,ValueError):
+                      if i==9: raise
+                      time.sleep(15)
+          
+          def check(b,d):
+              if hashlib.sha256(b).hexdigest()!=d: raise ValueError('Unexpected file digest')
+          
+          for version, expected in [('2.2.0',dist),('2.1.0',old)]:
+              doc=json.loads(fetch('https://pypi.org/pypi/certhead-ai/'+version+'/json'))
+              files={f['filename']:f for f in doc['urls']}
+              if version=='2.2.0' and files.keys()!=dist.keys(): raise ValueError('Unrecognized distributions')
+              for name,digest in expected.items():
+                  f=files[name]
+                  if f['yanked'] or f['digests']['sha256']!=digest: raise ValueError('Unexpected metadata')
+                  check(fetch(f['url']),digest)
+                  if version=='2.2.0':
+                      check(fetch(repo+'/releases/download/v2.2.0/'+name),digest)
+              sha=subprocess.check_output(['git','ls-remote','--tags',repo+'.git','refs/tags/v'+version],text=True).split()[0]
+              if sha != (os.environ['APPROVED'] if version=='2.2.0' else '84dd7233e08665cf83180b860c857557f5608d69'):
+                  raise ValueError('Unexpected tag')
+              print(version,sha,'verified',flush=True)
+          fetch(pages,b'CertHead v2.2.0',b'joint.html')
+          fetch(pages+'joint.html',b'17/8',b'1/51',b'1/48',b'2,147',b'certhead-ai/2.2.0/')
+          fetch(pages+'downloads/CertHead_2.1.0_Manual.pdf',b'%PDF-')
+          print('Public file and website checks passed')
+          PY
+      - name: Install the exact release from the public index
+        run: |
+          set -euo pipefail
+          python -m venv "$RUNNER_TEMP/public"
+          source "$RUNNER_TEMP/public/bin/activate"
+          echo 'certhead-ai==2.2.0 --hash=sha256:34b877b0195fbff6ab6b25bb210a21af5b30a1d0162ea59bc5a801474e7446e3' > pinned.txt
+          python -m pip install --no-cache-dir --index-url https://pypi.org/simple --no-deps --only-binary=:all: --require-hashes -r pinned.txt
+          python -m pip check
+          test "$(certhead --version)" = "CertHead 2.2.0"
+          certhead verify --id 3f91a281078ae67ec1ed8dbdd86ab96762f103fd59e68bf92f80bbf6d630eb29
+          python -IB - <<'PY'
+          from certhead import joint
+          for a,b,d,f in [('tighter','terms','supported','17/8'),('separate','terms','unresolved','17/8'),('tighter','supplier','excluded','infinity')]:
+              q,t=joint.example(a),joint.example(b)
+              v=joint.verify(q,t,joint.issue(q,t))
+              assert v['verified'] and v['status']==d and v['factor']==f and v['operating_permission'] is False
+              print('Reproduced',a,b,d,f,v['record_sha256'])
+          PY
