@@ -23,6 +23,8 @@ Suppose the smaller of the two minimum savings is *M* per request and the fixed 
 
 A certificate derived from assumed input bounds remains conditional on those bounds. An estimated overlap between two failures, for example, can be smaller than its true value. A claim about future service performance requires a sampling design and an uncertainty analysis that justify the range used for certification.
 
+The [cost illustration](intervention/cost.html) varies these charges in two examples. The [research and industry evaluation](evaluate.md) provides a local study plan and a route for nonconfidential enquiries.
+
 ## Prospective comparison
 
 An initial service study can run alongside the existing procedure while the responsible operator retains control. Before observation, the study plan specifies the comparison period, eligible requests, reference judgments, missing-data rules, outcome measures and criteria for stopping. The assessment records unsuccessful attempts and cases for which evidence is incomplete.

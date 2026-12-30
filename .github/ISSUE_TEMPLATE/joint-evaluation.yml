@@ -1,0 +1,63 @@
+name: CertHead 2.2.0 evaluation or application enquiry
+description: Report a reproducibility result, a mathematical assessment or a nonconfidential application question.
+title: "[CertHead 2.2.0] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This form is public.** Any submission will be visible under your GitHub account. Participation is voluntary. The [study guide](https://mohitkumarrostock.github.io/CertHead/evaluate.html) describes the evidence for each activity.
+
+        Suspected incorrect certification, unauthorized predictions or privacy or security incidents require the [private reporting procedure](https://github.com/MohitKumarRostock/CertHead/security/policy). Public reports must exclude personal information, records, prompts, responses, logs, internal URLs and commercial details.
+  - type: dropdown
+    id: activity
+    attributes:
+      label: What did you examine?
+      options:
+        - Software reproduction
+        - Mathematical derivation
+        - Sensitivity to cost assumptions
+        - Potential application or research collaboration
+    validations:
+      required: true
+  - type: dropdown
+    id: relation
+    attributes:
+      label: What was your involvement?
+      description: This declaration provides context. It does not establish independence.
+      options:
+        - No involvement in developing CertHead or preparing this evaluation
+        - Involved in developing CertHead or preparing this evaluation
+        - Other or prefer not to specify
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: What was the outcome?
+      options:
+        - Agreement on the checks attempted
+        - Disagreement about an assumption or interpretation
+        - Incomplete or blocked
+        - Application or collaboration enquiry
+        - Other public finding
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Question, method and findings
+      description: For a study, describe the checks attempted and the results, including incomplete attempts. For an application, describe one hypothetical decision and what the recipient would see. Do not attach files.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Reproducibility and prior knowledge
+      description: If relevant, give the kit digest, platform family and Python version, any prior access to solutions, assistance used, disagreements and changes between attempts.
+  - type: checkboxes
+    id: public
+    attributes:
+      label: Public disclosure
+      options:
+        - label: I have permission to publish this summary and have excluded sensitive information.
+          required: true
