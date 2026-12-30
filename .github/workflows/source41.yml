@@ -1,0 +1,75 @@
+name: "CertHead integration from the public source"
+on:
+  push:
+    branches: ["qualification/phase-12.41"]
+    paths: ["qualification/12.41/01-software.patch", ".github/workflows/source41.yml"]
+permissions:
+  contents: read
+jobs:
+  source:
+    if: github.repository == 'MohitKumarRostock/CertHead'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: trial
+          persist-credentials: false
+          sparse-checkout: qualification/12.41
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: project
+          persist-credentials: false
+          ref: 750c3a9ebb0a2c078b4d53069f3347ba1d7758a3
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12.16"
+      - name: Build independently and check the installed module tree
+        run: |
+          set -euo pipefail
+          export SOURCE_DATE_EPOCH=1798588800
+          export PYTHONHASHSEED=0
+          python -m pip install setuptools==84.2.1 wheel==0.48.0
+          cd project
+          git apply --check ../trial/qualification/12.41/01-software.patch
+          git apply ../trial/qualification/12.41/01-software.patch
+          python -IB - <<'PY'
+          import json, subprocess, hashlib, zipfile, tarfile, sys
+          from pathlib import Path
+          fixture=Path("../trial/qualification/12.41")
+          def checked(p, digest):
+              if hashlib.sha256(p.read_bytes()).hexdigest()!=digest:
+                  raise SystemExit("File identity differs")
+              return p
+          checked(fixture/"01-software.patch","39a4e3fedf6b947bc17f925460af1a7df93c216be25e47203937a43144c69bb7")
+          with zipfile.ZipFile(checked(fixture/"checks.zip","4895ccaff7143ef82f3f86bad24207435c214a7e7390518f9bac1b57e922cbe6")) as z:
+              z.extractall(fixture)
+          name="certhead_ai-2.2.0-py3-none-any.whl"
+          wheel=checked(fixture/"checks/dist"/name,"b28d55fb3e0a864bc277df3992f6e2a32ae112d9941d16e3ffb922172f7414e9")
+          with tarfile.open(checked(fixture/"source/certhead_ai-2.2.0.tar.gz","b51c7b6de2acad0acd07c30e55ce88fa30002411fd0aff91b4ff21ca709c32dc")) as s:
+              s.extractall("../prepared",filter="data")
+          def build(source):
+              subprocess.run([sys.executable,"-IB","-c","from setuptools.build_meta import build_wheel;build_wheel('dist')"],cwd=source,check=True,stdout=subprocess.DEVNULL)
+              return source/"dist"/name
+          def members(p):
+              with zipfile.ZipFile(p) as z:
+                  return {n:z.read(n) for n in z.namelist()}
+          ref=members(wheel)
+          outputs={}
+          for label,source in [("archive",Path("../prepared/certhead_ai-2.2.0")),("checkout",Path("."))]:
+              p=build(source)
+              actual=members(p)
+              diff=sorted(n for n in set(ref)|set(actual) if ref.get(n)!=actual.get(n))
+              allowed={"certhead_ai-2.2.0.dist-info/licenses/THIRD_PARTY.md","certhead_ai-2.2.0.dist-info/RECORD"} if label=="checkout" else set()
+              if set(diff)-allowed:
+                  raise SystemExit("Unexpected differences "+str(diff))
+              if len([n for n in actual if n.startswith("certhead/")])!=140:
+                  raise SystemExit("Unexpected package layout")
+              outputs[label]=dict(diff=diff,matched_package_files=140,bytes_equal=p.read_bytes()==wheel.read_bytes(),sha256=hashlib.sha256(p.read_bytes()).hexdigest())
+          print("Build comparison",json.dumps(outputs))
+          PY
+          python -IB -m pip install --no-index --no-deps dist/certhead_ai-2.2.0-py3-none-any.whl
+          python -IB -m certhead --version
+          python -IB -m certhead verify
+          python -IB -m unittest discover -s ../trial/qualification/12.41/checks/tests
+          python -B -m unittest discover -s tests

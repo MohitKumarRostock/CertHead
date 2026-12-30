@@ -1,0 +1,2864 @@
+diff --git a/LEGACY.md b/LEGACY.md
+new file mode 100644
+index 0000000..1bbcf3d
+--- /dev/null
++++ b/LEGACY.md
+@@ -0,0 +1,72 @@
++# CertHead
++
++**Private prediction and verifiable risk certificates for fixed encoders**
++
++CertHead fits a small task-specific model on the output of an existing encoder. It helps you decide whether to train, whether a candidate meets a set of requirements and when to withhold predictions. A separate verifier can reconstruct the decisions from released evidence without seeing the input records.
++
++**Version 2.1.0** · Python 3.10+ · No required runtime dependencies · Human-supervised shadow evaluation
++
++[Documentation](https://mohitkumarrostock.github.io/CertHead/) · [Interactive wind study](https://mohitkumarrostock.github.io/CertHead/explorer.html) · [Download v2.1.0](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.1.0) · [Scientific paper](https://arxiv.org/abs/2612.36569v1)
++
++## Install from PyPI
++
++Use Python 3.10 or later in a fresh virtual environment. The distribution
++is **certhead-ai**. Its Python module is `certhead`. The PyPI project named
++`certhead` is unrelated. Keep the two packages in separate environments.
++
++```sh
++python -m venv .venv
++source .venv/bin/activate
++python -m pip install certhead-ai==2.1.0
++python -m certhead verify
++python -m certhead report --out wind.html
++```
++
++On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1`. The
++[original GitHub release](https://github.com/MohitKumarRostock/CertHead/tree/v2.1.0) has the same Python package files and
++historical evidence. Its wheel uses the original distribution name. Install
++one distribution per environment.
++
++Open `wind.html` locally. The verifier checks **60 model evaluations, five decisions and 3,461 journal entries** from a historical wind-farm simulation. It requires no downloads or new private measurements. The interactive report lets you inspect all 12 candidates and follow individual prediction requests from issue to delayed label. Choose a new filename for each export.
++
++## Train on synthetic data
++
++Download the [source examples](https://github.com/MohitKumarRostock/CertHead/tree/v2.1.0/examples) and run these commands from the extracted source root.
++
++From the source directory, run both examples in the activated environment.
++
++```sh
++python examples/first_task.py
++python examples/renewal19_demo.py
++```
++
++The first example runs regression and binary prediction. The second demonstrates a cost-based switch, a suspension and recovery. Both use fresh randomization and temporary ledgers for artificial data. A real pilot requires one durable, trusted authority.
++
++| If you want to… | Read |
++|---|---|
++| Run a model and interpret its output | [Quickstart](https://mohitkumarrostock.github.io/CertHead/quickstart.html) |
++| Adapt your own encoder and data | [Data integration](https://mohitkumarrostock.github.io/CertHead/own-data.html) and [Python API](https://mohitkumarrostock.github.io/CertHead/api.html) |
++| Understand the scientific basis | [Paper-to-code map](https://mohitkumarrostock.github.io/CertHead/foundations.html) and [the nine certificates](https://mohitkumarrostock.github.io/CertHead/certificates.html) |
++| Assess trust and privacy assumptions | [Architecture](https://mohitkumarrostock.github.io/CertHead/architecture.html) and [privacy](https://mohitkumarrostock.github.io/CertHead/privacy.html) |
++| Operate a supervised pilot | [Monitoring and recovery](https://mohitkumarrostock.github.io/CertHead/operations.html) and [limitations](https://mohitkumarrostock.github.io/CertHead/limitations.html) |
++| Audit the demonstration | [Wind trial](https://mohitkumarrostock.github.io/CertHead/wind.html) and [verification](https://mohitkumarrostock.github.io/CertHead/verification.html) |
++
++## What a pass means
++
++The scheduled workflow checks normalized squared risk, excess risk, central and local privacy, recall, false positive rate, relative risk improvement, expected savings and review capacity. The seven performance checks apply jointly to fixed assessment records, with at least 96% coverage over release noise. The privacy bounds hold under the declared mechanisms and trust assumptions. The default industrial profile limits central epsilon to 1 per disjoint record and local epsilon to 2 per fresh authorized input, both with delta zero.
++
++A historical pass supplies evidence about completed cohorts. Live permission can expire. The recorded trial used genuine wind measurements and simulated timing and costs. It established no future accuracy, real financial savings or safety approval for equipment control.
++
++## Cite the software and the research separately
++
++**Software** · Mohit Kumar (2026). *CertHead: Private prediction and risk certificates for fixed encoders*, version 2.1.0. Zenodo. [DOI 10.5281/zenodo.25585259](https://doi.org/10.5281/zenodo.25585259) · [CITATION.cff](https://github.com/MohitKumarRostock/CertHead/blob/v2.1.0/CITATION.cff) · [BibTeX](https://github.com/MohitKumarRostock/CertHead/blob/v2.1.0/CITATION.bib)
++
++**Scientific framework** · Mohit Kumar and Somayeh Kargaran (2026). [*Certified Private Task Adaptation for Trustworthy AI: A Model-Agnostic Framework*](https://arxiv.org/abs/2612.36569v1). [DOI](https://doi.org/10.48550/arXiv.2612.36569) · [Reference experiments](https://github.com/MohitKumarRostock/certified-private-task-adaptation/tree/fe20e938ebb77215d01a4341c9e207f865d810cc)
++
++CertHead extends this research with fixed-cohort industrial checks and operational controls. See [how to cite a result](https://mohitkumarrostock.github.io/CertHead/citation.html).
++
++## Development and licensing
++
++Read [the contribution guide](https://github.com/MohitKumarRostock/CertHead/blob/v2.1.0/CONTRIBUTING.md) for the tests, documentation build and packaging steps. See [security reporting](https://github.com/MohitKumarRostock/CertHead/blob/v2.1.0/SECURITY.md) and [release notes](https://github.com/MohitKumarRostock/CertHead/blob/v2.1.0/CHANGELOG.md).
++
++Original code is licensed under [Apache 2.0](https://github.com/MohitKumarRostock/CertHead/blob/v2.1.0/LICENSE). Original documentation is licensed under [CC BY 4.0](https://github.com/MohitKumarRostock/CertHead/blob/v2.1.0/LICENSES/CC-BY-4.0.txt). See [third-party notices](https://github.com/MohitKumarRostock/CertHead/blob/v2.1.0/THIRD_PARTY.md) for exclusions and provenance.
+diff --git a/MANIFEST.in b/MANIFEST.in
+index deb0431..0d0a481 100644
+--- a/MANIFEST.in
++++ b/MANIFEST.in
+@@ -5,3 +5,5 @@ recursive-include docs *.md *.svg *.css
+ recursive-include tests *.py
+ recursive-include tools *.py *.css
+ global-exclude *.pyc *.pyo *.sqlite *.db .DS_Store
++include PACKAGE.md LEGACY.md NOTICE.aggregate
++recursive-include src/certhead/joint *.md *.json
+diff --git a/NOTICE b/NOTICE
+index dd4771d..cd3fea8 100644
+--- a/NOTICE
++++ b/NOTICE
+@@ -13,3 +13,12 @@ made available through OpenOA. See THIRD_PARTY.md for scope and attribution.
+ Original code is distributed under Apache-2.0. Original documentation is
+ distributed under CC BY 4.0. The license texts accompany the distribution.
+ These grants do not purport to relicense third-party material.
++
++Changes in the 2.2.0 distribution, 30 December 2026
++The CertHead project adapted the version labels in __init__.py and review20.py
++and the dispatcher in __main__.py. The joint subpackage integrates research
++from Phases 12.37 through 12.39 with help from AI. The earlier aggregate
++notice is retained in NOTICE.aggregate for attribution. The optimizer
++now comes from the main package. Its source bytes are identical. The
++research companion and its adapted language records remain separate.
++This software confers no operating permission or release authorization.
+diff --git a/NOTICE.aggregate b/NOTICE.aggregate
+new file mode 100644
+index 0000000..47582e2
+--- /dev/null
++++ b/NOTICE.aggregate
+@@ -0,0 +1,33 @@
++CertHead Aggregate 0.2.0rc1, Phase 12.37, 30 December 2026
++Copyright 2026 Mohit Kumar. CertHead project. Prepared with AI assistance.
++https://github.com/MohitKumarRostock/CertHead
++Code including the extracted optimizer is licensed under Apache 2.0
++(LICENSE). Original documentation is licensed under Creative Commons
++Attribution 4.0 (CC-BY-4.0.txt). These terms apply separately.
++
++The bundled _optimizer.py is an exact copy of certhead/optimizer.py
++from certhead-ai 2.1.0, renamed for private imports. Its SHA-256 is
++489c7b92473ccd535d1d2ff1dd246b78b858510d87cafe8a23140513bd70bde0.
++NOTICE.stable is the original unmodified notice. Its references to an
++industrial trial, wind evidence and THIRD_PARTY.md concern the upstream
++distribution. Those materials are absent here.
++
++The Phase 12.36 CertHead research preview 0.2.0.dev36 provides the
++_direct, _envelope, _frontier and _interval modules unchanged. Modified
++excerpts of _service, _margins, evaluation, costs and disclosure limit
++the inputs to public aggregates, isolate the optimizer, evaluate fixed
++Phase 12.22 probabilities without a design search and use separate
++aggregate records. The command line, verification wrapper and artificial
++example were prepared for this distribution. No claim of optimality for
++a new population is made. The scientific framework is attributed in
++NOTICE.stable.
++
++Reference distribution
++https://github.com/MohitKumarRostock/CertHead/tree/ee44b5a9195cc05a344b6f477a2828687b3a876f/qualification/12.36
++Wheel SHA-256, certhead-ai 2.1.0
++f6603785354450a4e7bf313f1a5f2f3f836e662ce86c1ccfa8549db9f7b86d90
++Wheel SHA-256, certhead-unified 0.2.0.dev36
++35c92c95f9647b21be2334e5439fec8afc479d54d5ff334c37e4e2cffd99f45f
++
++This private assessment grants no additional rights to third-party
++materials, permission to operate or approval for commercial release.
+diff --git a/PACKAGE.md b/PACKAGE.md
+new file mode 100644
+index 0000000..98b73c2
+--- /dev/null
++++ b/PACKAGE.md
+@@ -0,0 +1,52 @@
++# CertHead 2.2.0
++
++## Joint privacy and risk certification for trustworthy AI systems
++
++CertHead 2.2.0 combines the fixed-encoder prediction and verification interfaces in CertHead 2.1.0 with an offline assessment of interventions under uncertain dependence. The distribution name is `certhead-ai`. The import name is `certhead`. There are no third-party runtime requirements.
++
++### A first calculation
++
++Installation uses the supplied wheel in a new virtual environment. All commands below use that environment's Python. The two example files specify a synthetic class of distributions and an observation agreement. The issue command computes the worst margins and supplies exact witnesses. The verify command checks those witnesses against both original files.
++
++```sh
++python -m pip install --no-index --no-deps certhead_ai-2.2.0-py3-none-any.whl
++python -m certhead joint example tighter --out case.json
++python -m certhead joint example terms --out terms.json
++python -m certhead joint issue case.json terms.json --out record.json
++python -m certhead joint verify case.json terms.json record.json --require-supported
++```
++
++The receipt reports `supported`. Both `certhead joint` and `certhead-joint` provide the same commands. The original `certhead verify` command still checks the historical wind evidence. Section names and commands for that study are preserved in the archived 2.1.0 README supplied as LEGACY.md in the source archive.
++
++### What a verified certificate establishes
++
++The illustration compares an intervention with two reference procedures. Both procedures use the same underlying answer. The intervention can substitute a timely alternative after a randomized report of primary absence. The assessment varies the joint distribution of error and the two absences within explicit bounds. In each group the marginal absence rates agree. Positions are independent conditional on group assignments. The randomized report of primary absence is truthful with probability 4/5. There are two fixed schedules and two groups. The second group occupies between a quarter and three quarters of positions in expectation.
++
++The protected change is one assigned absence indicator in a single decision. A bound on the likelihood ratio applies to the specified recipient observation. A recipient who sees an additional score, log, supplier, answer or timing trace can require a separate analysis. This procedure does not make its inputs private. It supplies no text privacy, repeated-use accounting, individual safety guarantee or permission to deploy.
++
++```python
++from certhead import joint
++
++for data, agreement in [("tighter", "terms"), ("separate", "terms"), ("tighter", "supplier")]:
++    case = joint.example(data)
++    terms = joint.example(agreement)
++    record = joint.issue(case, terms)
++    receipt = joint.verify(case, terms, record)
++    print(receipt["verified"], receipt["status"], receipt["factor"])
++```
++
++The three verified outcomes are supported, unresolved and excluded, respectively. In the last case the supplier is visible and only average delay is restricted. A finite pure factor cannot be guaranteed uniformly. A correct computation of exclusion remains a valid record. The ordinary exit status is zero on successful computation, two for invalid assessment input, and three for a valid negative or unresolved decision when `--require-supported` is specified. A file named by `--out` must be new.
++
++### Evidence and continuity
++
++- `joint.from_census(request, mode, cap=None)` converts a public finite census. A fitted decoder uses the existing exact optimizer. Modes are `joint`, `separate`, `marginal` and `bounded`. Only the last takes a cap, such as `"1/4000"`. Symmetric marginal rates do not establish independence.
++- `joint.dependence_limit(case, terms)` computes the covariance boundary within the declared intervals. Its inclusivity depends on which requirement binds. An exact decision requires a new assessment at the desired cap.
++- `joint.aggregate.assess` and `joint.aggregate.verify` preserve the Phase 12.37 four-form aggregate calculations. Their version field identifies that calculation profile. `joint.verify_prior(request, terms, record)` reconstructs the comparison in a Phase 12.38 record using the recorded historical profile. It cannot authenticate the earlier installation.
++- `certhead joint research --help` describes the separate reference environment. The Phase 12.37 archive uses its original software versions and fitted language-model judgments. It must have a different environment. No language-model weights, benchmark texts or derived language records are bundled in this wheel.
++- `certhead/joint/METHOD.md` in the installed package gives input fields, explicit costs, timing models and proof conventions. JSON inputs use canonical reduced rationals. Calculations assume trusted resources and local files. An error gives no decision.
++
++### Attribution and use
++
++The underlying scientific framework is described by Mohit Kumar and Somayeh Kargaran in [Certified Private Task Adaptation for Trustworthy AI](https://arxiv.org/abs/2612.36569v1). The extension is a conditional finite decision analysis. A positive value in failure units does not measure financial return. Evidence quality, actual recipients, deployment procedures and commercial terms require separate review.
++
++See LICENSE, NOTICE, NOTICE.aggregate and THIRD_PARTY.md. The earlier wind evidence remains to preserve the original verifier. The project repository is [CertHead](https://github.com/MohitKumarRostock/CertHead).
+diff --git a/pyproject.toml b/pyproject.toml
+index 9027f8b..0aa7a2e 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -3,15 +3,15 @@ requires = ["setuptools>=77", "wheel"]
+ build-backend = "setuptools.build_meta"
+ 
+ [project]
+-name = "certhead"
+-version = "2.1.0"
+-description = "Private prediction and verifiable risk certificates for a fixed encoder"
++name = "certhead-ai"
++version = "2.2.0"
++description = "Private prediction, joint privacy and risk certificates, and intervention assessment under uncertain dependence"
+ requires-python = ">=3.10"
+ authors = [{name = "Mohit Kumar"}]
+ license = "Apache-2.0"
+-license-files = ["LICENSE", "LICENSES/*.txt", "NOTICE", "THIRD_PARTY.md"]
++license-files = ["LICENSE", "LICENSES/*.txt", "NOTICE", "NOTICE.aggregate", "THIRD_PARTY.md"]
+ dependencies = []
+-readme = "README.md"
++readme = "PACKAGE.md"
+ keywords = ["differential privacy", "risk bounds", "fixed encoders", "model evaluation"]
+ classifiers = [
+   "Intended Audience :: Science/Research",
+@@ -27,13 +27,16 @@ Changelog = "https://github.com/MohitKumarRostock/CertHead/blob/main/CHANGELOG.m
+ Research = "https://arxiv.org/abs/2612.36569v1"
+ 
+ [project.scripts]
++certhead-joint = "certhead.joint.__main__:main"
+ certhead = "certhead.__main__:main"
+ certhead-monitor = "certhead.live20:main"
+ 
+ [tool.setuptools]
+ package-dir = {"" = "src"}
+-packages = ["certhead"]
++packages = ["certhead", "certhead.joint", "certhead.joint.aggregate"]
+ include-package-data = false
+ 
+ [tool.setuptools.package-data]
+ certhead = ["ui/borne20.html", "borne_run/*.json", "borne_run/journal.txt", "borne_run/track/*.json", "borne_run/track/period-*/*.json"]
++
++"certhead.joint" = ["examples/*.json", "METHOD.md"]
+diff --git a/src/certhead/__init__.py b/src/certhead/__init__.py
+index e87463f..c6f0370 100644
+--- a/src/certhead/__init__.py
++++ b/src/certhead/__init__.py
+@@ -10,7 +10,7 @@ from .paired import paired_bounds, paired_rules
+ __all__ = ["PublicTree","Contract","Client","Server","Bundle","fit_and_certify",
+            "verify","reconstruct","fit_sample","fit_fixed_holdout","fit_pool","compare","class_widths","gain_widths",
+            "union_failure","paired_bounds","paired_rules"]
+-__version__ = "2.1.0"
++__version__ = "2.2.0"
+ 
+ from .assurance import Requirements, evaluate_requirements, verify_assurance
+ from .ledger import PrivacyLedger, BudgetExceeded, LimitMismatch, LedgerError
+diff --git a/src/certhead/__main__.py b/src/certhead/__main__.py
+index e0ef27f..86bff33 100644
+--- a/src/certhead/__main__.py
++++ b/src/certhead/__main__.py
+@@ -3,6 +3,11 @@ import sys
+ 
+ def main():
+     from . import __version__
++    if sys.argv[1:2] == ['joint']:
++        from .joint.__main__ import main as joint
++        return joint(sys.argv[2:])
++    if sys.argv[1:] in (['--help'], ['-h']):
++        print("For joint privacy and risk assessment, see certhead joint --help.\n")
+     from .review20 import main as run
+     if sys.argv[1:] in (['--version'],['-V']):
+         print('CertHead '+__version__)
+@@ -13,4 +18,4 @@ def main():
+         raise SystemExit('Verification or export stopped. '+str(err)) from None
+ 
+ if __name__ == '__main__':
+-    main()
++    raise SystemExit(main())
+diff --git a/src/certhead/joint/METHOD.md b/src/certhead/joint/METHOD.md
+new file mode 100644
+index 0000000..951cba5
+--- /dev/null
++++ b/src/certhead/joint/METHOD.md
+@@ -0,0 +1,33 @@
++# Joint assessment under uncertain dependence
++
++## Evidence and terms
++
++The two JSON files follow the examples exactly. All numerical inputs except score ticks and the original census counts are reduced, nonnegative rational strings, such as `"0"`, `"1/20"` or `"3"`. Unrecognized, duplicate or missing keys are rejected. Files are UTF-8, at most 1 MiB. The ordinary rational input limit is 120 characters. The bounds in `ws` and `wt`, `max_factor`, `fidelity`, the bridge cap, pooled delay and both charges permit 4,096 characters for reuse of exact boundaries. Proof entries also have a 4,096 character limit. Intermediate values can grow. Use trusted, modest inputs within available resources.
++
++In group i let W denote error in a common underlying answer, S primary absence and T alternative absence. Both absences have probability m. A failed response is either wrong or absent. Positions are independent conditional on the groups. The share of the second group may range from 1/4 through 3/4. One completion fixes both conditional tables across this range.
++
++- `groups` contains two objects. `error` is the fixed probability e of W. The closed intervals `ws`, `wt`, `st` bound the probabilities x, y, g that both named indicators equal one. `ratio` contains multipliers r and u for the triple intersection t, with r e g ≤ t ≤ u e g. The lower multiplier lies in [0,1]. A null upper multiplier omits that restriction. Nonnegative cell masses apply throughout. Empty evidence sets are rejected.
++- `miss` is m. `ticks` gives two increasing integers from zero to four. Division by four yields the scores on a negative and positive report. Each position independently reports S truthfully with probability 4/5.
++- `schedule` is `expected` for a five-position decision with possible skip or `blocks` for a ten-position decision with one call. Section 2 of the study specifies all call probabilities. Only a timely call with a positive report substitutes the alternative.
++- `timing` is either `{"kind":"pooled","delay":"1/20"}` for an upper fraction of late calls in aggregate, or for example `{"kind":"pointwise","low":"19/20","high":"1"}` for bounds on timeliness conditional on every complete state of a positive call. These are different evidence requirements.
++- In the separate terms, `per_request` and `per_call` give charges h and v. `max_factor` is a likelihood ratio ceiling B ≥ 1, corresponding to a pure privacy parameter log B.
++- `observer` is one of `instruction_only`, `instruction_and_selected_report`, `instruction_and_score`, `all_reports_and_instruction`, `instruction_and_supplier` or `instruction_and_audit`. The last alone requires `fidelity` in [1/2,1]. Its bit independently reports the supplying procedure correctly with that probability. True supplier identity must remain hidden through other channels.
++
++The protected change is one primary absence indicator before reporting. The observation is confined to one decision and the declared channel. There is no guarantee for text, training, public inputs, timing traces, repeated releases or other recipients.
++
++## Decisions and witnesses
++
++Let P and Q be the primary and alternative failure probabilities, F the largest intervention failure under the timing contract, and c the call probability per request. For every price multiplier λ in [0,1] the respective costs are
++
++- P + λ/100,
++- Q + λ/50,
++- F + λ/100 + λc/50 + 1/250 + h + vc.
++
++The squared loss for predicting primary failure must be at most 1/5. Intervention failure and the conditional primary failure among uncalled positions must each be strictly below 1/5. Both cost savings must be strictly positive. The uncalled margin is multiplied by 1−c. Gross improvement is reported separately.
++
++`qualifying` describes how many compatible completions pass the risk and cost requirements at all permitted shares. With privacy satisfied, `all` gives `supported`, `some` gives `unresolved` and `none` gives `excluded`. A failed uniform privacy test gives `excluded`. Only `supported` has `robust_supported` true. All permissions for operations, release and commercial use remain false. Here the joint absence rate belongs to the uncertain distribution. Phase 12.38 treated its range as an operating requirement within a fixed census. The weaker labels can therefore differ even when universal support agrees.
++
++Each `minima` entry contains its own attaining second-group `share`, two conditional `tables` in binary W,S,T order from 000 to 111, and exact primal and dual witnesses. The first eight primal entries are x,y,g,t for each group multiplied by its share. The ninth is the second share. A tenth, when present, represents the nonnegative useful mass left after delay. In `best_loss` and `joint_slack` the intersections are unweighted and the ninth entry is the common slack shifted up by 4+h+v. Dual multipliers refer to named constraints. A null `joint_slack` indicates infeasible simultaneous loss constraints. Its sign otherwise decides existence. Its affine value need not be the physical worst saving. `verify` checks feasibility and equality of objective values and reconstructs the observation limits without rerunning the optimizer.
++
++`radius` intersects the existing evidence with absolute bounds d on x−em and y−em in both groups. The centered set must be feasible. For a sensitivity study that relaxes separate independence, start with `marginal.json`. States are `no_support`, `entire_domain` or `bounded`. Check `inclusive` at a boundary. This diagnostic is recomputed separately. A decision at a proposed cap requires issuing and verifying a record for that cap.
++
+diff --git a/src/certhead/joint/__init__.py b/src/certhead/joint/__init__.py
+new file mode 100644
+index 0000000..d3a30e5
+--- /dev/null
++++ b/src/certhead/joint/__init__.py
+@@ -0,0 +1,29 @@
++"""Single-decision, public-evidence assessments. No operating permission."""
++from pathlib import Path
++from .bridge import make as from_census
++from .radius import radius as dependence_limit
++from .robust import load, calculate, verify
++from .prior import verify as verify_prior
++from . import aggregate
++
++__all__ = ["issue", "verify", "from_census", "dependence_limit", "load",
++           "example", "verify_prior", "aggregate"]
++EXAMPLES = ("census", "joint", "separate", "marginal", "tighter", "terms", "supplier", "audit")
++
++
++def example(name):
++    """Return a fresh artificial case, original census or terms."""
++    if name not in EXAMPLES:
++        raise ValueError("Unknown example")
++    return load(Path(__file__).with_name("examples") / (name + ".json"))
++
++
++def issue(case, terms):
++    """Issue and check a complete exact decision under separate terms.
++
++    Verification can succeed for an unresolved or excluded decision.
++    The caller must inspect status and preserve the case and terms.
++    """
++    record = calculate(case, terms)
++    verify(case, terms, record)
++    return record
+diff --git a/src/certhead/joint/__main__.py b/src/certhead/joint/__main__.py
+new file mode 100644
+index 0000000..fdac882
+--- /dev/null
++++ b/src/certhead/joint/__main__.py
+@@ -0,0 +1,82 @@
++"""Offline joint assessment of a fixed decision under explicit observation and timing assumptions."""
++import argparse
++import json
++from pathlib import Path
++import sys
++from .. import __version__
++from . import (EXAMPLES, dependence_limit, example, from_census, issue, load,
++               verify, verify_prior)
++
++
++def main(argv=None):
++    argv = list(sys.argv[1:] if argv is None else argv)
++    if argv[:1] == ["aggregate"]:
++        from .aggregate.__main__ import main as run
++        return run(argv[1:])
++    if argv[:1] == ["research"]:
++        from .research import main as run
++        return run(argv[1:])
++    parser = argparse.ArgumentParser(prog="certhead joint", description=__doc__,
++                                     allow_abbrev=False)
++    parser.add_argument("--version", action="version", version=__version__)
++    commands = parser.add_subparsers(dest="action", required=True)
++    def command(name, help_text):
++        sub = commands.add_parser(name, help=help_text, allow_abbrev=False)
++        sub.add_argument("--out", type=Path, help="A new file. Omit for JSON on stdout.")
++        return sub
++    ex = command("example", "Export a synthetic case or terms")
++    ex.add_argument("name", choices=EXAMPLES)
++    convert = command("convert", "Convert a declared public census, including fitted scores")
++    convert.add_argument("request")
++    convert.add_argument("mode", choices=("joint","separate","bounded","marginal"))
++    convert.add_argument("--cap", help="Absolute covariance cap for bounded mode")
++    for op, label in (("issue","Issue a certificate and check all its proofs"),
++                      ("verify","Check a record against a case and separate terms"),
++                      ("radius","Find the admissible covariance boundary"),
++                      ("verify-prior","Compare a Phase 12.38 record with the original calculation")):
++        sub = command(op, label)
++        sub.add_argument("case", help="Case JSON or original request for verify-prior")
++        sub.add_argument("terms")
++        if op.startswith("verify"):
++            sub.add_argument("record")
++        if op != "radius":
++            sub.add_argument("--require-supported", action="store_true",
++                             help="Exit 3 after a valid but unresolved or excluded result")
++    commands.add_parser("aggregate", help="Original four evidence forms and charge analysis")
++    commands.add_parser("research", help="Use the optional isolated research companion")
++    a = parser.parse_args(argv)
++    try:
++        if a.action == "example":
++            result = example(a.name)
++        elif a.action == "convert":
++            result = from_census(load(a.request), a.mode, cap=a.cap)
++        else:
++            case, terms = load(a.case), load(a.terms)
++            if a.action == "issue":
++                result = issue(case, terms)
++            elif a.action == "radius":
++                result = dependence_limit(case, terms)
++            else:
++                fn = verify_prior if a.action == "verify-prior" else verify
++                result = fn(case, terms, load(a.record))
++        body = (json.dumps(result, indent=2, sort_keys=True, allow_nan=False)+"\n").encode("ascii")
++        if len(body) > 1048576:
++            raise ValueError("Result exceeds the replay limit")
++        if a.out is None:
++            sys.stdout.write(body.decode("ascii"))
++        else:
++            with a.out.open("xb") as f:
++                f.write(body)
++            if "status" in result:
++                print("Decision",result["status"],"| No operating permission",file=sys.stderr)
++            else:
++                print("Wrote",a.out,file=sys.stderr)
++        if getattr(a,"require_supported",False) and result["status"] != "supported":
++            return 3
++        return 0
++    except (OSError, ValueError, ArithmeticError, RecursionError) as exc:
++        parser.error(str(exc))
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/src/certhead/joint/_prior_joint.py b/src/certhead/joint/_prior_joint.py
+new file mode 100644
+index 0000000..1ff4195
+--- /dev/null
++++ b/src/certhead/joint/_prior_joint.py
+@@ -0,0 +1,29 @@
++"""Replay a report and apply one predeclared observation ceiling."""
++from fractions import Fraction
++from .aggregate import verify
++from .aggregate._margins import rational
++
++OBSERVERS = ("instruction_only", "instruction_and_selected_report", "all_reports_and_instruction")
++
++
++def joint(request, report, *, observer, max_factor, per_request, per_call):
++    receipt = verify(request, report, per_request=per_request, per_call=per_call)
++    if observer not in OBSERVERS:
++        raise ValueError("Expected an observation model for one changed input signal")
++    ceiling = rational(max_factor)
++    if ceiling < 1:
++        raise ValueError("A probability-ratio ceiling must be at least one")
++    factor = report["disclosure"]["laws"][observer]["factor"]
++    privacy_pass = Fraction(factor) <= ceiling
++    cost = report["cost"]
++    joint_status = cost["qualifying"] if privacy_pass else "none"
++    status = {"all":"supported", "none":"excluded", "some":"unresolved"}[joint_status]
++    return dict(format="certhead.aggregate.joint/1", receipt=receipt,
++                observer=observer, max_factor=max_factor, factor=factor, privacy_pass=privacy_pass,
++                base=report["decision"]["status"], charges=cost["charges"],
++                qualifying=cost["qualifying"], joint=joint_status, status=status,
++                scope="Conditional on the specified observation, one fixed decision and declared evidence.",
++                operating_permission=False, commercial_clearance=False, release_authorized=False,
++                field_validation=False, external_replication=False)
++
++
+diff --git a/src/certhead/joint/aggregate/__init__.py b/src/certhead/joint/aggregate/__init__.py
+new file mode 100644
+index 0000000..2d51843
+--- /dev/null
++++ b/src/certhead/joint/aggregate/__init__.py
+@@ -0,0 +1,51 @@
++"""Evaluate a fixed private decision rule on public aggregate evidence only."""
++from copy import deepcopy
++from ._costs import charges
++from ._disclosure import disclosure
++from ._evaluation import _counts
++from ._margins import FLAGS, check, digest, fields, same
++from ._service import evaluate
++
++__version__ = "0.2.0rc1"
++REQUEST = "certhead.aggregate.request/1"
++
++
++def demo():
++    """Construct a small artificial census from two arbitrary group sizes."""
++    return dict(format=REQUEST, data=dict(
++        source="public_aggregate", public=True, form="census",
++        counts=[[n, n//30] for n in (83, 97)],
++        parameters=dict(miss="1/8", common_max="1/64"),
++        delay="1/32", schedule="expected", decoder=dict(ticks=[0, 2])))
++
++
++def assess(document, *, per_request="0", per_call="0"):
++    """Compute exact conditional margins and extra-cost sensitivity."""
++    fields(document, ("format", "data"))
++    check(document["format"] == REQUEST, "Expected an aggregate request")
++    data = deepcopy(document["data"])
++    status, reason, result = evaluate(data)
++    decision = dict(status=status, explanation=reason)
++    projection = frontier = None
++    if data["form"] in ("census", "sample"):
++        projection, frontier = _counts(data, result)
++        check(status == "unresolved" or (status, projection["status"]) in
++              (("supported", "all"), ("violated", "none")), "Incompatible decisions")
++    base = dict(report=dict(decision=decision, result=result), projection=projection)
++    report = dict(format="certhead.aggregate.report/1", version=__version__,
++                  source_sha256=digest(document), decision=decision, result=result,
++                  projection=projection, frontier=frontier, disclosure=disclosure(result),
++                  cost=charges(base, per_request, per_call),
++                  scope="One fixed rule and one decision. No authority to deploy or distribute.",
++                  **FLAGS)
++    report["report_sha256"] = digest(report)
++    return report
++
++
++def verify(document, report, *, per_request="0", per_call="0"):
++    """Replay the entire calculation with independently specified charges."""
++    expected = assess(document, per_request=per_request, per_call=per_call)
++    same(expected, report, "Record differs from replay")
++    return dict(format="certhead.aggregate.receipt/1", version=__version__,
++                verified=True, source_sha256=expected["source_sha256"],
++                report_sha256=expected["report_sha256"], **FLAGS)
+diff --git a/src/certhead/joint/aggregate/__main__.py b/src/certhead/joint/aggregate/__main__.py
+new file mode 100644
+index 0000000..0d0c056
+--- /dev/null
++++ b/src/certhead/joint/aggregate/__main__.py
+@@ -0,0 +1,49 @@
++"""Local CLI. No input is uploaded. Existing files are never overwritten."""
++from argparse import ArgumentParser
++import json
++from pathlib import Path
++import sys
++from . import demo, assess, verify, __version__
++from ._margins import read_document
++
++
++def main(argv=None):
++    parser = ArgumentParser(prog="certhead joint aggregate", description=__doc__)
++    parser.add_argument("--version", action="version", version=__version__)
++    commands = parser.add_subparsers(dest="action", required=True)
++    for name, help_text in (("demo", "Generate an artificial public census"),
++                            ("assess", "Evaluate a public aggregate request"),
++                            ("verify", "Replay every field with the same charges")):
++        sub = commands.add_parser(name, help=help_text)
++        if name != "demo":
++            sub.add_argument("input", help="Aggregate request JSON")
++            if name == "verify":
++                sub.add_argument("report", help="Exact aggregate report JSON")
++            for flag in ("--per-request", "--per-call"):
++                sub.add_argument(flag, default="0", help="Extra failure units, e.g. 1/400 (default 0)")
++        sub.add_argument("--out", type=Path, help="New JSON file (default stdout)")
++    args = parser.parse_args(argv)
++    try:
++        if args.action == "demo":
++            record = demo()
++        else:
++            req = read_document(args.input)
++            kw = dict(per_request=args.per_request, per_call=args.per_call)
++            record = (assess(req, **kw) if args.action == "assess"
++                      else verify(req, read_document(args.report), **kw))
++        text = json.dumps(record, indent=2, sort_keys=True, allow_nan=False) + "\n"
++        if args.out:
++            with args.out.open("x", encoding="utf-8", newline="\n") as stream:
++                stream.write(text)
++            if args.action == "assess":
++                print("Base", record["decision"]["status"], "| After charges",
++                      record["cost"]["qualifying"], "| No operating authority", file=sys.stderr)
++            print("Wrote", args.out, file=sys.stderr)
++        else:
++            sys.stdout.write(text)
++    except (ValueError, OSError, RecursionError) as exc:
++        parser.error(str(exc))
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/src/certhead/joint/aggregate/_costs.py b/src/certhead/joint/aggregate/_costs.py
+new file mode 100644
+index 0000000..d1782c1
+--- /dev/null
++++ b/src/certhead/joint/aggregate/_costs.py
+@@ -0,0 +1,146 @@
++# Modified by the CertHead project for aggregate evaluation, Phase 12.37. See NOTICE.
++"""Conditional sensitivity to additional intervention costs on a fixed verified rule."""
++from fractions import Fraction as F
++from math import lcm
++import re
++from . import _envelope as env
++from . import _direct
++from ._margins import check, rational, digest
++from ._margins import FLAGS
++
++FORMAT = "certhead.aggregate.cost/1"
++COMPARATORS = ("primary", "alternative")
++
++
++def _constant(row, h, v):
++    c = F(row["call"])
++    check(0 < c <= F(1, 10), "Unexpected call rate")
++    saving = min(F(row[name]) for name in COMPARATORS)
++    return _point(row, {name:F(row[name])-h-v*c for name in COMPARATORS},
++                  saving-v*c, (saving-h)/c)
++
++
++def _point(ref, savings, h_limit, v_limit):
++    blockers = [k for k in ("loss","overall","uncalled")
++                if (F(ref[k]) < 0 if k == "loss" else F(ref[k]) <= 0)]
++    failure = [k for k in COMPARATORS if savings[k] <= 0]
++    return dict(passes=not (blockers or failure), fixed_failures=blockers,
++                saving_failures=failure, signed_savings=savings,
++                request_limit=None if blockers or h_limit<=0 else h_limit,
++                call_limit=None if blockers or v_limit<=0 else v_limit)
++
++
++def _signal(result, ref, h, v):
++    # The maximum call rate and the smallest gross saving need not occur together.
++    raw = [{k:F(z) for k,z in row.items()} for row in result["composition_records"]]
++    rows = env.vertices()
++    c = [r["c"] for r in raw]
++    delay = F(result["delay"])
++    savings, witness, ratios = {}, {}, []
++    for name in COMPARATORS:
++        lines = [tuple(z-h-v*r["c"] for z in env.arms(r,name,delay)) for r in raw]
++        hull = [tuple(env.dot(w,col) for col in zip(*lines)) for w in rows]
++        value,i,j,t,_ = env.minimum(hull)
++        law = [(1-t)*a+t*b for a,b in zip(rows[i],rows[j])]
++        _direct.check_bound(lines, value, law)
++        witness[name] = dict(composition=law, call_rate=env.dot(law,c))
++        savings[name] = value
++        for w,arms in zip(rows,hull):
++            rate = env.dot(w,c)
++            check(0 < rate <= F(1,10),"Unexpected rate at a composition vertex")
++            # Only the first arm can support a positive primary saving.
++            ratios.append((arms[0]+v*rate)/rate)
++    logical_limit = min(ratios)
++    check((logical_limit>v)==(min(savings.values())>0),"Inconsistent charge threshold")
++    point = _point(ref, savings, min(savings.values())+h, logical_limit)
++    point["witness"] = witness
++    return point
++
++
++def _points(rec, h, v):
++    result=rec["report"]["result"]
++    proj=rec["projection"]
++    if proj is not None:
++        points={key:_constant(proj[key],h,v) for key in ("low","high")}
++        lo,hi=points["low"]["passes"],points["high"]["passes"]
++        check(lo or not hi,"Cost condition is not downward closed")
++        support="all" if hi else "some" if lo else "none"
++        base=proj["status"]
++    else:
++        bounds=result["bounds"]
++        check(all(a==b for a,b in bounds.values()),"Incomplete register")
++        ref={k:value[0] for k,value in bounds.items()}
++        if result["form"]=="signal":
++            point=_signal(result,ref,h,v)
++        else:
++            check(result["form"]=="paired" and len(set(result["call_rate"]))==1,"Expected fixed calls")
++            point=_constant(dict(ref,call=result["call_rate"][0]),h,v)
++        points={"complete":point}
++        support="all" if point["passes"] else "none"
++        base="all" if rec["report"]["decision"]["status"]=="supported" else "none"
++    order=["none","some","all"]
++    check(order.index(support)<=order.index(base),"Costs cannot improve support")
++    if h==v==0:
++        check(support==base,"Zero additional costs change the conclusion")
++    return points,base,support
++
++
++def _match(points, key, text):
++    # Only a computed positive limit can be returned. No conversion of text.
++    for point in points.values():
++        bound = point[key]
++        if bound is not None and str(bound)==text:
++            return bound
++    raise ValueError("Long charge must equal an exact limit at the other supplied charge")
++
++
++def _crossed_request(rec, text):
++    """Both charges can be long after switching between two sample endpoints.
++
++    If c is the common call rate and S is a zero-charge request limit, the
++    boundary is h+c*v=S. Scale c and both S values to integers by B. Then
++    B*h and B*c*v have the same reduced denominator d on either boundary.
++    Substituting successive limits preserves d, initially less than 10**120.
++    The other literal must still match a recomputed limit exactly.
++    """
++    proj = rec["projection"]
++    check(proj is not None, "Two long charges require distinct sample endpoints")
++    c = F(proj["low"]["call"])
++    check(c==F(proj["high"]["call"]), "Different call rates at endpoints")
++    points,_,_ = _points(rec,F(),F())
++    limits = {p["request_limit"] for p in points.values()}
++    check(None not in limits and len(limits)==2, "Two positive distinct limits required")
++    B = lcm(c.denominator,*(t.denominator for t in limits))
++    # h = k/(B*d), with 0 < k < B*max(limits)*d. Bound both digit
++    # strings before any integer conversion, even for malformed inputs.
++    digits = 120+len(str(max(B,int(B*max(limits)))))
++    check(len(text)<=2*digits+1, "Excessive charge length")
++    parts = text.split("/")
++    check(len(parts)<=2 and all(len(p)<=digits and re.fullmatch("[1-9][0-9]*",p)
++                               for p in parts), "Positive rational required")
++    h = F(text)
++    check(str(h)==text and (B*h).denominator < 10**120, "Invalid boundary charge")
++    return h
++
++
++def charges(rec, per_request, per_call):
++    def ordinary(text):
++        if type(text) is str and len(text)>120:
++            return None
++        x = rational(text)
++        check(x>=0, "Additional charges must be nonnegative")
++        return x
++    h,v = map(ordinary,(per_request,per_call))
++    if h is None and v is None:
++        h = _crossed_request(rec,per_request)
++    if h is None:
++        h = _match(_points(rec,F(),v)[0],"request_limit",per_request)
++    elif v is None:
++        v = _match(_points(rec,h,F())[0],"call_limit",per_call)
++    points,base,support = _points(rec,h,v)
++    return dict(format=FORMAT,
++        charges=dict(per_request=per_request,per_call=per_call),original=base,qualifying=support,
++        points=env.dump(points),units="Failure units. Additional charges apply to intervention only.",
++        scope=("Fixed rule, evidence and operating set. The other charge stays fixed at its supplied value. "
++               "Limits are strict. Null means no nonnegative value qualifies for that coordinate. "
++               "No monetary, prospective or operating claim."), **FLAGS)
+diff --git a/src/certhead/joint/aggregate/_direct.py b/src/certhead/joint/aggregate/_direct.py
+new file mode 100644
+index 0000000..58d14d0
+--- /dev/null
++++ b/src/certhead/joint/aggregate/_direct.py
+@@ -0,0 +1,235 @@
++"""Exact finite verification by enumeration of messages and instructions.
++
++The verifier uses no routines from the principal assessment implementation.
++"""
++from fractions import Fraction as F
++from functools import lru_cache
++from itertools import product
++from math import lcm, prod
++import re
++
++
++_KEYS = ("L", "c", "P", "D", "X", "C", "H")
++_OUTCOMES = ((0, 0), (1, 1), (1, 0), (0, 1))
++_FIVE = range(5)
++
++
++def _require(condition, message):
++    if not condition:
++        raise ValueError("Direct check: " + message)
++
++
++def _vector(row, n):
++    _require(type(row) in (list, tuple) and len(row) == n, "unexpected vector")
++    return tuple(row)
++
++
++def _integers(row, n, upper=None):
++    xs = _vector(row, n)
++    _require(all(type(x) is int and 0 <= x and (upper is None or x <= upper)
++                 for x in xs), "integer outside the permitted range")
++    return xs
++
++
++def _prob(x):
++    _require(type(x) in (F, int) or
++             (type(x) is str and len(x) <= 120 and
++              re.fullmatch(r'[0-9]+(?:/[1-9][0-9]*)?', x)),
++             "exact probability required")
++    y = F(x)
++    _require(0 <= y <= 1, "invalid probability")
++    return y
++
++
++def _inspect(law, paired):
++    """Check the whole instruction, including unused positions and skip."""
++    n = 10 if paired else 5
++    comparisons = 0
++    for bits, row in law.items():
++        for j in range(n):
++            other = bits[:j] + (1-bits[j],) + bits[j+1:]
++            neighbor = law[other]
++            if not bits[j] and not paired:
++                _require(neighbor[5] <= row[5], "use decreases with eligibility")
++            for x, y in zip(row, neighbor, strict=True):
++                _require(x <= 4*y, "instruction violates factor four")
++                comparisons += 1
++    _require(comparisons == (102400 if paired else 960), "comparison count")
++    return comparisons
++
++
++@lru_cache(maxsize=32)
++def _law(mask, p, q, paired):
++    _require(p[0] == q[5] == 0, "nonzero entry for an absent status")
++    scale = lcm(*(v.denominator for v in p+q))
++    rows = {}
++    for bits in product((0, 1), repeat=5):
++        h = sum(bits)
++        _require(h in (0, 5) or p[h] >= q[h], "priority")
++        row = tuple(int(scale*(p[h] if bit else q[h])) for bit in bits)
++        mass = sum(row)
++        _require(2*mass <= scale, "batch capacity")
++        _require(not paired or 2*mass == scale, "paired capacity requires half per group")
++        rows[bits] = row + (scale-mass,)
++    if paired:
++        # The only possible actions select one of ten positions. A selected
++        # position in the other batch is the skip event of the focal batch.
++        law = {a+b: rows[a][:5]+rows[b][:5] for a,b in product(rows, repeat=2)}
++        _require(all(sum(line) == scale for line in law.values()), "block normalization")
++    else:
++        law = rows
++    count = _inspect(law, paired)
++
++    # For each joint message and instruction, only the changed position
++    # contributes a different channel weight. The nine (or four) other
++    # factors are strictly positive and cancel. Keep the action factor to
++    # include all zero-probability actions in the directed comparisons.
++    weights = ((4,1),(1,4))
++    joint = 0
++    n = 10 if paired else 5
++    for z in product((0, 1), repeat=n):
++        action = law[tuple(mask[report] for report in z)]
++        for report in z:
++            for val in action:
++                a, b = (val*w for w in weights[report])
++                _require(a <= 4*b and b <= 4*a, "joint observation")
++                joint += 2
++    _require(joint == 2*count, "joint comparison count")
++
++    # The probability of each action in a paired block is independent of
++    # the other group's flags. Marginalizing its five possible calls
++    # recovers the displayed skip probability in the focal group.
++    messages = tuple((z, rows[tuple(mask[i] for i in z)])
++                     for z in product((0, 1), repeat=5))
++    return scale, messages, count, joint
++
++
++def _parse(rule, paired):
++    _require(type(paired) is bool, "boolean schedule flag required")
++    _require(type(rule) is dict and {"bits", "ticks", "mask", "p", "q"} <= rule.keys(),
++             "missing instruction fields")
++    bits, ticks, mask = (_integers(rule[k], 2, v) for k,v in
++                         (("bits", 1), ("ticks", 4), ("mask", 1)))
++    _require(bits == mask == (0, 1), "expected identity assignment and eligibility")
++    _require(ticks[0] < ticks[1], "increasing decoder required")
++    p, q = (tuple(_prob(i) for i in _vector(rule[k], 6)) for k in ("p", "q"))
++    return ticks, _law(mask, p, q, paired)
++
++
++def check_law(rule, paired=False):
++    """Validate capacity, priority and privacy, returning directed check counts."""
++    _, (_, _, count, joint) = _parse(rule, paired)
++    n = 10 if paired else 5
++    return dict(positions=n, eligibility_vectors=2**n, actions=10 if paired else 6,
++                instruction_checks=count, joint_checks=joint)
++
++
++def _masses(group):
++    rows = [_integers(row, 4) for row in _vector(group, 2)]
++    n = sum(map(sum, rows))
++    _require(n > 0, "empty group")
++    # Entry z,i is 5*n times the probability of reporting z and having
++    # paired loss category i. First accumulate the joint mass for this
++    # register rather than deriving any conditional selection rate.
++    counts = tuple(tuple(4*same+other for same,other in
++                         zip(rows[z], rows[1-z], strict=True)) for z in (0,1))
++    total = tuple(map(sum, counts))
++    _require(sum(total) == 5*n, "report normalization")
++    return counts, total, 5*n
++
++
++def mixed(rule, groups, paired=False):
++    """Exact per-request quantities for j=0,...,5 positions of the second group."""
++    ticks, (scale, messages, _, _) = _parse(rule, paired)
++    left, right = map(_masses, _vector(groups, 2))
++    results = []
++    for j in range(6):
++        # Fix one order within the batch. The action is permutation
++        # equivariant and the focal request is uniformly selected.
++        domains = [left]*(5-j) + [right]*j
++        denom = 5*scale*prod(d[2] for d in domains)
++        norm = sq16 = calls = primary = diff = missed = fixes = harms = 0
++        for z, row in messages:
++            totals = [d[1][msg] for d,msg in zip(domains, z, strict=True)]
++            for i, msg in enumerate(z):
++                other = prod(totals[k] for k in _FIVE if k != i)
++                masses = domains[i][0][msg]
++                for action, rate in enumerate(row):
++                    for units, (y, w) in zip(masses, _OUTCOMES, strict=True):
++                        freq = other*rate*units
++                        norm += freq
++                        sq16 += freq*(ticks[msg]-4*y)**2
++                        primary += freq*y
++                        diff += freq*(y-w)
++                        if i == action:
++                            calls += freq
++                            if msg:
++                                fixes += freq*y*(1-w)
++                                harms += freq*w*(1-y)
++                        else:
++                            missed += freq*y
++        _require(norm == denom, "batch normalization")
++        _require(10*calls <= denom, "mean use limit")
++        _require(not paired or 10*calls == denom, "paired use")
++        _require(0 <= fixes+harms <= calls, "substitution mass")
++        values = [F(sq16, 16*denom)] + [F(v,denom) for v in
++                  (calls, primary, diff, missed, fixes, harms)]
++        results.append(dict(zip(_KEYS, values, strict=True)))
++    return results
++
++
++def _number(x):
++    _require(type(x) in (int, F), "integer or Fraction required")
++    return F(x)
++
++
++def _support(arms, value, boundary, left):
++    """Eliminate a slope s and find a mixture t of two supporting arms.
++
++    At count j require y_j + t(x_j-y_j) >= value + s(j-boundary).
++    The mean constraint makes the expected correction on the right
++    nonnegative for s >= 0 at a lower boundary or s <= 0 at an upper one.
++    """
++    lower, upper, constraints = [], [], []
++    (lower if left else upper).append((F(0), F(0)))
++    for j, terms in enumerate(arms):
++        offset = j-boundary
++        b, a = terms[-1]-value, terms[0]-terms[-1]
++        if offset:
++            (lower if offset < 0 else upper).append((b/offset, a/offset))
++        else:
++            constraints.append((b, a))
++    for (b0,a0), (b1,a1) in product(lower, upper):
++        constraints.append((b1-b0, a1-a0))
++    low, high = F(0), F(1)
++    for b, a in constraints:   # b + a*t >= 0
++        if a > 0:
++            low = max(low, -b/a)
++        elif a < 0:
++            high = min(high, -b/a)
++        elif b < 0:
++            return False
++    return low <= high
++
++
++def check_bound(arms, v, w, lo=F(5,4), hi=F(15,4)):
++    """Verify a sharp minimum of one or two affine arms over count laws.
++
++    lo and hi bound the mean number of second-group positions, not a fraction.
++    First verify attainment by w, then a dual lower bound for all feasible laws.
++    """
++    rows = _vector(arms, 6)
++    _require(type(rows[0]) in (list, tuple) and len(rows[0]) in (1,2), "arm count")
++    lines = [tuple(map(_number, _vector(row, len(rows[0])))) for row in rows]
++    value = _number(v)
++    law = list(map(_number, _vector(w, 6)))
++    _require(min(law) >= 0 and sum(law) == 1, "invalid witness law")
++    mean = sum(j*p for j,p in enumerate(law))
++    lo, hi = _number(lo), _number(hi)
++    _require(0 <= lo <= mean <= hi <= 5, "mean outside the count bounds")
++    attained = max(sum(p*z for p,z in zip(law, arm, strict=True))
++                   for arm in zip(*lines, strict=True))
++    _require(attained == value, "witness does not attain the claim")
++    _require(_support(lines, value, lo, True) or _support(lines, value, hi, False),
++             "no supporting lower bound")
++    return True
+diff --git a/src/certhead/joint/aggregate/_disclosure.py b/src/certhead/joint/aggregate/_disclosure.py
+new file mode 100644
+index 0000000..3d07e5d
+--- /dev/null
++++ b/src/certhead/joint/aggregate/_disclosure.py
+@@ -0,0 +1,66 @@
++# Modified by the CertHead project for aggregate evaluation, Phase 12.37. See NOTICE.
++"""Exact laws of the observable in a single fixed service decision."""
++from fractions import Fraction
++from ._margins import check, digest
++from ._margins import FLAGS
++from ._direct import _parse
++
++
++def _maximum(rows, outcomes, denominator):
++    best = Fraction(0)
++    witness = None
++    for x, masses in rows.items():
++        check(sum(masses)==denominator, "Unnormalized observation law")
++        for i in range(5):
++            y = x[:i]+(1-x[i],)+x[i+1:]
++            for key,a,b in zip(outcomes,masses,rows[y],strict=True):
++                check(b>0 or a==0,"Unbounded likelihood ratio")
++                if b and a*best.denominator > best.numerator*b:
++                    best = Fraction(a,b)
++                    witness = dict(left=list(x),right=list(y),event=key,
++                                   left_probability=str(Fraction(a,denominator)),
++                                   right_probability=str(Fraction(b,denominator)))
++    return dict(factor=str(best),witness=witness)
++
++
++def _ratios(rule, blocked):
++    # A block consists of two disjoint halves. In the focal half the other
++    # five calls can be coarsened to a single event of constant mass 1/2.
++    _,(scale, messages, _, _) = _parse(rule, blocked)
++    kernel = dict(messages)
++    keys = ["call_"+str(i+1) for i in range(5)]+["other_half" if blocked else "skip"]
++    pairs = [key+"_"+str(bit) for key in keys[:5] for bit in (0,1)]+keys[5:]
++    marginal, selected = {}, {}
++    for x in kernel:
++        row = [0]*6
++        detailed = [0]*11
++        for z,law in messages:
++            weight = 4**sum(a==b for a,b in zip(x,z,strict=True))
++            for i,value in enumerate(law):
++                row[i] += weight*value
++                detailed[2*i+z[i] if i<5 else 10] += weight*value
++        marginal[x],selected[x] = row,detailed
++    denominator = 5**5*scale
++    return dict(instruction_given_reports=_maximum(kernel,keys,scale),
++                instruction_only=_maximum(marginal,keys,denominator),
++                instruction_and_selected_report=_maximum(selected,pairs,denominator))
++
++
++def disclosure(result):
++    blocked = result["schedule"]=="blocks"
++    laws = _ratios(result["rule"],blocked)
++    privacy = result["privacy"]
++    check(laws["instruction_given_reports"]["factor"]==privacy["instruction_factor"],
++          "Conditional kernel mismatch")
++    # Every bit is released in the joint view. Summing over the instruction
++    # recovers the bit event with probabilities 4/5 and 1/5.
++    check(privacy["factor"]=="4","Unexpected randomized response channel")
++    laws["all_reports_and_instruction"] = dict(factor="4",witness=dict(
++        left=[1,0,0,0,0],right=[0,0,0,0,0],event="first_report_is_one",
++        left_probability="4/5",right_probability="1/5"))
++    return dict(format="certhead.aggregate.disclosure/1",
++                  positions=privacy["positions"],laws=laws,
++                  adjacency="One assigned signal changes, except instruction_given_reports where one randomized report changes.",
++                  convention="Witnesses show five focal positions. For blocks the other five inputs are fixed. Calls are one-based. A final _0 or _1 denotes the selected report.",
++                  scope="One fixed rule and one decision. No guarantee for text, counts, fitting, answers, logs, timing or repeated queries.",
++                  **FLAGS)
+diff --git a/src/certhead/joint/aggregate/_envelope.py b/src/certhead/joint/aggregate/_envelope.py
+new file mode 100644
+index 0000000..a3a5294
+--- /dev/null
++++ b/src/certhead/joint/aggregate/_envelope.py
+@@ -0,0 +1,209 @@
++"""Finite-register service assessment. Exact arithmetic throughout."""
++from fractions import Fraction as F
++from itertools import combinations, product
++from math import lcm
++from . import _direct
++from ._margins import check
++from ._interval import interval
++
++NAMES = ("loss", "overall", "uncalled", "primary", "alternative", "gross")
++TYPES = ((0, 0), (1, 1), (1, 0), (0, 1))
++SHARES = (F(1, 4), F(3, 4))
++
++
++def dump(obj):
++    if isinstance(obj, F):
++        return str(obj)
++    if isinstance(obj, dict):
++        return {k:dump(v) for k,v in obj.items()}
++    if isinstance(obj, (tuple, list)):
++        return [dump(v) for v in obj]
++    return obj
++
++
++def dot(x, y):
++    return sum((a*b for a,b in zip(x, y, strict=True)), F())
++
++
++def interpolate(a, b, t):
++    return {k:(1-t)*a[k]+t*b[k] for k in a}
++
++
++def records(rule, groups, blocked):
++    """Condition on the focal position and convolve the other four eligibility laws."""
++    totals = [sum(map(sum,g)) for g in groups]
++    u = [(1+3*F(sum(g[1]),n))/5 for g,n in zip(groups,totals)]
++    p,q = [list(map(F,rule[k])) for k in ("p","q")]
++    out = []
++    for j in range(6):
++        size = [5-j,j]
++        v = dict.fromkeys("LcPDXCH", F())
++        for d,number in enumerate(size):
++            if number == 0:
++                continue
++            coeff = [F(1)]
++            for source,other in enumerate(size):
++                for _ in range(other-(d==source)):
++                    r = u[source]
++                    coeff = [(1-r)*x+r*y for x,y in zip(coeff+[0],[0]+coeff)]
++            a,b = dot(coeff,p[1:]),dot(coeff,q[:5])
++            for signal,row in enumerate(groups[d]):
++                w = F(1+3*signal,5)
++                call, switch = w*a+(1-w)*b, w*a
++                for n,(y,z) in zip(row,TYPES,strict=True):
++                    mass = F(number*n,5*totals[d])
++                    sq = [(F(t,4)-y)**2 for t in rule["ticks"]]
++                    v["L"] += mass*dot([1-w,w],sq)
++                    v["c"] += mass*call
++                    v["P"] += mass*y
++                    v["D"] += mass*(y-z)
++                    v["X"] += mass*(1-call)*y
++                    v["C"] += mass*switch*y*(1-z)
++                    v["H"] += mass*switch*(1-y)*z
++        out.append(v)
++    check(out == _direct.mixed(rule, groups, blocked), "Enumeration of messages disagrees")
++    return out
++
++
++def arms(v, name, delay):
++    c = v["c"]
++    if name == "loss":
++        return (F(1,5)-v["L"],)
++    if name == "uncalled":
++        return ((1-c)/5-v["X"],)
++    fee = F(1,250)
++    base = dict(overall=F(1,5)-v["P"], primary=-fee-c/50,
++                alternative=-v["D"]-fee, gross=0)[name]
++    return (base+v["C"]-v["H"]-delay*c, base-v["H"])
++
++
++def minimum(lines):
++    """Minimize the maximum of at most two arms on a finite convex hull."""
++    value,i = min((max(a),i) for i,a in enumerate(lines))
++    chosen = i,i,F()
++    if len(lines[0]) == 2:
++        for i,j in combinations(range(len(lines)),2):
++            x,y = lines[i]
++            a,b = lines[j]
++            if (x-y)*(a-b) >= 0:
++                continue
++            t = (x-y)/(x-y-a+b)
++            crossing = (1-t)*x+t*a
++            if crossing < value:
++                value,chosen = crossing,(i,j,t)
++    i,j,t = chosen
++    check(max((1-t)*x+t*y for x,y in zip(lines[i],lines[j]))==value, "Invalid lower witness")
++    # Independent optimality condition: a convex combination of arms is at
++    # least value at every vertex. This proof is for the stated hull only.
++    low,high = F(),F(1)
++    for line in lines:
++        x,y = line[0],line[-1]
++        if x > y:
++            low = max(low,(value-y)/(x-y))
++        elif x < y:
++            high = min(high,(value-y)/(x-y))
++        else:
++            check(y >= value, "Invalid constant lower bound")
++    check(low <= high, "Missing supporting combination")
++    return value,i,j,t,low
++
++
++def vertices():
++    out = [(tuple(F(i==j) for j in range(6))) for i in (2,3)]
++    for s in SHARES:
++        for i,j in combinations(range(6),2):
++            if i < 5*s < j:
++                w = [F()]*6
++                w[i] = (j-5*s)/(j-i)
++                w[j] = 1-w[i]
++                out.append(tuple(w))
++    check(len(out)==18, "Composition vertices")
++    return sorted(out)
++
++
++def signal(rule, groups, blocked, delay):
++    raw = records(rule,groups,blocked)
++    V = vertices()
++    bounds,witnesses = {},{}
++    for name in NAMES:
++        lines = [arms(v,name,delay) for v in raw]
++        per_vertex = [tuple(dot(w,a) for a in zip(*lines)) for w in V]
++        value,i,j,t,mix = minimum(per_vertex)
++        law = [(1-t)*x+t*y for x,y in zip(V[i],V[j])]
++        _direct.check_bound(lines,value,law)
++        bounds[name] = [value,value]
++        witnesses[name] = dict(law=law,share=dot(law,range(6))/5,first_arm_weight=mix)
++    calls = [dot(w,[x["c"] for x in raw]) for w in V]
++    return dict(bounds=bounds,witnesses=witnesses,call_rate=[min(calls),max(calls)],
++                composition_records=raw,vertices=len(V),inference="exact register")
++
++
++def availability(counts, m, g):
++    """Mass on observed losses, given a primary-missing signal. Both miss rates equal m."""
++    out = [[F()]*4 for _ in range(2)]
++    for n,(a,b) in zip(counts,TYPES,strict=True):
++        for r,s,mass in ((0,0,1-2*m+g),(1,0,m-g),(0,1,m-g),(1,1,g)):
++            y,z = r or a,s or b
++            out[r][y if y==z else 3-y] += n*mass
++    scale = lcm(*(x.denominator for row in out for x in row))
++    return [[int(scale*x) for x in row] for row in out]
++
++
++def access(rule, counts, form, blocked, delay, miss, common):
++    regions = []
++    if form == "paired":
++        options = [[x] for x in counts]
++    else:
++        for row in counts:
++            N,n,x = (row[0],*row) if form=="census" else row
++            regions.append((x,interval(N,n,x,40)[1]))
++        options = [[[row[0]-x,x,0,0] for x in sorted(set(region))]
++                   for row,region in zip(counts,regions)]
++    ranges = sorted(set([max(F(),2*miss-1),common]))
++    grid = list(product(SHARES,ranges,ranges))
++    completions = list(product(*options))
++    vectors,labels = [],[]
++    for completion in completions:
++        endpoints = {}
++        for g0,g1 in product(ranges,repeat=2):
++            tables = [availability(row,miss,g) for row,g in zip(completion,(g0,g1))]
++            rows = records(rule,tables,blocked)
++            check(all(v==interpolate(rows[0],rows[5],F(j,5)) for j,v in enumerate(rows)),
++                  "Variable companion law")
++            endpoints[g0,g1] = rows[0],rows[5]
++        for s,g0,g1 in grid:
++            vectors.append(interpolate(*endpoints[g0,g1],s))
++            labels.append(dict(share=s,common=[g0,g1],paired=completion))
++    bounds,worst,rates = {},{},{}
++    partial = len(completions)>1
++    for name in NAMES:
++        lines = [arms(v,name,delay) for v in vectors]
++        lo,i,j,t,weight = minimum(lines)
++        # One fixed nuisance point must work for every possible completion
++        # to establish violation. The reverse minimax order gives an upper bound.
++        hi,k = min((max(max(line) for line in lines[k::len(grid)]),k) for k in range(len(grid)))
++        check(hi>=lo,"Reversed limits")
++        bounds[name] = [lo,hi if partial else lo]
++        rates[name] = interpolate(vectors[i],vectors[j],t)
++        worst[name] = dict(first=labels[i],second=labels[j],second_weight=t,
++                           first_arm_weight=weight)
++        if partial:
++            worst[name]["upper_grid"] = grid[k]
++    calls = [v["c"] for v in vectors]
++    return dict(bounds=bounds,witnesses=worst,lower_rates=rates,call_rate=[min(calls),max(calls)],
++                vertices=len(vectors),error_regions=regions,relaxation=partial,
++                inference=("Simultaneous coverage at least 19/20 under prespecified simple random sampling "
++                           "without replacement within both strata. Lower and upper bounds may be conservative."
++                           if form=="sample" else "exact register"))
++
++
++def decision(bounds):
++    def passes(k,i):
++        return bounds[k][i]>=0 if k=="loss" else bounds[k][i]>0
++    failed = [k for k in NAMES[:-1] if not passes(k,1)]
++    if failed:
++        return "violated","The fixed rule fails the following requirements under admissible conditions: "+", ".join(failed)+"."
++    unclear = [k for k in NAMES[:-1] if not passes(k,0)]
++    if unclear:
++        return "unresolved","Evidence does not settle every requirement. Inconclusive margins include "+", ".join(unclear)+"."
++    return "supported","All five requirements hold within the declared evidence and operating assumptions."
+diff --git a/src/certhead/joint/aggregate/_evaluation.py b/src/certhead/joint/aggregate/_evaluation.py
+new file mode 100644
+index 0000000..42e9963
+--- /dev/null
++++ b/src/certhead/joint/aggregate/_evaluation.py
+@@ -0,0 +1,35 @@
++# Modified by the CertHead project for aggregate evaluation, Phase 12.37. See NOTICE.
++from ._frontier import profile
++from ._margins import check, same
++from ._service import evaluate
++
++
++def _counts(data, result):
++    """Recompute the two endpoints in the complete-table engine, including strictness."""
++    regions = result["error_regions"]
++    diagnosis = profile(data, result["decoder"]["ticks"], regions)
++    tests = {}
++    endpoints = {}
++    for index, (label, key) in enumerate((("low","best"), ("high","worst"))):
++        point = diagnosis[key]
++        counts = [[row[0], k] for row,k in zip(data["counts"],point["counts"],strict=True)]
++        if data["form"] == "census":
++            outcome = result
++        else:
++            fixed = dict(data, counts=counts, form="census")
++            outcome = evaluate(fixed)[2]
++            same(outcome["rule"], result["rule"], "Changed rule at endpoint")
++        for lo,hi in list(outcome["bounds"].values()) + [outcome["call_rate"]]:
++            check(lo == hi, "Incomplete endpoint")
++        margins = {name:pair[0] for name,pair in outcome["bounds"].items()}
++        margins["call"] = outcome["call_rate"][0]
++        check(all(point[k] == margins[k] for k in ("loss","uncalled","call")), "Endpoint disagreement")
++        from fractions import Fraction as F
++        passes = F(margins["loss"]) >= 0 and all(F(margins[k]) > 0
++                       for k in ("overall","uncalled","primary","alternative"))
++        check(point["supported"] == passes, "Operating comparison differs")
++        tests[label] = passes
++        endpoints[label] = margins
++    status = "all" if tests["high"] else "some" if tests["low"] else "none"
++    check(status == diagnosis["classification"], "Joint status differs")
++    return dict(status=status, regions=regions, **endpoints), diagnosis
+diff --git a/src/certhead/joint/aggregate/_frontier.py b/src/certhead/joint/aggregate/_frontier.py
+new file mode 100644
+index 0000000..7710a7d
+--- /dev/null
++++ b/src/certhead/joint/aggregate/_frontier.py
+@@ -0,0 +1,121 @@
++"""Joint support for RC3 census and sample services, under the published fixed design.
++
++Use profile only after validating the request with RC3. Pass the resulting score ticks
++and error regions unchanged. This diagnostic does not validate sampling or issue
++a certificate. Probability limits are strict thresholds, before clipping to the domain.
++"""
++from fractions import Fraction as F
++from math import comb
++
++
++def _check(test, reason):
++    if not test:
++        raise ValueError(reason)
++
++
++def _integers(row, length):
++    return (type(row) in (list, tuple) and len(row) == length
++            and all(type(x) is int for x in row))
++
++
++def _prob(value):
++    _check(type(value) is str and 1 <= len(value) <= 120, "Expected probability string")
++    try:
++        p = F(value)
++    except (ValueError, ZeroDivisionError):
++        raise ValueError("Expected exact probability") from None
++    _check(str(p) == value and 0 <= p <= 1, "Expected canonical probability")
++    return p
++
++
++def _allocation(m, schedule):
++    # RC3 Table 1 of the qualification study. Each entry is for one position.
++    # The other four reports are independent Bernoulli variables under this law.
++    u = (1 + 3*m)/5
++    p = (3124, 1996, 1504, 1216, 1024)
++    q = (1024 if schedule == "blocks" else 781, 499, 376, 304, 256)
++
++    def mean(row):
++        return sum(comb(4, j) * u**j * (1-u)**(4-j) * row[j] for j in range(5))/10240
++
++    a, b = mean(p), mean(q)
++    c = u*a + (1-u)*b
++    _check(0 < c <= F(1, 10), "Call constraint")
++    return a, b, c
++
++
++def profile(data, ticks, regions):
++    """Evaluate a fixed rule on a rectangular error region from a verified RC3 report.
++
++    The caller must verify data, ticks and the sampling region together before use.
++    'best' and 'worst' are endpoints for joint qualification only. The returned
++    slack is not the worst monetary saving or a probability of success.
++    """
++    _check(type(data) is dict and data.get("form") in ("census", "sample"),
++           "Expected census or sample")
++    sample = data["form"] == "sample"
++    _check(data.get("schedule") in ("blocks", "expected"), "Unknown schedule")
++    _check(_integers(ticks, 2) and 0 <= ticks[0] < ticks[1] <= 4, "Score ticks")
++    counts = data.get("counts")
++    _check(type(counts) in (list, tuple) and len(counts) == 2, "Expected two rows")
++    _check(type(regions) in (list, tuple) and len(regions) == 2, "Expected two regions")
++    for row, region in zip(counts, regions):
++        _check(_integers(row, 3 if sample else 2) and _integers(region, 2), "Count types")
++        size, observed = row[0], row[-1]
++        reviewed = row[1] if sample else size
++        _check(1 <= size <= (5000 if sample else 10_000_000) and 0 <= observed <= reviewed <= size,
++               "Count ranges")
++        _check(region[0] == observed and observed <= region[1] <= size-reviewed+observed,
++               "Inconsistent error region")
++    parameters = data.get("parameters")
++    _check(type(parameters) is dict, "Missing access parameters")
++    m = _prob(parameters.get("miss"))
++    g = _prob(parameters.get("common_max"))
++    eta = _prob(data.get("delay"))
++    _check(max(0, 2*m-1) <= g <= m, "Joint absence range")
++    a, b, c = _allocation(m, data["schedule"])
++    t0, t1 = (F(t, 4) for t in ticks)
++    call_present = (a+4*b)/5
++    call_missing = (4*a+b)/5
++    fixed = F(1, 250) + c/50
++    tau = F(1, 5)
++
++    def prediction(e):
++        # Conditional mean squared loss for present/correct, present/wrong, absent.
++        right = (4*t0**2+t1**2)/5
++        wrong = (4*(1-t0)**2+(1-t1)**2)/5
++        missing = ((1-t0)**2+4*(1-t1)**2)/5
++        return (1-m)*((1-e)*right+e*wrong)+m*missing
++
++    def endpoint(index):
++        errors = [r[index] for r in regions]
++        e0, e1 = (F(k, row[0]) for k, row in zip(errors, counts))
++        low, high = sorted(((3*e0+e1)/4, (e0+3*e1)/4))
++        loss = tau-max(prediction(low), prediction(high))
++        uncalled = (tau*(1-c) - m*(1-call_missing)
++                    - (1-m)*high*(1-call_present))
++        blockers = []
++        if loss < 0:
++            blockers.append("loss")
++        if uncalled <= 0:
++            blockers.append("uncalled")
++        required_risk = m+(1-m)*high-tau
++        required = max(fixed, required_risk)
++        binding = ("primary" if fixed > required_risk else
++                   "overall" if fixed < required_risk else "both")
++        coefficient = 3*a*(1-high)/5
++        slack = coefficient*(m-g)-c*eta-required
++        return dict(
++            counts=errors, supported=not blockers and slack > 0,
++            fixed_blockers=blockers, binding=binding,
++            error_min=str(low), error_max=str(high), loss=str(loss),
++            uncalled=str(uncalled), coefficient=str(coefficient), call=str(c),
++            required=str(required), slack=str(slack),
++            delay_limit=None if blockers else str(eta + slack/c),
++            common_limit=None if blockers or not coefficient else str(g + slack/coefficient),
++            equal_increase_limit=None if blockers else str(slack/(coefficient+c)))
++
++    best, worst = endpoint(0), endpoint(1)
++    _check(best["supported"] or not worst["supported"], "Qualification is not downward closed")
++    classification = "all" if worst["supported"] else "some" if best["supported"] else "none"
++    return dict(classification=classification, best=best, worst=worst, operating_permission=False)
+diff --git a/src/certhead/joint/aggregate/_interval.py b/src/certhead/joint/aggregate/_interval.py
+new file mode 100644
+index 0000000..3090cae
+--- /dev/null
++++ b/src/certhead/joint/aggregate/_interval.py
+@@ -0,0 +1,52 @@
++"""Exact inversion of two inclusive hypergeometric tails for a finite count."""
++
++from math import comb
++
++
++def _lower(N, n, x, denom, samples):
++    """Least compatible total K with Pr_K[X >= x] > 1/denom."""
++    left, right = x, N - n + x
++    if x == 0:
++        return 0
++    while left < right:
++        K = (left + right) // 2
++        # All totals in the search range permit exactly x observed successes.
++        term = comb(K, x) * comb(N - K, n - x)
++        tail = term
++        for i in range(x, min(n, K)):
++            if tail * denom > samples:
++                break
++            # Ratio of successive counts of samples. Divide only after
++            # multiplying both factors to retain exact integer arithmetic.
++            term = term * (K - i) * (n - i) // ((i + 1) * (N - K - n + i + 1))
++            tail += term
++        if tail * denom > samples:
++            right = K
++        else:
++            left = K + 1
++    return left
++
++
++def interval(N, n, x, denom):
++    """Return inclusive endpoints for the number of successes in N units.
++
++    A simple random sample of size n without replacement has x successes.
++    A total is retained when both inclusive tails exceed 1/denom strictly.
++    Arguments must be Python integers with 0 <= x <= n <= N and denom >= 2.
++    The coverage bound 1 - 2/denom refers to this one prespecified interval.
++    """
++    if any(type(v) is not int for v in (N, n, x, denom)):
++        raise ValueError("Expected four integer arguments")
++    if not 0 <= x <= n <= N or denom < 2:
++        raise ValueError("Require 0 <= x <= n <= N and denom >= 2")
++    if n == 0:
++        return 0, N
++    if n == N:
++        return x, x
++    samples = comb(N, n)
++    lo = _lower(N, n, x, denom, samples)
++    # Reverse the two outcomes to invert the opposite tail.
++    hi = N - _lower(N, n, n - x, denom, samples)
++    if lo > hi:
++        raise ArithmeticError("Inconsistent inversion")
++    return lo, hi
+diff --git a/src/certhead/joint/aggregate/_margins.py b/src/certhead/joint/aggregate/_margins.py
+new file mode 100644
+index 0000000..3a61823
+--- /dev/null
++++ b/src/certhead/joint/aggregate/_margins.py
+@@ -0,0 +1,64 @@
++# Modified by the CertHead project for aggregate evaluation, Phase 12.37. See NOTICE.
++from fractions import Fraction as F
++from hashlib import sha256
++import json
++from pathlib import Path
++import re
++
++FLAGS = dict(operating_permission=False, external_replication=False, field_validation=False,
++             release_authorized=False, commercial_clearance=False)
++
++
++def same(x, y, message):
++    def canonical(value):
++        return json.dumps(value, sort_keys=True, separators=(',', ':'), allow_nan=False)
++    check(canonical(x) == canonical(y), message)
++
++
++def check(ok, message):
++    if not ok:
++        raise ValueError(message)
++
++
++def fields(obj, names):
++    check(type(obj) is dict and obj.keys() == set(names), 'Unexpected record fields')
++
++
++def array(obj, length):
++    check(type(obj) is list and len(obj) == length, 'Array length or type')
++    return obj
++
++
++def integer(x, least, most):
++    check(type(x) is int and least <= x <= most, 'Integer type or range')
++    return x
++
++
++def rational(x):
++    check(type(x) is str and len(x) <= 120
++          and re.fullmatch(r'-?[0-9]+(?:/[1-9][0-9]*)?', x), 'Rational required')
++    value = F(x)
++    check(str(value) == x, 'Noncanonical rational')
++    return value
++
++
++def read_document(path):
++    def unique(pairs):
++        data = dict(pairs)
++        check(len(data) == len(pairs), 'Repeated field')
++        return data
++
++    def refuse(_):
++        raise ValueError('Only integers and exact rational strings are allowed')
++
++    with Path(path).open('rb') as stream:
++        data = stream.read(1_048_577)
++    check(len(data) <= 1_048_576, 'Document exceeds 1 MiB')
++    return json.loads(data.decode('utf-8'), object_pairs_hook=unique,
++                      parse_float=refuse, parse_constant=refuse)
++
++
++def digest(data):
++    text = json.dumps(data, sort_keys=True, separators=(',', ':'), ensure_ascii=True,
++                      allow_nan=False)
++    return sha256(text.encode('ascii')).hexdigest()
+diff --git a/src/certhead/joint/aggregate/_service.py b/src/certhead/joint/aggregate/_service.py
+new file mode 100644
+index 0000000..ed49b07
+--- /dev/null
++++ b/src/certhead/joint/aggregate/_service.py
+@@ -0,0 +1,84 @@
++# Modified by the CertHead project for aggregate evaluation, Phase 12.37. See NOTICE.
++from fractions import Fraction as F
++from . import _direct, _envelope as env
++from ._margins import check, fields, array, integer, rational, digest
++
++
++def _decoder(data):
++    fields(data,("ticks",) if type(data) is dict and "ticks" in data else ("fit",))
++    if "ticks" in data:
++        a,b = array(data["ticks"],2)
++        check(integer(a,0,4)<integer(b,0,4),"Increasing ticks required")
++        return [a,b],dict(origin="supplied",ticks=[a,b])
++    from ...optimizer import optimize
++    for row in array(data["fit"],2):
++        for count in array(row,2):
++            integer(count,0,10000000)
++        check(sum(row)>0,"Empty fit cell")
++    model = optimize(data["fit"],2,4,2,4)
++    check(model["segments"]==[[0,1,0],[1,2,1]] and model["ticks"][0]<model["ticks"][1],
++          "The stable optimum does not give the two ordered scores required by this rule")
++    return model["ticks"],dict(origin="embedded certhead-ai 2.1.0 optimizer",fit=data["fit"],**model)
++
++
++def _validate(data):
++    fields(data,("source","public","form","counts","parameters","schedule","delay","decoder"))
++    check(data["public"] is True and data["source"]=="public_aggregate","Public aggregates required")
++    check(data["schedule"] in ("blocks","expected"),"Unknown call schedule")
++    delay = rational(data["delay"])
++    check(0<=delay<=1,"Delay allowance outside [0,1]")
++    form = data["form"]
++    check(form in ("signal","paired","sample","census"),"Unknown count form")
++    par = data["parameters"]
++    if form=="signal":
++        fields(par,())
++    else:
++        fields(par,("miss","common_max"))
++        m,g = rational(par["miss"]),rational(par["common_max"])
++        check(0<=m<=1 and max(0,2*m-1)<=g<=m,"Infeasible joint missingness")
++    for group in array(data["counts"],2):
++        if form in ("paired","signal"):
++            rows = [group] if form=="paired" else array(group,2)
++            for row in rows:
++                for cell in array(row,4):
++                    integer(cell,0,10000000)
++            check(sum(map(sum,rows))>0,"Empty group")
++        elif form=="sample":
++            N,n,x = array(group,3)
++            integer(N,1,5000)
++            integer(n,0,N)
++            integer(x,0,n)
++        else:
++            N,x = array(group,2)
++            integer(N,1,10000000)
++            integer(x,0,N)
++    return delay
++
++
++def evaluate(data):
++    delay = _validate(data)
++    ticks,model = _decoder(data["decoder"])
++    # Fixed Phase 12.22 mechanism coefficients for 1 through 5 positive reports.
++    weights = (781, 499, 376, 304, 256)
++    p = ["0"] + [str(F(k,2560)) for k in weights]
++    q = [str(F(k,10240)) for k in weights] + ["0"]
++    blocked = data["schedule"]=="blocks"
++    rule = dict(bits=[0,1],mask=[0,1],p=list(p),q=list(q),ticks=ticks)
++    if blocked:
++        rule["q"][0] = "1/10"
++    checks = _direct.check_law(rule,blocked)
++    form,counts,par = data["form"],data["counts"],data["parameters"]
++    if form=="signal":
++        out = env.signal(rule,counts,blocked,delay)
++    else:
++        out = env.access(rule,counts,form,blocked,delay,F(par["miss"]),F(par["common_max"]))
++    check(out["call_rate"][1]<=F(1,10),"Capacity exceeded")
++    status,reason = env.decision(out["bounds"])
++    privacy = dict(factor="4",epsilon="log(4)",adjacency="One assigned binary input changes.",
++                   observed="All randomized bits and the resulting position or skip.",
++                   instruction_factor="4",**checks)
++    out.update(form=form,counts=counts,parameters=par,delay=delay,schedule=data["schedule"],
++               decoder=model,rule=rule,privacy=privacy,fixed_rule_sha256=digest(rule),
++               share=["1/4","3/4"],capacity=("One call per precommitted aligned block of ten."
++                 if blocked else "At most one call per five, at most one tenth in expectation."))
++    return status,reason,env.dump(out)
+diff --git a/src/certhead/joint/audit.py b/src/certhead/joint/audit.py
+new file mode 100644
+index 0000000..c39a180
+--- /dev/null
++++ b/src/certhead/joint/audit.py
+@@ -0,0 +1,65 @@
++"""Postprocessing of an internal supplier flag for one declared observer only.
++The calculation chooses no operating rule and releases no flag. Apache-2.0.
++"""
++from fractions import Fraction as F
++from functools import lru_cache
++from .recipient import _assignments,_call,profile
++
++@lru_cache(maxsize=128)
++def lines(schedule,m,timing,c):
++    block=schedule=='blocks'
++    n=10 if block else 5
++    atoms={(i,j):_call(block,i,j) for i in (0,1) for j in range(5)}
++    def state(x):
++        p,b=atoms[x[0],sum(x[1:5])]
++        if len(timing)==2:low,high=timing
++        else:
++            mass=m**sum(x)*(1-m)**(n-sum(x))*p
++            low=max(F(),1-n*c*timing[0]/mass) if mass else F()
++            high=F(1)
++        # Half of the total and signed slope for the probability of audit bit one.
++        return (p+b)/2, p*low-(p+b)/2, p*high-(p+b)/2
++    rows=[]
++    for rep in _assignments(block,len(timing)==1):
++        x=tuple(rep)
++        a,lo,hi=state(x)
++        right=set()
++        for j in range(n):
++            y=x[:j]+(1-x[j],)+x[j+1:]
++            b,sl,sh=state(y)
++            if (b,sl,sh) in right:continue
++            right.add((b,sl,sh))
++            rows.append((a,b,hi,sl,x,y,'call_1_audit_1'))
++            rows.append((a,b,-lo,-sh,x,y,'call_1_audit_0'))
++    if not block:
++        for k in range(5):
++            x=(1,)*k+(0,)*(5-k)
++            y=(1,)*(k+1)+(0,)*(4-k)
++            a=F(1,2)+F(243*4**(5-k),2048*5**5)
++            b=F(1,2)+F(243*4**(4-k),2048*5**5)
++            rows.extend([(a,b,F(),F(),x,y,'skip'),(b,a,F(),F(),y,x,'skip')])
++    return rows
++
++def compute(p,c):
++    f=p['fidelity']
++    B=p['ceiling']
++    t=2*f-1
++    best=F()
++    limit=F(1)
++    witness=None
++    possible=True
++    for a,b,i,j,x,y,atom in lines(p['schedule'],p['m'],p['timing'],c):
++        slack=B*b-a
++        slope=i-B*j
++        if slack<0:possible=False
++        elif slope>0:limit=min(limit,slack/slope)
++        left,right=a+i*t,b+j*t
++        if left and best is not None and (not right or left>best*right):
++            best=left/right if right else None
++            witness=dict(left=x,right=y,event=atom,left_probability=str(left),right_probability=str(right))
++    maximum=(1+limit)/2 if possible else None
++    if (best is not None and best<=B)!=(maximum is not None and f<=maximum):
++        raise ArithmeticError("Inconsistent audit boundary")
++    return dict(factor='infinity' if best is None else str(best),witness=witness,
++                maximum_fidelity=None if maximum is None else str(maximum),
++                fidelity=str(f),mechanism='Symmetric binary randomized response on the substitution flag only')
+diff --git a/src/certhead/joint/bridge.py b/src/certhead/joint/bridge.py
+new file mode 100644
+index 0000000..0c18b31
+--- /dev/null
++++ b/src/certhead/joint/bridge.py
+@@ -0,0 +1,40 @@
++"""Convert a public census using the unchanged optimizer for fitted scores."""
++from fractions import Fraction as F
++from .linear import require
++from .robust import fields,pair,prob,parse
++
++def make(req,mode,cap=None):
++    fields(req,'format data')
++    require(req['format']=='certhead.aggregate.request/1','Expected an aggregate request')
++    d=req['data']
++    fields(d,'source public form counts parameters delay decoder schedule')
++    require(d['form']=='census' and d['public'] is True and d['source']=='public_aggregate','Public census required')
++    par=d['parameters']
++    fields(par,'miss common_max')
++    m,g=map(prob,[par['miss'],par['common_max']])
++    lower=max(F(),2*m-1)
++    require(lower<=g<=m,'Incompatible absence bounds')
++    require(mode in ('joint','separate','marginal','bounded'),'Dependence must be specified')
++    require((mode=='bounded')==(cap is not None),'Provide a covariance cap only in bounded mode')
++    delta=prob(cap,4096) if mode=='bounded' else F(mode=='marginal')
++    groups=[]
++    for row in pair(d['counts']):
++        n,x=pair(row)
++        require(type(n) is int and type(x) is int and 0<=x<=n<=10_000_000 and n>0,'Count range')
++        e=F(x,n)
++        interval=[str(max(F(),e*m-delta)),str(min(F(1),e*m+delta))]
++        groups.append(dict(error=str(e),ws=interval,wt=list(interval),st=[str(lower),str(g)],
++                           ratio=['1','1'] if mode=='joint' else ['0',None]))
++    decoder=d['decoder']
++    require(type(decoder) is dict,'Decoder object')
++    if 'fit' in decoder:
++        fields(decoder,'fit')
++        from .aggregate._service import _decoder
++        ticks, _ = _decoder(decoder)
++    else:
++        fields(decoder,'ticks')
++        ticks=decoder['ticks']
++    out=dict(groups=groups,miss=par['miss'],schedule=d['schedule'],ticks=ticks,
++             timing=dict(kind='pooled',delay=d['delay']))
++    parse(out,dict(observer='instruction_only',max_factor='1',per_request='0',per_call='0'))
++    return out
+diff --git a/src/certhead/joint/examples/audit.json b/src/certhead/joint/examples/audit.json
+new file mode 100644
+index 0000000..bc6816d
+--- /dev/null
++++ b/src/certhead/joint/examples/audit.json
+@@ -0,0 +1,7 @@
++{
++  "fidelity": "23/39",
++  "max_factor": "3",
++  "observer": "instruction_and_audit",
++  "per_call": "1/160",
++  "per_request": "1/1000"
++}
+diff --git a/src/certhead/joint/examples/census.json b/src/certhead/joint/examples/census.json
+new file mode 100644
+index 0000000..7971428
+--- /dev/null
++++ b/src/certhead/joint/examples/census.json
+@@ -0,0 +1,30 @@
++{
++  "data": {
++    "counts": [
++      [
++        40,
++        2
++      ],
++      [
++        50,
++        3
++      ]
++    ],
++    "decoder": {
++      "ticks": [
++        1,
++        2
++      ]
++    },
++    "delay": "1/20",
++    "form": "census",
++    "parameters": {
++      "common_max": "1/48",
++      "miss": "1/8"
++    },
++    "public": true,
++    "schedule": "expected",
++    "source": "public_aggregate"
++  },
++  "format": "certhead.aggregate.request/1"
++}
+diff --git a/src/certhead/joint/examples/joint.json b/src/certhead/joint/examples/joint.json
+new file mode 100644
+index 0000000..852cd67
+--- /dev/null
++++ b/src/certhead/joint/examples/joint.json
+@@ -0,0 +1,52 @@
++{
++  "groups": [
++    {
++      "error": "1/20",
++      "ratio": [
++        "1",
++        "1"
++      ],
++      "st": [
++        "0",
++        "1/48"
++      ],
++      "ws": [
++        "1/160",
++        "1/160"
++      ],
++      "wt": [
++        "1/160",
++        "1/160"
++      ]
++    },
++    {
++      "error": "3/50",
++      "ratio": [
++        "1",
++        "1"
++      ],
++      "st": [
++        "0",
++        "1/48"
++      ],
++      "ws": [
++        "3/400",
++        "3/400"
++      ],
++      "wt": [
++        "3/400",
++        "3/400"
++      ]
++    }
++  ],
++  "miss": "1/8",
++  "schedule": "expected",
++  "ticks": [
++    1,
++    2
++  ],
++  "timing": {
++    "delay": "1/20",
++    "kind": "pooled"
++  }
++}
+diff --git a/src/certhead/joint/examples/marginal.json b/src/certhead/joint/examples/marginal.json
+new file mode 100644
+index 0000000..9cafb45
+--- /dev/null
++++ b/src/certhead/joint/examples/marginal.json
+@@ -0,0 +1,52 @@
++{
++  "groups": [
++    {
++      "error": "1/20",
++      "ratio": [
++        "0",
++        null
++      ],
++      "st": [
++        "0",
++        "1/48"
++      ],
++      "ws": [
++        "0",
++        "1"
++      ],
++      "wt": [
++        "0",
++        "1"
++      ]
++    },
++    {
++      "error": "3/50",
++      "ratio": [
++        "0",
++        null
++      ],
++      "st": [
++        "0",
++        "1/48"
++      ],
++      "ws": [
++        "0",
++        "1"
++      ],
++      "wt": [
++        "0",
++        "1"
++      ]
++    }
++  ],
++  "miss": "1/8",
++  "schedule": "expected",
++  "ticks": [
++    1,
++    2
++  ],
++  "timing": {
++    "delay": "1/20",
++    "kind": "pooled"
++  }
++}
+diff --git a/src/certhead/joint/examples/separate.json b/src/certhead/joint/examples/separate.json
+new file mode 100644
+index 0000000..1f2db51
+--- /dev/null
++++ b/src/certhead/joint/examples/separate.json
+@@ -0,0 +1,52 @@
++{
++  "groups": [
++    {
++      "error": "1/20",
++      "ratio": [
++        "0",
++        null
++      ],
++      "st": [
++        "0",
++        "1/48"
++      ],
++      "ws": [
++        "1/160",
++        "1/160"
++      ],
++      "wt": [
++        "1/160",
++        "1/160"
++      ]
++    },
++    {
++      "error": "3/50",
++      "ratio": [
++        "0",
++        null
++      ],
++      "st": [
++        "0",
++        "1/48"
++      ],
++      "ws": [
++        "3/400",
++        "3/400"
++      ],
++      "wt": [
++        "3/400",
++        "3/400"
++      ]
++    }
++  ],
++  "miss": "1/8",
++  "schedule": "expected",
++  "ticks": [
++    1,
++    2
++  ],
++  "timing": {
++    "delay": "1/20",
++    "kind": "pooled"
++  }
++}
+diff --git a/src/certhead/joint/examples/supplier.json b/src/certhead/joint/examples/supplier.json
+new file mode 100644
+index 0000000..292da51
+--- /dev/null
++++ b/src/certhead/joint/examples/supplier.json
+@@ -0,0 +1,6 @@
++{
++  "max_factor": "17/8",
++  "observer": "instruction_and_supplier",
++  "per_call": "1/160",
++  "per_request": "1/1000"
++}
+diff --git a/src/certhead/joint/examples/terms.json b/src/certhead/joint/examples/terms.json
+new file mode 100644
+index 0000000..cd5697f
+--- /dev/null
++++ b/src/certhead/joint/examples/terms.json
+@@ -0,0 +1,6 @@
++{
++  "max_factor": "17/8",
++  "observer": "instruction_only",
++  "per_call": "1/160",
++  "per_request": "1/1000"
++}
+diff --git a/src/certhead/joint/examples/tighter.json b/src/certhead/joint/examples/tighter.json
+new file mode 100644
+index 0000000..7c608ef
+--- /dev/null
++++ b/src/certhead/joint/examples/tighter.json
+@@ -0,0 +1,52 @@
++{
++  "groups": [
++    {
++      "error": "1/20",
++      "ratio": [
++        "0",
++        null
++      ],
++      "st": [
++        "0",
++        "1/51"
++      ],
++      "ws": [
++        "1/160",
++        "1/160"
++      ],
++      "wt": [
++        "1/160",
++        "1/160"
++      ]
++    },
++    {
++      "error": "3/50",
++      "ratio": [
++        "0",
++        null
++      ],
++      "st": [
++        "0",
++        "1/51"
++      ],
++      "ws": [
++        "3/400",
++        "3/400"
++      ],
++      "wt": [
++        "3/400",
++        "3/400"
++      ]
++    }
++  ],
++  "miss": "1/8",
++  "schedule": "expected",
++  "ticks": [
++    1,
++    2
++  ],
++  "timing": {
++    "delay": "1/20",
++    "kind": "pooled"
++  }
++}
+diff --git a/src/certhead/joint/linear.py b/src/certhead/joint/linear.py
+new file mode 100644
+index 0000000..1cb8667
+--- /dev/null
++++ b/src/certhead/joint/linear.py
+@@ -0,0 +1,113 @@
++"""Exact linear optimization for small bounded models. Apache-2.0, CertHead Phase 12.39.
++maximize c'x under Ax<=b, x>=0. A feasible optimum includes primal and dual
++witnesses. The verification procedure uses only matrix-vector products.
++"""
++import re
++from fractions import Fraction as F
++
++def require(ok,why):
++    if not ok: raise ValueError(why)
++
++def dot(a,b):
++    return sum((x*y for x,y in zip(a,b,strict=True) if x and y),F(0))
++
++def check(A,b,c,x,y):
++    require(len(x)==len(c) and len(y)==len(b)==len(A),"Witness dimensions")
++    require(all(v>=0 for v in x+y),"Witness sign")
++    require(all(dot(r,x)<=v for r,v in zip(A,b)),"Primal constraints")
++    require(all(dot(col,y)>=v for col,v in zip(zip(*A),c,strict=True)),"Dual constraints")
++    value=dot(c,x)
++    require(value==dot(y,b),"Duality gap")
++    return value
++
++def maximize(A,b,c):
++    """One artificial column, followed by Bland's rule. None signals infeasibility."""
++    m,n=len(b),len(c)
++    require(m and n and len(A)==m and all(len(r)==n for r in A),"Matrix shape")
++    a=n+m
++    base=list(range(n,n+m))
++    free=list(range(n))+[a]
++    rows=[list(map(F,r))+[F(-1),F(d)] for r,d in zip(A,b)]
++    rows+=[[-F(t) for t in c]+[F(0),F(0)],[F(0)]*n+[F(1),F(0)]]
++    def pivot(i,j):
++        d=rows[i][j]
++        t=rows[i]=[v/d for v in rows[i]]
++        t[j]=1/d
++        active=[(k,v) for k,v in enumerate(t) if v and k!=j]
++        for l,r in enumerate(rows):
++            if l==i or not r[j]:continue
++            u=r[j]
++            for k,v in active:r[k]-=u*v
++            r[j]=-u*t[j]
++        base[i],free[j]=free[j],base[i]
++    def phase(o):
++        while True:
++            j=min((j for j,v in enumerate(free) if v!=a and rows[o][j]<0),
++                  key=lambda j:free[j],default=None)
++            if j is None:return
++            i=min((i for i in range(m) if rows[i][j]>0),
++                  key=lambda i:(rows[i][-1]/rows[i][j],base[i]),default=None)
++            require(i is not None,"Unbounded optimization")
++            pivot(i,j)
++    i=min(range(m),key=lambda i:rows[i][-1])
++    if rows[i][-1]<0:
++        pivot(i,n)
++        phase(m+1)
++        if rows[m+1][-1]<0:return None
++        require(rows[m+1][-1]==0,"Auxiliary objective")
++        if a in base:
++            i=base.index(a)
++            j=min((j for j in range(n+1) if rows[i][j]),key=lambda j:free[j],default=None)
++            if j is not None:pivot(i,j)
++    phase(m)
++    x,y=[F()]*n,[F()]*m
++    for i,k in enumerate(base):
++        if k<n:x[k]=rows[i][-1]
++    for j,k in enumerate(free):
++        if n<=k<a:y[k-n]=rows[m][j]
++    require(check(A,b,c,x,y)==rows[m][-1],"Objective")
++    return x,y
++
++class Form(tuple):
++    """Coefficients followed by a constant."""
++    def __add__(self,other):
++        if isinstance(other,Form):return Form(a+b for a,b in zip(self,other,strict=True))
++        return Form((*self[:-1],self[-1]+other))
++    __radd__=__add__
++    def __neg__(self):return Form(-a for a in self)
++    def __sub__(self,other):return self+(-other)
++    def __rsub__(self,other):return (-self)+other
++    def __mul__(self,k):return Form(a*k for a in self)
++    __rmul__=__mul__
++    def __truediv__(self,k):return self*F(1,k)
++    def at(self,x):return dot(self[:-1],x)+self[-1]
++
++class Program:
++    def __init__(self,n):
++        self.n=n
++        self.var=[Form(F(i==j) for i in range(n+1)) for j in range(n)]
++        self.zero=self.var[0]*0
++        self.A,self.b,self.names=[],[],[]
++    def le(self,value,bound,name):
++        row=self.zero+value-bound
++        self.A.append(row[:-1])
++        self.b.append(-row[-1])
++        self.names.append(name)
++    def maximize(self,obj,witness=None):
++        goal=self.zero+obj
++        c=goal[:-1]
++        if witness is None:
++            pair=maximize(self.A,self.b,c)
++            if pair is None:return None
++            x,y=pair
++        else:
++            require(type(witness) is dict and type(witness.get('dual')) is dict and type(witness.get('primal')) is list,"Malformed witness")
++            def exact(s):
++                require(type(s) is str and 1<=len(s)<=4096 and re.fullmatch(r"[0-9]+(?:/[1-9][0-9]*)?",s),"Witness number")
++                v=F(s)
++                require(str(v)==s,"Noncanonical witness")
++                return v
++            x=list(map(exact,witness['primal']))
++            y=[exact(witness['dual'].get(key,'0')) for key in self.names]
++        value=check(self.A,self.b,c,x,y)+goal[-1]
++        return value,x,dict(primal=list(map(str,x)),dual={k:str(v) for k,v in zip(self.names,y) if v})
+diff --git a/src/certhead/joint/prior.py b/src/certhead/joint/prior.py
+new file mode 100644
+index 0000000..5908d51
+--- /dev/null
++++ b/src/certhead/joint/prior.py
+@@ -0,0 +1,49 @@
++"""Read-only computational comparison of Phase 12.38 records.
++The inventory describes the historical distribution. Matching the record
++does not authenticate the earlier environment or its author.
++"""
++import json
++from fractions import Fraction
++from . import aggregate as c
++from .aggregate._margins import FLAGS,digest,rational,fields
++from ._prior_joint import joint as compare
++
++HISTORICAL = dict(compared_files=20, modules=12, version="0.2.0rc1",
++    wheel="e7eb6d99382404df81e2f11d42050d7d895638db28c329f23f3d5ede30a730f1")
++
++VIEWS=('instruction_only','instruction_and_selected_report','all_reports_and_instruction')
++FORMAT='certhead.aggregate.contract/1'
++def need(val,reason):
++    if not val:raise ValueError(reason)
++
++def raw(d):return (json.dumps(d,sort_keys=True,indent=2,allow_nan=False)+'\n').encode('ascii')
++
++def _expected(request,term):
++    fields(term,('observer','max_factor','per_request','per_call'))
++    need(type(term['observer'])==str and term['observer'] in VIEWS,'One signal-level observer required')
++    ceiling=rational(term['max_factor'])
++    need(ceiling>=1,'Probability ratio must be at least one')
++    report=c.assess(request,per_request=term['per_request'],per_call=term['per_call'])
++    joint=compare(request,report,**term)
++    ratio=Fraction(report['disclosure']['laws'][term['observer']]['factor'])
++    qualified=report['cost']['qualifying']
++    status='excluded' if ratio>ceiling else dict(all='supported',none='excluded',some='unresolved')[qualified]
++    need(joint['status']==status and joint['receipt']['verified'] is True,'Joint comparison differs')
++    for obj in [report,joint,report['cost'],report['disclosure'],joint['receipt']]:
++        need(all(obj[k] is False for k in FLAGS),'Scope mismatch')
++    record=dict(format=FORMAT,profile='12.38',terms=dict(term),inventory=dict(HISTORICAL),source_sha256=digest(request),
++                terms_sha256=digest(term),calculation=report,comparison=joint,privacy_met=ratio<=ceiling,
++                factor=str(ratio),status=status,qualifying=qualified,
++                scope='One decision, one assigned signal change, one prespecified view. No text privacy or permission to operate.',**FLAGS)
++    record['record_sha256']=digest(record)
++    return record
++
++def verify(request,term,record):
++    expected=_expected(request,term)
++    need(type(record) is dict,'Full record required')
++    for k,v in expected.items():
++        need(k in record and raw(record[k])==raw(v),'Joint record differs at '+k)
++    need(raw(record)==raw(expected),'Unexpected record fields')
++    keys=('source_sha256','terms_sha256','record_sha256','terms','privacy_met','factor','qualifying','status')
++    return dict(format='certhead.aggregate.contract.receipt/1',verified=True,**{k:expected[k] for k in keys},**FLAGS)
++
+diff --git a/src/certhead/joint/radius.py b/src/certhead/joint/radius.py
+new file mode 100644
+index 0000000..329e79c
+--- /dev/null
++++ b/src/certhead/joint/radius.py
+@@ -0,0 +1,44 @@
++"""Exact sensitivity to an additional, common absolute covariance cap."""
++from fractions import Fraction as F
++from .linear import Program,require
++from .robust import parse,cells,mix,measures,privacy,show,SHARES,STRICT,FLAGS,key
++
++def radius(case,terms):
++    p=parse(case,terms)
++    obs=privacy(p)
++    summary=dict(format='certhead.dependence.radius/1',case_sha256=key(case),terms_sha256=key(terms),
++       scope='Intersect the supplied moment intervals with both absolute covariance constraints in each group.',
++       factor=obs['factor'],**FLAGS)
++    trials=[]
++    for s in SHARES:
++        lp=Program(9)
++        d=lp.var[8]
++        lp.le(d,1,'unit')
++        rows=cells(p,lp,(F(1),F(1)),radius=d)
++        centered=lp.maximize(-d)
++        require(centered is not None and centered[0]==0,'The supplied domain must admit a centered completion')
++        margins,_,_=measures(p,mix(rows,s))
++        for k in ('loss',)+STRICT:
++            # All tests pass iff the affine system passes. The linear pooled
++            # arm can be used here even though its negative values are not
++            # always the physical margins. Scope is joint qualification only.
++            maximum=lp.maximize(-margins[k])[0]
++            if maximum<0 or (maximum==0 and k=='loss'):continue
++            cut=Program(9)
++            cut.le(cut.var[8],1,'unit')
++            alt=cells(p,cut,(F(1),F(1)),radius=cut.var[8])
++            affine=measures(p,mix(alt,s))[0][k]
++            cut.le(affine,0,'boundary')
++            obj,x,cert=cut.maximize(-cut.var[8])
++            trials.append(dict(limit=-obj,share=s,condition=k,strict=k!='loss',
++                boundary_margin=affine.at(x),tables=[[v.at(x) for v in row] for row in alt],proof=cert))
++    if obs['factor']=='infinity' or F(obs['factor'])>p['ceiling']:
++        return show(dict(summary,state='no_support',reason='privacy',limit=None))
++    if not trials:
++        return show(dict(summary,state='entire_domain',limit='1',inclusive=True))
++    d=min(v['limit'] for v in trials)
++    active=[t for t in trials if t['limit']==d]
++    through=all(not t['strict'] and t['boundary_margin']==0 for t in active)
++    state='no_support' if d==0 and not through else 'bounded'
++    return show(dict(summary,state=state,limit=d,inclusive=through,binding=active,
++        interpretation='Diagnostic. A finite zero with inclusive=false means failure at the center. Reissue the certificate at the intended constraints.'))
+diff --git a/src/certhead/joint/recipient.py b/src/certhead/joint/recipient.py
+new file mode 100644
+index 0000000..cee80dc
+--- /dev/null
++++ b/src/certhead/joint/recipient.py
+@@ -0,0 +1,132 @@
++"""CertHead Phase 12.39. Pure privacy for a call instruction and a substitution flag.
++One changed assigned signal. Two timing specifications are assessed separately.
++Probabilities are exact. Apache-2.0. Prepared with AI assistance.
++"""
++from fractions import Fraction as F
++from math import comb
++
++def _call(block, bit, k):
++    """Probabilities for call 1 with report one or zero.
++    Among its four companions k assigned inputs are one. The other half integrates out.
++    """
++    positive = (3124,1996,1504,1216,1024)
++    p = q = 0
++    for a in range(k+1):
++        for b in range(5-k):
++            # a positive reports from assigned ones, b from assigned zeros
++            weight = comb(k,a)*comb(4-k,b)*4**(a+4-k-b)
++            j = a+b
++            p += weight*positive[j]
++            q += weight*(1024 if block and j==0 else positive[j]//4)
++    return F((1+3*bit)*p,5**5*10240), F((4-3*bit)*q,5**5*10240)
++
++def _check_schedule(schedule):
++    if schedule not in ('expected','blocks'):
++        raise ValueError('Unknown schedule')
++    return schedule=='blocks'
++
++def profile(schedule,low,high):
++    """Sharp worst ratio for the pointwise timing interval alone.
++    One interval applies to every assignment and position conditional on a positive
++    selected report. No average delay cap enters this function.
++    """
++    block=_check_schedule(schedule)
++    if any(type(x) not in (int,F) for x in (low,high)) or not 0<=low<=high<=1:
++        raise ValueError('Exact bounds required with 0 <= low <= high <= 1')
++    low,high = F(low),F(high)
++    result=_ratios(block,lambda x,p:low,high,False)
++    return dict(result,low=str(low),high=str(high))
++
++def pooled_profile(schedule,miss,delay):
++    """Sharp worst ratio under a single aggregate cap, with iid assigned signals.
++    Delay is the maximum late fraction of call mass. To attain an extremal ratio,
++    only one selected positive call event on one assignment needs any delay.
++    Assignments of probability zero remain in the privacy comparison.
++    """
++    block=_check_schedule(schedule)
++    if any(type(x) not in (int,F) or x<0 or x>1 for x in (miss,delay)):
++        raise ValueError('Exact probabilities required')
++    m,eta=F(miss),F(delay)
++    n=10 if block else 5
++    # The five-position rule has call mass 1/2 except after five negative reports.
++    c=F(1,10) if block else (F(1,2)-F(243,2048)*((4-3*m)/5)**5)/5
++    budget=n*c*eta
++    probabilities=[m**k*(1-m)**(n-k) for k in range(n+1)]
++    def mass(x,p):return probabilities[sum(x)]*p
++    def floor(x,p):
++        z=mass(x,p)
++        return max(F(0),1-budget/z) if z else F(0)
++    critical,assignment=min((mass(x,_call(block,x[0],sum(x[1:5]))[0])/(n*c),x)
++                            for x in _assignments(block,True))
++    result=_ratios(block,floor,F(1),True)
++    if (eta>=critical)!=(result['factor']=='infinity'):
++        raise ArithmeticError('Delay threshold differs from event comparison')
++    return dict(result,miss=str(m),delay=str(eta),call_rate=str(c),
++                late_cap_per_decision=str(budget),critical_delay=str(critical),
++                critical_assignment=assignment)
++
++def _assignments(block,pooled):
++    # Orbit representatives under permutations of the four companions and
++    # of the five other-half positions. With a uniform pointwise interval
++    # even the number of positive signals in the other half is irrelevant.
++    for bit in range(2):
++        for k in range(5):
++            for j in range(6 if block and pooled else 1):
++                x=[bit]+[1]*k+[0]*(4-k)
++                if block:x+=[1]*j+[0]*(5-j)
++                yield x
++
++def _ratios(block,floor,high,pooled):
++    """A missing event category has value None. 'infinity' denotes a positive
++    numerator over zero. Witnesses specify both adjacent conditional rates.
++    """
++    values = {}
++    witnesses = {}
++    def test(key,x,y,p,q,u=None,v=None):
++        if not p:
++            return
++        r = p/q if q else None
++        if key in values:
++            prev = values[key]
++            if prev is None or (r is not None and r<=prev):
++                return
++        values[key] = r
++        event = 'skip' if key=='skip' else 'call_1_'+key
++        witnesses[key] = dict(left=x,right=y,event=event,
++            left_probability=str(p),right_probability=str(q),
++            left_timely=None if u is None else str(u),right_timely=None if v is None else str(v))
++    # Symmetry reduces the observed call to the first position in the first half.
++    # Every possible relative location of the changed signal is retained.
++    atoms = {(b,k):_call(block,b,k) for b in (0,1) for k in range(5)}
++    for x in _assignments(block,pooled):
++        k=sum(x[1:5])
++        p,q=atoms[x[0],k]
++        lx=floor(x,p)
++        changes = [0]
++        if k:changes.append(k)
++        if k<4:changes.append(k+1)
++        if block:
++            j=sum(x[5:])
++            if j:changes.append(5)
++            if j<5:changes.append(5+j)
++        for h in changes:
++            y = x.copy()
++            y[h] ^= 1
++            a,b = atoms[y[0],sum(y[1:5])]
++            ly=floor(y,a)
++            test('substitution',x,y,p*high,a*ly,high,ly)
++            test('retention',x,y,q+(1-lx)*p,b+(1-high)*a,lx,high)
++    if not block:
++        # Residual mass is one half, plus 243/2048 for all-negative reports.
++        for k in range(5):
++            x,y = [1]*k+[0]*(5-k),[1]*(k+1)+[0]*(4-k)
++            u = F(1,2)+F(243*4**(5-k),2048*5**5)
++            v = F(1,2)+F(243*4**(4-k),2048*5**5)
++            test('skip',x,y,u,v)
++            test('skip',y,x,v,u)
++    category = max(values,key=lambda name:(values[name] is None,values[name]))
++    def show(name):
++        if name not in values:return None
++        return 'infinity' if values[name] is None else str(values[name])
++    return dict(factor=show(category),witness=witnesses[category],
++                by_event={k:show(k) for k in ('substitution','retention','skip')})
+diff --git a/src/certhead/joint/research.py b/src/certhead/joint/research.py
+new file mode 100644
+index 0000000..85e37f3
+--- /dev/null
++++ b/src/certhead/joint/research.py
+@@ -0,0 +1,120 @@
++"""Run the separate, pinned research environment and import public census examples.
++
++CertHead Phase 12.40. Apache-2.0. No benchmark data or third-party code here.
++The explicit executable, host, environment and working files must be trusted.
++"""
++from pathlib import Path
++import argparse
++import json
++import os
++import subprocess
++import sys
++
++__all__ = ["run", "aggregate", "census", "main"]
++
++# The isolated child checks the original runtime inventory before delegating.
++# The inventory itself is omitted from the original comparison, so pin it here.
++_CHILD = r"""
++import hashlib
++from importlib import metadata
++from pathlib import Path
++import sys
++
++def require(value, msg):
++    if not value:
++        raise ValueError(msg)
++
++try:
++    require(sys.prefix != sys.base_prefix, "Expected a dedicated research environment")
++    require(metadata.version("certhead-ai") == "2.1.0" and
++            metadata.version("certhead-unified") == "0.2.0rc1",
++            "The two original research package versions are required")
++    import certhead_unified as u
++    pin = Path(u.__file__).resolve().parent / "data" / "runtime.json"
++    require(hashlib.sha256(pin.read_bytes()).hexdigest() ==
++            "9a6320040e8363b1e6e25deebafcd71336a3284ce1117788c4542623178b101b",
++            "Different research inventory")
++    result = u.preflight()
++    require(result["inventory_matches"] is True, "Research inventory mismatch")
++    from certhead_unified.__main__ import main
++except (ValueError, OSError, ImportError, LookupError, RuntimeError) as exc:
++    raise SystemExit("Research comparison stopped. " + str(exc))
++
++sys.argv[0] = "certhead-unified"
++raise SystemExit(main())
++"""
++
++
++def _command(python, args):
++    # Resolving the interpreter symlink on POSIX would escape its venv.
++    exe = Path(python).absolute()
++    if not exe.is_file() or not (exe.parent.parent / "pyvenv.cfg").is_file():
++        raise ValueError("Specify the Python executable of the trusted research virtual environment")
++    return [os.fspath(exe), "-IB", "-X", "utf8", "-c", _CHILD, *map(os.fspath, args)]
++
++
++def run(python, *args):
++    """Return the original JSON from a read-only certhead-unified command.
++
++    The Python argument names the interpreter in the separate research
++    environment. Commands that write files belong to the CLI.
++    """
++    args = [os.fspath(v) for v in args]
++    if not args or any(v == "--out" or v.startswith("--out=") or v in ("-h", "--help", "--version")
++                       for v in args) or args[0] in ("workbench", "pipeline"):
++        raise ValueError("Use the command line for file creation, pipeline, help or version")
++    result = subprocess.run(_command(python, args), stdout=subprocess.PIPE, stderr=subprocess.PIPE)
++    if result.returncode:
++        message = result.stderr.decode("utf-8", "replace").strip()
++        raise ValueError(message or "Research comparison failed")
++    return json.loads(result.stdout)
++
++
++def aggregate(python, name):
++    """Export a registered aggregate in the original unified request format."""
++    return run(python, "example", name, "--aggregate")
++
++
++def census(python, name):
++    """Change the public census envelope and preserve all fitted-score inputs."""
++    request = aggregate(python, name)
++    if (request.get("format") != "certhead.unified.request/1" or
++            request.get("kind") != "service" or request["data"].get("form") != "census" or
++            request["data"].get("source") != "public_aggregate" or
++            request["data"].get("public") is not True):
++        raise ValueError("A stored public census is required. Samples, pairs and signals have different semantics.")
++    return {"format": "certhead.aggregate.request/1", "data": request["data"]}
++
++
++def main(argv=None):
++    """Delegate to the original research CLI or export a public census."""
++    parser = argparse.ArgumentParser(
++        prog="certhead joint research", allow_abbrev=False,
++        description="Use the separate Phase 12.37 research environment. No authority to operate.",
++        epilog="Examples after --python PATH include list, demo access --summary, check, "
++               "census access --out census.json and census blocks --out blocks.json.")
++    parser.add_argument("--python", required=True, metavar="PATH",
++                        help="Python executable in a trusted Phase 12.37 virtual environment")
++    parser.add_argument("command", nargs=argparse.REMAINDER,
++                        help="Original certhead-unified command and arguments, or census NAME [--out PATH]")
++    a = parser.parse_args(argv)
++    try:
++        if a.command[:1] == ["census"]:
++            sub = argparse.ArgumentParser(prog=parser.prog + " census", allow_abbrev=False)
++            sub.add_argument("name")
++            sub.add_argument("--out", type=Path, help="New file. Omit to write JSON to standard output.")
++            b = sub.parse_args(a.command[1:])
++            value = json.dumps(census(a.python, b.name), indent=2, sort_keys=True, allow_nan=False)
++            if b.out is None:
++                print(value)
++            else:
++                with b.out.open("xb") as f:
++                    f.write((value + "\n").encode("ascii"))
++            return 0
++        return subprocess.run(_command(a.python, a.command or ["--help"])).returncode
++    except (OSError, ValueError) as exc:
++        parser.error(str(exc))
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/src/certhead/joint/robust.py b/src/certhead/joint/robust.py
+new file mode 100644
+index 0000000..1915b98
+--- /dev/null
++++ b/src/certhead/joint/robust.py
+@@ -0,0 +1,258 @@
++"""CertHead Phase 12.39. Offline certificates under uncertain dependence.
++Apache-2.0. Exact arithmetic for two fixed finite group laws. No operating authority.
++"""
++from pathlib import Path
++import json,hashlib,re
++from fractions import Fraction as F
++from math import comb
++from functools import lru_cache
++
++from .linear import Program,require
++from . import recipient
++
++NAMES=('loss','overall','uncalled','primary','alternative','gross')
++STRICT=NAMES[1:5]
++SCHEMA='certhead.dependence/1'
++FLAGS=dict(operating_permission=False,external_replication=False,field_validation=False,
++           commercial_clearance=False,release_authorized=False)
++SHARES=(F(1,4),F(3,4))
++
++def encode(x):
++    return json.dumps(x,sort_keys=True,allow_nan=False,separators=(',',':')).encode('ascii')
++def key(x):return hashlib.sha256(encode(x)).hexdigest()
++def show(x):return json.loads(json.dumps(x,default=str,allow_nan=False))
++def fields(x,names):require(type(x) is dict and x.keys()==set(names.split()),"Unexpected or missing fields. Expected "+names)
++def rat(x,limit=120):
++    require(type(x) is str and 1<=len(x)<=limit and re.fullmatch(r'[0-9]+(?:/[1-9][0-9]*)?',x),"Nonnegative rational string required")
++    r=F(x)
++    require(str(r)==x,"Reduced rational required")
++    return r
++def prob(x,limit=120):
++    r=rat(x,limit)
++    require(r<=1,"Probability exceeds one")
++    return r
++def pair(x):
++    require(type(x) is list and len(x)==2,"Two entries required")
++    return x
++def limits(x,limit=120):
++    a,b=(prob(v,limit) for v in pair(x))
++    require(a<=b,"Reversed limits")
++    return a,b
++
++def parse(case,terms):
++    fields(case,'groups miss ticks schedule timing')
++    audit=type(terms) is dict and terms.get('observer')=='instruction_and_audit'
++    fields(terms,'observer max_factor per_request per_call'+(' fidelity' if audit else ''))
++    f=prob(terms['fidelity'],4096) if audit else None
++    require(not audit or f>=F(1,2),"Audit fidelity must be between 1/2 and 1")
++    m=prob(case['miss'])
++    groups=[]
++    for g in pair(case['groups']):
++        fields(g,'error ws wt st ratio')
++        l,u=pair(g['ratio'])
++        l=prob(l)
++        if u is not None:
++            u=rat(u)
++            require(u>=l,"Reversed triple constraint")
++        groups.append((prob(g['error']),limits(g['ws'],4096),limits(g['wt'],4096),limits(g['st']),(l,u)))
++    tick=pair(case['ticks'])
++    require(all(type(a) is int for a in tick) and 0<=tick[0]<tick[1]<=4,"Two increasing grid ticks required")
++    s=case['schedule']
++    require(s in ('expected','blocks'),"Unknown schedule")
++    t=case['timing']
++    require(type(t) is dict,"Timing declaration required")
++    if t.get('kind')=='pooled':
++        fields(t,'kind delay')
++        timing=(prob(t['delay'],4096),)
++    else:
++        fields(t,'kind low high')
++        require(t['kind']=='pointwise',"Unknown timing model")
++        timing=limits([t['low'],t['high']])
++    o=terms['observer']
++    require(o in ('instruction_only','instruction_and_selected_report','instruction_and_score',
++                  'all_reports_and_instruction','instruction_and_supplier','instruction_and_audit'),"Unknown observer")
++    ceiling=rat(terms['max_factor'],4096)
++    require(ceiling>=1,"Ceiling below one")
++    return dict(m=m,groups=groups,schedule=s,ticks=tuple(F(t,4) for t in tick),timing=timing,
++                h=rat(terms['per_request'],4096),v=rat(terms['per_call'],4096),ceiling=ceiling,observer=o,fidelity=f)
++
++def allocation(p):
++    q=(1+3*p['m'])/5
++    a=sum(F(k,2560)*comb(4,j)*q**j*(1-q)**(4-j)
++          for j,k in enumerate([781,499,376,304,256]))
++    b=a/4
++    if p['schedule']=='blocks':b+=(F(1,10)-F(781,10240))*(1-q)**4
++    c=q*a+(1-q)*b
++    require(0<c<=F(1,10) and (p['schedule']=='expected' or c==F(1,10)),"Capacity")
++    return q,a,b,c
++
++def cells(p,lp,weights,radius=None):
++    """Build a simultaneous nonnegative table for each group. Variables are weighted."""
++    rows=[]
++    m=p['m']
++    for i,(w,group) in enumerate(zip(weights,p['groups'])):
++        e,ws,wt,st,(r,u)=group
++        x,y,g,t=lp.var[4*i:4*i+4]
++        prefix='g'+str(i+1)+'.'
++        # Order W,S,T as binary digits, W most significant.
++        cell=[(1-e-2*m)*w+x+y+g-t, m*w-y-g+t, m*w-x-g+t,g-t,
++              e*w-x-y+t, y-t,x-t,t]
++        for j,k in enumerate(cell):lp.le(0,k,prefix+format(j,'03b'))
++        for v,name,interval in ((x,'ws',ws),(y,'wt',wt),(g,'st',st)):
++            lo,hi=interval
++            lp.le(lo*w,v,prefix+name+'-lo')
++            lp.le(v,hi*w,prefix+name+'-hi')
++            if radius is not None and name!='st':
++                lp.le(v-e*m*w,radius*w,prefix+name+'-plus')
++                lp.le(e*m*w-v,radius*w,prefix+name+'-minus')
++        lp.le(r*e*g,t,prefix+'ratio-lo')
++        if u is not None:lp.le(t,u*e*g,prefix+'ratio-hi')
++        rows.append(cell)
++    return rows
++
++def measures(p,row):
++    m=p['m']
++    q,a,b,c=allocation(p)
++    # Conditional focal masses of primary and alternative failure.
++    P=sum(row[2:])
++    Q=row[1]+sum(row[3:])
++    # Failure and positive report, failure and negative report.
++    one=(P+3*m)/5
++    zero=P-one
++    t0,t1=p['ticks']
++    loss=(1-q)*t0**2+q*t1**2+(1-2*t0)*zero+(1-2*t1)*one
++    uncalled=(1-b)*zero+(1-a)*one
++    C=F(4,5)*a*row[2]
++    H=a*row[1]/5
++    if len(p['timing'])==1:
++        residual=C-p['timing'][0]*c
++        gain=residual-H
++    else:
++        l,u=p['timing']
++        residual=None
++        gain=l*C-u*H
++    fees=F(1,250)+p['h']+p['v']*c
++    margins=dict(loss=F(1,5)-loss,uncalled=(1-c)/5-uncalled,overall=F(1,5)-P+gain,
++                 primary=gain-fees-c/50,alternative=gain+Q-P-fees,gross=gain)
++    return margins,residual,dict(primary_failure=P,alternative_failure=Q,useful=C,harmful=H)
++
++def mix(rows,share):
++    return [(1-share)*x+share*y for x,y in zip(*rows)]
++def witness(rows,weights,x):
++    def val(v):return v.at(x) if hasattr(v,'at') else v
++    return [[val(c)/val(w) for c in row] for row,w in zip(rows,weights)]
++
++def worst(p,name,proof=None):
++    """Allow the group share and the completion to vary jointly."""
++    clipped=len(p['timing'])==1 and name not in ('loss','uncalled')
++    lp=Program(10 if clipped else 9)
++    s=lp.var[8]
++    weights=(1-s,s)
++    lp.le(SHARES[0],s,'share-lo')
++    lp.le(s,SHARES[1],'share-hi')
++    rows=cells(p,lp,weights)
++    row=[a+b for a,b in zip(*rows)]
++    margins,residual,aux=measures(p,row)
++    objective=margins[name]
++    if clipped:
++        z=lp.var[9]
++        lp.le(residual,z,'effective-correction')
++        objective=objective-residual+z
++    sol=lp.maximize(-objective,proof)
++    require(sol is not None,"Incompatible evidence. No joint table exists")
++    value,x,cert=sol
++    return dict(margin=-value,share=x[8],tables=witness(rows,weights,x),
++                masses={k:v.at(x) for k,v in aux.items()},proof=cert)
++
++def best(p,loss_only=False,proof=None):
++    """Same pair of conditional laws at both share endpoints, one common slack."""
++    lp=Program(9)
++    rows=cells(p,lp,(F(1),F(1)))
++    z=lp.var[8]-(4+p['h']+p['v'])
++    for j,s in enumerate(SHARES):
++        margins,_,_=measures(p,mix(rows,s))
++        lp.le(z if loss_only else 0,margins['loss'],str(j)+'.loss')
++        if not loss_only:
++            for k in STRICT:lp.le(z,margins[k],str(j)+'.'+k)
++    solution=lp.maximize(z,proof)
++    require(solution is not None,"Infeasible completion test")
++    value,x,cert=solution
++    return dict(margin=value,tables=witness(rows,(F(1),F(1)),x),proof=cert)
++
++@lru_cache(maxsize=128)
++def _privacy(schedule,m,timing,o):
++    if o=='instruction_and_supplier':
++        if len(timing)==1:return recipient.pooled_profile(schedule,m,timing[0])
++        return recipient.profile(schedule,*timing)
++    if o=='instruction_only':
++        result=recipient.profile(schedule,F(),F())
++        w=result['witness']
++        return dict(factor=result['factor'],witness={**{k:v for k,v in w.items() if not k.endswith('_timely')},
++                    'event':w['event'].replace('_retention','')})
++    if o=='all_reports_and_instruction':
++        n=5 if schedule=='expected' else 10
++        return dict(factor='4',witness=dict(left=[1]+[0]*(n-1),right=[0]*n,
++            left_probability='4/5',right_probability='1/5',event='first_report_is_one'))
++    d=recipient.profile(schedule,F(1),F(1))
++    event=d['witness']['event'].replace('substitution','one').replace('retention','zero')
++    if o=='instruction_and_score':event=event.replace('call_1_', 'call_1_score_for_report_')
++    return dict(factor=d['factor'],witness={**{k:v for k,v in d['witness'].items() if not k.endswith('_timely')},'event':event})
++
++def privacy(p):
++    if p['observer']=='instruction_and_audit':
++        from .audit import compute
++        return show(compute(p,allocation(p)[3]))
++    return json.loads(encode(_privacy(p['schedule'],p['m'],p['timing'],p['observer'])))
++
++def calculate(case,terms,proofs=None):
++    p=parse(case,terms)
++    def proof(*path):
++        if proofs is None:return None
++        d=proofs
++        for k in path+('proof',):
++            require(type(d) is dict and k in d,"Missing proof")
++            d=d[k]
++        require(type(d) is dict,"Missing linear witness")
++        return d
++    q,A,B,c=allocation(p)
++    risks={k:worst(p,k,proof('minima',k)) for k in NAMES}
++    loss=best(p,True,proof('best_loss'))
++    possible=best(p,False,proof('joint_slack')) if loss['margin']>=0 else None
++    passes=risks['loss']['margin']>=0 and all(risks[k]['margin']>0 for k in STRICT)
++    exists=possible is not None and possible['margin']>0
++    require(not passes or exists,"Inconsistent quantifiers")
++    risk='all' if passes else 'some' if exists else 'none'
++    observed=privacy(p)
++    allowed=observed['factor']!='infinity' and F(observed['factor'])<=p['ceiling']
++    status='excluded' if not allowed else {'all':'supported','some':'unresolved','none':'excluded'}[risk]
++    record=show(dict(format=SCHEMA,case_sha256=key(case),terms_sha256=key(terms),terms=terms,
++             allocation=dict(positive_report=q,call_if_positive=A,call_if_negative=B,call_rate=c),
++             costs=dict(fixed_request='1/250',additional_primary_per_call='1/50',
++                        extra_per_request=p['h'],extra_per_call=p['v'],units='failure per request'),
++             minima=risks,best_loss=loss,joint_slack=possible,qualifying=risk,
++             disclosure=observed,privacy_met=allowed,status=status,robust_supported=(status=='supported'),
++             scope='One fixed assignment change and one decision. No text, evidence or repeated-use privacy.',
++             **FLAGS))
++    for part in [*record['minima'].values(),record['best_loss'],record['joint_slack']]:
++        if part is not None:
++            proof=part['proof']
++            require(all(len(v)<=4096 for v in proof['primal']+list(proof['dual'].values())),'Witness exceeds replay precision limit')
++    record['record_sha256']=key(record)
++    return record
++
++def verify(case,terms,record):
++    require(type(record) is dict and record.get('case_sha256')==key(case) and
++            record.get('terms_sha256')==key(terms),"Request or terms changed")
++    out=calculate(case,terms,proofs=record)
++    require(encode(out)==encode(record),"Certificate differs from its verified implications")
++    return dict(verified=True,status=out['status'],robust_supported=out['robust_supported'],record_sha256=out['record_sha256'],
++                qualifying=out['qualifying'],privacy_met=out['privacy_met'],factor=out['disclosure']['factor'],**FLAGS)
++
++def load(path):
++    def distinct(pairs):
++        require(len(pairs)==len(dict(pairs)),"Duplicate JSON field")
++        return dict(pairs)
++    def reject(v):raise ValueError("No decimals or special values")
++    with Path(path).open('rb') as f:raw=f.read(1048577)
++    require(len(raw)<=1048576,"Input exceeds 1 MiB")
++    return json.loads(raw.decode('utf-8'),object_pairs_hook=distinct,parse_float=reject,parse_constant=reject)
+diff --git a/src/certhead/review20.py b/src/certhead/review20.py
+index 0808d3d..301311e 100644
+--- a/src/certhead/review20.py
++++ b/src/certhead/review20.py
+@@ -65,7 +65,7 @@ def _historical(profile):
+     accept a different package entry point or normalize other source changes.
+     """
+     module=Path(__file__).with_name('__init__.py').read_bytes()
+-    label=b'__version__ = "2.1.0"'
++    label=b'__version__ = "2.2.0"'
+     if module.count(label)!=1:
+         raise ValueError('Unexpected release identity')
+     _checked(sha256(module).hexdigest(),profile['code']['__init__'],'installed entry point')
+diff --git a/tests/test_release.py b/tests/test_release.py
+index 45aad18..18f1aab 100644
+--- a/tests/test_release.py
++++ b/tests/test_release.py
+@@ -24,7 +24,7 @@ class ReleaseIntegrity(TestCase):
+         output = StringIO()
+         with patch("sys.argv", ["certhead", "--version"]), redirect_stdout(output):
+             main()
+-        self.assertEqual(output.getvalue(), "CertHead 2.1.0\n")
++        self.assertEqual(output.getvalue(), "CertHead 2.2.0\n")
+ 
+     def test_only_version_changes_and_input_profile_survives(self):
+         current = sha256(self.entry).hexdigest()
+@@ -34,7 +34,7 @@ class ReleaseIntegrity(TestCase):
+         self.assertEqual(profile["code"]["__init__"], current)
+ 
+     def test_missing_wrong_or_duplicate_version_is_rejected(self):
+-        label = b'__version__ = "2.1.0"'
++        label = b'__version__ = "2.2.0"'
+         for replacement in (b"", b'__version__ = "2.1.1"', label + b"\n" + label):
+             changed = self.entry.replace(label, replacement)
+             profile = {"code": {"__init__": sha256(changed).hexdigest()}}
