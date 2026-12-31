@@ -2,7 +2,25 @@
 
 # Citation and reuse
 
-A reproducible account of a CertHead result identifies the software version used for the calculation and the scientific work that establishes its assumptions and scope.
+The [CertHead framework](foundations.md) draws on three papers about prediction and subsequent research on decisions under incomplete evidence. The appropriate citation depends on the result being used. A reproducible calculation also identifies the software version, inputs and assumptions.
+
+<a id="credit-the-scientific-work"></a>
+
+<a id="scientific-foundations"></a>
+
+<a id="original-paper-on-private-prediction"></a>
+
+## Scientific foundations of prediction
+
+The three papers by Mohit Kumar and Somayeh Kargaran address different aspects of prediction.
+
+**Risk of a class of predictors.** [*A Hierarchy of Risk Certificates for Representation-Based Prediction*](https://arxiv.org/abs/2611.33333v1) (2026), [arXiv:2611.33333v1](https://doi.org/10.48550/arXiv.2611.33333). The authors bound the least attainable squared error when the decoder can change only at a specified rate as its input changes. The fitted predictor may have higher error.
+
+**Information retained by a summary.** [*Optimal Private Learning and Prediction from Representations*](https://arxiv.org/abs/2612.17990v1) (2026), [arXiv:2612.17990v1](https://doi.org/10.48550/arXiv.2612.17990). This study characterizes when a summary preserves the minimum prediction risk at a fixed local privacy budget.
+
+**Selection from protected records.** [*Certified Private Task Adaptation for Trustworthy AI: A Model-Agnostic Framework*](https://arxiv.org/abs/2612.36569v1) (2026), [arXiv:2612.36569v1](https://doi.org/10.48550/arXiv.2612.36569). This study derives a private selection procedure and bounds the improvement still possible within a specified family.
+
+The [task adaptation research repository](https://github.com/MohitKumarRostock/certified-private-task-adaptation/tree/fe20e938ebb77215d01a4341c9e207f865d810cc) records the experiments in the paper. The [guide to the theory](foundations.md) explains when the paper’s risk bounds apply and what the software can establish for a fixed set of test cases.
 
 <a id="credit-the-software"></a>
 
@@ -22,25 +40,7 @@ The digital object identifier (DOI) above is specific to [CertHead 2.1.0](https:
 
 For the project as a whole, the [all-versions DOI](https://doi.org/10.5281/zenodo.25585258) leads to the most recent version on Zenodo.
 
-The repository provides [machine-readable citation metadata](https://github.com/MohitKumarRostock/CertHead/blob/main/CITATION.cff) and [BibTeX entries for the software, preprints and intervention research](https://github.com/MohitKumarRostock/CertHead/blob/main/CITATION.bib).
-
-<a id="credit-the-scientific-work"></a>
-
-<a id="scientific-foundations"></a>
-
-<a id="original-paper-on-private-prediction"></a>
-
-## Scientific foundations of prediction
-
-Three preprints by Mohit Kumar and Somayeh Kargaran address distinct questions.
-
-**Risk of a class of predictors.** [*A Hierarchy of Risk Certificates for Representation-Based Prediction*](https://arxiv.org/abs/2611.33333v1) (2026), [arXiv:2611.33333v1](https://doi.org/10.48550/arXiv.2611.33333). The authors bound the least attainable squared error when the decoder can change only at a specified rate as its input changes. The fitted predictor may have higher error.
-
-**Information retained by a summary.** [*Optimal Private Learning and Prediction from Representations*](https://arxiv.org/abs/2612.17990v1) (2026), [arXiv:2612.17990v1](https://doi.org/10.48550/arXiv.2612.17990). This study characterizes when a summary preserves the minimum prediction risk at a fixed local privacy budget.
-
-**Selection from protected records.** [*Certified Private Task Adaptation for Trustworthy AI: A Model-Agnostic Framework*](https://arxiv.org/abs/2612.36569v1) (2026), [arXiv:2612.36569v1](https://doi.org/10.48550/arXiv.2612.36569). This study derives a private selection procedure and bounds the improvement still possible within a specified family.
-
-The [task adaptation research repository](https://github.com/MohitKumarRostock/certified-private-task-adaptation/tree/fe20e938ebb77215d01a4341c9e207f865d810cc) records the experiments in the paper. The [guide to the theory](foundations.md) explains when the paper’s risk bounds apply and what the software can establish for a fixed set of test cases.
+The repository provides [machine-readable citation metadata](https://github.com/MohitKumarRostock/CertHead/blob/main/CITATION.cff) and [BibTeX entries for the software, research papers and intervention studies](https://github.com/MohitKumarRostock/CertHead/blob/main/CITATION.bib).
 
 <a id="joint-privacy-and-risk-certification"></a>
 

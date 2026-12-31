@@ -1,6 +1,6 @@
 ---
 title: Joint privacy and risk certification for trustworthy AI
-description: CertHead assesses privacy, prediction risk and cost for the same decision. A language-model study shows when a second source of evidence justifies its cost.
+description: CertHead is a mathematical framework for assessing privacy and risk together. It bounds prediction error and the improvement possible under stated constraints.
 hide: [toc]
 ---
 
@@ -8,30 +8,46 @@ hide: [toc]
 
 <div class="ch-hero ch-home" markdown="1">
 
-<div class="ch-label">CertHead v2.2.0 &nbsp; / &nbsp; Python 3.10+</div>
+<div class="ch-label">CertHead &nbsp; / &nbsp; Mathematical framework</div>
 
 <a id="how-much-can-an-ai-decision-reveal"></a>
 
 # Joint privacy and risk certification for <span class="ch-name">trustworthy AI</span>
 
-CertHead assesses whether a prediction model or decision rule meets its privacy, risk and cost requirements together. The open-source Python package records the evidence, the assumptions and the conclusion in a certificate.
+CertHead is a mathematical framework for assessing whether the same model or decision rule meets specified privacy and risk requirements. For prediction, it also bounds how much an alternative model could reduce risk under the same constraints.
 
 <div class="ch-links" markdown="1">
 
-[Language-model study](language-models.md) [Intervention assessment · 2.2.0](evaluate.md)
+[Mathematical foundations](foundations.md) [How to read a certificate](guide.md)
 
 </div>
 </div>
 
-A document review service uses a language model to decide whether a passage supports a claim. For example, a report stating that 120 people completed a study supports the claim that more than 100 completed it. The service returns each judgment with the original passage so that readers can check the evidence.
+## The CertHead framework
 
-The service stores the same judgment at two sites. If the first site loses access to the passage, the second may still have a copy. Retrieving that copy can prevent a missing answer. An error in the model’s judgment persists at both sites.
+A model may predict accurately while revealing sensitive information about its input. A privacy mechanism can limit disclosure by randomizing the message sent to the recipient. That change can also affect the prediction. The relevant error is therefore the error **with the privacy mechanism in place**.
 
-Each request to the second site incurs a charge. If the service contacted the second site only for missing passages, each contact would reveal that the first site lacked the passage. CertHead 2.2.0 assesses a rule that sometimes requests a passage even when it is available locally. The assessment measures the effect on disclosure, failures and expected cost.
+CertHead brings these questions together. A privacy guarantee limits what a specified observer can infer from a release. **Risk** is the expected loss associated with a prediction or decision. For example, if a wrong answer incurs a loss of one and a correct answer a loss of zero, risk is the probability of error.
 
-[How to read a certificate](guide.md) · [Intervention results](intervention-results.md) · [Prediction study · 2.1.0](evaluation.md)
+A **certificate** records the procedure, the evidence, the assumptions and the conclusion. When the decision also affects cost or workload, the same procedure must meet those requirements as well.
 
-[Scientific foundations](foundations.md) · [Assessment of a proposed use](application.md) · [Installation and first prediction](quickstart.md#install-certhead)
+## Mathematical contributions
+
+Three papers by Mohit Kumar and Somayeh Kargaran develop the mathematical foundations of prediction in CertHead. They address complementary questions.
+
+| Scientific question | Result |
+|---|---|
+| How well could any permitted model predict? | The [hierarchy of risk certificates](https://arxiv.org/abs/2611.33333v1) gives lower bounds on the least attainable risk when the input features are fixed and the rate at which predictions can change is limited. |
+| Which information can a private predictor discard? | For a known distribution, the [theory of optimal private prediction](https://arxiv.org/abs/2612.17990v1) characterizes when a summary of the features preserves the smallest attainable mean squared error at a given privacy level. |
+| How can a study learn from protected records? | The [paper on private task adaptation](https://arxiv.org/abs/2612.36569v1) uses statistics released under differential privacy to select a predictor. An independent assessment can bound its risk and the improvement still possible within a specified family. |
+
+[Subsequent research on decisions under incomplete evidence](research-integrated.md) examines whether privacy, reliability and cost requirements can hold together. This question arises when the available data leave several possible explanations for the observed outcomes.
+
+### What an improvement bound establishes
+
+In an [illustrative calculation](foundations.md#how-much-improvement-remains-possible), the risk of the selected model is at most 0.126. Every model in the permitted family has risk at least 0.120. When both bounds hold, the reduction in risk cannot exceed **0.126 − 0.120 = 0.006**.
+
+These bounds rule out an improvement of 0.010 within the family. They leave open whether the selected model already meets a risk limit of 0.123. The evidence can therefore settle a question about further training while leaving the model’s suitability for use unresolved.
 
 <a id="what-makes-a-prediction-eligible-for-use"></a>
 <a id="how-does-certhead-adapt-a-model-to-a-new-task"></a>
@@ -41,7 +57,11 @@ Each request to the second site incurs a charge. If the service contacted the se
 
 <a id="which-decision-are-you-assessing"></a>
 
-## Scope of certification
+<a id="scope-of-certification"></a>
+
+## Two forms of assessment
+
+The open-source [Python package](api.md) implements several procedures. Two illustrate how the evidence and the decision determine the form of the certificate.
 
 <div class="ch-lessons ch-tracks" markdown="1">
 <div markdown="1">
@@ -73,48 +93,12 @@ Other [prediction studies](guide.md#selection-of-a-prediction-model) estimate ho
 
 ### Evaluation of an intervention
 
-A **call** is a request to the second site. The rule specifies when to call and when to use the response. CertHead compares the rule with each site used alone and assesses what an observer can infer from the decision.
+An intervention changes how a service handles a case. For example, a service may request additional evidence from a second source. CertHead assesses what that request reveals and compares the reliability and expected cost of the rule with those of each source used alone.
 
 [Intervention criteria](joint.md) · [Interactive examples](https://huggingface.co/spaces/MohitKumarRostock/CertHead)
 
 </div>
 </div>
-
-<a id="intervention-under-uncertain-dependence"></a>
-
-<a id="illustration-with-two-sources-of-evidence"></a>
-
-<a id="why-two-sources-can-fail-together"></a>
-
-## Incomplete evidence and uncertainty
-
-Separate absence rates cannot determine how often the second site has a passage that the first site lacks. The [introductory example](guide.md#a-first-example) shows how the answer can differ even when each site lacks the same number of records.
-
-The [joint assessment](joint.md#joint-feasibility-under-incomplete-evidence) divides requests into two groups. In each group, a probability table describes which judgments are wrong and which passages each site lacks. Several pairs of tables may fit the evidence. A pair qualifies if it meets all five risk and cost requirements throughout the allowed ranges of group proportions, prices and delays. A separate privacy test covers the information visible to the specified observer.
-
-| Decision | Meaning for valid inputs |
-|---|---|
-| **Supported** | Privacy holds and every compatible pair qualifies. |
-| **Unresolved** | Privacy holds and some, but not all, compatible pairs qualify. |
-| **Excluded** | Privacy fails or no compatible pair qualifies. |
-
-An inconsistent case file gives no decision. A verified record can report any of the three decisions, including exclusion.
-
-## Illustration with a language-model service
-
-**Recorded judgments.** A quantized DeBERTa-v3-small classifier assessed 2,147 passage and statement pairs from the validation set of the Stanford Natural Language Inference corpus. A pair has high word overlap if the passage contains at least half of the distinct words in the statement. The classifier made 60 errors in 1,127 low-overlap pairs and 61 in 1,020 high-overlap pairs. The [study](language-models.md#recorded-judgments-and-errors) treats these two observed fractions as fixed error probabilities.
-
-**Hypothetical service.** Each site lacks the passage with probability 12% in each group. Both lack it with probability at most 2%. At most 5% of calls arrive late overall. With up to one call per five requests, the [full assessment](joint.md#illustration-with-language-model-judgments) gives a minimum expected reduction of 6.887149 failures per 1,000 requests against the first site. The model assigns one cost unit to a failure. At the highest price, additional charges absorb 6.878688 units per 1,000 requests.
-
-**Disclosure.** The observer sees which request triggers a call, if any. Changing the availability of one passage at the first site changes the probability of any such instruction by a factor of at most 17/8 in either direction. At the original prices the rule is supported. If the observer also learns which site supplied the result, the same costs and failure probabilities apply. The overall delay limit then permits disclosures that violate the privacy requirement, so the rule is excluded.
-
-### Implications for a purchasing decision
-
-The rule must save money against each site used alone. The smaller of the two minimum expected savings is **0.008461 cost units per 1,000 requests**. A supplier surcharge of 0.088 units per 1,000 calls preserves support. At 0.089, only some compatible distributions qualify and the result is unresolved.
-
-At an illustrative $100 per failure, the original minimum operating saving is $846.11 for one million eligible requests. A one-time integration cost of $1,000 reduces the first-year minimum to **−$153.89**. At two million requests it rises to **+$692.23**, provided the service conditions remain unchanged. Evidence from the intended service is needed to estimate actual returns.
-
-[Fee comparison](intervention/cost.html) · [Purchasing calculation](application.md#illustration-of-a-purchasing-decision) · [Volume and supplier terms](intervention/purchasing.html) · [Reproducible calculation](language-models.md#reproducible-assessment)
 
 <a id="from-research-to-software"></a>
 <a id="scientific-basis-of-the-risk-and-privacy-guarantees"></a>
@@ -126,11 +110,53 @@ At an illustrative $100 per failure, the original minimum operating saving is $8
 
 ## Guarantees and their scope
 
-**Mathematical guarantee.** A privacy bound limits how much a change in protected information can alter the probability of an event visible to the observer. In the language-model illustration, the privacy result concerns the instruction to contact the second site for one group of requests. It does not cover generated text, repeated decisions or service logs.
+**Privacy.** The guarantee specifies the protected information and the observations it covers. Protecting an individual training record and protecting a message about a new input are [distinct requirements](privacy.md). Disclosing additional information can change the guarantee.
 
-**Statistical guarantee.** Risk is the expected loss associated with a decision. If a failure incurs a loss of one and a success a loss of zero, risk equals the probability of failure. In the separate assessment of scheduled predictions, the [seven performance bounds](foundations.md) hold simultaneously with probability at least 96% under the stated assumptions. The records remain fixed. The probability refers to the random noise used to protect them during screening and evaluation. Estimating performance on future cases requires additional evidence.
+**Risk.** The [study design](api.md#population-and-fixed-pool-comparisons) determines which cases a bound covers. In the scheduled prediction study, the seven performance bounds hold together with probability at least 96% under the stated assumptions. The records are fixed. The probability concerns the noise added to protect them. Extending the conclusion to future cases requires additional evidence.
 
-**Operational authorization.** Verification establishes that the result follows from the supplied inputs. The operator must establish that the assumptions describe the service and determine when the model may issue predictions. The [monitoring guide](operations.md) specifies the conditions for suspending and renewing authorization.
+**Use in a service.** Verification checks that the conclusion follows from the supplied evidence. The [operating procedure](operations.md) determines when a qualifying model may issue predictions, when authorization expires and what evidence is needed for renewal.
+
+## Illustration with a language-model service
+
+A document review service uses a language model to judge whether a passage supports a claim. A report stating that 120 of 150 participants completed a study supports the claim that more than 100 finished. It contradicts the claim that everyone finished.
+
+Readers need the original passage to check the judgment. Two sites store the same judgment. If the first site loses access to the passage, a **call** to the second may recover a copy. Recovery helps only if the judgment is correct. Every call costs money and can reveal which passage the first site lacks.
+
+<a id="intervention-under-uncertain-dependence"></a>
+
+<a id="illustration-with-two-sources-of-evidence"></a>
+
+<a id="why-two-sources-can-fail-together"></a>
+
+### Incomplete evidence and uncertainty
+
+Separate absence rates cannot determine how often the second site has a passage that the first site lacks. The [introductory example](guide.md#a-first-example) shows how the answer can differ even when each site lacks the same number of records.
+
+The [joint assessment](joint.md#joint-feasibility-under-incomplete-evidence) groups requests by the overlap in wording between the passage and the claim. In each group, a probability table describes which judgments are wrong and which passages each site lacks. Several pairs of tables may fit the evidence, one table for each group. A pair qualifies if it meets all five risk and cost requirements throughout the allowed ranges of group proportions, prices and delays. A separate privacy test covers the information visible to the specified observer.
+
+| Decision | Meaning for valid inputs |
+|---|---|
+| **Supported** | Privacy holds and every compatible pair qualifies. |
+| **Unresolved** | Privacy holds and some, but not all, compatible pairs qualify. |
+| **Excluded** | Privacy fails or no compatible pair qualifies. |
+
+An inconsistent case file gives no decision. A verified record can report any of the three decisions, including exclusion.
+
+### Recorded results and service assumptions
+
+**Recorded judgments.** A quantized DeBERTa-v3-small classifier assessed 2,147 passage and statement pairs from the validation set of the Stanford Natural Language Inference corpus. A pair has high word overlap if the passage contains at least half of the distinct words in the statement. The classifier made 60 errors in 1,127 low-overlap pairs and 61 in 1,020 high-overlap pairs. The [study](language-models.md#recorded-judgments-and-errors) treats these two observed fractions as fixed error probabilities.
+
+**Hypothetical service.** Each site lacks the passage with probability 12% in each group. Both lack it with probability at most 2%. At most 5% of calls arrive late overall. With up to one call per five requests, the [full assessment](joint.md#illustration-with-language-model-judgments) gives a minimum expected reduction of 6.887149 failures per 1,000 requests against the first site. The model assigns one cost unit to a failure. At the highest price, additional charges absorb 6.878688 units per 1,000 requests.
+
+**Disclosure.** The service sometimes requests a passage that is already available. The observer sees only which request triggers a call, if any. Changing the availability of one passage at the first site changes the probability of any such instruction by a factor of at most 17/8 in either direction. At the original prices the rule is supported. If the observer also learns which site supplied the result, the same costs and failure probabilities apply. The overall delay limit then permits disclosures that violate the privacy requirement, so the rule is excluded.
+
+### Implications for a purchasing decision
+
+The rule must save money against each site used alone. The smaller of the two minimum expected savings is **0.008461 cost units per 1,000 requests**. A supplier surcharge of 0.088 units per 1,000 calls preserves support. At 0.089, only some compatible distributions qualify and the result is unresolved.
+
+At an illustrative $100 per failure, the original minimum operating saving is $846.11 for one million eligible requests. A one-time integration cost of $1,000 reduces the first-year minimum to **−$153.89**. At two million requests it rises to **+$692.23**, provided the service conditions remain unchanged. Evidence from the intended service is needed to estimate actual returns.
+
+[Fee comparison](intervention/cost.html) · [Purchasing calculation](application.md#illustration-of-a-purchasing-decision) · [Volume and supplier terms](intervention/purchasing.html) · [Reproducible calculation](language-models.md#reproducible-assessment)
 
 <a id="would-28-review-slots-be-enough"></a>
 <a id="how-likely-is-review-demand-to-exceed-capacity"></a>
@@ -182,7 +208,7 @@ The prototype would have withheld predictions in all five periods. Of 15 assessm
 
 ## Software and supporting evidence
 
-The [introductory guide](guide.md) explains how to interpret a certificate. The [assessment of a proposed use](application.md) identifies the evidence needed to [compare costs](intervention/cost.html) with those of the current procedure.
+The [implementation guide](foundations.md#mathematical-results-and-their-implementation) relates the mathematical results to the calculations in CertHead 2.2.0. The [limits of certification](limitations.md) identify questions that require separate evidence.
 
 Reproducible studies cover [language-model judgments](joint.md#illustration-with-language-model-judgments) and [model selection from turbine measurements](wind.md). The [evaluation protocol](evaluate.md) and [study directory](participate.md) specify the materials for each assessment. The [intervention register](intervention-results.md) and the [prediction register](dashboard.md) distinguish project tests from independent reports. A successful software test establishes reproducibility under the tested conditions. A claim of commercial benefit requires evidence from the intended service.
 

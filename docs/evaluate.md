@@ -1,6 +1,6 @@
 ---
 title: Evaluation of a second source of evidence in CertHead 2.2.0
-description: Mathematical analysis, software reproduction and service studies address different aspects of the decision to obtain missing evidence from a second source.
+description: The intervention study tests whether one rule for obtaining additional evidence meets privacy, reliability and cost requirements together.
 hide: [toc]
 ---
 
@@ -16,7 +16,7 @@ hide: [toc]
 
 # Evaluation of a <span class="ch-name">second source of evidence</span>
 
-A document review service returns a language model’s judgment together with the passage a reader needs to check it. If the passage is missing, the service may request a copy from a second site. The two sites store the same judgment. The evaluation examines whether the rule for obtaining a copy limits disclosure, controls failures and reduces expected cost.
+This study applies the [CertHead framework](foundations.md) to a decision about obtaining additional evidence. One rule determines when a service consults a second source and when it uses the response. The assessment asks whether that rule limits disclosure, controls failures and reduces expected cost under every condition consistent with the evidence.
 
 <div class="ch-links" markdown="1">
 
@@ -34,6 +34,8 @@ A document review service returns a language model’s judgment together with th
 <a id="three-questions-about-the-same-decision"></a>
 
 ## Complementary forms of evidence
+
+In the [language-model example](language-models.md), a document review service returns a judgment together with the passage a reader needs to check it. Two sites store the same judgment. A call to the second site can recover a missing passage. It also incurs a charge and may reveal which passage the first site lacks.
 
 A calculation can be reproducible even when its assumptions do not describe the intended service. Each form of evaluation answers a different question. A dated record identifies the work performed, the inputs, the prior information available to the evaluator and the conclusion the evidence supports.
 

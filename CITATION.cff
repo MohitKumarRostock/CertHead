@@ -18,7 +18,7 @@ keywords:
   - trustworthy AI
 references:
   - type: generic
-    notes: "arXiv preprint 2612.36569v1"
+    notes: "arXiv:2612.36569v1"
     title: "Certified Private Task Adaptation for Trustworthy AI: A Model-Agnostic Framework"
     authors:
       - family-names: Kumar
@@ -29,7 +29,7 @@ references:
     url: "https://arxiv.org/abs/2612.36569v1"
     doi: "10.48550/arXiv.2612.36569"
   - type: generic
-    notes: "arXiv preprint 2611.33333v1"
+    notes: "arXiv:2611.33333v1"
     title: "A Hierarchy of Risk Certificates for Representation-Based Prediction"
     authors:
       - family-names: Kumar
@@ -40,7 +40,7 @@ references:
     url: "https://arxiv.org/abs/2611.33333v1"
     doi: "10.48550/arXiv.2611.33333"
   - type: generic
-    notes: "arXiv preprint 2612.17990v1"
+    notes: "arXiv:2612.17990v1"
     title: "Optimal Private Learning and Prediction from Representations"
     authors:
       - family-names: Kumar

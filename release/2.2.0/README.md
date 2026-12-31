@@ -2,12 +2,14 @@
 
 **CertHead · Joint privacy and risk certification for trustworthy AI**
 
-The `certhead-ai` package evaluates two decisions that an AI service may face.
+The [CertHead framework](../../docs/foundations.md) assesses whether a single model or decision rule satisfies privacy and risk requirements together. Its mathematical foundations concern attainable prediction error, the information needed for private prediction and learning from protected records. Subsequent research addresses decisions under incomplete evidence.
+
+Version 2.2.0 of the `certhead-ai` package implements two forms of assessment.
 
 - **Model selection.** An existing model converts inputs into numerical features. CertHead evaluates prediction models trained on these features while the conversion remains fixed. The assessment determines which models meet the requirements for use.
 - **Intervention.** A service that normally relies on one source of evidence may consult a second source. CertHead assesses the rule that determines when to do so. The rule must limit disclosure, control failures and reduce expected cost relative to each source used alone.
 
-The [package guide](../../PACKAGE.md) introduces the software with an example. The [guide to the results](notes.md) explains when the evidence supports an intervention, excludes it or leaves the decision unresolved. The [scientific specification](../../src/certhead/joint/METHOD.md) defines how the analysis counts errors, treats delays and represents the information available to each recipient.
+The [package guide](../../PACKAGE.md) describes the guarantees and illustrates the calculations. The [guide to the results](notes.md) explains when the evidence supports an intervention, excludes it or leaves the decision unresolved. The [scientific specification](../../src/certhead/joint/METHOD.md) defines how the analysis counts errors, treats delays and represents the information available to each recipient.
 
 ## Illustration with a language model
 

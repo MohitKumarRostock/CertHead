@@ -5,7 +5,9 @@ description: Software checks, independent review and service evidence support di
 
 # Evidence for intervention decisions in CertHead 2.2.0
 
-A document review service may need a second copy of a passage before a reader can check the model’s judgment. The evidence below concerns the rule for requesting a copy and deciding whether to use it. The [prediction register](dashboard.md) covers a separate study in version 2.1.0. Its counts apply only to that protocol.
+The [intervention assessment](joint.md) applies the CertHead framework to a rule for consulting a second source of evidence. The rule must limit what an observer can infer, meet the risk limits and reduce expected cost relative to each source used alone.
+
+This register distinguishes evidence for the calculation from evidence that the assumptions hold in a service. The [prediction register](dashboard.md) covers a separate study in version 2.1.0. Its counts apply only to that protocol.
 
 A reviewer undertaking an independent derivation can begin with the [worksheet without solutions](https://github.com/MohitKumarRostock/CertHead/blob/main/evaluation/2.2.0/worksheet.md). A dated derivation and a statement of prior exposure distinguish an independent calculation from a comparison with known results.
 
@@ -28,6 +30,8 @@ Recomputing a decision from aggregate counts tests the assessment procedure. A r
 The [report form](https://github.com/MohitKumarRostock/CertHead/blob/main/evaluation/2.2.0/report.md) separates the outcome of a check from the decision being tested. Each report identifies the date, software version, input archive and the part of this sequence that the evaluator performed.
 
 ## Reference decisions for the language-model study
+
+A document review service returns a model’s judgment with the passage that readers need to check it. Two sites store the same judgment. The rule determines when the first site calls the second for a copy of the passage and when the service uses the reply.
 
 The [recorded judgments](language-models.md#recorded-judgments-and-errors) contain 60 errors in 1,127 low-overlap pairs and 61 in 1,020 high-overlap pairs from SNLI validation. The [case and agreement](https://github.com/MohitKumarRostock/CertHead/blob/main/evaluation/2.2.0/language.json) specify how the service would use those fractions. The observer sees one instruction identifying a selected request or indicating no call. In the last row the observer also learns which site the service used.
 

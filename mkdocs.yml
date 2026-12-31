@@ -4,7 +4,7 @@ repo_url: https://github.com/MohitKumarRostock/CertHead
 repo_name: MohitKumarRostock/CertHead
 edit_uri: ""
 site_author: Mohit Kumar
-site_description: Joint privacy and risk certification for trustworthy AI. CertHead evaluates prediction models and decision rules under joint requirements for privacy, risk and cost.
+site_description: CertHead is a mathematical framework for trustworthy AI. It assesses privacy and risk for the same model or decision rule and bounds the scope for better prediction.
 copyright: "CertHead 2.2.0 · Documentation © 2026 Mohit Kumar · CC BY 4.0"
 use_directory_urls: false
 theme:
@@ -36,33 +36,33 @@ markdown_extensions:
       anchor_linenums: true
   - pymdownx.superfences
 nav:
-  - Trustworthy AI: index.md
+  - The CertHead framework: index.md
+  - Mathematical foundations: foundations.md
   - How to read a certificate: guide.md
-  - Language-model illustration: language-models.md
-  - Assessment of a proposed use: application.md
-  - Software and research releases: releases.md
   - Privacy and risk:
-    - Privacy and risk of an intervention: joint.md
-    - Mathematical foundations: foundations.md
-    - Nine requirements for prediction: certificates.md
-    - Accuracy and review capacity: assurance.md
-    - Information flow: architecture.md
     - Privacy guarantees: privacy.md
+    - Prediction requirements: certificates.md
+    - Joint assessment of an intervention: joint.md
+    - Information flow: architecture.md
     - Limits of certification: limitations.md
-  - Using the software:
-    - Classification example: tutorial.md
+  - Methods and implementation:
+    - Python functions and outputs: api.md
     - Installation and first prediction: quickstart.md
     - Data preparation: own-data.md
-    - Python functions and outputs: api.md
     - Monitoring and renewal: operations.md
+    - Classification example: tutorial.md
     - Examples and notebooks: community.md
   - Research and evidence:
     - Experimental evidence: evidence.md
     - Incomplete evidence: research-integrated.md
     - Errors shared by two sources: research-candidate.md
     - Uncertainty in reference answers: research-12.5.md
-    - Model selection in a wind study: wind.md
     - Verification of a recorded decision: verification.md
+  - Applications:
+    - Language-model services: language-models.md
+    - Cost and purchasing decisions: application.md
+    - Wind power prediction: wind.md
+    - Accuracy and review capacity: assurance.md
   - Evaluate CertHead:
     - Intervention kit · 2.2.0: evaluate.md
     - Study directory: participate.md
@@ -73,4 +73,5 @@ nav:
     - Access to a second source · RC2: research-evaluation.md
     - Intervention results · 2.2.0: intervention-results.md
     - Prediction reports · 2.1.0: dashboard.md
+  - Software and research releases: releases.md
   - Citation and reuse: citation.md

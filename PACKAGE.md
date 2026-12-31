@@ -2,12 +2,36 @@
 
 ## Joint privacy and risk certification for trustworthy AI systems
 
-CertHead assesses whether **one prediction model or decision rule** meets requirements for privacy, risk and cost together. The Python package supports two applications.
+CertHead 2.2.0 implements a mathematical framework for **joint privacy and risk certification**. The framework assesses whether a single model or decision rule meets the stated requirements for privacy and prediction risk. An assessment can also include cost and workload.
 
-- **Private prediction.** A device sends a randomized message about a new input. A recipient converts that message to a score. CertHead uses protected summaries of study records to compare predictors with a fixed feature extractor.
-- **Access to evidence.** A document review service judges whether a passage supports a claim. Readers need the original passage to check the judgment. A call to a second site may recover a missing copy. The call also costs money and can reveal which passage the first site lacks. CertHead assesses a rule for making these calls under a specified limit on disclosure.
+Risk is the expected loss under the conditions of the assessment. A model can limit disclosure by sending a randomized message about an input. The recipient uses the message to make a prediction. The risk calculation accounts for the errors introduced by this randomization.
 
-[Documentation](https://mohitkumarrostock.github.io/CertHead/) · [GitHub release](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.2.0) · [Interactive examples](https://huggingface.co/spaces/MohitKumarRostock/CertHead) · [Evaluation kit](https://mohitkumarrostock.github.io/CertHead/evaluate.html)
+[Scientific foundations](https://mohitkumarrostock.github.io/CertHead/foundations.html) · [Documentation](https://mohitkumarrostock.github.io/CertHead/) · [GitHub release](https://github.com/MohitKumarRostock/CertHead/releases/tag/v2.2.0) · [Interactive examples](https://huggingface.co/spaces/MohitKumarRostock/CertHead) · [Evaluation kit](https://mohitkumarrostock.github.io/CertHead/evaluate.html)
+
+### Scientific basis
+
+Three papers by Mohit Kumar and Somayeh Kargaran provide the mathematical foundations for prediction.
+
+- [Risk certificates](https://arxiv.org/abs/2611.33333v1) give lower bounds on the smallest mean squared error attainable from fixed features under a limit on how rapidly predictions can change with those features.
+- [Optimal private prediction](https://arxiv.org/abs/2612.17990v1) identifies when a summary of the features preserves the minimum mean squared error at a given local privacy budget.
+- [Private task adaptation](https://arxiv.org/abs/2612.36569v1) provides a procedure for learning from protected records and bounding how much another predictor in the permitted family could improve on the fitted model.
+
+[Subsequent research on intervention](https://mohitkumarrostock.github.io/CertHead/research-integrated.html) examines decisions under incomplete evidence. CertHead 2.2.0 assesses a rule for obtaining missing records from a second source. The rule must limit disclosure, control failures and reduce expected cost across the conditions allowed by the evidence.
+
+### Prediction guarantees
+
+A fixed encoder converts an input into numerical features. A prediction head uses those features to estimate an outcome. The [study design](https://mohitkumarrostock.github.io/CertHead/api.html#population-and-fixed-pool-comparisons) determines which cases the risk bounds describe.
+
+- `fit_and_certify` uses independent training and assessment samples from the same population.
+- `fit_sample` uses one release of noisy counts to fit and assess on the supplied records.
+- `fit_fixed_holdout` assesses the trained head on a separate, fixed test set.
+- `fit_pool` samples without replacement to assess whether the requested improvement remains possible on the full pool. The procedure can leave the reserved training records unread.
+
+The last three designs require binary targets. The [scientific foundations](https://mohitkumarrostock.github.io/CertHead/foundations.html) explain how each design accounts for uncertainty.
+
+For scheduled prediction, the same head must meet [nine requirements](https://mohitkumarrostock.github.io/CertHead/certificates.html). Two limit disclosure about a study record and a new input, respectively. The other seven concern prediction risk, excess risk, recall, the false positive rate, relative risk reduction, expected cost savings and expected review workload.
+
+Under the [stated assumptions](https://mohitkumarrostock.github.io/CertHead/privacy.html), the seven performance bounds hold simultaneously across the fitted candidates and up to five scheduled evaluations with probability at least 96%. The probability concerns noise added to screening and evaluation summaries for fixed records. The intervention assessment has a separate mathematical specification.
 
 ### A first calculation
 
@@ -20,7 +44,7 @@ python -m certhead --version
 
 The expected output is `CertHead 2.2.0`. For an offline installation with the [verified wheel](https://github.com/MohitKumarRostock/CertHead/blob/main/RELEASE.md) in the working directory, the [release checksum](https://github.com/MohitKumarRostock/CertHead/blob/v2.2.0/release/2.2.0/SHA256SUMS) identifies the file. The installation command is `python -m pip install --no-index --no-deps certhead_ai-2.2.0-py3-none-any.whl`.
 
-The first calculation uses **synthetic data**. Two sites store the same answer. Each lacks the supporting record with probability 1/8. The evidence limits how often both sites lack the same record in each group of requests. A wrong or missing answer counts as one failure.
+The first calculation illustrates an intervention with **synthetic data**. Two sites store the same answer. Each lacks the supporting record with probability 1/8. A request to the second site for that record is a **call**. Each call incurs a charge and may reveal which record the first site lacks. The evidence limits how often both sites lack the same record in each group of requests. A wrong or missing answer counts as one failure.
 
 The first two commands create the evidence file and the agreement specifying the observer’s information, privacy limit and charges. The third writes a decision record. Each output filename must be unused. The final command verifies the record against both inputs and requires a supported decision.
 
@@ -74,30 +98,19 @@ Successful verification normally returns exit code 0. With `--require-supported`
 
 ### Language-model application
 
-**Recorded judgments.** A report that 120 people completed a study supports the claim that more than 100 completed it. This illustrates the task of recognizing whether a passage implies a statement. In the [archived evaluation](https://github.com/MohitKumarRostock/CertHead/blob/main/research/12.26/ATTRIBUTION.txt), a quantized DeBERTa-v3-small classifier made 121 errors on 2,147 pairs from the Stanford Natural Language Inference validation set. The [language-model assessment](https://mohitkumarrostock.github.io/CertHead/language-models.html) uses the observed error fractions in two groups defined by word overlap as fixed inputs.
+A document review service uses a language model to judge whether a passage supports a claim. A report stating that 120 of 150 participants completed a study supports the claim that more than 100 finished. It contradicts the claim that everyone finished. The service returns the passage with the judgment so readers can check the evidence.
 
-**Hypothetical service.** Both sites store the same judgment. Retrieving a passage can restore access to the evidence. A shared judgment error persists at either site. In each group, the study assumes a 12% probability that each site lacks the passage and at most a 2% probability that both lack it. At most 5% of calls arrive late overall. Under the [full assumptions](https://mohitkumarrostock.github.io/CertHead/language-models.html#assumptions-about-the-service), the five-request rule is supported when the observer sees only the instruction. Disclosing the site used excludes the rule under the same privacy limit.
+**Recorded judgments.** In the [archived evaluation](https://github.com/MohitKumarRostock/CertHead/blob/main/research/12.26/ATTRIBUTION.txt), a quantized DeBERTa-v3-small classifier made 121 errors on 2,147 pairs from the Stanford Natural Language Inference validation set. The [language-model assessment](https://mohitkumarrostock.github.io/CertHead/language-models.html) uses the observed error fractions in two groups defined by word overlap as fixed inputs.
+
+**Hypothetical service.** The model evaluates each claim once. Two sites store the same judgment. A call can restore a missing passage. A mistaken judgment persists at either site. A wrong judgment, a missing passage or both count as one failure.
+
+In each group, the study assumes a 12% probability that each site lacks the passage and at most a 2% probability that both lack it. At most 5% of calls arrive late overall. Under the [full assumptions](https://mohitkumarrostock.github.io/CertHead/language-models.html#assumptions-about-the-service), the five-request rule is supported when the observer sees only the instruction. Disclosing the site used excludes the rule under the same privacy limit.
 
 The minimum expected reduction against the first site is 6.887149 failures per 1,000 requests. One cost unit equals the assigned cost of one failure. At the highest price, additional charges absorb 6.878688 units per 1,000 requests. Minimum expected savings per 1,000 requests are **0.008461 units** against the first site and **1.516200** against the second.
 
 **Illustrative purchase.** In the [purchasing example](https://mohitkumarrostock.github.io/CertHead/application.html#illustration-of-a-purchasing-decision), a buyer expects one million eligible requests and assigns USD 100 to each failure. A USD 1,000 integration charge reduces the minimum expected operating saving of USD 846.11 to a first-year minimum of −USD 153.89. The negative minimum means the evidence allows a loss in the first year.
 
 The [evaluation kit](https://mohitkumarrostock.github.io/CertHead/evaluate.html) supplies `check_language.py` for four cases and `check_commercial.py` for the [purchasing calculations](https://mohitkumarrostock.github.io/CertHead/intervention/purchasing.html). These examples use aggregate error counts. The wheel contains no language-model weights, benchmark text or individual judgments. Evidence from an operating service is necessary to estimate financial returns.
-
-### Prediction guarantees
-
-A prediction head estimates an outcome from features produced by a fixed encoder. The [study design](https://mohitkumarrostock.github.io/CertHead/api.html#population-and-fixed-pool-comparisons) determines which cases the risk bounds describe.
-
-- `fit_and_certify` uses independent training and assessment samples from the same population.
-- `fit_sample` uses one release of noisy counts to fit and assess on the supplied records.
-- `fit_fixed_holdout` assesses the trained head on a separate, fixed test set.
-- `fit_pool` samples without replacement to assess whether the requested improvement remains possible on the full pool. The procedure can leave the reserved training records unread.
-
-The last three designs require binary targets. The [scientific foundations](https://mohitkumarrostock.github.io/CertHead/foundations.html) explain how each design accounts for uncertainty.
-
-For scheduled prediction, the same head must meet [nine requirements](https://mohitkumarrostock.github.io/CertHead/certificates.html). Two limit disclosure about a study record and a new input, respectively. The other seven concern prediction risk, excess risk, recall, the false positive rate, relative risk reduction, expected cost savings and expected review workload.
-
-Under the [stated assumptions](https://mohitkumarrostock.github.io/CertHead/privacy.html), the seven performance bounds hold simultaneously across the fitted candidates and up to five scheduled evaluations with probability at least 96%. The probability concerns noise added to screening and evaluation summaries for fixed records. The intervention assessment has a separate mathematical specification.
 
 <a id="evidence-and-continuity"></a>
 
@@ -115,6 +128,6 @@ Version 2.2.0 retains the prediction and verification interfaces from 2.1.0. The
 
 ### Attribution and use
 
-Mohit Kumar and Somayeh Kargaran describe private model selection in [Certified Private Task Adaptation for Trustworthy AI](https://arxiv.org/abs/2612.36569v1). The scheduled prediction procedure and the [intervention assessment](https://github.com/MohitKumarRostock/CertHead/blob/v2.2.0/src/certhead/joint/METHOD.md) are subsequent developments. The [citation guide](https://mohitkumarrostock.github.io/CertHead/citation.html) identifies the software and research studies separately.
+The [citation guide](https://mohitkumarrostock.github.io/CertHead/citation.html) identifies the mathematical papers, the software release and the subsequent studies of scheduled prediction and intervention. A reproducible account specifies which results and version the assessment used.
 
 The [CertHead repository](https://github.com/MohitKumarRostock/CertHead) includes [LICENSE](https://github.com/MohitKumarRostock/CertHead/blob/v2.2.0/LICENSE), [NOTICE](https://github.com/MohitKumarRostock/CertHead/blob/v2.2.0/NOTICE), [NOTICE.aggregate](https://github.com/MohitKumarRostock/CertHead/blob/v2.2.0/NOTICE.aggregate) and the [third-party attribution record](https://github.com/MohitKumarRostock/CertHead/blob/main/THIRD_PARTY.md). Original software is available under Apache 2.0 and original documentation under [CC BY 4.0](https://github.com/MohitKumarRostock/CertHead/blob/v2.2.0/LICENSES/CC-BY-4.0.txt). The historical simulation uses ENGIE’s [La Haute Borne data in OpenOA](https://github.com/NatLabRockies/OpenOA/blob/9bfc7a3dc542b17bbfc06b692dbfb8b23c754975/examples/data/la_haute_borne.zip), attributed to the Etalab Open Licence 2.0 in the source record. Each component retains its own terms.
