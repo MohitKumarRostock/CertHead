@@ -13,7 +13,7 @@ description: The model selection and intervention studies provide reproducible e
 
 # Evidence for model selection and intervention decisions
 
-CertHead provides evidence for two types of decisions. A prediction study examines whether a model meets the requirements for use on a specified set of records. An intervention study examines whether changing the way a service handles a request improves the outcome while limiting disclosure. The studies use different data and support different conclusions.
+The studies illustrate two applications of the [CertHead framework](foundations.md). A prediction study examines whether a model meets the requirements for use on a specified set of records. An intervention study examines whether changing the way a service handles a request improves the outcome while limiting disclosure. The studies use different data and support different conclusions.
 
 The [introductory guide](guide.md) explains how to interpret a certificate. For the [decision to consult a second source](joint.md), a reviewer can compare the results with the specified costs and privacy limits. For the [prediction study](wind.md), a reviewer can reconstruct model selection and authorization from released summaries and a simulated event log. Application to an operating service requires evidence that it satisfies the study assumptions.
 

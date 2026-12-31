@@ -6,9 +6,9 @@
 
 **CertHead · Joint privacy and risk certification for trustworthy AI**
 
-CertHead evaluates whether a model or decision rule meets requirements for privacy, risk and cost. The demonstrations explain how the information disclosed by a decision and the resources required to implement it affect the assessment. The [introductory guide](../docs/guide.md) explains how to read a certificate.
+The CertHead framework assesses whether the same model or decision rule meets several requirements together. For example, a device can limit disclosure about an input by sending a randomized message. A recipient makes a prediction from that message. The [privacy and risk guarantees](../docs/guide.md) must account for the same randomization.
 
-The [browser demonstration](https://mohitkumarrostock.github.io/CertHead/demo/) illustrates the prediction assessment in v2.1.0. A fixed part of a model, the encoder, converts inputs to numbers called features. A smaller model, the prediction head, then chooses one of two categories or estimates a number within a specified range. The [language-model illustration](../docs/language-models.md) uses CertHead 2.2.0 to assess [when a service can obtain missing evidence from a second source](../docs/joint.md) and how much the service could afford to pay.
+The [scientific foundations](../docs/foundations.md) explain how to bound the smallest attainable prediction error, identify what information a private predictor needs and assess a model learned from protected records. [Subsequent research](../docs/research-integrated.md) extends the assessment to decisions under incomplete evidence. The demonstrations illustrate how the assumptions affect each conclusion.
 
 <a id="what-does-certhead-certify"></a>
 
@@ -16,11 +16,11 @@ The [browser demonstration](https://mohitkumarrostock.github.io/CertHead/demo/) 
 
 ## Prediction and intervention
 
-In the [language-model study](../docs/language-models.md), a classifier judged whether a passage supported a claim. A reader needs the passage to check the judgment. Two sites store the same judgment and may retain different copies of the evidence. Retrieving a missing passage can restore access to evidence. A mistaken judgment persists at both sites. The [purchasing calculation](../docs/application.md#illustration-of-a-purchasing-decision) shows how a supplier’s fee or a fixed integration cost can affect the decision even when the error rates stay the same.
+The [browser demonstration](https://mohitkumarrostock.github.io/CertHead/demo/) illustrates scheduled prediction in version 2.1.0. An encoder converts inputs into numerical features. A prediction head uses those features to estimate an outcome. A single model must meet all nine requirements in the same evaluation. Two limit disclosure about a study record and a new input. Seven concern performance, including error, cost and expected review workload. The service checks authorization separately before issuing a prediction.
 
-In the scheduled prediction study, one model must pass nine checks in the same evaluation. Seven measure performance on a fixed set of records with known answers. Two limit how much the probability of a message or a released statistic can change when one protected input changes. These are differential privacy guarantees. A failed or inconclusive result prevents qualification. The service checks authorization separately before issuing each prediction.
+The [Hugging Face Space](https://huggingface.co/spaces/MohitKumarRostock/CertHead) includes the same **Nine certificates** view. Its **Privacy and risk** view illustrates how one randomized message determines both a prediction score and a review decision. The **Joint assessment** view compares three [verified intervention decisions](../docs/joint.md) in CertHead 2.2.0.
 
-Both the [GitHub Pages demonstration](https://mohitkumarrostock.github.io/CertHead/demo/) and the [Hugging Face Space](https://huggingface.co/spaces/MohitKumarRostock/CertHead) include a **Nine certificates** view. The Space opens on **Joint assessment**, which compares three verified intervention decisions. The **Assumptions and limits** view explains the conditions for each guarantee. The **Privacy and risk** view illustrates how one randomized message determines both a prediction score and a review decision.
+An intervention can change what a service discloses. In the [language-model study](../docs/language-models.md), a reader needs the original passage to check a classifier’s judgment. A request for the passage can reveal that the first site lacks a copy. A second site may supply the passage, but both sites store the same judgment. An error in that judgment persists. The [purchasing calculation](../docs/application.md#illustration-of-a-purchasing-decision) shows how the supplier’s fee and the integration cost affect the decision.
 
 <a id="under-what-assumptions-do-the-guarantees-hold"></a>
 

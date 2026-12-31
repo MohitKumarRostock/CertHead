@@ -8,6 +8,8 @@ app_file: index.html
 pinned: false
 short_description: Joint privacy and risk certification for trustworthy AI
 tags:
+  - arxiv:2611.33333
+  - arxiv:2612.17990
   - arxiv:2612.36569
   - trustworthy-ai
   - differential-privacy
@@ -25,11 +27,29 @@ tags:
 
 # CertHead · Joint privacy and risk certification for trustworthy AI
 
-CertHead is a mathematical framework and an open-source Python package for assessing privacy, risk and cost together. A prediction can be accurate and still require more reviews than a team can complete. A request for a missing record can improve the outcome while disclosing that the first site lacks the record.
+CertHead is a mathematical framework for trustworthy AI. It assesses whether the same predictor or decision rule meets the stated requirements for privacy and risk. An assessment may also include limits on cost and workload.
+
+A privacy mechanism can limit disclosure by randomizing the message a model sends. The change can also affect the prediction. CertHead evaluates the resulting error with the privacy mechanism in place. **Risk** is the expected loss. If each failure incurs a loss of one and success incurs no loss, risk is the probability of failure.
+
+[Mathematical foundations](https://mohitkumarrostock.github.io/CertHead/foundations.html) · [How to read a certificate](https://mohitkumarrostock.github.io/CertHead/guide.html)
+
+## Mathematical contributions
+
+Three papers by Mohit Kumar and Somayeh Kargaran address complementary questions about prediction.
+
+- [Risk certificates](https://arxiv.org/abs/2611.33333v1) give lower bounds on the smallest mean squared error attainable from fixed features when the rate at which predictions can change is limited.
+- [Optimal private prediction](https://arxiv.org/abs/2612.17990v1) characterizes when a summary of those features preserves the smallest attainable mean squared error at a given privacy level for a known distribution.
+- [Private task adaptation](https://arxiv.org/abs/2612.36569v1) provides a way to select a predictor from statistics released under differential privacy. A separate assessment bounds the risk of the selected predictor and the improvement still possible within the permitted family.
+
+[Subsequent research on intervention](https://mohitkumarrostock.github.io/CertHead/research-integrated.html) examines decisions under incomplete evidence. Several patterns of errors and missing information may agree with the observations. The assessment asks whether all, some or none of these patterns meet the requirements together.
+
+## Scope of this demonstration
+
+The demonstration in this directory illustrates the prediction study in CertHead 2.1.0. The [current Space](https://huggingface.co/spaces/MohitKumarRostock/CertHead) also illustrates the assessment of an intervention in version 2.2.0.
 
 ## Joint assessment of a decision
 
-The **Joint assessment** view examines a service that can obtain a supporting record from a second site. The same answer is stored at both sites. The advantage of contacting the second site depends on which records the sites lack in common. CertHead determines whether all, some or none of the patterns of errors and missing records allowed by the evidence meet the risk and cost requirements together. The software also tests the privacy of the decision.
+In the **Joint assessment** view of the current Space, a document review service must return both a language model’s judgment and the passage that supports it. Two sites store the same judgment. If the first site lacks the passage, the second may still have a copy. Retrieving the passage cannot correct a mistaken judgment. The advantage of contacting the second site depends on which records the sites lack in common. CertHead determines whether all, some or none of the patterns of errors and missing records allowed by the evidence meet the risk and cost requirements together. The software also tests the privacy of the decision.
 
 The [language-model study](https://mohitkumarrostock.github.io/CertHead/language-models.html) uses 2,147 recorded judgments from a quantized DeBERTa-v3-small classifier on whether a passage implies a statement. Missing passages, response delays and prices are assumptions. With only the selection instruction visible, the privacy factor is 17/8 for one decision. Revealing which site supplied the answer can remove any finite bound under the assumed limit on delays. The cost and failure rates stay the same. Generated text and repeated disclosures require separate assessments.
 
@@ -39,9 +59,9 @@ The [purchasing example](https://mohitkumarrostock.github.io/CertHead/applicatio
 
 ## Private prediction
 
-A device can keep the original input to itself and send a partly randomized message. A recipient uses that message to calculate a score and decide whether to ask for a human review. The prediction examples use synthetic cases and recorded results from CertHead 2.1.0. The [current interactive demonstration](https://huggingface.co/spaces/MohitKumarRostock/CertHead) also covers the joint assessment of privacy, risk and cost in [version 2.2.0](https://mohitkumarrostock.github.io/CertHead/joint.html).
+A device can keep the original input to itself and send a partly randomized message. A recipient uses that message to calculate a score and decide whether to ask for a human review. The prediction examples use synthetic cases and recorded results from CertHead 2.1.0.
 
-The [scientific framework](https://arxiv.org/abs/2612.36569v1) covers private task adaptation. The [release directory](https://mohitkumarrostock.github.io/CertHead/releases.html) identifies the software, research reports and assumptions for each study.
+The [release directory](https://mohitkumarrostock.github.io/CertHead/releases.html) identifies the software, research reports and assumptions for each study.
 
 <a id="requirements-for-private-prediction"></a>
 

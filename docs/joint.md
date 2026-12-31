@@ -8,6 +8,8 @@ description: CertHead evaluates a rule for retrieving missing evidence. The deci
 
 # Joint assessment of privacy, risk and cost
 
+The [CertHead framework](foundations.md) can assess a decision even when several patterns of failures agree with the available evidence. The question is whether one rule meets the privacy, risk and cost requirements across all those patterns.
+
 A [document review service](language-models.md) uses a language model to decide whether a passage supports a claim. The reader needs the passage to check the judgment. The service therefore counts a wrong judgment, a missing passage or both as one **failure**.
 
 The service stores the judgment and the passage at two sites. If the first site loses access to its copy, a request to the second site may recover the passage. Both sites store the same judgment. An error in that judgment persists even when the reader receives the passage.

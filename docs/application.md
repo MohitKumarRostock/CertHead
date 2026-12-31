@@ -7,6 +7,8 @@ description: A document review service weighs the cost of a second source agains
 
 # Assessment of a proposed application
 
+A certificate can establish that a decision rule reduces expected operating costs. A purchasing decision also depends on the volume of requests and the fixed cost of adopting the rule. The following example applies the [CertHead framework](foundations.md) to both questions.
+
 A document review service must return the passage on which a language model based its judgment. When the first site lacks the passage, a second site may still have a copy. The buyer is considering whether to pay for access to that site.
 
 Under the assumptions of the [language-model example](language-models.md), the rule for contacting the second site meets the privacy, reliability and operating cost requirements. At one million eligible requests a year, its minimum expected operating saving is **$846.11**. A one-time integration charge of **$1,000** leaves a first-year minimum of **−$153.89**. A buyer who requires a positive minimum in the first year would decline this offer.

@@ -6,9 +6,9 @@
 
 **CertHead · Joint privacy and risk certification for trustworthy AI**
 
-CertHead evaluates whether a specified decision rule meets privacy and risk requirements together. It also assesses the cost of obtaining additional evidence. Each result depends on the information visible to the recipient, the definition of failure and the operating conditions consistent with the evidence.
+Three research papers provide the [mathematical foundations of CertHead](foundations.md). The first bounds the lowest prediction risk attainable within a family of models. The second characterizes when a summary of the input preserves the lowest risk attainable under a privacy constraint. The third studies how to train a predictor on protected records and bound the improvement still possible within a specified family.
 
-In the [language-model illustration](language-models.md), a service returns a judgment together with the passage a reader needs to verify it. A second site may recover the passage. Both sites hold the same judgment, so a classification error persists. Version 2.2.0 assesses the retrieval rule under stated assumptions about the two sites.
+The software implements procedures for assessing prediction models against privacy and performance requirements. Subsequent research extends the framework to decisions about obtaining additional evidence. An intervention assessment tests whether the same rule limits disclosure, controls failures and reduces expected cost across the specified operating conditions.
 
 The current stable package is **v2.2.0**. The [installation guide](quickstart.md#install-certhead) covers both prediction and intervention. Reproduction of a published result requires the software version and inputs used in the corresponding study.
 
@@ -18,7 +18,7 @@ The current stable package is **v2.2.0**. The [installation guide](quickstart.md
 
 ## Stable software and reproducibility
 
-The [interactive demonstration](https://huggingface.co/spaces/MohitKumarRostock/CertHead) presents stored intervention results from 2.2.0 and examples from the 2.1.0 prediction study. The [scientific foundations](foundations.md) distinguish the underlying prediction results from the subsequent intervention method. Each reported result belongs to the software and evidence used for that calculation.
+The [interactive demonstration](https://huggingface.co/spaces/MohitKumarRostock/CertHead) presents stored intervention results from 2.2.0 and examples from the 2.1.0 prediction study.
 
 | Version | Scope of assessment | Downloads and supporting evidence |
 | --- | --- | --- |
@@ -27,7 +27,7 @@ The [interactive demonstration](https://huggingface.co/spaces/MohitKumarRostock/
 
 Both distributions use the package name `certhead-ai` on PyPI and the statement `import certhead` in Python. Separate environments avoid conflicts. Reinstalling the software cannot reverse disclosure or restore a privacy allowance already used.
 
-The [2.2.0 intervention kit](evaluate.md) reproduces decisions about access to a second source. The [intervention register](intervention-results.md) identifies the software, mathematical and service evidence separately. The [2.1.0 prediction kit](evaluation.md) and [prediction register](dashboard.md) retain their original scope. The [Hugging Face Space](https://huggingface.co/spaces/MohitKumarRostock/CertHead) displays stored intervention results alongside the prediction demonstration. The [archived browser demonstration](https://mohitkumarrostock.github.io/CertHead/demo/) concerns prediction.
+The [2.2.0 intervention kit](evaluate.md) reproduces decisions about access to a second source. The [intervention register](intervention-results.md) identifies the software, mathematical and service evidence separately. The [2.1.0 prediction kit](evaluation.md) and [prediction register](dashboard.md) retain their original scope. The [archived browser demonstration](https://mohitkumarrostock.github.io/CertHead/demo/) concerns prediction.
 
 <a id="joint-assessment-of-prediction-and-intervention"></a>
 
@@ -59,7 +59,9 @@ The [language-service study](https://mohitkumarrostock.github.io/CertHead/langua
 
 In a laboratory illustration, MiniLM ranked sections of maintenance manuals. The expected share of requests requiring review rose from 18.58% to 20.29% when the mix of requests changed. The same referral rule then exceeded a 20% workload limit. A service team assessing its review capacity would need evidence about its own mix of requests.
 
-A [separate cost illustration](intervention/cost.html) uses 2,147 recorded language-model judgments. Under the assumed conditions, an increase in the fee for contacting a second source can eliminate the minimum expected saving. Both illustrations identify assumptions that a service team would need to test. Neither establishes industrial performance or financial return.
+In the [retrieval example](language-models.md), a service returns a judgment together with the passage a reader needs to verify it. A second site may supply a missing passage. Both sites hold the same judgment, so a classification error persists. Version 2.2.0 assesses the retrieval rule under stated assumptions about the two sites.
+
+The [cost illustration](intervention/cost.html) uses 2,147 recorded language-model judgments. Under the assumed conditions, an increase in the fee for contacting a second source can eliminate the minimum expected saving. Both the referral and retrieval studies identify assumptions that a service team would need to test. Neither establishes industrial performance or financial return.
 
 [Research Release 12.0](https://github.com/MohitKumarRostock/CertHead/releases/tag/research-12.0) · [Report](https://mohitkumarrostock.github.io/CertHead/language-services/CertHead-Phase-12.0.pdf) · [Demonstration](https://mohitkumarrostock.github.io/CertHead/language-services/demo/)
 
@@ -69,4 +71,4 @@ A [separate cost illustration](intervention/cost.html) uses 2,147 recorded langu
 
 ## Selection of scientific and software references
 
-The [citation guide](citation.md) identifies the research paper, software and reports. A citation for an experimental finding should identify the study that describes its data and design. Reproduction requires the software version, inputs, a description of the information visible to the recipient and the verified record.
+The [citation guide](citation.md) identifies the research papers, software and reports. A citation for an experimental finding should identify the study that describes its data and design. Reproduction requires the software version, inputs, a description of the information visible to the recipient and the verified record.

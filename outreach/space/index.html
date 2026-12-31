@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="CertHead assesses privacy, prediction errors, review workload and cost. A historical simulation shows when a prediction model can be used.">
+<meta name="description" content="The prediction study illustrates the CertHead framework for joint privacy and risk certification. A historical simulation examines accuracy and review workload.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>CertHead · Joint privacy and risk certification for trustworthy AI</title>
 <style>
@@ -385,11 +385,12 @@ input[type=range]{min-height:30px}
   <text x="346" y="180">Score and review</text>
 </g>
 </svg>
-<div><div class="label">Binary classification &nbsp; / &nbsp; Bounded regression</div>
+<div><div class="label">CertHead &nbsp; / &nbsp; Prediction study</div>
 <h1>Joint privacy and risk certification for <em>trustworthy AI</em></h1>
-<p>CertHead evaluates prediction models under joint requirements for privacy, risk and cost. In this demonstration, a device keeps the original input and sends a randomized message. The recipient uses that message to calculate a prediction score and decide whether the case requires human review.</p>
+<p>CertHead is a mathematical framework for assessing privacy and risk together. This study illustrates how a privacy mechanism affects predictions and the demand for human review.</p>
+<p>A device keeps the original input and sends a randomized message. The recipient uses that message to calculate a prediction score and decide whether the case requires review.</p>
 <p>In a synthetic example from the CertHead v2.1.0 prediction study, a team with 28 review slots per 100 cases can face excess demand in about one batch in three even when it expects only 27.16 referrals. The <strong>Review demand</strong> view shows how the composition of each batch affects that probability.</p>
-<p><a href="https://mohitkumarrostock.github.io/CertHead/joint.html" target="_blank" rel="noopener noreferrer">Assessment of an intervention</a> · <a href="https://mohitkumarrostock.github.io/CertHead/language-models.html" target="_blank" rel="noopener noreferrer">Language-model study</a> · <a href="https://mohitkumarrostock.github.io/CertHead/application.html" target="_blank" rel="noopener noreferrer">Application assessment</a> · <a href="https://mohitkumarrostock.github.io/CertHead/releases.html" target="_blank" rel="noopener noreferrer">Software and studies</a></p>
+<p><a href="https://mohitkumarrostock.github.io/CertHead/foundations.html" target="_blank" rel="noopener noreferrer">Mathematical foundations</a> · <a href="https://mohitkumarrostock.github.io/CertHead/guide.html" target="_blank" rel="noopener noreferrer">How to read a certificate</a> · <a href="https://mohitkumarrostock.github.io/CertHead/language-models.html" target="_blank" rel="noopener noreferrer">Language-model study</a> · <a href="https://mohitkumarrostock.github.io/CertHead/releases.html" target="_blank" rel="noopener noreferrer">Software and studies</a></p>
 <details class="riskDetail"><summary>Access to a second source of evidence</summary><p>The <a href="https://mohitkumarrostock.github.io/CertHead/application.html#illustration-of-a-purchasing-decision" target="_blank" rel="noopener noreferrer">v2.2.0 purchasing example</a> examines whether obtaining a second copy of a missing passage justifies a supplier’s fee. The privacy result also depends on whether an observer can identify the site that supplied the answer.</p>
 <p>The <a href="https://mohitkumarrostock.github.io/CertHead/research/12.26/" target="_blank" rel="noopener noreferrer">integrated research software</a> compares two sites that can supply the same answer. One site may have evidence the other lacks. The analysis assumes how often evidence is missing and how long the second site takes to respond.</p>
 <p><a href="https://mohitkumarrostock.github.io/CertHead/research/12.5/" target="_blank" rel="noopener noreferrer">The study of imperfect reference judgments</a> asks which rules can meet the requirements when the answers used for comparison may themselves be wrong.</p></details>

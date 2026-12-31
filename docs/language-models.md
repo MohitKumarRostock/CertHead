@@ -5,6 +5,8 @@ description: A document review example separates recorded classification errors 
 
 # Privacy, risk and cost in a language-model service
 
+The [CertHead framework](foundations.md) assesses privacy and risk for the same decision rule. In this application, a service must decide when to retrieve evidence from a second source. The assessment also accounts for the cost of each request.
+
 A research report states that 120 of the 150 people who enrolled completed a study. A reader wants to check the claim that everyone who enrolled finished. A language model should judge the claim unsupported. A document review service returns its judgment with the original passage so the reader can check the evidence.
 
 The model evaluates each claim once. The service stores the judgment and passage at two sites. If the first site loses access to its copy, the second site may still have the passage. Retrieving that copy allows the service to return a correct judgment with its evidence. If the judgment is wrong, both sites hold the same error.

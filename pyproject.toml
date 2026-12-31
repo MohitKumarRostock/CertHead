@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "certhead-ai"
 version = "2.2.0"
-description = "Private prediction, joint privacy and risk certificates, and intervention assessment under uncertain dependence"
+description = "Python implementation of the CertHead framework for joint privacy and risk certification in trustworthy AI"
 requires-python = ">=3.10"
 authors = [{name = "Mohit Kumar"}]
 license = "Apache-2.0 AND CC-BY-4.0 AND etalab-2.0"
